@@ -5,13 +5,13 @@ import Link from "next/link";
 
 export default function VideoIntroduction() {
   return (
-    <section className="py-16 bg-secondary/30">
+    <section className="py-16 bg-amber-50/50">
       <div className="container mx-auto px-4 md:px-6 lg:px-8 max-w-[2000px]">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
           <div>
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-6">Meet Kevin Stachowiak, MSW, LMSW</h2>
+            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-6">Meet Kevin B. Stachowiak, MSW, LMSW</h2>
             <p className="text-xl text-gray-700 mb-6">
-              Hello, I'm Kevin. I specialize in helping <span className="italic">you</span> overcome substance use disorders and trauma through evidence-based, compassionate care.
+              Hello, I'm Kevin. I specialize in helping <span className="italic">you</span> overcome substance use disorders and mental health challenges through evidence-based, compassionate care.
             </p>
             <p className="text-lg text-gray-700 mb-6">
               In this video, I share my approach to therapy and how we'll work together to create lasting positive change. I believe in meeting you where you are and collaborating to develop practical strategies for your healing and growth.
@@ -21,7 +21,7 @@ export default function VideoIntroduction() {
               <ul className="space-y-3 text-gray-700">
                 <li className="flex items-start">
                   <span className="text-amber-600 mr-2 text-xl">✓</span>
-                  <span>Specialized expertise in substance use and trauma recovery</span>
+                  <span>Specialized expertise in substance use disorders</span>
                 </li>
                 <li className="flex items-start">
                   <span className="text-amber-600 mr-2 text-xl">✓</span>
@@ -59,12 +59,12 @@ export default function VideoIntroduction() {
               </div>
             </Card>
             <p className="text-sm text-gray-600 mt-4 text-center">
-              "Seeing and hearing your therapist before the first session helps reduce anxiety and builds trust from the start." — Matthew Ryan, LCSW
+              "Seeing and hearing your therapist before the first session helps reduce anxiety and builds trust from the start."
             </p>
             <div className="mt-6 text-center">
               <Button asChild variant="outline" className="border-amber-300 text-amber-700 hover:bg-amber-50">
                 <Link href="#contact">
-                  Schedule Your Free 15-Minute Consultation
+                  Schedule Your Consultation
                 </Link>
               </Button>
             </div>

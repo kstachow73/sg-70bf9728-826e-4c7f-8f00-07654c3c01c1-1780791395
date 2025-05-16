@@ -7,12 +7,12 @@ import { Phone, Mail, MapPin, Clock } from "lucide-react";
 
 export default function Contact() {
   return (
-    <section id="contact" className="py-16 bg-teal-50">
+    <section id="contact" className="py-16 bg-amber-50">
       <div className="container mx-auto px-4 md:px-6 lg:px-8 max-w-[2000px]">
         <div className="text-center mb-12">
-          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Contact Us</h2>
+          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Contact Me</h2>
           <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-            Ready to take the first step? Reach out to schedule a consultation or learn more about our services.
+            Ready to take the first step? Reach out to schedule a consultation or learn more about my services.
           </p>
         </div>
 
@@ -28,7 +28,7 @@ export default function Contact() {
                   <Input
                     id="name"
                     placeholder="Your name"
-                    className="border-teal-200 focus:border-teal-400 focus:ring-teal-400"
+                    className="border-amber-200 focus:border-amber-400 focus:ring-amber-400"
                   />
                 </div>
                 <div className="space-y-2">
@@ -39,7 +39,7 @@ export default function Contact() {
                     id="email"
                     type="email"
                     placeholder="Your email"
-                    className="border-teal-200 focus:border-teal-400 focus:ring-teal-400"
+                    className="border-amber-200 focus:border-amber-400 focus:ring-amber-400"
                   />
                 </div>
               </div>
@@ -50,7 +50,7 @@ export default function Contact() {
                 <Input
                   id="phone"
                   placeholder="Your phone number"
-                  className="border-teal-200 focus:border-teal-400 focus:ring-teal-400"
+                  className="border-amber-200 focus:border-amber-400 focus:ring-amber-400"
                 />
               </div>
               <div className="space-y-2">
@@ -59,12 +59,12 @@ export default function Contact() {
                 </label>
                 <Textarea
                   id="message"
-                  placeholder="How can we help you?"
+                  placeholder="How can I help you?"
                   rows={5}
-                  className="border-teal-200 focus:border-teal-400 focus:ring-teal-400"
+                  className="border-amber-200 focus:border-amber-400 focus:ring-amber-400"
                 />
               </div>
-              <Button className="w-full bg-teal-600 hover:bg-teal-700">
+              <Button className="w-full bg-amber-600 hover:bg-amber-700">
                 Send Message
               </Button>
               <p className="text-sm text-gray-500 text-center mt-4">
@@ -77,10 +77,10 @@ export default function Contact() {
             <div>
               <h3 className="text-2xl font-semibold text-gray-900 mb-6">Contact Information</h3>
               <div className="space-y-6">
-                <Card className="border-teal-200 bg-white">
+                <Card className="border-amber-200 bg-white">
                   <CardContent className="p-6 flex items-start space-x-4">
-                    <div className="bg-teal-100 p-3 rounded-full">
-                      <MapPin className="h-6 w-6 text-teal-600" />
+                    <div className="bg-amber-100 p-3 rounded-full">
+                      <MapPin className="h-6 w-6 text-amber-600" />
                     </div>
                     <div>
                       <h4 className="font-medium text-gray-900 mb-1">Office Location</h4>
@@ -92,10 +92,10 @@ export default function Contact() {
                   </CardContent>
                 </Card>
 
-                <Card className="border-teal-200 bg-white">
+                <Card className="border-amber-200 bg-white">
                   <CardContent className="p-6 flex items-start space-x-4">
-                    <div className="bg-teal-100 p-3 rounded-full">
-                      <Phone className="h-6 w-6 text-teal-600" />
+                    <div className="bg-amber-100 p-3 rounded-full">
+                      <Phone className="h-6 w-6 text-amber-600" />
                     </div>
                     <div>
                       <h4 className="font-medium text-gray-900 mb-1">Phone</h4>
@@ -107,25 +107,25 @@ export default function Contact() {
                   </CardContent>
                 </Card>
 
-                <Card className="border-teal-200 bg-white">
+                <Card className="border-amber-200 bg-white">
                   <CardContent className="p-6 flex items-start space-x-4">
-                    <div className="bg-teal-100 p-3 rounded-full">
-                      <Mail className="h-6 w-6 text-teal-600" />
+                    <div className="bg-amber-100 p-3 rounded-full">
+                      <Mail className="h-6 w-6 text-amber-600" />
                     </div>
                     <div>
                       <h4 className="font-medium text-gray-900 mb-1">Email</h4>
-                      <p className="text-gray-600">kevin@ascension.org</p>
+                      <p className="text-gray-600">kevin@ahealthieryou.org</p>
                       <p className="text-sm text-gray-500 mt-1">
-                        We'll respond within 24-48 hours
+                        I'll respond within 24-48 hours
                       </p>
                     </div>
                   </CardContent>
                 </Card>
 
-                <Card className="border-teal-200 bg-white">
+                <Card className="border-amber-200 bg-white">
                   <CardContent className="p-6 flex items-start space-x-4">
-                    <div className="bg-teal-100 p-3 rounded-full">
-                      <Clock className="h-6 w-6 text-teal-600" />
+                    <div className="bg-amber-100 p-3 rounded-full">
+                      <Clock className="h-6 w-6 text-amber-600" />
                     </div>
                     <div>
                       <h4 className="font-medium text-gray-900 mb-1">Office Hours</h4>

@@ -10,27 +10,27 @@ export default function ResourcesPreview() {
       title: "Understanding Substance Use Disorders",
       description: "Learn about the signs, symptoms, and treatment options for substance use disorders.",
       type: "Article",
-      icon: <FileText className="h-6 w-6 text-teal-600" />,
+      icon: <FileText className="h-6 w-6 text-amber-600" />,
       link: "/resources#substance-use"
     },
     {
       title: "Coping Skills for Anxiety and Stress",
       description: "Practical techniques you can use to manage anxiety and stress in your daily life.",
       type: "Guide",
-      icon: <BookOpen className="h-6 w-6 text-teal-600" />,
+      icon: <BookOpen className="h-6 w-6 text-amber-600" />,
       link: "/resources#anxiety"
     },
     {
       title: "Trauma and the Recovery Process",
       description: "Understanding how trauma affects the mind and body, and pathways to healing.",
       type: "Video",
-      icon: <Video className="h-6 w-6 text-teal-600" />,
+      icon: <Video className="h-6 w-6 text-amber-600" />,
       link: "/resources#trauma"
     }
   ];
 
   return (
-    <section className="py-16 bg-teal-50">
+    <section className="py-16 bg-amber-50">
       <div className="container mx-auto px-4 md:px-6 lg:px-8 max-w-[2000px]">
         <div className="text-center mb-12">
           <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Helpful Resources</h2>
@@ -41,11 +41,11 @@ export default function ResourcesPreview() {
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
           {resources.map((resource, index) => (
-            <Card key={index} className="border-teal-200 bg-white hover:shadow-md transition-shadow duration-300">
+            <Card key={index} className="border-amber-200 bg-white hover:shadow-md transition-shadow duration-300">
               <CardHeader className="pb-2">
                 <div className="flex items-center mb-2">
                   {resource.icon}
-                  <span className="ml-2 text-sm font-medium text-teal-600">{resource.type}</span>
+                  <span className="ml-2 text-sm font-medium text-amber-600">{resource.type}</span>
                 </div>
                 <CardTitle className="text-xl font-bold text-gray-900">{resource.title}</CardTitle>
               </CardHeader>
@@ -55,7 +55,7 @@ export default function ResourcesPreview() {
                 </CardDescription>
               </CardContent>
               <CardFooter>
-                <Button asChild variant="outline" className="w-full border-teal-300 text-teal-700 hover:bg-teal-50">
+                <Button asChild variant="outline" className="w-full border-amber-300 text-amber-700 hover:bg-amber-50">
                   <Link href={resource.link}>
                     Access Resource
                   </Link>
@@ -66,7 +66,7 @@ export default function ResourcesPreview() {
         </div>
 
         <div className="mt-12 text-center">
-          <Button asChild className="bg-teal-600 hover:bg-teal-700">
+          <Button asChild className="bg-amber-600 hover:bg-amber-700">
             <Link href="/resources">
               View All Resources
             </Link>

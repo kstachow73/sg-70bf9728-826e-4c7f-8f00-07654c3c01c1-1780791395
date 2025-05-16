@@ -14,12 +14,12 @@ export default function Hero() {
               <span className="text-gray-900"> Begins Here</span>
             </h1>
             <p className="text-xl md:text-2xl text-gray-700 mb-8 max-w-2xl mx-auto lg:mx-0">
-              Specialized therapy for substance use disorders and trauma recovery in Grand Blanc, Michigan. Compassionate, evidence-based care tailored to your unique needs.
+              Specialized therapy for substance use disorders and mental health concerns in Grand Blanc, Michigan. Compassionate, evidence-based care tailored to your unique needs.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
               <Button asChild size="lg" className="bg-amber-600 hover:bg-amber-700 text-lg">
                 <Link href="#contact">
-                  Schedule a Free Consultation
+                  Schedule a Consultation
                 </Link>
               </Button>
               <Button asChild size="lg" variant="outline" className="border-amber-300 text-amber-700 hover:bg-amber-50 text-lg">
@@ -57,7 +57,7 @@ export default function Hero() {
                       <svg className="h-5 w-5 text-amber-600 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                       </svg>
-                      <span>Process and Heal from Trauma</span>
+                      <span>Manage Depression & Anxiety</span>
                     </li>
                     <li className="flex items-center">
                       <svg className="h-5 w-5 text-amber-600 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -69,7 +69,7 @@ export default function Hero() {
                       <svg className="h-5 w-5 text-amber-600 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                       </svg>
-                      <span>Manage Anxiety & Depression</span>
+                      <span>Develop Healthy Coping Skills</span>
                     </li>
                   </ul>
                 </div>
