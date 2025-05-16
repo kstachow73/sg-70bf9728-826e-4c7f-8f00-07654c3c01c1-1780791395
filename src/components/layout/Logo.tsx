@@ -9,7 +9,7 @@ export default function Logo() {
         {/* The background is a gradient from amber-600 to amber-700 */}
         <div className="absolute inset-0 flex items-center justify-center">
           <Image
-            src="/logo-transparent.png"
+            src="/logo-transparent-mar615vs.png"
             alt="A Healthier You Counseling Center Logo"
             width={180}
             height={45}
