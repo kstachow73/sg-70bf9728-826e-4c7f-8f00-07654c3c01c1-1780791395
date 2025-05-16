@@ -136,20 +136,20 @@ export default function Footer() {
               <li className="flex items-start">
                 <MapPin className="h-5 w-5 text-amber-400 mr-3 mt-0.5" />
                 <span>
-                  8469 S Saginaw St, Suite 1<br />
+                  11501 S Saginaw St<br />
                   Grand Blanc, MI 48439
                 </span>
               </li>
               <li className="flex items-center">
                 <Phone className="h-5 w-5 text-amber-400 mr-3" />
-                <a href="tel:+18107717624" className="hover:text-amber-400 transition-colors">
-                  (810) 771-7624
+                <a href="tel:+18103449125" className="hover:text-amber-400 transition-colors">
+                  (810) 344-9125
                 </a>
               </li>
               <li className="flex items-center">
                 <Mail className="h-5 w-5 text-amber-400 mr-3" />
-                <a href="mailto:kevin@ahealthieryou.org" className="hover:text-amber-400 transition-colors">
-                  kevin@ahealthieryou.org
+                <a href="mailto:kstachowiak@ahealthieryou.org" className="hover:text-amber-400 transition-colors">
+                  kstachowiak@ahealthieryou.org
                 </a>
               </li>
               <li className="flex items-start">

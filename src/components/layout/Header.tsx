@@ -49,11 +49,11 @@ export default function Header() {
 
           <div className="flex items-center space-x-4">
             <a
-              href="tel:+18107717624"
+              href="tel:+18103449125"
               className="hidden md:flex items-center text-gray-700 hover:text-amber-600 font-medium"
             >
               <Phone className="h-4 w-4 mr-2" />
-              (810) 771-7624
+              (810) 344-9125
             </a>
             <div className="hidden md:block">
               <AppointmentWidget />
@@ -95,12 +95,12 @@ export default function Header() {
                     </nav>
                     <div className="border-t border-amber-100 py-6 space-y-4">
                       <a
-                        href="tel:+18107717624"
+                        href="tel:+18103449125"
                         className="flex items-center text-gray-700 hover:text-amber-600 font-medium"
                         onClick={() => setIsOpen(false)}
                       >
                         <Phone className="h-4 w-4 mr-2" />
-                        (810) 771-7624
+                        (810) 344-9125
                       </a>
                       <div onClick={() => setIsOpen(false)}>
                         <AppointmentWidget />

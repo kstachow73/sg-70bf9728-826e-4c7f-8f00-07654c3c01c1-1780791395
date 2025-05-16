@@ -97,7 +97,7 @@ export default function Contact() {
                     <div>
                       <h4 className="font-medium text-gray-900 mb-1">Office Location</h4>
                       <p className="text-gray-600">
-                        8469 S Saginaw St, Suite 1<br />
+                        11501 S Saginaw St<br />
                         Grand Blanc, MI 48439
                       </p>
                     </div>
@@ -111,7 +111,7 @@ export default function Contact() {
                     </div>
                     <div>
                       <h4 className="font-medium text-gray-900 mb-1">Phone</h4>
-                      <p className="text-gray-600">(810) 771-7624</p>
+                      <p className="text-gray-600">(810) 344-9125</p>
                       <p className="text-sm text-gray-500 mt-1">
                         Monday to Friday, 9am to 5pm
                       </p>
@@ -126,7 +126,7 @@ export default function Contact() {
                     </div>
                     <div>
                       <h4 className="font-medium text-gray-900 mb-1">Email</h4>
-                      <p className="text-gray-600">kevin@ahealthieryou.org</p>
+                      <p className="text-gray-600">kstachowiak@ahealthieryou.org</p>
                       <p className="text-sm text-gray-500 mt-1">
                         I'll respond within 24-48 hours
                       </p>
