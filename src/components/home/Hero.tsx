@@ -18,9 +18,9 @@ export default function Hero() {
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
               <Button asChild size="lg" className="bg-amber-600 hover:bg-amber-700 text-lg">
-                <Link href="#contact">
+                <a href="https://ahealthieryoucounselingcenter.clientsecure.me/" target="_blank" rel="noopener noreferrer">
                   Schedule a Consultation
-                </Link>
+                </a>
               </Button>
               <Button asChild size="lg" variant="outline" className="border-amber-300 text-amber-700 hover:bg-amber-50 text-lg">
                 <Link href="#services">
@@ -75,9 +75,9 @@ export default function Hero() {
                 </div>
                 <div className="text-center">
                   <Button asChild className="w-full bg-amber-600 hover:bg-amber-700">
-                    <Link href="#contact">
+                    <a href="https://ahealthieryoucounselingcenter.clientsecure.me/" target="_blank" rel="noopener noreferrer">
                       Take Your First Step Today
-                    </Link>
+                    </a>
                   </Button>
                 </div>
               </div>

@@ -63,9 +63,9 @@ export default function VideoIntroduction() {
             </p>
             <div className="mt-6 text-center">
               <Button asChild variant="outline" className="border-amber-300 text-amber-700 hover:bg-amber-50">
-                <Link href="#contact">
+                <a href="https://ahealthieryoucounselingcenter.clientsecure.me/" target="_blank" rel="noopener noreferrer">
                   Schedule Your Consultation
-                </Link>
+                </a>
               </Button>
             </div>
           </div>

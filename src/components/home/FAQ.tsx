@@ -1,5 +1,6 @@
 
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import { Button } from "@/components/ui/button";
 
 export default function FAQ() {
   const faqs = [
@@ -26,6 +27,10 @@ export default function FAQ() {
     {
       question: "Is everything I share in therapy confidential?",
       answer: "Yes, with a few important exceptions. As a licensed therapist, I'm legally required to break confidentiality if there's imminent risk of harm to yourself or others, suspected abuse of children or vulnerable adults, or if required by court order. I'll always discuss these limitations with you at the beginning of our work together and aim to involve you in any decisions about disclosures when possible."
+    },
+    {
+      question: "How do I schedule an appointment?",
+      answer: "Scheduling is easy! You can book directly through our secure online portal at ahealthieryoucounselingcenter.clientsecure.me, call our office at (810) 771-7624, or use the contact form on this website. The online portal is available 24/7 and allows you to see all available appointment times and choose what works best for your schedule."
     }
   ];
 
@@ -58,10 +63,17 @@ export default function FAQ() {
           <p className="text-gray-600 mb-4">
             Have another question that's not answered here?
           </p>
-          <div className="inline-flex items-center justify-center bg-amber-600 hover:bg-amber-700 text-white font-medium py-3 px-6 rounded-lg transition-colors">
-            <a href="#contact" className="text-white no-underline">
-              Ask Me Directly
-            </a>
+          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <Button asChild className="bg-amber-600 hover:bg-amber-700 text-white font-medium py-3 px-6 rounded-lg transition-colors">
+              <a href="#contact" className="text-white no-underline">
+                Ask Me Directly
+              </a>
+            </Button>
+            <Button asChild className="bg-amber-700 hover:bg-amber-800 text-white font-medium py-3 px-6 rounded-lg transition-colors">
+              <a href="https://ahealthieryoucounselingcenter.clientsecure.me/" target="_blank" rel="noopener noreferrer" className="text-white no-underline">
+                Schedule an Appointment
+              </a>
+            </Button>
           </div>
         </div>
       </div>

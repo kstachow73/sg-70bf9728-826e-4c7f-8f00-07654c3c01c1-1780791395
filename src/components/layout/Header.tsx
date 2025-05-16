@@ -3,7 +3,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
-import { Menu, X, Phone } from "lucide-react";
+import { Menu, X, Phone, Calendar } from "lucide-react";
 import { useIsMobile } from "@/hooks/use-mobile";
 
 export default function Header() {
@@ -55,7 +55,10 @@ export default function Header() {
               (810) 771-7624
             </a>
             <Button asChild className="hidden md:inline-flex bg-amber-600 hover:bg-amber-700">
-              <Link href="/#contact">Schedule Consultation</Link>
+              <a href="https://ahealthieryoucounselingcenter.clientsecure.me/" target="_blank" rel="noopener noreferrer" className="flex items-center">
+                <Calendar className="h-4 w-4 mr-2" />
+                Schedule Appointment
+              </a>
             </Button>
 
             {isMobile && (
@@ -102,7 +105,10 @@ export default function Header() {
                         (810) 771-7624
                       </a>
                       <Button asChild className="w-full bg-amber-600 hover:bg-amber-700" onClick={() => setIsOpen(false)}>
-                        <Link href="/#contact">Schedule Consultation</Link>
+                        <a href="https://ahealthieryoucounselingcenter.clientsecure.me/" target="_blank" rel="noopener noreferrer" className="flex items-center justify-center">
+                          <Calendar className="h-4 w-4 mr-2" />
+                          Schedule Appointment
+                        </a>
                       </Button>
                     </div>
                   </div>

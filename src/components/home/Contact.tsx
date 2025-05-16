@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Card, CardContent } from "@/components/ui/card";
-import { Phone, Mail, MapPin, Clock } from "lucide-react";
+import { Phone, Mail, MapPin, Clock, Calendar } from "lucide-react";
 
 export default function Contact() {
   return (
@@ -71,6 +71,21 @@ export default function Contact() {
                 Your information is kept confidential in accordance with HIPAA regulations.
               </p>
             </form>
+            
+            <div className="mt-8 bg-white p-6 rounded-lg border border-amber-200">
+              <div className="flex items-center mb-4">
+                <Calendar className="h-6 w-6 text-amber-600 mr-3" />
+                <h4 className="text-lg font-medium text-gray-900">Prefer to schedule directly?</h4>
+              </div>
+              <p className="text-gray-600 mb-4">
+                You can schedule your appointment online through our secure client portal.
+              </p>
+              <Button asChild className="w-full bg-amber-600 hover:bg-amber-700">
+                <a href="https://ahealthieryoucounselingcenter.clientsecure.me/" target="_blank" rel="noopener noreferrer">
+                  Schedule an Appointment
+                </a>
+              </Button>
+            </div>
           </div>
 
           <div className="space-y-8">
