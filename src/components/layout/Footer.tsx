@@ -9,9 +9,9 @@ export default function Footer() {
       <div className="container mx-auto px-4 md:px-6 lg:px-8 max-w-[2000px] py-10">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           <div>
-            <h3 className="text-xl font-semibold text-blue-700 mb-4">Kevin B. Stachowiak, MSW, LMSW</h3>
+            <h3 className="text-xl font-semibold text-blue-700 mb-4">A Healthier You Counseling Center</h3>
             <p className="text-gray-600 mb-4">
-              Providing compassionate therapy for substance use disorders and mental health in Grand Blanc, Michigan. Clinical Director at Ascension Genesys Hospital with over 15 years of experience.
+              Providing compassionate therapy for substance use disorders and mental health in Grand Blanc, Michigan. Led by Kevin B. Stachowiak, MSW, LMSW, Clinical Director at Ascension Genesys Hospital with over 15 years of experience.
             </p>
             <div className="flex space-x-4">
               <a href="https://www.linkedin.com/in/kstachowiak/" className="text-gray-500 hover:text-blue-600" target="_blank" rel="noopener noreferrer">
@@ -32,7 +32,7 @@ export default function Footer() {
                   <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 16h-2v-6h2v6zm0-8h-2V7h2v2zm4 8h-2v-6h2v6zm0-8h-2V7h2v2z" />
                 </svg>
               </a>
-              <a href="https://www.google.com/search?q=kevin+stachowiak&sca_esv=7ce7144faa458147&source=hp&ei=Hn4naMvNNObg0PEP2ZP08QI" className="text-gray-500 hover:text-blue-600" target="_blank" rel="noopener noreferrer">
+              <a href="https://www.google.com/search?q=a+healthier+you+counseling+center" className="text-gray-500 hover:text-blue-600" target="_blank" rel="noopener noreferrer">
                 <span className="sr-only">Google Business</span>
                 <svg className="h-6 w-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                   <path d="M12.48 10.92v3.28h7.84c-.24 1.84-.853 3.187-1.787 4.133-1.147 1.147-2.933 2.4-6.053 2.4-4.827 0-8.6-3.893-8.6-8.72s3.773-8.72 8.6-8.72c2.6 0 4.507 1.027 5.907 2.347l2.307-2.307C18.747 1.44 16.133 0 12.48 0 5.867 0 .307 5.387.307 12s5.56 12 12.173 12c3.573 0 6.267-1.173 8.373-3.36 2.16-2.16 2.84-5.213 2.84-7.667 0-.76-.053-1.467-.173-2.053H12.48z" />
@@ -95,7 +95,7 @@ export default function Footer() {
         </div>
         
         <div className="border-t border-gray-200 mt-8 pt-8 text-center text-gray-500">
-          <p>&copy; {currentYear} Kevin B. Stachowiak, MSW, LMSW - All Rights Reserved</p>
+          <p>&copy; {currentYear} A Healthier You Counseling Center - All Rights Reserved</p>
           <p className="mt-2 text-sm">Licensed Therapist in Grand Blanc, MI - Not affiliated with Kevin Stachowiak, DVM in Caseville, MI</p>
         </div>
       </div>

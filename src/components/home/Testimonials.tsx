@@ -4,7 +4,7 @@ import { Card, CardContent } from "@/components/ui/card";
 export default function Testimonials() {
   const testimonials = [
     {
-      quote: "Working with Kevin has been truly transformative. His compassionate approach and practical guidance helped me overcome my addiction and manage my anxiety in ways I never thought possible. I'm now equipped with tools that help me maintain my sobriety and navigate daily challenges.",
+      quote: "Working with Kevin at A Healthier You has been truly transformative. His compassionate approach and practical guidance helped me overcome my addiction and manage my anxiety in ways I never thought possible. I'm now equipped with tools that help me maintain my sobriety and navigate daily challenges.",
       author: "Michael R."
     },
     {
@@ -23,7 +23,7 @@ export default function Testimonials() {
         <div className="text-center mb-12">
           <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Client Stories</h2>
           <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-            Hear from individuals who have experienced positive change through our work together.
+            Hear from individuals who have experienced positive change through our work together at A Healthier You Counseling Center.
           </p>
         </div>
 
