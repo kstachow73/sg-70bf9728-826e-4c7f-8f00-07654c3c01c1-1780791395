@@ -1,18 +1,17 @@
 
-import { createChatBotConfig, ICustomComponents, IWidget } from "react-chatbot-kit";
-import { createClientMessage } from "react-chatbot-kit";
+import { Config, createClientMessage, ICustomComponents, IWidget } from "react-chatbot-kit";
 import BotAvatar from "./BotAvatar";
 import SchedulingOptions from "./widgets/SchedulingOptions";
 import ResourceLinks from "./widgets/ResourceLinks";
 import CrisisResources from "./widgets/CrisisResources";
 
-const config = {
+const config: Config = {
   initialMessages: [
-    createClientMessage("Hello! How can I assist you today?"),
+    createClientMessage("Hello! How can I assist you today?", {}),
   ],
   botName: "Kevin's Assistant",
   customComponents: {
-    botAvatar: BotAvatar, // Corrected: Pass the component directly
+    botAvatar: (props: any) => <BotAvatar {...props} />,
   } as ICustomComponents,
   customStyles: {
     botMessageBox: {
@@ -25,17 +24,17 @@ const config = {
   widgets: [
     {
       widgetName: "schedulingOptions",
-      widgetFunc: SchedulingOptions, // Corrected: Pass the component directly
+      widgetFunc: (props: any) => <SchedulingOptions {...props} />,
       mapStateToProps: ["messages"],
     },
     {
       widgetName: "resourceLinks",
-      widgetFunc: ResourceLinks, // Corrected: Pass the component directly
+      widgetFunc: (props: any) => <ResourceLinks {...props} />,
       mapStateToProps: ["messages"],
     },
     {
       widgetName: "crisisResources",
-      widgetFunc: CrisisResources, // Corrected: Pass the component directly
+      widgetFunc: (props: any) => <CrisisResources {...props} />,
       mapStateToProps: ["messages"],
     },
   ] as IWidget[],
