@@ -12,7 +12,7 @@ export default function Hero() {
             Compassionate Therapy for Addiction & Mental Health
           </h1>
           <p className="text-xl md:text-2xl mb-8 text-blue-50">
-            Specializing in addiction treatment, anxiety, depression, and trauma recovery in Grand Blanc, MI. 
+            Specializing in substance use disorders, co-occurring disorders, and trauma recovery in Grand Blanc, MI. 
             Offering both in-person and telehealth options.
           </p>
           <div className="flex flex-col sm:flex-row gap-4">
