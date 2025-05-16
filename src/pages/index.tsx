@@ -9,6 +9,7 @@ import Testimonials from "@/components/home/Testimonials";
 import FAQ from "@/components/home/FAQ";
 import ResourcesPreview from "@/components/home/ResourcesPreview";
 import Contact from "@/components/home/Contact";
+import Chatbot from "@/components/chatbot/Chatbot";
 
 export default function Home() {
   return (
@@ -22,6 +23,7 @@ export default function Home() {
       <FAQ />
       <ResourcesPreview />
       <Contact />
+      <Chatbot />
     </Layout>
   );
 }
