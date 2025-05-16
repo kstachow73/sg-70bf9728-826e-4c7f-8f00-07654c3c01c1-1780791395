@@ -65,7 +65,7 @@ export default function FAQ() {
             Have another question that's not answered here?
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button asChild className="bg-amber-600 hover:bg-amber-700 text-white font-medium py-3 px-6 rounded-lg transition-colors">
+            <Button asChild className="bg-amber-600 hover:bg-amber-700 text-white font-medium py-3 px-6 rounded-lg transition-colors h-11 min-w-[180px]">
               <a href="#contact" className="text-white no-underline">
                 Ask Me Directly
               </a>

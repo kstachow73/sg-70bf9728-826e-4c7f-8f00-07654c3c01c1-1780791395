@@ -25,7 +25,7 @@ export default function AppointmentWidget() {
         }
         .spwidget-button {
           display: inline-block;
-          padding: 12px 24px;
+          padding: 10px 20px;
           color: #fff !important;
           background: #de6a26;
           border: 0;
@@ -33,6 +33,8 @@ export default function AppointmentWidget() {
           font-size: 16px;
           font-weight: 600;
           text-decoration: none;
+          min-width: 180px;
+          text-align: center;
         }
         .spwidget-button:hover {
           background: #d15913;

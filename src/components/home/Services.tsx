@@ -67,7 +67,7 @@ export default function Services() {
                 </CardDescription>
               </CardContent>
               <CardFooter>
-                <Button asChild variant="outline" className="w-full border-amber-300 text-amber-700 hover:bg-amber-50">
+                <Button asChild variant="outline" className="w-full border-amber-300 text-amber-700 hover:bg-amber-50 h-11 min-w-[180px]">
                   <Link href={service.link}>
                     Learn More
                   </Link>
@@ -78,7 +78,7 @@ export default function Services() {
         </div>
 
         <div className="mt-12 text-center">
-          <Button asChild className="bg-amber-600 hover:bg-amber-700">
+          <Button asChild className="bg-amber-600 hover:bg-amber-700 h-11 min-w-[180px]">
             <Link href="/services">
               View All Services
             </Link>

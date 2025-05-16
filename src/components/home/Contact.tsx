@@ -76,7 +76,7 @@ export default function Contact() {
                 />
               </div>
               <input type="hidden" name="_to" value="help@ahycc.com" />
-              <Button type="submit" className="w-full bg-amber-600 hover:bg-amber-700">
+              <Button type="submit" className="w-full bg-amber-600 hover:bg-amber-700 h-11 min-w-[180px]">
                 Send Message
               </Button>
               <p className="text-sm text-gray-500 text-center mt-4">

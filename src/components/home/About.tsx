@@ -61,7 +61,7 @@ export default function About() {
               Whether you're struggling with substance use, depression, anxiety, or other mental health concerns, I provide a safe, non-judgmental space where you can explore your experiences and work toward positive change.
             </p>
             <div className="mt-8">
-              <Button asChild className="bg-amber-600 hover:bg-amber-700">
+              <Button asChild className="bg-amber-600 hover:bg-amber-700 h-11 min-w-[180px]">
                 <Link href="/about">
                   Learn More About My Approach
                 </Link>

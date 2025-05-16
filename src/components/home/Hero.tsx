@@ -21,7 +21,7 @@ export default function Hero() {
               <div className="inline-block">
                 <AppointmentWidget />
               </div>
-              <Button asChild size="lg" variant="outline" className="border-amber-300 text-amber-700 hover:bg-amber-50 text-lg">
+              <Button asChild size="lg" variant="outline" className="border-amber-300 text-amber-700 hover:bg-amber-50 text-lg h-11 min-w-[180px]">
                 <Link href="#services">
                   Explore Services
                 </Link>

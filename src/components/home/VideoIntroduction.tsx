@@ -52,7 +52,7 @@ export default function VideoIntroduction() {
                   <p className="text-gray-700 mb-4">
                     Watch this short video to learn about my approach to therapy and how I can help you on your journey to recovery and healing.
                   </p>
-                  <Button className="bg-amber-600 hover:bg-amber-700 text-white">
+                  <Button className="bg-amber-600 hover:bg-amber-700 text-white h-11 min-w-[180px]">
                     Watch Video
                   </Button>
                 </div>
@@ -62,7 +62,7 @@ export default function VideoIntroduction() {
               "Seeing and hearing your therapist before the first session helps reduce anxiety and builds trust from the start."
             </p>
             <div className="mt-6 text-center">
-              <Button asChild variant="outline" className="border-amber-300 text-amber-700 hover:bg-amber-50">
+              <Button asChild variant="outline" className="border-amber-300 text-amber-700 hover:bg-amber-50 h-11 min-w-[180px]">
                 <a href="https://ahealthieryoucounselingcenter.clientsecure.me/" target="_blank" rel="noopener noreferrer">
                   Schedule Your Consultation
                 </a>
