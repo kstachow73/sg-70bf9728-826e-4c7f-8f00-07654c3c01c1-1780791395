@@ -2,7 +2,7 @@
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { Phone, Mail, MapPin, Clock } from "lucide-react";
+import { Phone, Mail, MapPin, Clock, Calendar } from "lucide-react";
 
 export default function Contact() {
   return (
@@ -11,7 +11,7 @@ export default function Contact() {
         <div className="text-center mb-12">
           <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Get in Touch</h2>
           <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-            Have questions or ready to schedule your first appointment? Reach out to us today.
+            Ready to take the first step? Contact me to schedule a consultation or ask any questions about my services.
           </p>
         </div>
 
@@ -24,7 +24,7 @@ export default function Contact() {
                 <Phone className="h-6 w-6 text-teal-600 mr-4 mt-1" />
                 <div>
                   <h4 className="font-medium text-gray-900">Phone</h4>
-                  <p className="text-gray-700">(555) 123-4567</p>
+                  <p className="text-gray-700">(415) 555-7890</p>
                 </div>
               </div>
               
@@ -32,15 +32,15 @@ export default function Contact() {
                 <Mail className="h-6 w-6 text-teal-600 mr-4 mt-1" />
                 <div>
                   <h4 className="font-medium text-gray-900">Email</h4>
-                  <p className="text-gray-700">info@ahycc.com</p>
+                  <p className="text-gray-700">alicia@ahycc.com</p>
                 </div>
               </div>
               
               <div className="flex items-start">
                 <MapPin className="h-6 w-6 text-teal-600 mr-4 mt-1" />
                 <div>
-                  <h4 className="font-medium text-gray-900">Address</h4>
-                  <p className="text-gray-700">123 Therapy Lane<br />Wellness City, ST 12345</p>
+                  <h4 className="font-medium text-gray-900">Office Location</h4>
+                  <p className="text-gray-700">1234 Healing Way, Suite 101<br />San Francisco, CA 94110</p>
                 </div>
               </div>
               
@@ -48,14 +48,22 @@ export default function Contact() {
                 <Clock className="h-6 w-6 text-teal-600 mr-4 mt-1" />
                 <div>
                   <h4 className="font-medium text-gray-900">Office Hours</h4>
-                  <p className="text-gray-700">Monday - Friday: 9am - 7pm<br />Saturday: 10am - 3pm<br />Sunday: Closed</p>
+                  <p className="text-gray-700">Monday - Thursday: 9am - 6pm<br />Friday: 9am - 4pm<br />Weekends: By appointment</p>
+                </div>
+              </div>
+              
+              <div className="flex items-start">
+                <Calendar className="h-6 w-6 text-teal-600 mr-4 mt-1" />
+                <div>
+                  <h4 className="font-medium text-gray-900">Online Sessions</h4>
+                  <p className="text-gray-700">Secure video sessions available for all clients within California</p>
                 </div>
               </div>
             </div>
           </div>
           
           <div>
-            <h3 className="text-2xl font-semibold text-gray-900 mb-6">Send Us a Message</h3>
+            <h3 className="text-2xl font-semibold text-gray-900 mb-6">Request a Consultation</h3>
             <form className="space-y-6">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div>
@@ -73,21 +81,28 @@ export default function Contact() {
               </div>
               
               <div>
-                <label htmlFor="subject" className="block text-sm font-medium text-gray-700 mb-1">
-                  Subject
+                <label htmlFor="phone" className="block text-sm font-medium text-gray-700 mb-1">
+                  Phone
                 </label>
-                <Input id="subject" placeholder="How can we help you?" />
+                <Input id="phone" placeholder="Your phone number" />
+              </div>
+              
+              <div>
+                <label htmlFor="subject" className="block text-sm font-medium text-gray-700 mb-1">
+                  Service Interest
+                </label>
+                <Input id="subject" placeholder="What service are you interested in?" />
               </div>
               
               <div>
                 <label htmlFor="message" className="block text-sm font-medium text-gray-700 mb-1">
                   Message
                 </label>
-                <Textarea id="message" placeholder="Your message" rows={5} />
+                <Textarea id="message" placeholder="Please share a bit about what brings you to therapy" rows={5} />
               </div>
               
               <Button type="submit" className="bg-teal-600 hover:bg-teal-700 w-full">
-                Send Message
+                Request Consultation
               </Button>
             </form>
           </div>

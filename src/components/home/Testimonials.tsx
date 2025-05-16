@@ -4,15 +4,15 @@ import { Card, CardContent } from "@/components/ui/card";
 export default function Testimonials() {
   const testimonials = [
     {
-      quote: "Working with AHYCC has been transformative. I've gained valuable insights and tools that have helped me navigate life's challenges with more confidence and clarity.",
+      quote: "Working with Alicia has been truly transformative. Her compassionate approach and practical guidance helped me manage my anxiety in ways I never thought possible. I'm now equipped with tools that help me navigate daily challenges with confidence.",
       author: "Sarah M."
     },
     {
-      quote: "The compassionate approach and professional guidance I received helped me overcome anxiety that I had struggled with for years. I'm grateful for the support.",
+      quote: "After struggling with trauma for years, I finally found the support I needed with Alicia. Her EMDR therapy approach was gentle yet effective, helping me process difficult memories and move forward with my life. I'm forever grateful for her expertise.",
       author: "Michael T."
     },
     {
-      quote: "Our couples therapy sessions have given us the communication skills we needed to strengthen our relationship. We're now able to work through conflicts in a healthy way.",
+      quote: "Our marriage was at a breaking point when we started couples counseling with Alicia. Her balanced approach helped us learn to communicate effectively and understand each other's needs. We now have a stronger relationship than ever before.",
       author: "Jennifer & David"
     }
   ];
@@ -21,9 +21,9 @@ export default function Testimonials() {
     <section className="py-16 bg-teal-50">
       <div className="container mx-auto px-4 md:px-6 lg:px-8 max-w-[2000px]">
         <div className="text-center mb-12">
-          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Client Testimonials</h2>
+          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Client Stories</h2>
           <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-            Hear from individuals who have experienced positive change through our therapeutic services.
+            Hear from individuals and couples who have experienced positive change through our work together.
           </p>
         </div>
 

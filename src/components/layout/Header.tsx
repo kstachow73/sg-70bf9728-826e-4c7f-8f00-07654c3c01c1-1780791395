@@ -17,7 +17,8 @@ export default function Header() {
         <div className="flex items-center justify-between h-20">
           <div className="flex items-center">
             <Link href="/" className="text-2xl font-semibold text-teal-700">
-              AHYCC
+              <span className="block text-2xl">AHYCC</span>
+              <span className="text-xs block text-teal-600">Alicia Hu, Your Caring Counselor</span>
             </Link>
           </div>
 
@@ -32,11 +33,14 @@ export default function Header() {
             <Link href="/services" className="text-gray-700 hover:text-teal-600 font-medium">
               Services
             </Link>
+            <Link href="/resources" className="text-gray-700 hover:text-teal-600 font-medium">
+              Resources
+            </Link>
             <Link href="/contact" className="text-gray-700 hover:text-teal-600 font-medium">
               Contact
             </Link>
             <Button className="bg-teal-600 hover:bg-teal-700 text-white">
-              Book Appointment
+              Book Session
             </Button>
           </nav>
 
@@ -77,6 +81,13 @@ export default function Header() {
                 Services
               </Link>
               <Link
+                href="/resources"
+                className="text-gray-700 hover:text-teal-600 font-medium"
+                onClick={() => setIsMenuOpen(false)}
+              >
+                Resources
+              </Link>
+              <Link
                 href="/contact"
                 className="text-gray-700 hover:text-teal-600 font-medium"
                 onClick={() => setIsMenuOpen(false)}
@@ -87,7 +98,7 @@ export default function Header() {
                 className="bg-teal-600 hover:bg-teal-700 text-white w-full"
                 onClick={() => setIsMenuOpen(false)}
               >
-                Book Appointment
+                Book Session
               </Button>
             </nav>
           </div>

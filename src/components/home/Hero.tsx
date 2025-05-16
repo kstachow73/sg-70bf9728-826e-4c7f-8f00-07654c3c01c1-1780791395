@@ -9,21 +9,21 @@ export default function Hero() {
       <div className="container mx-auto px-4 md:px-6 lg:px-8 max-w-[2000px] py-20 md:py-32 relative z-10">
         <div className="max-w-3xl">
           <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6">
-            Begin Your Journey to Mental Wellness
+            Compassionate Counseling for Life's Challenges
           </h1>
           <p className="text-xl md:text-2xl mb-8 text-teal-50">
-            Professional psychotherapy services in a compassionate, 
-            supportive environment to help you thrive.
+            Specializing in anxiety, depression, trauma, and relationship counseling in a safe, 
+            supportive environment for individuals and couples.
           </p>
           <div className="flex flex-col sm:flex-row gap-4">
             <Button asChild size="lg" className="bg-white text-teal-700 hover:bg-teal-50">
               <Link href="/contact">
-                Book a Consultation
+                Schedule a Consultation
               </Link>
             </Button>
             <Button asChild variant="outline" size="lg" className="bg-transparent border-white text-white hover:bg-white/10">
               <Link href="/services">
-                Explore Our Services
+                Discover My Approach
               </Link>
             </Button>
           </div>
