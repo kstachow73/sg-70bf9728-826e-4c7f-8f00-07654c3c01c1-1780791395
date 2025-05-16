@@ -4,6 +4,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Card, CardContent } from "@/components/ui/card";
 import { Phone, Mail, MapPin, Clock, Calendar } from "lucide-react";
+import AppointmentWidget from "@/components/scheduling/AppointmentWidget";
 
 export default function Contact() {
   return (
@@ -80,11 +81,7 @@ export default function Contact() {
               <p className="text-gray-600 mb-4">
                 You can schedule your appointment online through our secure client portal.
               </p>
-              <Button asChild className="w-full bg-amber-600 hover:bg-amber-700">
-                <a href="https://ahealthieryoucounselingcenter.clientsecure.me/" target="_blank" rel="noopener noreferrer">
-                  Schedule an Appointment
-                </a>
-              </Button>
+              <AppointmentWidget />
             </div>
           </div>
 

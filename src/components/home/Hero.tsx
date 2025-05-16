@@ -1,6 +1,7 @@
 
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
+import AppointmentWidget from "@/components/scheduling/AppointmentWidget";
 
 export default function Hero() {
   return (
@@ -17,11 +18,9 @@ export default function Hero() {
               Specialized therapy for substance use disorders and mental health concerns in Grand Blanc, Michigan. Compassionate, evidence-based care tailored to your unique needs.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
-              <Button asChild size="lg" className="bg-amber-600 hover:bg-amber-700 text-lg">
-                <a href="https://ahealthieryoucounselingcenter.clientsecure.me/" target="_blank" rel="noopener noreferrer">
-                  Schedule a Consultation
-                </a>
-              </Button>
+              <div className="inline-block">
+                <AppointmentWidget />
+              </div>
               <Button asChild size="lg" variant="outline" className="border-amber-300 text-amber-700 hover:bg-amber-50 text-lg">
                 <Link href="#services">
                   Explore Services
@@ -74,11 +73,7 @@ export default function Hero() {
                   </ul>
                 </div>
                 <div className="text-center">
-                  <Button asChild className="w-full bg-amber-600 hover:bg-amber-700">
-                    <a href="https://ahealthieryoucounselingcenter.clientsecure.me/" target="_blank" rel="noopener noreferrer">
-                      Take Your First Step Today
-                    </a>
-                  </Button>
+                  <AppointmentWidget />
                 </div>
               </div>
             </div>

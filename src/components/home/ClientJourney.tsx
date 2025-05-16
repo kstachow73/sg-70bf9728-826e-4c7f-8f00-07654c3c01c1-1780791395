@@ -1,7 +1,7 @@
 
 import { Card, CardContent } from "@/components/ui/card";
 import { CheckCircle2, PhoneCall, Calendar, FileText, ArrowRight, Users } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import AppointmentWidget from "@/components/scheduling/AppointmentWidget";
 
 export default function ClientJourney() {
   const steps = [
@@ -75,11 +75,7 @@ export default function ClientJourney() {
             Taking the first step can be the hardest part. I'm here to make the process as comfortable and straightforward as possible.
           </p>
           <div className="flex justify-center">
-            <Button asChild className="bg-amber-600 hover:bg-amber-700 text-white font-medium py-3 px-6 rounded-lg transition-colors">
-              <a href="https://ahealthieryoucounselingcenter.clientsecure.me/" target="_blank" rel="noopener noreferrer">
-                Schedule a Consultation
-              </a>
-            </Button>
+            <AppointmentWidget />
           </div>
         </div>
       </div>

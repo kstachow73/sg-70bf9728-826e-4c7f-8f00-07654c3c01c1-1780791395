@@ -1,6 +1,7 @@
 
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
+import AppointmentWidget from "@/components/scheduling/AppointmentWidget";
 
 export default function FAQ() {
   const faqs = [
@@ -69,11 +70,9 @@ export default function FAQ() {
                 Ask Me Directly
               </a>
             </Button>
-            <Button asChild className="bg-amber-700 hover:bg-amber-800 text-white font-medium py-3 px-6 rounded-lg transition-colors">
-              <a href="https://ahealthieryoucounselingcenter.clientsecure.me/" target="_blank" rel="noopener noreferrer" className="text-white no-underline">
-                Schedule an Appointment
-              </a>
-            </Button>
+            <div className="inline-block">
+              <AppointmentWidget />
+            </div>
           </div>
         </div>
       </div>

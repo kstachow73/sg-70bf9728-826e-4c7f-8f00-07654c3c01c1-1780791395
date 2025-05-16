@@ -1,6 +1,7 @@
 
 import Link from "next/link";
 import { MapPin, Phone, Mail, Clock, Calendar } from "lucide-react";
+import AppointmentWidget from "@/components/scheduling/AppointmentWidget";
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
@@ -87,11 +88,8 @@ export default function Footer() {
                   Contact
                 </Link>
               </li>
-              <li>
-                <a href="https://ahealthieryoucounselingcenter.clientsecure.me/" target="_blank" rel="noopener noreferrer" className="flex items-center hover:text-amber-400 transition-colors">
-                  <Calendar className="h-4 w-4 mr-2" />
-                  Schedule Appointment
-                </a>
+              <li className="pt-2">
+                <AppointmentWidget />
               </li>
             </ul>
           </div>
@@ -163,15 +161,7 @@ export default function Footer() {
                 </span>
               </li>
               <li className="mt-2">
-                <a 
-                  href="https://ahealthieryoucounselingcenter.clientsecure.me/" 
-                  target="_blank" 
-                  rel="noopener noreferrer" 
-                  className="inline-flex items-center bg-amber-600 hover:bg-amber-700 text-white font-medium py-2 px-4 rounded transition-colors"
-                >
-                  <Calendar className="h-4 w-4 mr-2" />
-                  Schedule Online
-                </a>
+                <AppointmentWidget />
               </li>
             </ul>
           </div>
