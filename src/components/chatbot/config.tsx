@@ -1,5 +1,5 @@
 
-import { Config, createClientMessage } from "react-chatbot-kit";
+import Config, { createClientMessage } from "react-chatbot-kit";
 import BotAvatar from "./BotAvatar";
 import SchedulingOptions from "./widgets/SchedulingOptions";
 import ResourceLinks from "./widgets/ResourceLinks";
