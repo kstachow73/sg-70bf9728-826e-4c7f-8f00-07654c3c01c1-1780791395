@@ -11,7 +11,7 @@ const SchedulingOptionsWidget = (props: any) => <SchedulingOptions {...props} />
 const ResourceLinksWidget = (props: any) => <ResourceLinks {...props} />;
 const CrisisResourcesWidget = (props: any) => <CrisisResources {...props} />;
 
-const config: Config = {
+const config: typeof Config = {
   initialMessages: [
     createClientMessage("Hello! How can I assist you today?", {}),
   ],
