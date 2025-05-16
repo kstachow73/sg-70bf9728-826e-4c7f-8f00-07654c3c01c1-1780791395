@@ -32,16 +32,19 @@ const config = {
       widgetName: "schedulingOptions",
       widgetFunc: SchedulingOptionsWidget,
       mapStateToProps: ["messages"],
+      props: {},
     },
     {
       widgetName: "resourceLinks",
       widgetFunc: ResourceLinksWidget,
       mapStateToProps: ["messages"],
+      props: {},
     },
     {
       widgetName: "crisisResources",
       widgetFunc: CrisisResourcesWidget,
       mapStateToProps: ["messages"],
+      props: {},
     },
   ],
   state: {
