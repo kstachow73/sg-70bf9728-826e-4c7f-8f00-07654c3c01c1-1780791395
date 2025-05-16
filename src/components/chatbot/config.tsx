@@ -1,5 +1,5 @@
 
-import Config, { createClientMessage } from "react-chatbot-kit";
+import { createClientMessage, IConfig } from "react-chatbot-kit"; // Changed import
 import BotAvatar from "./BotAvatar";
 import SchedulingOptions from "./widgets/SchedulingOptions";
 import ResourceLinks from "./widgets/ResourceLinks";
@@ -11,7 +11,7 @@ const SchedulingOptionsWidget = (props: any) => <SchedulingOptions {...props} />
 const ResourceLinksWidget = (props: any) => <ResourceLinks {...props} />;
 const CrisisResourcesWidget = (props: any) => <CrisisResources {...props} />;
 
-const config: Config = {
+const config: IConfig = { // Changed type annotation to IConfig
   initialMessages: [
     createClientMessage("Hello! How can I assist you today?", {}),
   ],
