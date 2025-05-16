@@ -1,19 +1,19 @@
 
-import { createChatBotConfig } from "react-chatbot-kit";
+import { createChatBotConfig, ICustomComponents, IWidget } from "react-chatbot-kit";
 import { createClientMessage } from "react-chatbot-kit";
 import BotAvatar from "./BotAvatar";
 import SchedulingOptions from "./widgets/SchedulingOptions";
 import ResourceLinks from "./widgets/ResourceLinks";
 import CrisisResources from "./widgets/CrisisResources";
 
-const config = createChatBotConfig({
+const config = {
   initialMessages: [
-    createClientMessage("Hello"),
+    createClientMessage("Hello! How can I assist you today?"),
   ],
   botName: "Kevin's Assistant",
   customComponents: {
-    botAvatar: (props) => <BotAvatar {...props} />,
-  },
+    botAvatar: (props: any) => <BotAvatar {...props} />,
+  } as ICustomComponents,
   customStyles: {
     botMessageBox: {
       backgroundColor: "#de6a26",
@@ -25,17 +25,20 @@ const config = createChatBotConfig({
   widgets: [
     {
       widgetName: "schedulingOptions",
-      widgetFunc: (props) => <SchedulingOptions {...props} />,
+      widgetFunc: (props: any) => <SchedulingOptions {...props} />,
+      mapStateToProps: ["messages"],
     },
     {
       widgetName: "resourceLinks",
-      widgetFunc: (props) => <ResourceLinks {...props} />,
+      widgetFunc: (props: any) => <ResourceLinks {...props} />,
+      mapStateToProps: ["messages"],
     },
     {
       widgetName: "crisisResources",
-      widgetFunc: (props) => <CrisisResources {...props} />,
+      widgetFunc: (props: any) => <CrisisResources {...props} />,
+      mapStateToProps: ["messages"],
     },
-  ],
+  ] as IWidget[],
   state: {
     userInfo: {
       name: "",
@@ -43,6 +46,6 @@ const config = createChatBotConfig({
       contactMethod: "",
     },
   },
-});
+};
 
 export default config;
