@@ -1,6 +1,6 @@
 
 import Link from "next/link";
-import { MapPin, Phone, Mail, Clock, Calendar } from "lucide-react";
+import { MapPin, Phone, Mail, Clock, Calendar, Printer } from "lucide-react";
 import AppointmentWidget from "@/components/scheduling/AppointmentWidget";
 
 export default function Footer() {
@@ -136,20 +136,29 @@ export default function Footer() {
               <li className="flex items-start">
                 <MapPin className="h-5 w-5 text-amber-400 mr-3 mt-0.5" />
                 <span>
-                  11501 S Saginaw St<br />
+                  10751 S. Saginaw Street, Suite L<br />
                   Grand Blanc, MI 48439
                 </span>
               </li>
               <li className="flex items-center">
                 <Phone className="h-5 w-5 text-amber-400 mr-3" />
-                <a href="tel:+18103449125" className="hover:text-amber-400 transition-colors">
-                  (810) 344-9125
-                </a>
+                <div>
+                  <a href="tel:+18662272708" className="hover:text-amber-400 transition-colors block">
+                    (866) 227-2708 Toll Free
+                  </a>
+                  <a href="tel:+18102075384" className="hover:text-amber-400 transition-colors block">
+                    (810) 207-5384 Local
+                  </a>
+                </div>
+              </li>
+              <li className="flex items-center">
+                <Printer className="h-5 w-5 text-amber-400 mr-3" />
+                <span>(866) 228-0042 Fax</span>
               </li>
               <li className="flex items-center">
                 <Mail className="h-5 w-5 text-amber-400 mr-3" />
-                <a href="mailto:kstachowiak@ahealthieryou.org" className="hover:text-amber-400 transition-colors">
-                  kstachowiak@ahealthieryou.org
+                <a href="mailto:help@ahycc.com" className="hover:text-amber-400 transition-colors">
+                  help@ahycc.com
                 </a>
               </li>
               <li className="flex items-start">
