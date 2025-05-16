@@ -12,7 +12,7 @@ const config = {
   ],
   botName: "Kevin's Assistant",
   customComponents: {
-    botAvatar: (props: any) => <BotAvatar {...props} />,
+    botAvatar: BotAvatar, // Corrected: Pass the component directly
   } as ICustomComponents,
   customStyles: {
     botMessageBox: {
@@ -25,17 +25,17 @@ const config = {
   widgets: [
     {
       widgetName: "schedulingOptions",
-      widgetFunc: (props: any) => <SchedulingOptions {...props} />,
+      widgetFunc: SchedulingOptions, // Corrected: Pass the component directly
       mapStateToProps: ["messages"],
     },
     {
       widgetName: "resourceLinks",
-      widgetFunc: (props: any) => <ResourceLinks {...props} />,
+      widgetFunc: ResourceLinks, // Corrected: Pass the component directly
       mapStateToProps: ["messages"],
     },
     {
       widgetName: "crisisResources",
-      widgetFunc: (props: any) => <CrisisResources {...props} />,
+      widgetFunc: CrisisResources, // Corrected: Pass the component directly
       mapStateToProps: ["messages"],
     },
   ] as IWidget[],
