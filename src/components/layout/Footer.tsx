@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { MapPin, Phone, Mail, Clock, Printer } from "lucide-react";
 import AppointmentWidget from "@/components/scheduling/AppointmentWidget";
-import Logo from "@/components/layout/Logo"; // Import the Logo component
+import Logo from "@/components/layout/Logo";
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
@@ -169,6 +169,24 @@ export default function Footer() {
                 <AppointmentWidget />
               </li>
             </ul>
+          </div>
+        </div>
+
+        {/* Location Map */}
+        <div className="mt-12 border-t border-gray-800 pt-8">
+          <h3 className="text-white text-lg font-semibold mb-4 text-center">Our Location</h3>
+          <div className="w-full h-64 md:h-80 rounded-lg overflow-hidden">
+            <iframe 
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2918.8005467953257!2d-83.63118812346546!3d42.92756270261753!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x88234f2a93277877%3A0x7f3c6a8818e83479!2s10751%20S%20Saginaw%20St%2C%20Grand%20Blanc%2C%20MI%2048439!5e0!3m2!1sen!2sus!4v1716068293028!5m2!1sen!2sus" 
+              width="100%" 
+              height="100%" 
+              style={{ border: 0 }} 
+              allowFullScreen 
+              loading="lazy" 
+              referrerPolicy="no-referrer-when-downgrade"
+              title="A Healthier You Counseling Center Location"
+              className="rounded-lg"
+            ></iframe>
           </div>
         </div>
 
