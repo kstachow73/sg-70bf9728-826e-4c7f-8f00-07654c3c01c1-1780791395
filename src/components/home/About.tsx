@@ -9,14 +9,17 @@ export default function About() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
           <div className="order-2 lg:order-1">
             <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-6">About Kevin B. Stachowiak</h2>
+            <div className="text-blue-600 font-medium mb-4">
+              Licensed Master Social Worker (LMSW) in Grand Blanc, Michigan
+            </div>
             <p className="text-lg text-gray-700 mb-6">
-              As a Licensed Master Social Worker (LMSW), I bring over 15 years of experience in substance use disorder treatment and mental health services.
+              As a Licensed Master Social Worker (LMSW), I bring over 15 years of experience in substance use disorder treatment and mental health services. I believe in a collaborative, person-centered approach to therapy that respects your unique experiences and goals.
             </p>
             <p className="text-lg text-gray-700 mb-6">
-              I currently serve as the Clinical Director at Ascension Genesys Hospital, where I lead substance use disorder treatment programs. My approach combines evidence-based practices with compassionate care to help clients achieve lasting recovery.
+              I currently serve as the Clinical Director at Ascension Genesys Hospital, where I lead substance use disorder treatment programs. My approach combines evidence-based practices with compassionate care to help clients achieve lasting recovery and improved mental health.
             </p>
             <p className="text-lg text-gray-700 mb-8">
-              I specialize in treating substance use disorders, co-occurring disorders, and trauma, with expertise in cognitive-behavioral therapy, motivational interviewing, and trauma-informed care.
+              I specialize in treating substance use disorders, co-occurring disorders, and trauma, with expertise in cognitive-behavioral therapy, motivational interviewing, and trauma-informed care. I'm committed to creating a safe, non-judgmental space where you can explore challenges and develop effective coping strategies.
             </p>
             <Button asChild className="bg-blue-600 hover:bg-blue-700">
               <Link href="/about">

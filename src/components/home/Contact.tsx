@@ -32,7 +32,7 @@ export default function Contact() {
                 <Mail className="h-6 w-6 text-blue-600 mr-4 mt-1" />
                 <div>
                   <h4 className="font-medium text-gray-900">Email</h4>
-                  <p className="text-gray-700">kevin@stachowiaktherapy.com</p>
+                  <p className="text-gray-700">kevin@ascension.org</p>
                 </div>
               </div>
               

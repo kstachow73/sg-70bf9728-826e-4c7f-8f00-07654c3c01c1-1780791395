@@ -2,7 +2,7 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import { Heart, Users, Brain, Shield, Clock, Sparkles } from "lucide-react";
+import { Heart, Users, Brain, Shield, Clock, Sparkles, Lightbulb, Leaf } from "lucide-react";
 
 export default function Services() {
   const services = [
@@ -27,12 +27,12 @@ export default function Services() {
     {
       title: "Trauma Recovery",
       description: "Specialized support for healing from past trauma using evidence-based approaches to help you reclaim your life.",
-      icon: <Shield className="h-10 w-10 text-blue-600" />,
+      icon: <Leaf className="h-10 w-10 text-blue-600" />,
       link: "/services#trauma"
     },
     {
       title: "Telehealth Services",
-      description: "Convenient, secure virtual therapy sessions providing quality care from the comfort of your home.",
+      description: "Convenient, secure virtual therapy sessions providing quality care from the comfort of your home for Michigan residents.",
       icon: <Clock className="h-10 w-10 text-blue-600" />,
       link: "/services#telehealth"
     },
@@ -41,6 +41,18 @@ export default function Services() {
       description: "Integrated treatment for co-occurring mental health and substance use disorders, addressing both conditions simultaneously.",
       icon: <Sparkles className="h-10 w-10 text-blue-600" />,
       link: "/services#dual-diagnosis"
+    },
+    {
+      title: "Cognitive Behavioral Therapy",
+      description: "Structured approach to identify and change negative thought patterns and behaviors that contribute to emotional difficulties.",
+      icon: <Lightbulb className="h-10 w-10 text-blue-600" />,
+      link: "/services#cbt"
+    },
+    {
+      title: "Motivational Interviewing",
+      description: "Collaborative conversation style that strengthens your motivation and commitment to change, particularly effective for addiction recovery.",
+      icon: <Users className="h-10 w-10 text-blue-600" />,
+      link: "/services#motivational-interviewing"
     }
   ];
 
