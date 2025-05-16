@@ -3,9 +3,10 @@ import { useState } from "react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
-import { Menu, X, Phone, Calendar } from "lucide-react";
+import { Menu, X, Phone } from "lucide-react";
 import { useIsMobile } from "@/hooks/use-mobile";
 import AppointmentWidget from "@/components/scheduling/AppointmentWidget";
+import Logo from "@/components/layout/Logo";
 
 export default function Header() {
   const isMobile = useIsMobile();
@@ -24,15 +25,7 @@ export default function Header() {
       <div className="container mx-auto px-4 md:px-6 lg:px-8 max-w-[2000px]">
         <div className="flex h-16 items-center justify-between">
           <div className="flex items-center">
-            <Link href="/" className="flex items-center space-x-2">
-              <div className="bg-amber-600 text-white p-1.5 rounded">
-                <span className="font-bold text-xl">AHY</span>
-              </div>
-              <div>
-                <span className="text-xl font-bold text-gray-900">A Healthier You</span>
-                <span className="hidden md:inline-block text-xl font-bold text-gray-900"> Counseling Center</span>
-              </div>
-            </Link>
+            <Logo />
           </div>
 
           <nav className="hidden md:flex items-center space-x-6">
@@ -70,11 +63,12 @@ export default function Header() {
                 <SheetContent side="right" className="w-[300px] sm:w-[400px]">
                   <div className="flex flex-col h-full">
                     <div className="flex items-center justify-between border-b border-amber-100 py-4">
-                      <Link href="/" className="flex items-center space-x-2" onClick={() => setIsOpen(false)}>
-                        <div className="bg-amber-600 text-white p-1.5 rounded">
-                          <span className="font-bold text-xl">AHY</span>
+                      <Link href="/" className="flex items-center" onClick={() => setIsOpen(false)}>
+                        <div className="relative h-10 w-40 overflow-hidden rounded-md bg-gradient-to-r from-amber-600 to-amber-700">
+                          <div className="absolute inset-0 flex items-center justify-center">
+                            <span className="text-white font-bold text-lg">A Healthier You</span>
+                          </div>
                         </div>
-                        <span className="text-xl font-bold text-gray-900">A Healthier You</span>
                       </Link>
                       <Button variant="ghost" size="icon" onClick={() => setIsOpen(false)}>
                         <X className="h-6 w-6" />

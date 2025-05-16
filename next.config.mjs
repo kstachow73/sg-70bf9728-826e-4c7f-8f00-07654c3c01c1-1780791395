@@ -1,13 +1,17 @@
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
   images: {
-    remotePatterns: [
-      {
-        protocol: 'https',
-        hostname: '**',
-      },
+    domains: [
+      'images.unsplash.com',
+      'unsplash.com',
+      'pexels.com',
+      'pixabay.com',
+      'giphy.com',
+      'wikimedia.org'
     ],
+    unoptimized: true,
   },
 };
 

@@ -1,6 +1,7 @@
 
 import Link from "next/link";
-import { MapPin, Phone, Mail, Clock, Calendar, Printer } from "lucide-react";
+import Image from "next/image";
+import { MapPin, Phone, Mail, Clock, Printer } from "lucide-react";
 import AppointmentWidget from "@/components/scheduling/AppointmentWidget";
 
 export default function Footer() {
@@ -12,11 +13,16 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
           <div>
             <div className="flex items-center space-x-2 mb-6">
-              <div className="bg-amber-600 text-white p-1.5 rounded">
-                <span className="font-bold text-xl">AHY</span>
-              </div>
-              <div>
-                <span className="text-xl font-bold text-white">A Healthier You</span>
+              <div className="relative h-12 w-48 overflow-hidden rounded-md bg-gradient-to-r from-amber-600 to-amber-700 mb-4">
+                <div className="absolute inset-0 flex items-center justify-center">
+                  <Image
+                    src="/logo-transparent.png"
+                    alt="A Healthier You Counseling Center"
+                    width={180}
+                    height={45}
+                    className="object-contain"
+                  />
+                </div>
               </div>
             </div>
             <p className="mb-6">
