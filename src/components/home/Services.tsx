@@ -7,40 +7,40 @@ import { Heart, Users, Brain, Shield, Clock, Sparkles } from "lucide-react";
 export default function Services() {
   const services = [
     {
-      title: "Individual Therapy",
-      description: "Personalized counseling for anxiety, depression, stress management, and personal growth in a confidential setting.",
-      icon: <Heart className="h-10 w-10 text-teal-600" />,
-      link: "/services#individual"
+      title: "Addiction Treatment",
+      description: "Comprehensive treatment for substance use disorders, including alcohol, opioids, and other drugs, with a focus on sustainable recovery.",
+      icon: <Shield className="h-10 w-10 text-blue-600" />,
+      link: "/services#addiction"
     },
     {
-      title: "Couples Counseling",
-      description: "Rebuild connection, improve communication, and resolve conflicts to create a healthier, more fulfilling relationship.",
-      icon: <Users className="h-10 w-10 text-teal-600" />,
-      link: "/services#couples"
+      title: "Depression Therapy",
+      description: "Evidence-based approaches to help you manage symptoms of depression and rediscover joy and purpose in your life.",
+      icon: <Heart className="h-10 w-10 text-blue-600" />,
+      link: "/services#depression"
+    },
+    {
+      title: "Anxiety Treatment",
+      description: "Practical techniques to reduce anxiety, manage panic attacks, and develop healthier coping mechanisms for stress.",
+      icon: <Brain className="h-10 w-10 text-blue-600" />,
+      link: "/services#anxiety"
     },
     {
       title: "Trauma Recovery",
-      description: "Specialized support for healing from past trauma using evidence-based approaches including EMDR therapy.",
-      icon: <Shield className="h-10 w-10 text-teal-600" />,
+      description: "Specialized support for healing from past trauma using evidence-based approaches to help you reclaim your life.",
+      icon: <Shield className="h-10 w-10 text-blue-600" />,
       link: "/services#trauma"
     },
     {
-      title: "Online Therapy",
-      description: "Convenient, secure virtual sessions providing the same quality care from the comfort of your home.",
-      icon: <Clock className="h-10 w-10 text-teal-600" />,
-      link: "/services#online"
+      title: "Telehealth Services",
+      description: "Convenient, secure virtual therapy sessions providing quality care from the comfort of your home.",
+      icon: <Clock className="h-10 w-10 text-blue-600" />,
+      link: "/services#telehealth"
     },
     {
-      title: "Cognitive Behavioral Therapy",
-      description: "Practical techniques to identify and transform negative thought patterns affecting your emotional wellbeing.",
-      icon: <Brain className="h-10 w-10 text-teal-600" />,
-      link: "/services#cbt"
-    },
-    {
-      title: "Mindfulness Practices",
-      description: "Learn to reduce stress, manage anxiety, and develop greater awareness through evidence-based mindfulness techniques.",
-      icon: <Sparkles className="h-10 w-10 text-teal-600" />,
-      link: "/services#mindfulness"
+      title: "Dual Diagnosis Treatment",
+      description: "Integrated treatment for co-occurring mental health and substance use disorders, addressing both conditions simultaneously.",
+      icon: <Sparkles className="h-10 w-10 text-blue-600" />,
+      link: "/services#dual-diagnosis"
     }
   ];
 
@@ -48,9 +48,9 @@ export default function Services() {
     <section className="py-16 bg-gray-50">
       <div className="container mx-auto px-4 md:px-6 lg:px-8 max-w-[2000px]">
         <div className="text-center mb-12">
-          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Counseling Services</h2>
+          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Treatment Services</h2>
           <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-            Offering compassionate, evidence-based therapeutic approaches tailored to your unique needs and goals.
+            Offering compassionate, evidence-based therapeutic approaches tailored to your unique needs and recovery goals.
           </p>
         </div>
 
@@ -76,7 +76,7 @@ export default function Services() {
         </div>
 
         <div className="text-center mt-12">
-          <Button asChild size="lg" className="bg-teal-600 hover:bg-teal-700">
+          <Button asChild size="lg" className="bg-blue-600 hover:bg-blue-700">
             <Link href="/services">
               View All Services
             </Link>

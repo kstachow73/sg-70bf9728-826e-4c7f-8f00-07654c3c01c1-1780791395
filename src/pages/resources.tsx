@@ -8,69 +8,69 @@ import Link from "next/link";
 export default function Resources() {
   const resources = [
     {
-      title: "Understanding Anxiety",
-      description: "Learn about the different types of anxiety disorders, common symptoms, and effective coping strategies.",
-      icon: <FileText className="h-8 w-8 text-teal-600" />,
+      title: "Understanding Addiction",
+      description: "Learn about the science of addiction, common misconceptions, and how substance use disorders develop and can be treated.",
+      icon: <FileText className="h-8 w-8 text-blue-600" />,
       type: "Article"
     },
     {
-      title: "Mindfulness Meditation Guide",
-      description: "A beginner's guide to mindfulness meditation with simple exercises you can practice at home.",
-      icon: <Book className="h-8 w-8 text-teal-600" />,
+      title: "Relapse Prevention Strategies",
+      description: "Practical techniques and tools to identify triggers, manage cravings, and maintain recovery over the long term.",
+      icon: <Book className="h-8 w-8 text-blue-600" />,
       type: "Guide"
     },
     {
-      title: "Improving Communication in Relationships",
-      description: "Practical techniques for better listening, expressing needs, and resolving conflicts in relationships.",
-      icon: <Video className="h-8 w-8 text-teal-600" />,
+      title: "Coping with Anxiety and Depression",
+      description: "Evidence-based strategies for managing symptoms of anxiety and depression without turning to substances.",
+      icon: <Video className="h-8 w-8 text-blue-600" />,
       type: "Video"
     },
     {
       title: "Trauma Recovery Resources",
-      description: "Helpful information and exercises for understanding and healing from trauma.",
-      icon: <FileText className="h-8 w-8 text-teal-600" />,
+      description: "Helpful information and exercises for understanding and healing from trauma that may contribute to substance use.",
+      icon: <FileText className="h-8 w-8 text-blue-600" />,
       type: "Article"
     },
     {
       title: "Self-Care Assessment Worksheet",
-      description: "Evaluate your current self-care practices and identify areas for improvement.",
-      icon: <FileText className="h-8 w-8 text-teal-600" />,
+      description: "Evaluate your current self-care practices and identify areas for improvement to support your recovery journey.",
+      icon: <FileText className="h-8 w-8 text-blue-600" />,
       type: "Worksheet"
     },
     {
       title: "Recommended Reading List",
-      description: "Books on mental health, relationships, and personal growth that I often recommend to clients.",
-      icon: <Book className="h-8 w-8 text-teal-600" />,
+      description: "Books on addiction recovery, mental health, and personal growth that I often recommend to clients.",
+      icon: <Book className="h-8 w-8 text-blue-600" />,
       type: "List"
     }
   ];
 
   const links = [
     {
-      title: "National Alliance on Mental Illness (NAMI)",
-      url: "https://www.nami.org",
-      description: "Information, support groups, and resources for individuals and families affected by mental illness."
+      title: "Substance Abuse and Mental Health Services Administration (SAMHSA)",
+      url: "https://www.samhsa.gov",
+      description: "National helpline, treatment locator, and resources for substance use and mental health disorders."
     },
     {
-      title: "Psychology Today",
-      url: "https://www.psychologytoday.com",
-      description: "Articles, therapist directory, and mental health information."
+      title: "National Institute on Drug Abuse (NIDA)",
+      url: "https://www.drugabuse.gov",
+      description: "Research-based information on drug use, addiction, and treatment options."
     },
     {
-      title: "Anxiety and Depression Association of America",
-      url: "https://adaa.org",
-      description: "Resources for anxiety, depression, and related disorders."
+      title: "Alcoholics Anonymous (AA)",
+      url: "https://aa.org",
+      description: "Information about AA meetings and the 12-step approach to alcohol addiction recovery."
     }
   ];
 
   return (
     <Layout>
-      <div className="bg-teal-50 py-12">
+      <div className="bg-blue-50 py-12">
         <div className="container mx-auto px-4 md:px-6 lg:px-8 max-w-[2000px]">
           <div className="max-w-3xl mx-auto text-center">
-            <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Therapy Resources</h1>
+            <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Recovery Resources</h1>
             <p className="text-xl text-gray-600">
-              Educational materials to support your mental health journey between sessions.
+              Educational materials to support your recovery journey between sessions.
             </p>
           </div>
         </div>
@@ -86,7 +86,7 @@ export default function Resources() {
                 <CardHeader className="pb-2">
                   <div className="flex items-center justify-between">
                     <div className="mb-2">{resource.icon}</div>
-                    <span className="text-sm font-medium text-teal-600 bg-teal-50 px-2 py-1 rounded">
+                    <span className="text-sm font-medium text-blue-600 bg-blue-50 px-2 py-1 rounded">
                       {resource.type}
                     </span>
                   </div>
@@ -115,7 +115,7 @@ export default function Resources() {
               <Card key={index} className="border-gray-200">
                 <CardHeader className="pb-2">
                   <div className="flex items-center mb-2">
-                    <LinkIcon className="h-5 w-5 text-teal-600 mr-2" />
+                    <LinkIcon className="h-5 w-5 text-blue-600 mr-2" />
                     <CardTitle className="text-lg font-semibold text-gray-900">{link.title}</CardTitle>
                   </div>
                 </CardHeader>
@@ -123,7 +123,7 @@ export default function Resources() {
                   <CardDescription className="text-gray-600 mb-4">
                     {link.description}
                   </CardDescription>
-                  <Button asChild variant="link" className="text-teal-600 p-0">
+                  <Button asChild variant="link" className="text-blue-600 p-0">
                     <a href={link.url} target="_blank" rel="noopener noreferrer">
                       Visit Website
                     </a>
@@ -140,9 +140,9 @@ export default function Resources() {
           <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-4">Need Personalized Support?</h2>
           <p className="text-xl text-gray-600 max-w-3xl mx-auto mb-8">
             While these resources can be helpful, they're not a substitute for professional therapy. 
-            If you're struggling, I'm here to help.
+            If you're struggling with addiction or mental health issues, I'm here to help.
           </p>
-          <Button asChild size="lg" className="bg-teal-600 hover:bg-teal-700">
+          <Button asChild size="lg" className="bg-blue-600 hover:bg-blue-700">
             <Link href="/contact">
               Schedule a Consultation
             </Link>

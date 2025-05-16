@@ -11,7 +11,7 @@ export default function Contact() {
         <div className="text-center mb-12">
           <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Get in Touch</h2>
           <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-            Ready to take the first step? Contact me to schedule a consultation or ask any questions about my services.
+            Ready to take the first step toward recovery? Contact me to schedule a consultation or ask any questions about my services.
           </p>
         </div>
 
@@ -21,42 +21,42 @@ export default function Contact() {
             
             <div className="space-y-6">
               <div className="flex items-start">
-                <Phone className="h-6 w-6 text-teal-600 mr-4 mt-1" />
+                <Phone className="h-6 w-6 text-blue-600 mr-4 mt-1" />
                 <div>
                   <h4 className="font-medium text-gray-900">Phone</h4>
-                  <p className="text-gray-700">(415) 555-7890</p>
+                  <p className="text-gray-700">(810) 771-7624</p>
                 </div>
               </div>
               
               <div className="flex items-start">
-                <Mail className="h-6 w-6 text-teal-600 mr-4 mt-1" />
+                <Mail className="h-6 w-6 text-blue-600 mr-4 mt-1" />
                 <div>
                   <h4 className="font-medium text-gray-900">Email</h4>
-                  <p className="text-gray-700">alicia@ahycc.com</p>
+                  <p className="text-gray-700">kevin@stachowiaktherapy.com</p>
                 </div>
               </div>
               
               <div className="flex items-start">
-                <MapPin className="h-6 w-6 text-teal-600 mr-4 mt-1" />
+                <MapPin className="h-6 w-6 text-blue-600 mr-4 mt-1" />
                 <div>
                   <h4 className="font-medium text-gray-900">Office Location</h4>
-                  <p className="text-gray-700">1234 Healing Way, Suite 101<br />San Francisco, CA 94110</p>
+                  <p className="text-gray-700">8469 S Saginaw St, Suite 1<br />Grand Blanc, MI 48439</p>
                 </div>
               </div>
               
               <div className="flex items-start">
-                <Clock className="h-6 w-6 text-teal-600 mr-4 mt-1" />
+                <Clock className="h-6 w-6 text-blue-600 mr-4 mt-1" />
                 <div>
                   <h4 className="font-medium text-gray-900">Office Hours</h4>
-                  <p className="text-gray-700">Monday - Thursday: 9am - 6pm<br />Friday: 9am - 4pm<br />Weekends: By appointment</p>
+                  <p className="text-gray-700">Monday - Friday: 9am - 5pm<br />Evening appointments available</p>
                 </div>
               </div>
               
               <div className="flex items-start">
-                <Calendar className="h-6 w-6 text-teal-600 mr-4 mt-1" />
+                <Calendar className="h-6 w-6 text-blue-600 mr-4 mt-1" />
                 <div>
-                  <h4 className="font-medium text-gray-900">Online Sessions</h4>
-                  <p className="text-gray-700">Secure video sessions available for all clients within California</p>
+                  <h4 className="font-medium text-gray-900">Telehealth Sessions</h4>
+                  <p className="text-gray-700">Secure video sessions available for all Michigan residents</p>
                 </div>
               </div>
             </div>
@@ -101,7 +101,7 @@ export default function Contact() {
                 <Textarea id="message" placeholder="Please share a bit about what brings you to therapy" rows={5} />
               </div>
               
-              <Button type="submit" className="bg-teal-600 hover:bg-teal-700 w-full">
+              <Button type="submit" className="bg-blue-600 hover:bg-blue-700 w-full">
                 Request Consultation
               </Button>
             </form>

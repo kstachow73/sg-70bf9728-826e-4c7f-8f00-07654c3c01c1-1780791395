@@ -16,30 +16,30 @@ export default function Header() {
       <div className="container mx-auto px-4 md:px-6 lg:px-8 max-w-[2000px]">
         <div className="flex items-center justify-between h-20">
           <div className="flex items-center">
-            <Link href="/" className="text-2xl font-semibold text-teal-700">
-              <span className="block text-2xl">AHYCC</span>
-              <span className="text-xs block text-teal-600">Alicia Hu, Your Caring Counselor</span>
+            <Link href="/" className="text-2xl font-semibold text-blue-700">
+              <span className="block text-2xl">Kevin Stachowiak</span>
+              <span className="text-xs block text-blue-600">LMSW, CAADC</span>
             </Link>
           </div>
 
           {/* Desktop Navigation */}
           <nav className="hidden md:flex items-center space-x-6">
-            <Link href="/" className="text-gray-700 hover:text-teal-600 font-medium">
+            <Link href="/" className="text-gray-700 hover:text-blue-600 font-medium">
               Home
             </Link>
-            <Link href="/about" className="text-gray-700 hover:text-teal-600 font-medium">
+            <Link href="/about" className="text-gray-700 hover:text-blue-600 font-medium">
               About
             </Link>
-            <Link href="/services" className="text-gray-700 hover:text-teal-600 font-medium">
+            <Link href="/services" className="text-gray-700 hover:text-blue-600 font-medium">
               Services
             </Link>
-            <Link href="/resources" className="text-gray-700 hover:text-teal-600 font-medium">
+            <Link href="/resources" className="text-gray-700 hover:text-blue-600 font-medium">
               Resources
             </Link>
-            <Link href="/contact" className="text-gray-700 hover:text-teal-600 font-medium">
+            <Link href="/contact" className="text-gray-700 hover:text-blue-600 font-medium">
               Contact
             </Link>
-            <Button className="bg-teal-600 hover:bg-teal-700 text-white">
+            <Button className="bg-blue-600 hover:bg-blue-700 text-white">
               Book Session
             </Button>
           </nav>
@@ -48,7 +48,7 @@ export default function Header() {
           <div className="md:hidden">
             <button
               onClick={toggleMenu}
-              className="text-gray-700 hover:text-teal-600 focus:outline-none"
+              className="text-gray-700 hover:text-blue-600 focus:outline-none"
             >
               {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
             </button>
@@ -61,41 +61,41 @@ export default function Header() {
             <nav className="flex flex-col space-y-4">
               <Link
                 href="/"
-                className="text-gray-700 hover:text-teal-600 font-medium"
+                className="text-gray-700 hover:text-blue-600 font-medium"
                 onClick={() => setIsMenuOpen(false)}
               >
                 Home
               </Link>
               <Link
                 href="/about"
-                className="text-gray-700 hover:text-teal-600 font-medium"
+                className="text-gray-700 hover:text-blue-600 font-medium"
                 onClick={() => setIsMenuOpen(false)}
               >
                 About
               </Link>
               <Link
                 href="/services"
-                className="text-gray-700 hover:text-teal-600 font-medium"
+                className="text-gray-700 hover:text-blue-600 font-medium"
                 onClick={() => setIsMenuOpen(false)}
               >
                 Services
               </Link>
               <Link
                 href="/resources"
-                className="text-gray-700 hover:text-teal-600 font-medium"
+                className="text-gray-700 hover:text-blue-600 font-medium"
                 onClick={() => setIsMenuOpen(false)}
               >
                 Resources
               </Link>
               <Link
                 href="/contact"
-                className="text-gray-700 hover:text-teal-600 font-medium"
+                className="text-gray-700 hover:text-blue-600 font-medium"
                 onClick={() => setIsMenuOpen(false)}
               >
                 Contact
               </Link>
               <Button
-                className="bg-teal-600 hover:bg-teal-700 text-white w-full"
+                className="bg-blue-600 hover:bg-blue-700 text-white w-full"
                 onClick={() => setIsMenuOpen(false)}
               >
                 Book Session

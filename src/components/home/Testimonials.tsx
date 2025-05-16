@@ -4,26 +4,26 @@ import { Card, CardContent } from "@/components/ui/card";
 export default function Testimonials() {
   const testimonials = [
     {
-      quote: "Working with Alicia has been truly transformative. Her compassionate approach and practical guidance helped me manage my anxiety in ways I never thought possible. I'm now equipped with tools that help me navigate daily challenges with confidence.",
-      author: "Sarah M."
+      quote: "Working with Kevin has been truly transformative. His compassionate approach and practical guidance helped me overcome my addiction and manage my anxiety in ways I never thought possible. I'm now equipped with tools that help me maintain my sobriety and navigate daily challenges.",
+      author: "Michael R."
     },
     {
-      quote: "After struggling with trauma for years, I finally found the support I needed with Alicia. Her EMDR therapy approach was gentle yet effective, helping me process difficult memories and move forward with my life. I'm forever grateful for her expertise.",
-      author: "Michael T."
+      quote: "After struggling with depression and alcohol use for years, I finally found the support I needed with Kevin. His approach was understanding yet direct, helping me address both issues simultaneously. I'm forever grateful for his expertise and guidance on my recovery journey.",
+      author: "Jennifer S."
     },
     {
-      quote: "Our marriage was at a breaking point when we started couples counseling with Alicia. Her balanced approach helped us learn to communicate effectively and understand each other's needs. We now have a stronger relationship than ever before.",
-      author: "Jennifer & David"
+      quote: "Kevin's dual diagnosis approach made all the difference for me. He helped me understand how my anxiety and substance use were connected, and worked with me to develop practical strategies for both. His telehealth option made it possible for me to get consistent help despite my busy schedule.",
+      author: "David T."
     }
   ];
 
   return (
-    <section className="py-16 bg-teal-50">
+    <section className="py-16 bg-blue-50">
       <div className="container mx-auto px-4 md:px-6 lg:px-8 max-w-[2000px]">
         <div className="text-center mb-12">
           <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Client Stories</h2>
           <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-            Hear from individuals and couples who have experienced positive change through our work together.
+            Hear from individuals who have experienced positive change through our work together.
           </p>
         </div>
 
@@ -32,7 +32,7 @@ export default function Testimonials() {
             <Card key={index} className="border-gray-200 bg-white">
               <CardContent className="pt-6">
                 <div className="flex justify-center mb-6">
-                  <svg width="45" height="36" className="text-teal-600 fill-current">
+                  <svg width="45" height="36" className="text-blue-600 fill-current">
                     <path d="M13.415.001C6.07 5.185.887 13.681.887 23.041c0 7.632 4.608 12.096 9.936 12.096 5.04 0 8.784-4.032 8.784-8.784 0-4.752-3.312-8.208-7.632-8.208-.864 0-2.016.144-2.304.288.72-4.896 5.328-10.656 9.936-13.536L13.415.001zm24.768 0c-7.2 5.184-12.384 13.68-12.384 23.04 0 7.632 4.608 12.096 9.936 12.096 4.896 0 8.784-4.032 8.784-8.784 0-4.752-3.456-8.208-7.776-8.208-.864 0-1.872.144-2.16.288.72-4.896 5.184-10.656 9.792-13.536L38.183.001z"></path>
                   </svg>
                 </div>
