@@ -1,8 +1,8 @@
 
 import Link from "next/link";
-import Image from "next/image";
 import { MapPin, Phone, Mail, Clock, Printer } from "lucide-react";
 import AppointmentWidget from "@/components/scheduling/AppointmentWidget";
+import Logo from "@/components/layout/Logo"; // Import the Logo component
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
@@ -12,18 +12,8 @@ export default function Footer() {
       <div className="container mx-auto px-4 md:px-6 lg:px-8 max-w-[2000px] py-12">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
           <div>
-            <div className="flex items-center space-x-2 mb-6">
-              <div className="relative h-12 w-48 overflow-hidden rounded-md bg-gradient-to-r from-amber-600 to-amber-700 mb-4">
-                <div className="absolute inset-0 flex items-center justify-center">
-                  <Image
-                    src="/logo-transparent.png"
-                    alt="A Healthier You Counseling Center"
-                    width={180}
-                    height={45}
-                    className="object-contain"
-                  />
-                </div>
-              </div>
+            <div className="mb-6">
+              <Logo />
             </div>
             <p className="mb-6">
               Specialized therapy for substance use disorders, depression, anxiety, and other mental health concerns in Grand Blanc, Michigan. Compassionate, evidence-based care tailored to your unique needs.

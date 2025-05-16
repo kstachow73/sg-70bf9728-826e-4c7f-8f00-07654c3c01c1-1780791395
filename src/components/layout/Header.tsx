@@ -6,7 +6,7 @@ import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { Menu, X, Phone } from "lucide-react";
 import { useIsMobile } from "@/hooks/use-mobile";
 import AppointmentWidget from "@/components/scheduling/AppointmentWidget";
-import Logo from "@/components/layout/Logo";
+import Logo from "@/components/layout/Logo"; // Ensure this import is correct
 
 export default function Header() {
   const isMobile = useIsMobile();
@@ -63,13 +63,9 @@ export default function Header() {
                 <SheetContent side="right" className="w-[300px] sm:w-[400px]">
                   <div className="flex flex-col h-full">
                     <div className="flex items-center justify-between border-b border-amber-100 py-4">
-                      <Link href="/" className="flex items-center" onClick={() => setIsOpen(false)}>
-                        <div className="relative h-10 w-40 overflow-hidden rounded-md bg-gradient-to-r from-amber-600 to-amber-700">
-                          <div className="absolute inset-0 flex items-center justify-center">
-                            <span className="text-white font-bold text-lg">A Healthier You</span>
-                          </div>
-                        </div>
-                      </Link>
+                      <div onClick={() => setIsOpen(false)}>
+                        <Logo />
+                      </div>
                       <Button variant="ghost" size="icon" onClick={() => setIsOpen(false)}>
                         <X className="h-6 w-6" />
                         <span className="sr-only">Close menu</span>
