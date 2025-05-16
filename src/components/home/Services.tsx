@@ -1,0 +1,76 @@
+
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import Link from "next/link";
+import { Button } from "@/components/ui/button";
+import { Heart, Users, Brain, Sparkles } from "lucide-react";
+
+export default function Services() {
+  const services = [
+    {
+      title: "Individual Therapy",
+      description: "One-on-one sessions tailored to your unique needs and goals, providing personalized support and strategies.",
+      icon: <Heart className="h-10 w-10 text-teal-600" />,
+      link: "/services#individual"
+    },
+    {
+      title: "Couples Counseling",
+      description: "Strengthen your relationship with effective communication strategies and conflict resolution techniques.",
+      icon: <Users className="h-10 w-10 text-teal-600" />,
+      link: "/services#couples"
+    },
+    {
+      title: "Cognitive Behavioral Therapy",
+      description: "Evidence-based approach to identify and change negative thought patterns affecting your well-being.",
+      icon: <Brain className="h-10 w-10 text-teal-600" />,
+      link: "/services#cbt"
+    },
+    {
+      title: "Mindfulness Practices",
+      description: "Learn techniques to stay present, reduce stress, and develop a healthier relationship with your thoughts.",
+      icon: <Sparkles className="h-10 w-10 text-teal-600" />,
+      link: "/services#mindfulness"
+    }
+  ];
+
+  return (
+    <section className="py-16 bg-gray-50">
+      <div className="container mx-auto px-4 md:px-6 lg:px-8 max-w-[2000px]">
+        <div className="text-center mb-12">
+          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Our Services</h2>
+          <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+            We offer a range of therapeutic approaches tailored to meet your individual needs and goals.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+          {services.map((service, index) => (
+            <Card key={index} className="border-gray-200 hover:shadow-md transition-shadow duration-300">
+              <CardHeader className="pb-2">
+                <div className="mb-4">{service.icon}</div>
+                <CardTitle className="text-xl font-semibold text-gray-900">{service.title}</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <CardDescription className="text-gray-600 mb-6 min-h-[80px]">
+                  {service.description}
+                </CardDescription>
+                <Button asChild variant="outline" className="w-full">
+                  <Link href={service.link}>
+                    Learn More
+                  </Link>
+                </Button>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+
+        <div className="text-center mt-12">
+          <Button asChild size="lg" className="bg-teal-600 hover:bg-teal-700">
+            <Link href="/services">
+              View All Services
+            </Link>
+          </Button>
+        </div>
+      </div>
+    </section>
+  );
+}
