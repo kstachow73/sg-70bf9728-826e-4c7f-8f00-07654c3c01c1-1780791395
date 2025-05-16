@@ -4,7 +4,7 @@
 import React, { useState } from "react";
 import Chatbot from "react-chatbot-kit";
 import "react-chatbot-kit/build/main.css";
-import config from "./config";
+import config from "./config"; // This import should now resolve to config.tsx
 import MessageParser from "./MessageParser";
 import ActionProvider from "./ActionProvider";
 import { Button } from "@/components/ui/button";
