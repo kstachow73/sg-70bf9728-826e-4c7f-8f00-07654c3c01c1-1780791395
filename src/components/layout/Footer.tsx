@@ -9,7 +9,7 @@ export default function Footer() {
       <div className="container mx-auto px-4 md:px-6 lg:px-8 max-w-[2000px] py-10">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           <div>
-            <h3 className="text-xl font-semibold text-blue-700 mb-4">Kevin B. Stachowiak, MSW, LMSW, CAADC</h3>
+            <h3 className="text-xl font-semibold text-blue-700 mb-4">Kevin B. Stachowiak, MSW, LMSW</h3>
             <p className="text-gray-600 mb-4">
               Providing compassionate therapy for substance use disorders and mental health in Grand Blanc, Michigan. Clinical Director at Ascension Genesys Hospital with over 15 years of experience.
             </p>
@@ -76,7 +76,6 @@ export default function Footer() {
               </p>
               <p className="mt-4 text-sm">
                 Michigan LMSW #6801100138<br />
-                CAADC #C-13-47262<br />
                 Accepting new clients
               </p>
             </address>
@@ -84,7 +83,7 @@ export default function Footer() {
         </div>
         
         <div className="border-t border-gray-200 mt-8 pt-8 text-center text-gray-500">
-          <p>&copy; {currentYear} Kevin B. Stachowiak, MSW, LMSW, CAADC - All Rights Reserved</p>
+          <p>&copy; {currentYear} Kevin B. Stachowiak, MSW, LMSW - All Rights Reserved</p>
         </div>
       </div>
     </footer>

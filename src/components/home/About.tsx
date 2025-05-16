@@ -10,7 +10,7 @@ export default function About() {
           <div className="order-2 lg:order-1">
             <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-6">About Kevin B. Stachowiak</h2>
             <p className="text-lg text-gray-700 mb-6">
-              As a Licensed Master Social Worker (LMSW) and Certified Advanced Alcohol and Drug Counselor (CAADC), I bring over 15 years of experience in substance use disorder treatment and mental health services.
+              As a Licensed Master Social Worker (LMSW), I bring over 15 years of experience in substance use disorder treatment and mental health services.
             </p>
             <p className="text-lg text-gray-700 mb-6">
               I currently serve as the Clinical Director at Ascension Genesys Hospital, where I lead substance use disorder treatment programs. My approach combines evidence-based practices with compassionate care to help clients achieve lasting recovery.

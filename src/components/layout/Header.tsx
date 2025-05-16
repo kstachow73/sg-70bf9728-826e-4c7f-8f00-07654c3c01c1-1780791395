@@ -18,7 +18,7 @@ export default function Header() {
           <div className="flex items-center">
             <Link href="/" className="text-2xl font-semibold text-blue-700">
               <span className="block text-2xl">Kevin B. Stachowiak</span>
-              <span className="text-xs block text-blue-600">MSW, LMSW, CAADC</span>
+              <span className="text-xs block text-blue-600">MSW, LMSW</span>
             </Link>
           </div>
 
