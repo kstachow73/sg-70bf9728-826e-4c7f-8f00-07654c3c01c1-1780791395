@@ -18,6 +18,10 @@ export default function FAQ() {
       answer: "Yes, I accept many major insurance plans. Please contact me with your insurance information, and we can verify your benefits before your first appointment. I also offer self-pay options and can provide superbills for out-of-network reimbursement."
     },
     {
+      question: "What if I need medication as part of my treatment?",
+      answer: "While I don't prescribe medication as a therapist, I maintain collaborative relationships with several trusted psychiatrists, psychiatric physician assistants, and nurse practitioners in the area. If we determine that medication might be beneficial as part of your treatment plan, I can provide referrals to these qualified professionals and coordinate care with them to ensure a comprehensive approach to your mental health needs."
+    },
+    {
       question: "What's the difference between in-person and telehealth sessions?",
       answer: "In-person sessions take place at my office in Grand Blanc, while telehealth sessions are conducted via a secure video platform. Both formats are equally effective for most clients. Telehealth offers convenience and accessibility, while in-person sessions provide a dedicated space away from your daily environment. We can discuss which option might work best for your specific situation."
     },

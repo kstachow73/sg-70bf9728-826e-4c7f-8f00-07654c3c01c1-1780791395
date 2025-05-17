@@ -3,7 +3,7 @@ import Layout from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Brain, Heart, Sparkles, ArrowRight, CheckCircle } from "lucide-react";
+import { Brain, Heart, Sparkles, ArrowRight, CheckCircle, AlertCircle } from "lucide-react";
 import AppointmentWidget from "@/components/scheduling/AppointmentWidget";
 import Link from "next/link";
 import MetaTags from "@/components/seo/MetaTags";
@@ -13,7 +13,7 @@ export default function TherapyApproachesPage() {
     <Layout>
       <MetaTags 
         title="Therapy Approaches & Methods | A Healthier You Counseling Center"
-        description="Learn about evidence-based therapy approaches including CBT, DBT, and EMDR. Discover what qualities to look for in a therapist and common therapy goals."
+        description="Learn about evidence-based therapy approaches including CBT, mindfulness, and solution-focused therapy. Discover what qualities to look for in a therapist and common therapy goals."
       />
       
       <section className="py-16 bg-gradient-to-b from-amber-50 to-white">
@@ -77,7 +77,7 @@ export default function TherapyApproachesPage() {
                       Originally developed for borderline personality disorder, DBT is now widely used for emotional regulation, self-harm behaviors, and interpersonal issues.
                     </p>
                     <p className="text-gray-700">
-                      It combines cognitive-behavioral techniques with mindfulness practices, helping clients develop skills in four key areas: mindfulness, distress tolerance, emotion regulation, and interpersonal effectiveness.
+                      While I don't personally provide DBT services, I maintain a network of trusted clinicians specializing in this approach and can provide referrals when this specialized treatment would be beneficial for your needs.
                     </p>
                   </CardContent>
                 </Card>
@@ -97,7 +97,7 @@ export default function TherapyApproachesPage() {
                       EMDR is a structured therapy designed to alleviate distress associated with traumatic memories. It's especially effective for PTSD and has gained popularity among veterans and trauma survivors.
                     </p>
                     <p className="text-gray-700">
-                      This approach uses bilateral stimulation (typically eye movements) while processing traumatic memories to reduce their emotional impact and help clients develop more adaptive coping mechanisms.
+                      I don't personally provide EMDR therapy, but I can connect you with qualified EMDR practitioners in our professional network when this specialized approach would be most appropriate for your healing journey.
                     </p>
                   </CardContent>
                 </Card>
@@ -135,24 +135,39 @@ export default function TherapyApproachesPage() {
                 
                 <Card className="border-amber-200">
                   <CardContent className="p-6">
-                    <h3 className="text-lg font-semibold text-gray-900 mb-3">Accelerated Experiential Dynamic Psychotherapy (AEDP)</h3>
+                    <h3 className="text-lg font-semibold text-gray-900 mb-3">Mindfulness-Based Approaches</h3>
                     <p className="text-gray-700">
-                      AEDP emphasizes emotional processing and healing through secure therapeutic relationships. It's beneficial for individuals dealing with trauma, anxiety, and depression, focusing on transformational experiences.
+                      Mindfulness techniques help develop awareness of thoughts, feelings, and sensations without judgment. These practices enhance emotional regulation, reduce stress, and increase self-awareness, creating space between triggers and reactions.
                     </p>
                   </CardContent>
                 </Card>
                 
                 <Card className="border-amber-200">
                   <CardContent className="p-6">
-                    <h3 className="text-lg font-semibold text-gray-900 mb-3">Schema Therapy</h3>
+                    <h3 className="text-lg font-semibold text-gray-900 mb-3">Solution-Focused Brief Therapy</h3>
                     <p className="text-gray-700">
-                      Combining elements of CBT, psychoanalytic, and attachment theories, schema therapy targets deep-seated patterns and is particularly useful for chronic psychological disorders and personality-related challenges.
+                      This approach focuses on solutions rather than problems, identifying what's working and building on those strengths. It's goal-oriented and emphasizes creating concrete, meaningful change in the present and future.
                     </p>
                   </CardContent>
                 </Card>
               </div>
               
-              <div className="bg-amber-50 p-6 rounded-lg">
+              <div className="bg-amber-50 p-6 rounded-lg mb-8">
+                <div className="flex items-start">
+                  <AlertCircle className="h-6 w-6 text-amber-600 mr-4 mt-1 flex-shrink-0" />
+                  <div>
+                    <h3 className="text-xl font-semibold text-gray-900 mb-3">A Note About Specialized Approaches</h3>
+                    <p className="text-gray-700 mb-4">
+                      While I'm knowledgeable about various therapeutic approaches, I focus my practice on the methods where I have the most expertise: Cognitive Behavioral Therapy (CBT), mindfulness-based approaches, and solution-focused therapy.
+                    </p>
+                    <p className="text-gray-700">
+                      For specialized treatments like EMDR and DBT, I maintain a network of trusted colleagues who are certified in these approaches. If during our work together we determine that one of these specialized treatments would be beneficial, I'll provide a thoughtful referral to ensure you receive the most appropriate care for your specific needs.
+                    </p>
+                  </div>
+                </div>
+              </div>
+              
+              <div className="bg-white p-6 rounded-lg border border-amber-200">
                 <h3 className="text-xl font-semibold text-gray-900 mb-3">My Integrative Approach</h3>
                 <p className="text-gray-700 mb-4">
                   At A Healthier You Counseling Center, I draw from several evidence-based approaches, tailoring my methods to meet your specific needs and goals. My primary focus is on CBT, mindfulness-based approaches, and solution-focused therapy, with additional training in trauma-informed care.
