@@ -24,8 +24,8 @@ export default function PhotoEditor({
   const [editedImage, setEditedImage] = useState<string | null>(processedImage || null);
   const [cropMode, setCropMode] = useState(false);
   const [zoomLevel, setZoomLevel] = useState(1);
-  const [brightness, setBrightness] = useState(100);
-  const [contrast, setContrast] = useState(100);
+  const [brightness, setBrightness] = useState(105);
+  const [contrast, setContrast] = useState(110);
   const [saturation, setSaturation] = useState(100);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const imageRef = useRef<HTMLImageElement>(null);
@@ -36,11 +36,22 @@ export default function PhotoEditor({
     }
   }, [processedImage]);
 
+  // Apply initial enhancements when image is loaded
+  useEffect(() => {
+    if (processedImage && canvasRef.current && imageRef.current) {
+      const img = new Image();
+      img.onload = () => {
+        applyFilters();
+      };
+      img.src = processedImage;
+    }
+  }, [processedImage]);
+
   const handleDownload = () => {
     if (editedImage) {
       const link = document.createElement("a");
       link.href = editedImage;
-      link.download = "headshot.png";
+      link.download = "professional-headshot.png";
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
@@ -85,7 +96,7 @@ export default function PhotoEditor({
       <CardHeader>
         <CardTitle>Photo Editor</CardTitle>
         <CardDescription>
-          Edit your headshot for professional use on your website
+          Enhance your professional headshot for your therapy website
         </CardDescription>
       </CardHeader>
       
@@ -110,13 +121,13 @@ export default function PhotoEditor({
             <div className="relative max-w-md">
               <img
                 src={editedImage}
-                alt="Processed headshot"
+                alt="Enhanced professional headshot"
                 className="rounded-lg shadow-md max-h-[400px] w-auto"
               />
             </div>
           ) : (
             <div className="flex items-center justify-center h-[400px] bg-gray-100 rounded-lg">
-              <p className="text-gray-500">Processed image will appear here</p>
+              <p className="text-gray-500">Enhanced image will appear here</p>
             </div>
           )}
         </TabsContent>
@@ -208,7 +219,7 @@ export default function PhotoEditor({
               </div>
               
               <Button onClick={applyFilters} className="w-full">
-                Apply Filters
+                Apply Enhancements
               </Button>
             </div>
           </div>
@@ -220,7 +231,7 @@ export default function PhotoEditor({
               beforeImage={originalImage}
               afterImage={editedImage}
               beforeLabel="Original"
-              afterLabel="Processed"
+              afterLabel="Enhanced"
               height={400}
               className="rounded-lg overflow-hidden"
             />
