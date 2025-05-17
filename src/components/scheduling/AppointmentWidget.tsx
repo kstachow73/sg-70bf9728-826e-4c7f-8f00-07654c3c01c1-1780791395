@@ -18,7 +18,6 @@ export default function AppointmentWidget() {
         </a>
       </div>
       
-      {/* Add the script tag via useEffect in a client component */}
       <style jsx>{`
         .spwidget-button-wrapper {
           text-align: center;
@@ -34,6 +33,8 @@ export default function AppointmentWidget() {
           font-weight: 600;
           text-decoration: none;
           min-width: 180px;
+          height: 44px;
+          line-height: 24px;
           text-align: center;
         }
         .spwidget-button:hover {
