@@ -2,6 +2,7 @@
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import AppointmentWidget from "@/components/scheduling/AppointmentWidget";
+import Image from "next/image";
 
 export default function Hero() {
   return (
@@ -27,9 +28,18 @@ export default function Hero() {
                 </Link>
               </Button>
             </div>
-            <p className="mt-6 text-gray-600">
-              In-person and telehealth options available for your convenience
-            </p>
+            <div className="mt-6 flex items-center justify-center lg:justify-start">
+              <div className="flex -space-x-2">
+                {[1, 2, 3, 4].map((i) => (
+                  <div key={i} className="w-8 h-8 rounded-full bg-amber-100 border-2 border-white flex items-center justify-center text-xs font-medium text-amber-700">
+                    {i}
+                  </div>
+                ))}
+              </div>
+              <p className="ml-3 text-gray-600">
+                <span className="font-medium">200+ clients</span> helped in the last year
+              </p>
+            </div>
           </div>
           <div className="relative">
             <div className="bg-white rounded-lg shadow-xl p-8 border border-amber-100">
@@ -78,6 +88,28 @@ export default function Hero() {
               </div>
             </div>
             <div className="absolute -z-10 top-6 left-6 right-6 bottom-6 bg-amber-200 rounded-lg"></div>
+          </div>
+        </div>
+      </div>
+      
+      {/* Trust indicators */}
+      <div className="container mx-auto px-4 md:px-6 lg:px-8 max-w-[2000px] mt-12">
+        <div className="flex flex-wrap justify-center items-center gap-8 opacity-80">
+          <div className="text-center">
+            <p className="text-sm text-gray-500 font-medium mb-2">Member of</p>
+            <p className="text-gray-700 font-semibold">National Association of Social Workers</p>
+          </div>
+          <div className="text-center">
+            <p className="text-sm text-gray-500 font-medium mb-2">Featured on</p>
+            <p className="text-gray-700 font-semibold">Psychology Today</p>
+          </div>
+          <div className="text-center">
+            <p className="text-sm text-gray-500 font-medium mb-2">Verified by</p>
+            <p className="text-gray-700 font-semibold">TherapyDen</p>
+          </div>
+          <div className="text-center">
+            <p className="text-sm text-gray-500 font-medium mb-2">Secure & Confidential</p>
+            <p className="text-gray-700 font-semibold">HIPAA Compliant</p>
           </div>
         </div>
       </div>
