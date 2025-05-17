@@ -1,16 +1,34 @@
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { Menu, X, Phone } from "lucide-react";
 import { useIsMobile } from "@/hooks/use-mobile";
 import AppointmentWidget from "@/components/scheduling/AppointmentWidget";
-import Logo from "@/components/layout/Logo"; // Ensure this import is correct
+import Logo from "@/components/layout/Logo";
 
 export default function Header() {
   const isMobile = useIsMobile();
   const [isOpen, setIsOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  // Track scroll position to apply different styling
+  useEffect(() => {
+    const handleScroll = () => {
+      const offset = window.scrollY;
+      if (offset > 50) {
+        setScrolled(true);
+      } else {
+        setScrolled(false);
+      }
+    };
+
+    window.addEventListener("scroll", handleScroll);
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+    };
+  }, []);
 
   const navigation = [
     { name: "Home", href: "/" },
@@ -21,11 +39,13 @@ export default function Header() {
   ];
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-amber-100 bg-white/80 backdrop-blur-md">
+    <header className={`sticky top-0 z-50 w-full border-b border-amber-100 backdrop-blur-md transition-all duration-300 ${scrolled ? "bg-white shadow-sm" : "bg-white/80"}`}>
       <div className="container mx-auto px-4 md:px-6 lg:px-8 max-w-[2000px]">
         <div className="flex h-16 items-center justify-between">
           <div className="flex items-center">
-            <Logo />
+            <div className={`transition-all duration-300 ${scrolled ? "scale-90" : ""}`}>
+              <Logo />
+            </div>
           </div>
 
           <nav className="hidden md:flex items-center space-x-6">
