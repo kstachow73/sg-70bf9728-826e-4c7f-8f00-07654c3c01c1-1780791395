@@ -5,36 +5,30 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Brain, Users, Clock, Sparkles } from "lucide-react";
 import AppointmentWidget from "@/components/scheduling/AppointmentWidget";
 import Link from "next/link";
+import MetaTags from "@/components/seo/MetaTags";
 
 export default function ServicesPage() {
   return (
     <Layout>
+      <MetaTags 
+        title="Therapy Services | A Healthier You Counseling Center"
+        description="Specialized therapy for depression, anxiety, and other mental health concerns in Grand Blanc, Michigan. Evidence-based care tailored to your unique needs."
+      />
+      
       <section className="py-16 bg-gradient-to-b from-amber-50 to-white">
         <div className="container mx-auto px-4 md:px-6 lg:px-8 max-w-[2000px]">
           <div className="text-center mb-12">
-            <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 mb-6">Our Services</h1>
+            <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 mb-6">Therapy Services</h1>
             <p className="text-xl text-gray-600 max-w-3xl mx-auto">
               Specialized therapy for depression, anxiety, and other mental health concerns in Grand Blanc, Michigan. Compassionate, evidence-based care tailored to your unique needs.
             </p>
-          </div>
-
-          {/* Therapist Introduction */}
-          <div className="mb-16 flex flex-col md:flex-row items-center justify-center gap-8">
-            <div className="w-48 h-48 rounded-full overflow-hidden border-4 border-amber-100 shadow-lg flex-shrink-0">
-              <img
-                src="/portrait-bottom-right-maspdqw7.png"
-                alt="Kevin Stachowiak, LMSW"
-                className="w-full h-full object-cover object-center"
-              />
-            </div>
-            <div className="max-w-2xl text-center md:text-left">
-              <h2 className="text-2xl font-bold text-gray-900 mb-3">Kevin Stachowiak, MSW, LMSW</h2>
-              <p className="text-lg text-gray-700 mb-4">
-                As a Licensed Master Social Worker, I provide evidence-based therapy for individuals facing depression, anxiety, and other mental health challenges. My approach is collaborative, compassionate, and focused on helping you develop practical skills for lasting change.
-              </p>
-              <p className="text-lg text-gray-700">
-                Below you'll find information about the services I offer. Each is tailored to meet your unique needs and goals.
-              </p>
+            <div className="mt-8 flex justify-center">
+              <Button asChild className="mr-4">
+                <Link href="/#therapist-bio">
+                  Learn About Your Therapist
+                </Link>
+              </Button>
+              <AppointmentWidget />
             </div>
           </div>
 
