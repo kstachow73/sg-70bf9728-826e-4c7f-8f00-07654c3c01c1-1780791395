@@ -1,5 +1,6 @@
 
 import Link from "next/link";
+import Image from "next/image";
 import { MapPin, Phone, Mail, Clock, Printer, Square, Circle, Star } from "lucide-react";
 import AppointmentWidget from "@/components/scheduling/AppointmentWidget";
 import Logo from "@/components/layout/Logo";
@@ -27,9 +28,13 @@ export default function Footer() {
                 className="bg-gray-800 hover:bg-amber-600 h-10 w-10 rounded-full flex items-center justify-center transition-colors"
                 aria-label="Psychology Today Profile"
               >
-                <div className="relative">
-                  <Square className="h-5 w-5" />
-                  <Circle className="h-3 w-3 absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2" />
+                <div className="relative h-6 w-6">
+                  <Image 
+                    src="/image-maskb6tt.webp"
+                    alt="Psychology Today Logo"
+                    fill
+                    className="object-contain"
+                  />
                 </div>
               </a>
               
