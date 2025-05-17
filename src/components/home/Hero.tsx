@@ -16,11 +16,14 @@ export default function Hero() {
           <div className="grid md:grid-cols-2 gap-8 items-center">
             <div className="text-center md:text-left">
               <div className="flex items-center mb-6 justify-center md:justify-start">
-                <div className="w-24 h-24 md:w-32 md:h-32 rounded-full overflow-hidden border-4 border-amber-100 shadow-lg mr-4">
-                  <img
+                <div className="w-24 h-24 md:w-32 md:h-32 rounded-full overflow-hidden border-4 border-amber-100 shadow-lg mr-4 relative">
+                  <Image
                     src="/portrait-bottom-right-maspdqw7.png"
                     alt="Kevin Stachowiak, LMSW"
-                    className="w-full h-full object-cover object-center"
+                    fill
+                    className="object-cover"
+                    sizes="(max-width: 768px) 96px, 128px"
+                    priority
                   />
                 </div>
                 <div>

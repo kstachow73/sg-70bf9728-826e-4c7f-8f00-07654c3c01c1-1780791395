@@ -42,10 +42,29 @@ export default function Home() {
     openingHours: "Mo,Tu,We,Th,Fr 09:00-17:00"
   };
 
+  // Data for sitemap
+  const siteMapData = {
+    domain: "https://ahycc.com",
+    routes: [
+      "/",
+      "/about",
+      "/services",
+      "/resources",
+      "/blog",
+      "/insurance-fees",
+      "/new-clients",
+      "/faq",
+      "/mental-health-assessments",
+      "/contact",
+      "/privacy-policy",
+      "/terms-of-service"
+    ]
+  };
+
   return (
     <Layout>
       <SchemaMarkup type="LocalBusiness" data={businessData} />
-      <SiteMapGenerator />
+      <SiteMapGenerator {...siteMapData} />
       
       {/* Hero Section */}
       <Hero />
