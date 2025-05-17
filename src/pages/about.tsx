@@ -86,6 +86,23 @@ export default function AboutPage() {
           </div>
 
           <div className="mb-16">
+            <Card className="border-amber-200 bg-gradient-to-r from-amber-50 to-white">
+              <CardContent className="p-8">
+                <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-4 text-center">My Commitment to Diversity and Inclusion</h2>
+                <p className="text-lg text-gray-700 mb-4">
+                  I believe that everyone deserves access to quality mental health care in an environment where they feel safe, respected, and understood. I'm committed to creating a therapeutic space that welcomes individuals of all backgrounds, cultures, faiths, abilities, and identities.
+                </p>
+                <p className="text-lg text-gray-700 mb-4">
+                  My practice is affirming of LGBTQ+ individuals, and I have additional training in providing gender-affirming care. I recognize that each person's experience is unique, and I approach therapy with cultural humility, ongoing education, and a commitment to understanding your specific needs and perspectives.
+                </p>
+                <p className="text-lg text-gray-700">
+                  Whether you're seeking support for anxiety, depression, relationship issues, or other concerns, you'll find a judgment-free space where your whole self is welcomed and affirmed.
+                </p>
+              </CardContent>
+            </Card>
+          </div>
+
+          <div className="mb-16">
             <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-6 text-center">What You Can Expect in Therapy</h2>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
               <Card className="border-amber-200">
@@ -144,7 +161,7 @@ export default function AboutPage() {
                       As a Licensed Master Social Worker (LMSW), I've received specialized training in mental health treatment with a focus on depression and anxiety. My education and clinical experience have equipped me with the knowledge and skills to provide effective, evidence-based therapy.
                     </p>
                     <p className="text-lg text-gray-700">
-                      I'm committed to ongoing professional development and regularly participate in continuing education to stay current with the latest research and therapeutic approaches. This ensures I can offer you the most effective strategies for addressing your unique concerns.
+                      I'm committed to ongoing professional development and regularly participate in continuing education to stay current with the latest research and therapeutic approaches, including additional training in gender-affirming care. This ensures I can offer you the most effective strategies for addressing your unique concerns.
                     </p>
                   </div>
                 </div>

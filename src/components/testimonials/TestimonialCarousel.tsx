@@ -30,6 +30,11 @@ export default function TestimonialCarousel() {
       rating: 5
     },
     {
+      quote: "As a member of the LGBTQ+ community, finding an affirming therapist was important to me. Kevin created a safe space where I could be my authentic self while working through my anxiety. His respectful approach and understanding of LGBTQ+ issues made all the difference in my therapy experience.",
+      author: "Alex J.",
+      rating: 5
+    },
+    {
       quote: "The tools and techniques Kevin taught me have been life-changing. I've learned to recognize negative thought patterns and replace them with healthier perspectives. My family has noticed a positive change in how I handle difficult situations.",
       author: "Robert K.",
       rating: 5

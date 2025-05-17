@@ -26,6 +26,10 @@ export default function FAQ() {
       answer: "I work with a wide range of mental health concerns including depression, anxiety, stress management, relationship issues, grief and loss, life transitions, and trauma. While I do have experience with substance use concerns, my practice primarily focuses on general mental health issues."
     },
     {
+      question: "Do you work with clients from all backgrounds?",
+      answer: "Yes, I welcome clients from all backgrounds, faiths, cultures, and identities. I'm committed to providing a safe, affirming space for everyone, including members of the LGBTQ+ community. I offer gender-affirming care, including support for those seeking gender-affirming surgeries when appropriate."
+    },
+    {
       question: "Is everything I share in therapy confidential?",
       answer: "Yes, with a few important exceptions. As a licensed therapist, I'm legally required to break confidentiality if there's imminent risk of harm to yourself or others, suspected abuse of children or vulnerable adults, or if required by court order. I'll always discuss these limitations with you at the beginning of our work together and aim to involve you in any decisions about disclosures when possible."
     },

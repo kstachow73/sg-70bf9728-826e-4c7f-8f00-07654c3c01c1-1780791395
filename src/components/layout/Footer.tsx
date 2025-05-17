@@ -40,6 +40,16 @@ export default function Footer() {
   return (
     <footer className="bg-gray-900 text-gray-300">
       <div className="container mx-auto px-4 md:px-6 lg:px-8 max-w-[2000px] py-12">
+        {/* Subtle rainbow divider at the top of the footer */}
+        <div className="flex w-full h-1 mb-8 rounded overflow-hidden">
+          <div className="w-1/6 bg-red-500"></div>
+          <div className="w-1/6 bg-orange-500"></div>
+          <div className="w-1/6 bg-yellow-500"></div>
+          <div className="w-1/6 bg-green-500"></div>
+          <div className="w-1/6 bg-blue-500"></div>
+          <div className="w-1/6 bg-purple-500"></div>
+        </div>
+        
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
           <div>
             <div className="mb-6">
@@ -204,6 +214,11 @@ export default function Footer() {
               <li>
                 <Link href="/services#telehealth" className="hover:text-amber-400 transition-colors">
                   Telehealth Services
+                </Link>
+              </li>
+              <li>
+                <Link href="/services#specialized" className="hover:text-amber-400 transition-colors">
+                  Gender-Affirming Care
                 </Link>
               </li>
             </ul>

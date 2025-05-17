@@ -1,7 +1,7 @@
 
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { Brain, Users, Clock, Sparkles } from "lucide-react";
+import { Brain, Users, Clock, Sparkles, Heart } from "lucide-react";
 import Link from "next/link";
 
 export default function Services() {
@@ -17,7 +17,7 @@ export default function Services() {
       id: "individual",
       icon: <Sparkles className="h-12 w-12 text-amber-600" />,
       title: "Individual Therapy",
-      description: "Personalized one-on-one therapy sessions tailored to your unique needs, goals, and circumstances.",
+      description: "Personalized one-on-one therapy sessions tailored to your unique needs, goals, and identity. A safe, affirming space for all clients.",
       link: "/services#individual"
     },
     {
@@ -33,6 +33,13 @@ export default function Services() {
       title: "Telehealth Services",
       description: "Convenient, secure online therapy sessions from the comfort of your home. Same quality care, greater flexibility.",
       link: "/services#telehealth"
+    },
+    {
+      id: "specialized",
+      icon: <Heart className="h-12 w-12 text-amber-600" />,
+      title: "Specialized Services",
+      description: "Additional expertise in trauma-informed therapy, grief counseling, gender-affirming care, and navigating life transitions.",
+      link: "/services#specialized"
     }
   ];
 
@@ -46,7 +53,7 @@ export default function Services() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6">
           {services.map((service) => (
             <Card key={service.id} className="border-amber-200 hover:shadow-md transition-shadow duration-300">
               <CardContent className="p-6 flex flex-col items-center text-center h-full">
