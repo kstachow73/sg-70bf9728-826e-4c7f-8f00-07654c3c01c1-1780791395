@@ -41,9 +41,9 @@ export default function AnnouncementBanner({
       } ${className}`}
     >
       <div className="container mx-auto px-4 md:px-6 lg:px-8 max-w-[2000px]">
-        <div className="flex items-center justify-center py-2 relative">
-          <div className="text-center font-medium tracking-wide">
-            <span className="inline-block transform transition-transform duration-500 hover:scale-105">
+        <div className="flex items-center justify-center py-4 md:py-5 relative">
+          <div className="text-center font-bold tracking-wide">
+            <span className="inline-block text-lg md:text-2xl transform transition-transform duration-500 hover:scale-105">
               {text}
             </span>
           </div>
