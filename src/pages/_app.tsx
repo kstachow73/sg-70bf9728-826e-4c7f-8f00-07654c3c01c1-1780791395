@@ -1,6 +1,5 @@
 
 import "@/styles/globals.css";
-import "@/styles/mindful-greens.css"; // Import the Mindful Greens CSS
 import type { AppProps } from "next/app";
 import { useEffect } from "react";
 import { useRouter } from "next/router";
