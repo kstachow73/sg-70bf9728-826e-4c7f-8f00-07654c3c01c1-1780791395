@@ -32,7 +32,6 @@ export default function PhotoEditor({
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const imageRef = useRef<HTMLImageElement | null>(null);
 
-  // Set isClient to true on mount
   useEffect(() => {
     setIsClient(true);
     if (processedImage) {
@@ -41,8 +40,7 @@ export default function PhotoEditor({
   }, [processedImage]);
 
   const applyFilters = useCallback(() => {
-    if (typeof window === 'undefined') return;
-    if (!canvasRef.current || !imageRef.current) return;
+    if (!isClient || !canvasRef.current || !imageRef.current) return;
     
     const canvas = canvasRef.current;
     const ctx = canvas.getContext("2d");
@@ -57,20 +55,18 @@ export default function PhotoEditor({
     ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
     
     setEditedImage(canvas.toDataURL("image/png"));
-  }, [brightness, contrast, saturation]);
+  }, [brightness, contrast, saturation, isClient]);
 
   useEffect(() => {
-    if (!isClient) return;
-    
-    if (processedImage && canvasRef.current) {
-      const img = new Image();
-      img.crossOrigin = "anonymous";
-      img.onload = () => {
-        imageRef.current = img;
-        applyFilters();
-      };
-      img.src = processedImage;
-    }
+    if (!isClient || !processedImage || !canvasRef.current) return;
+
+    const img = document.createElement("img");
+    img.crossOrigin = "anonymous";
+    img.onload = () => {
+      imageRef.current = img;
+      applyFilters();
+    };
+    img.src = processedImage;
   }, [processedImage, applyFilters, isClient]);
 
   const handleDownload = () => {
@@ -100,7 +96,7 @@ export default function PhotoEditor({
   };
 
   if (!isClient) {
-    return null; // Return null on server-side to prevent hydration mismatch
+    return null;
   }
 
   return (
