@@ -16,7 +16,7 @@ export default function Footer() {
               <Logo />
             </div>
             <p className="mb-6">
-              Specialized therapy for substance use disorders, depression, anxiety, and other mental health concerns in Grand Blanc, Michigan. Compassionate, evidence-based care tailored to your unique needs.
+              Specialized therapy for depression, anxiety, and other mental health concerns in Grand Blanc, Michigan. Compassionate, evidence-based care tailored to your unique needs.
             </p>
             <div className="flex space-x-4">
               <a
@@ -94,18 +94,8 @@ export default function Footer() {
             <h3 className="text-white text-lg font-semibold mb-6">Services</h3>
             <ul className="space-y-3">
               <li>
-                <Link href="/services#substance-use" className="hover:text-amber-400 transition-colors">
-                  Substance Use Disorder Treatment
-                </Link>
-              </li>
-              <li>
                 <Link href="/services#depression-anxiety" className="hover:text-amber-400 transition-colors">
                   Depression & Anxiety
-                </Link>
-              </li>
-              <li>
-                <Link href="/services#co-occurring" className="hover:text-amber-400 transition-colors">
-                  Co-Occurring Disorders
                 </Link>
               </li>
               <li>

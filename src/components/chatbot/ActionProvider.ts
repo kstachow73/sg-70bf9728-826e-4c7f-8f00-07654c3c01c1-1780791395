@@ -12,7 +12,7 @@ class ActionProvider {
 
   handleGreeting() {
     const message = this.createChatBotMessage(
-      "Hello! I'm Kevin's virtual assistant. How can I help you today? I can provide information about services, scheduling appointments, or answer questions about substance use disorders and mental health treatment.",
+      "Hello! I'm Kevin's virtual assistant. How can I help you today? I can provide information about services, scheduling appointments, or answer questions about mental health treatment.",
       {
         delay: 500,
       }
@@ -47,7 +47,7 @@ class ActionProvider {
 
   handleServices() {
     const message = this.createChatBotMessage(
-      "Kevin specializes in treating substance use disorders and mental health concerns. His services include: \n\n• Substance Use Disorder Treatment\n• Depression & Anxiety Treatment\n• Co-Occurring Disorders\n• Individual Therapy\n• Family Therapy\n• Telehealth Services\n\nWould you like more information about any specific service?",
+      "Kevin specializes in treating mental health concerns. His services include: \n\n• Depression & Anxiety Treatment\n• Individual Therapy\n• Family Therapy\n• Telehealth Services\n\nWould you like more information about any specific service?",
       {
         delay: 500,
       }
@@ -80,7 +80,7 @@ class ActionProvider {
 
   handleSubstanceUse() {
     const message = this.createChatBotMessage(
-      "Kevin specializes in substance use disorder treatment. He provides comprehensive assessment, individual therapy, and recovery planning for alcohol and drug use disorders. His approach is compassionate, non-judgmental, and evidence-based, focusing on both the addiction and any underlying issues. Would you like to learn more about his approach or schedule a consultation?",
+      "While Kevin has experience with substance use concerns, he currently focuses on providing therapy for mental health issues like depression and anxiety. He can help with developing coping skills and improving overall well-being through evidence-based approaches. Would you like to learn more about his approach or schedule a consultation?",
       {
         delay: 500,
       }
@@ -91,7 +91,7 @@ class ActionProvider {
 
   handleMentalHealth() {
     const message = this.createChatBotMessage(
-      "Kevin provides evidence-based therapy for depression, anxiety, and other mental health concerns. He helps clients develop coping skills and improve overall well-being through a collaborative, strengths-based approach. For those experiencing both mental health and substance use issues (co-occurring disorders), he offers specialized treatment addressing both conditions simultaneously.",
+      "Kevin provides evidence-based therapy for depression, anxiety, and other mental health concerns. He helps clients develop coping skills and improve overall well-being through a collaborative, strengths-based approach.",
       {
         delay: 500,
       }
@@ -113,7 +113,7 @@ class ActionProvider {
 
   handleAboutTherapist() {
     const message = this.createChatBotMessage(
-      "Kevin B. Stachowiak is a Licensed Master Social Worker (LMSW) with specialized training in substance use disorders and mental health treatment. He brings extensive experience to his practice at A Healthier You Counseling Center in Grand Blanc, Michigan. His approach combines evidence-based techniques with compassionate, client-centered care, treating the whole person by addressing both symptoms and underlying causes of substance use and mental health challenges.",
+      "Kevin B. Stachowiak is a Licensed Master Social Worker (LMSW) with specialized training in mental health treatment. He brings extensive experience to his practice at A Healthier You Counseling Center in Grand Blanc, Michigan. His approach combines evidence-based techniques with compassionate, client-centered care, treating the whole person by addressing both symptoms and underlying causes of mental health challenges.",
       {
         delay: 500,
       }
@@ -124,7 +124,7 @@ class ActionProvider {
 
   handleDefault() {
     const message = this.createChatBotMessage(
-      "I'm not sure I understand. You can ask me about Kevin's services, scheduling appointments, substance use treatment, mental health therapy, insurance, or contact information. How can I help you today?",
+      "I'm not sure I understand. You can ask me about Kevin's services, scheduling appointments, mental health therapy, insurance, or contact information. How can I help you today?",
       {
         delay: 500,
       }

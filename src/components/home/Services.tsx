@@ -2,27 +2,15 @@
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import Link from "next/link";
-import { Heart, Brain, Users, Clock, Sparkles, Shield } from "lucide-react";
+import { Brain, Users, Clock, Sparkles } from "lucide-react";
 
 export default function Services() {
   const services = [
-    {
-      title: "Substance Use Disorder Treatment",
-      description: "Comprehensive treatment for alcohol and drug use disorders, including assessment, individual therapy, and recovery planning.",
-      icon: <Shield className="h-10 w-10 text-amber-600" />,
-      link: "/services#substance-use"
-    },
     {
       title: "Depression & Anxiety",
       description: "Evidence-based therapy to help manage symptoms of depression and anxiety, develop coping skills, and improve overall well-being.",
       icon: <Brain className="h-10 w-10 text-amber-600" />,
       link: "/services#depression-anxiety"
-    },
-    {
-      title: "Co-Occurring Disorders",
-      description: "Specialized treatment for individuals experiencing both mental health and substance use disorders simultaneously.",
-      icon: <Heart className="h-10 w-10 text-amber-600" />,
-      link: "/services#co-occurring"
     },
     {
       title: "Individual Therapy",
@@ -50,11 +38,11 @@ export default function Services() {
         <div className="text-center mb-12">
           <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Our Services</h2>
           <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-            Specialized treatment for substance use disorders, depression, anxiety, and other mental health concerns in Grand Blanc, Michigan.
+            Specialized treatment for depression, anxiety, and other mental health concerns in Grand Blanc, Michigan.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {services.map((service, index) => (
             <Card key={index} className="border-amber-200 bg-white hover:shadow-md transition-shadow duration-300">
               <CardHeader className="pb-2">
