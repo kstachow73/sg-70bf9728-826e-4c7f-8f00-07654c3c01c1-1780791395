@@ -6,7 +6,6 @@ import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { Menu, X, Phone, ChevronDown } from "lucide-react";
 import { useIsMobile } from "@/hooks/use-mobile";
 import AppointmentWidget from "@/components/scheduling/AppointmentWidget";
-import Logo from "@/components/layout/Logo";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -70,12 +69,6 @@ export default function Header() {
     <header className={`sticky top-0 z-50 w-full border-b border-amber-100 backdrop-blur-md transition-all duration-300 ${scrolled ? "bg-white shadow-sm" : "bg-white/80"}`}>
       <div className="container mx-auto px-4 md:px-6 lg:px-8 max-w-[2000px]">
         <div className="flex h-16 items-center justify-between">
-          <div className="flex items-center">
-            <div className={`transition-all duration-300 ${scrolled ? "scale-75" : ""}`}>
-              <Logo />
-            </div>
-          </div>
-
           <nav className="hidden lg:flex items-center">
             <ul className="flex space-x-1">
               {navigation.map((item) => (
@@ -141,9 +134,6 @@ export default function Header() {
                 <SheetContent side="right" className="w-[300px] sm:w-[400px]">
                   <div className="flex flex-col h-full">
                     <div className="flex items-center justify-between border-b border-amber-100 py-4">
-                      <div onClick={() => setIsOpen(false)}>
-                        <Logo />
-                      </div>
                       <Button variant="ghost" size="icon" onClick={() => setIsOpen(false)}>
                         <X className="h-6 w-6" />
                         <span className="sr-only">Close menu</span>
