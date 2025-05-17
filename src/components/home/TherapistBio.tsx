@@ -3,7 +3,6 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { BookOpen, Award, GraduationCap, Heart } from "lucide-react";
-import Image from "next/image";
 import Link from "next/link";
 
 export default function TherapistBio() {
@@ -111,7 +110,7 @@ export default function TherapistBio() {
           <div className="order-1 md:order-2 flex justify-center">
             <Card className="overflow-hidden w-full max-w-md shadow-lg border-none">
               <CardContent className="p-0">
-                <div className="relative h-[500px] w-full">
+                <div className="relative h-[350px] w-full">
                   <img
                     src="/portrait-bottom-right-maspdqw7.png"
                     alt="Kevin Stachowiak, LMSW"
