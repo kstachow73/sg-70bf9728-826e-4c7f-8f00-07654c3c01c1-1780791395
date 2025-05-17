@@ -13,7 +13,10 @@ import Chatbot from "@/components/chatbot/Chatbot";
 import NewsletterSignup from "@/components/newsletter/NewsletterSignup";
 import QuickAssessment from "@/components/assessments/QuickAssessment";
 import TestimonialCarousel from "@/components/testimonials/TestimonialCarousel";
+import TherapistBio from "@/components/home/TherapistBio";
 import SchemaMarkup from "@/components/seo/SchemaMarkup";
+import SiteMapGenerator from "@/components/seo/SiteMapGenerator";
+import ContentPersonalizer from "@/components/personalization/ContentPersonalizer";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
@@ -24,12 +27,27 @@ export default function Home() {
   const businessData = {
     name: "A Healthier You Counseling Center",
     description: "Mental health therapy services in Grand Blanc, Michigan specializing in depression, anxiety, and other mental health concerns.",
-    url: "https://ahycc.com"
+    url: "https://ahycc.com",
+    address: {
+      streetAddress: "10751 S. Saginaw Street, Suite L",
+      addressLocality: "Grand Blanc",
+      addressRegion: "MI",
+      postalCode: "48439",
+      addressCountry: "US"
+    },
+    geo: {
+      latitude: "42.927563",
+      longitude: "-83.628977"
+    },
+    telephone: "+18662272708",
+    priceRange: "$$",
+    openingHours: "Mo,Tu,We,Th,Fr 09:00-17:00"
   };
 
   return (
     <Layout>
       <SchemaMarkup type="LocalBusiness" data={businessData} />
+      <SiteMapGenerator />
       
       <Hero />
       <VideoIntroduction />
@@ -78,6 +96,7 @@ export default function Home() {
       </section>
       
       <Services />
+      <TherapistBio />
       <About />
       
       {/* Quick Assessment Section */}
@@ -121,6 +140,26 @@ export default function Home() {
       </section>
       
       <FAQ />
+      
+      {/* Personalized Resources Section */}
+      <section className="py-16 bg-amber-50">
+        <div className="container mx-auto px-4 md:px-6 lg:px-8 max-w-[2000px]">
+          <ContentPersonalizer 
+            title="Resources Tailored For You"
+            description="Content based on your interests and needs"
+            maxItems={3}
+          />
+          
+          <div className="mt-8 text-center">
+            <Button asChild variant="outline">
+              <Link href="/resources">
+                View All Resources
+              </Link>
+            </Button>
+          </div>
+        </div>
+      </section>
+      
       <ResourcesPreview />
       
       {/* Newsletter Section */}
