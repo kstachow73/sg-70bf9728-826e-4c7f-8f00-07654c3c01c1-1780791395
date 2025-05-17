@@ -112,13 +112,10 @@ export default function TherapistBio() {
             <Card className="overflow-hidden w-full max-w-md shadow-lg border-none">
               <CardContent className="p-0">
                 <div className="relative h-[500px] w-full">
-                  <Image
+                  <img
                     src="/portrait-bottom-right-maspdqw7.png"
                     alt="Kevin Stachowiak, LMSW"
-                    fill
-                    className="object-cover object-center"
-                    sizes="(max-width: 768px) 100vw, 500px"
-                    priority
+                    className="object-cover object-center w-full h-full"
                   />
                 </div>
                 <div className="bg-amber-50 p-6">
