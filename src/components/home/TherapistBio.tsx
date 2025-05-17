@@ -108,24 +108,24 @@ export default function TherapistBio() {
           </div>
           
           <div className="order-1 md:order-2 flex justify-center">
-            <Card className="overflow-hidden w-full max-w-md shadow-lg border-none">
-              <CardContent className="p-0">
-                <div className="relative h-[350px] w-full">
-                  <img
-                    src="/portrait-bottom-right-maspdqw7.png"
-                    alt="Kevin Stachowiak, LMSW"
-                    className="object-cover object-center w-full h-full"
-                  />
-                </div>
-                <div className="bg-amber-50 p-6">
-                  <h3 className="text-xl font-semibold mb-1">Kevin Stachowiak, MSW, LMSW</h3>
-                  <p className="text-gray-600">Licensed Master Social Worker</p>
-                  <p className="text-gray-600 mt-2">
-                    "My goal is to help you develop the insights and skills needed to overcome challenges and create a more fulfilling life."
-                  </p>
-                </div>
-              </CardContent>
-            </Card>
+            <div className="flex flex-col items-center">
+              {/* Circular portrait with border */}
+              <div className="w-64 h-64 rounded-full overflow-hidden border-4 border-amber-100 shadow-lg mb-6">
+                <img
+                  src="/portrait-bottom-right-maspdqw7.png"
+                  alt="Kevin Stachowiak, LMSW"
+                  className="w-full h-full object-cover object-center"
+                />
+              </div>
+              
+              <div className="bg-amber-50 p-6 rounded-lg text-center max-w-md">
+                <h3 className="text-xl font-semibold mb-1">Kevin Stachowiak, MSW, LMSW</h3>
+                <p className="text-gray-600">Licensed Master Social Worker</p>
+                <p className="text-gray-600 mt-2">
+                  "My goal is to help you develop the insights and skills needed to overcome challenges and create a more fulfilling life."
+                </p>
+              </div>
+            </div>
           </div>
         </div>
       </div>
