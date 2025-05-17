@@ -1,7 +1,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { MapPin, Phone, Mail, Clock, Printer } from "lucide-react";
+import { MapPin, Phone, Mail, Clock, Printer, Facebook, Instagram, Twitter, BookOpen } from "lucide-react";
 import AppointmentWidget from "@/components/scheduling/AppointmentWidget";
 import Logo from "@/components/layout/Logo";
 
@@ -72,6 +72,50 @@ export default function Footer() {
                     height={24}
                   />
                 </div>
+              </a>
+              
+              {/* Facebook Icon */}
+              <a
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="bg-white hover:bg-gray-100 h-10 w-10 rounded-full flex items-center justify-center transition-colors"
+                aria-label="Facebook"
+              >
+                <Facebook className="h-5 w-5 text-blue-600" />
+              </a>
+              
+              {/* Instagram Icon */}
+              <a
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="bg-white hover:bg-gray-100 h-10 w-10 rounded-full flex items-center justify-center transition-colors"
+                aria-label="Instagram"
+              >
+                <Instagram className="h-5 w-5 text-pink-600" />
+              </a>
+              
+              {/* X (Twitter) Icon */}
+              <a
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="bg-white hover:bg-gray-100 h-10 w-10 rounded-full flex items-center justify-center transition-colors"
+                aria-label="X (Twitter)"
+              >
+                <Twitter className="h-5 w-5 text-gray-800" />
+              </a>
+              
+              {/* Goodreads Icon */}
+              <a
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="bg-white hover:bg-gray-100 h-10 w-10 rounded-full flex items-center justify-center transition-colors"
+                aria-label="Goodreads"
+              >
+                <BookOpen className="h-5 w-5 text-amber-700" />
               </a>
             </div>
           </div>
