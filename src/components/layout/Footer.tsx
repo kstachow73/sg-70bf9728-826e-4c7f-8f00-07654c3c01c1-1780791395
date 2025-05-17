@@ -19,6 +19,7 @@ export default function Footer() {
               Specialized therapy for depression, anxiety, and other mental health concerns in Grand Blanc, Michigan. Compassionate, evidence-based care tailored to your unique needs.
             </p>
             <div className="flex space-x-4">
+              {/* Psychology Today Logo */}
               <a
                 href="https://www.psychologytoday.com/us/therapists/kevin-stachowiak-grand-blanc-mi/959978"
                 target="_blank"
@@ -26,12 +27,13 @@ export default function Footer() {
                 className="bg-gray-800 hover:bg-amber-600 h-10 w-10 rounded-full flex items-center justify-center transition-colors"
                 aria-label="Psychology Today Profile"
               >
-                <svg width="20" height="20" viewBox="0 0 200 200" fill="white" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M100 0C44.8 0 0 44.8 0 100s44.8 100 100 100 100-44.8 100-100S155.2 0 100 0zm0 180c-44.1 0-80-35.9-80-80s35.9-80 80-80 80 35.9 80 80-35.9 80-80 80z"/>
-                  <path d="M125 70H75c-2.8 0-5 2.2-5 5v50c0 2.8 2.2 5 5 5h50c2.8 0 5-2.2 5-5V75c0-2.8-2.2-5-5-5zm-5 50H80V80h40v40z"/>
-                  <path d="M100 90c-5.5 0-10 4.5-10 10s4.5 10 10 10 10-4.5 10-10-4.5-10-10-10z"/>
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <rect x="4" y="4" width="16" height="16" rx="2" />
+                  <circle cx="12" cy="12" r="3" />
                 </svg>
               </a>
+              
+              {/* TherapyDen Logo */}
               <a
                 href="https://www.therapyden.com/therapist/kevin-stachowiak-grand-blanc-mi"
                 target="_blank"
@@ -39,12 +41,13 @@ export default function Footer() {
                 className="bg-gray-800 hover:bg-amber-600 h-10 w-10 rounded-full flex items-center justify-center transition-colors"
                 aria-label="TherapyDen Profile"
               >
-                <svg width="20" height="20" viewBox="0 0 200 200" fill="white" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M100 0C44.8 0 0 44.8 0 100s44.8 100 100 100 100-44.8 100-100S155.2 0 100 0zm0 180c-44.1 0-80-35.9-80-80s35.9-80 80-80 80 35.9 80 80-35.9 80-80 80z"/>
-                  <path d="M65 65h70v70H65z"/>
-                  <path d="M100 85c-8.3 0-15 6.7-15 15s6.7 15 15 15 15-6.7 15-15-6.7-15-15-15zm0 25c-5.5 0-10-4.5-10-10s4.5-10 10-10 10 4.5 10 10-4.5 10-10 10z"/>
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <rect x="3" y="3" width="18" height="18" />
+                  <circle cx="12" cy="12" r="3" />
                 </svg>
               </a>
+              
+              {/* Monarch Logo */}
               <a
                 href="https://www.monarchtherapyservices.com/therapist/kevin-stachowiak"
                 target="_blank"
@@ -52,9 +55,9 @@ export default function Footer() {
                 className="bg-gray-800 hover:bg-amber-600 h-10 w-10 rounded-full flex items-center justify-center transition-colors"
                 aria-label="Monarch Profile"
               >
-                <svg width="20" height="20" viewBox="0 0 200 200" fill="white" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M100 0C44.8 0 0 44.8 0 100s44.8 100 100 100 100-44.8 100-100S155.2 0 100 0zm0 180c-44.1 0-80-35.9-80-80s35.9-80 80-80 80 35.9 80 80-35.9 80-80 80z"/>
-                  <path d="M150 100c0 27.6-22.4 50-50 50s-50-22.4-50-50 22.4-50 50-50 50 22.4 50 50zm-80 0l30-25 30 25-30 25-30-25z"/>
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <circle cx="12" cy="12" r="10" />
+                  <polygon points="12 2 15 10 22 10 16 15 19 22 12 18 5 22 8 15 2 10 9 10" />
                 </svg>
               </a>
             </div>
