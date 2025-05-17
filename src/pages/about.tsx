@@ -31,34 +31,19 @@ export default function AboutPage() {
                 I view therapy as a partnership where we work together to understand your challenges, identify patterns that may be holding you back, and develop practical strategies for positive change. My role is to provide guidance, support, and evidence-based tools while respecting your autonomy and unique life experiences.
               </p>
             </div>
-            <div className="bg-white p-8 rounded-lg shadow-md border border-amber-100">
-              <div className="bg-amber-50 p-6 rounded-lg mb-6">
-                <h3 className="text-xl font-semibold text-gray-900 mb-4">My Core Values as a Therapist</h3>
-                <ul className="space-y-3">
-                  <li className="flex items-start">
-                    <span className="text-amber-600 mr-3 text-xl">✓</span>
-                    <span className="text-gray-700"><strong>Compassion</strong> - Creating a non-judgmental space where you feel truly heard and understood</span>
-                  </li>
-                  <li className="flex items-start">
-                    <span className="text-amber-600 mr-3 text-xl">✓</span>
-                    <span className="text-gray-700"><strong>Collaboration</strong> - Working together as partners in your healing journey</span>
-                  </li>
-                  <li className="flex items-start">
-                    <span className="text-amber-600 mr-3 text-xl">✓</span>
-                    <span className="text-gray-700"><strong>Evidence-Based Practice</strong> - Using therapeutic approaches supported by research</span>
-                  </li>
-                  <li className="flex items-start">
-                    <span className="text-amber-600 mr-3 text-xl">✓</span>
-                    <span className="text-gray-700"><strong>Holistic Perspective</strong> - Addressing the whole person, not just symptoms</span>
-                  </li>
-                  <li className="flex items-start">
-                    <span className="text-amber-600 mr-3 text-xl">✓</span>
-                    <span className="text-gray-700"><strong>Empowerment</strong> - Building skills for lasting change beyond therapy</span>
-                  </li>
-                </ul>
+            <div className="flex flex-col items-center">
+              {/* Circular portrait with border */}
+              <div className="w-72 h-72 rounded-full overflow-hidden border-4 border-amber-100 shadow-lg mb-6">
+                <img
+                  src="/portrait-bottom-right-maspdqw7.png"
+                  alt="Kevin Stachowiak, LMSW"
+                  className="w-full h-full object-cover object-center"
+                />
               </div>
-              <div className="text-center">
-                <AppointmentWidget />
+              
+              <div className="bg-amber-50 p-6 rounded-lg text-center max-w-md">
+                <h3 className="text-xl font-semibold mb-1">Kevin Stachowiak, MSW, LMSW</h3>
+                <p className="text-gray-600">Licensed Master Social Worker</p>
               </div>
             </div>
           </div>
@@ -143,11 +128,14 @@ export default function AboutPage() {
             <Card className="border-amber-200 bg-amber-50">
               <CardContent className="p-8">
                 <div className="flex flex-col md:flex-row gap-8 items-center">
-                  <div className="md:w-1/3">
-                    <div className="bg-white p-6 rounded-full inline-block">
-                      <svg xmlns="http://www.w3.org/2000/svg" className="h-24 w-24 text-amber-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
-                      </svg>
+                  <div className="md:w-1/3 flex justify-center">
+                    {/* Circular portrait */}
+                    <div className="w-48 h-48 rounded-full overflow-hidden border-4 border-white shadow-lg">
+                      <img
+                        src="/portrait-bottom-right-maspdqw7.png"
+                        alt="Kevin Stachowiak, LMSW"
+                        className="w-full h-full object-cover object-center"
+                      />
                     </div>
                   </div>
                   <div className="md:w-2/3">
