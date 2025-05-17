@@ -5,9 +5,11 @@ import PhotoEditor from "@/components/image/PhotoEditor";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Upload, Image as ImageIcon, User, FileImage } from "lucide-react";
+import { Upload, Image as ImageIcon, User, FileImage, Video } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import MetaTags from "@/components/seo/MetaTags";
+import Link from "next/link";
+import Image from "next/image";
 
 export default function HeadshotEditor() {
   const [originalImage, setOriginalImage] = useState<string | null>(null);
@@ -184,9 +186,11 @@ export default function HeadshotEditor() {
                     <div className="flex items-center justify-center">
                       {originalImage ? (
                         <div className="relative h-64 w-full">
-                          <img 
+                          <Image 
                             src={originalImage} 
                             alt="Original uploaded image" 
+                            width={300}
+                            height={300}
                             className="h-full w-full object-contain rounded-lg"
                           />
                         </div>
@@ -233,9 +237,11 @@ export default function HeadshotEditor() {
                     <div className="flex items-center justify-center">
                       {originalImage && (
                         <div className="relative max-h-[300px] overflow-hidden rounded-lg">
-                          <img 
+                          <Image 
                             src={originalImage} 
                             alt="Original uploaded image" 
+                            width={400}
+                            height={300}
                             className="max-h-[300px] w-auto object-contain"
                           />
                           <div className="absolute inset-0 border-4 border-amber-500 opacity-50 pointer-events-none"></div>
@@ -281,6 +287,29 @@ export default function HeadshotEditor() {
               )}
             </TabsContent>
           </Tabs>
+          
+          {/* Video Creator Callout */}
+          <div className="mt-12 bg-amber-50 p-6 rounded-lg border border-amber-200">
+            <div className="flex flex-col md:flex-row items-center gap-6">
+              <div className="md:w-1/4 flex justify-center">
+                <div className="bg-white p-4 rounded-full">
+                  <Video className="h-16 w-16 text-amber-600" />
+                </div>
+              </div>
+              <div className="md:w-3/4">
+                <h2 className="text-2xl font-bold text-gray-900 mb-2">Create a Talking Head Video</h2>
+                <p className="text-gray-700 mb-4">
+                  Want to bring your headshot to life? Use our Talking Head Video Creator to make your photo speak! 
+                  Perfect for creating engaging introductions for your website or social media.
+                </p>
+                <Button asChild className="bg-amber-600 hover:bg-amber-700">
+                  <Link href="/talking-head-creator">
+                    Go to Video Creator
+                  </Link>
+                </Button>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </Layout>
