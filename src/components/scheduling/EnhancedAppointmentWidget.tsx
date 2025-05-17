@@ -21,7 +21,7 @@ interface EnhancedAppointmentWidgetProps {
 }
 
 export default function EnhancedAppointmentWidget({
-  therapistName = "Danielle Penson, LMSW",
+  therapistName = "Your Therapist",
   therapistId = "therapist-1",
   defaultAppointmentType = "initial-consultation",
   showCalendarIntegration = true,
