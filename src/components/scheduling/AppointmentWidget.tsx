@@ -18,7 +18,7 @@ export default function AppointmentWidget() {
   
   return (
     <Button 
-      className="bg-amber-800 hover:bg-amber-900 text-white h-11 min-w-[180px] flex items-center justify-center gap-2"
+      className="bg-amber-600 hover:bg-amber-700 text-white h-11 min-w-[180px] flex items-center justify-center gap-2"
       onClick={handleAppointmentClick}
       aria-label="Request an appointment"
     >
