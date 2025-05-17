@@ -46,9 +46,13 @@ export default function Footer() {
                 className="bg-gray-800 hover:bg-amber-600 h-10 w-10 rounded-full flex items-center justify-center transition-colors"
                 aria-label="TherapyDen Profile"
               >
-                <div className="relative">
-                  <Square className="h-5 w-5" />
-                  <Circle className="h-3 w-3 absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2" />
+                <div className="relative h-6 w-6">
+                  <Image 
+                    src="/therapyden-maskffef.webp"
+                    alt="TherapyDen Logo"
+                    fill
+                    className="object-contain"
+                  />
                 </div>
               </a>
               
