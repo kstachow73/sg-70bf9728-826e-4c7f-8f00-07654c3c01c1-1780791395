@@ -15,6 +15,20 @@ export default function Hero() {
         <div className="py-12 md:py-16 lg:py-20">
           <div className="grid md:grid-cols-2 gap-8 items-center">
             <div className="text-center md:text-left">
+              <div className="flex items-center mb-6 justify-center md:justify-start">
+                <div className="w-24 h-24 md:w-32 md:h-32 rounded-full overflow-hidden border-4 border-amber-100 shadow-lg mr-4">
+                  <img
+                    src="/portrait-bottom-right-maspdqw7.png"
+                    alt="Kevin Stachowiak, LMSW"
+                    className="w-full h-full object-cover object-center"
+                  />
+                </div>
+                <div>
+                  <h2 className="text-xl md:text-2xl font-semibold text-gray-900">Kevin Stachowiak, LMSW</h2>
+                  <p className="text-gray-600">Licensed Master Social Worker</p>
+                </div>
+              </div>
+              
               <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-gray-900 mb-6">
                 Begin Your Journey to <span className="text-amber-600">Mental Wellness</span>
               </h1>
