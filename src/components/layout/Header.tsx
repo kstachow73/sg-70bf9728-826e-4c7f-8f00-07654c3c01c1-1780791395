@@ -62,47 +62,50 @@ export default function Header() {
       <div className="container mx-auto px-4 md:px-6 lg:px-8 max-w-[2000px]">
         <div className="flex h-16 items-center justify-between">
           <div className="flex items-center">
-            <div className={`transition-all duration-300 ${scrolled ? "scale-90" : ""}`}>
+            <div className={`transition-all duration-300 ${scrolled ? "scale-75" : ""}`}>
               <Logo />
             </div>
           </div>
 
-          <nav className="hidden lg:flex items-center space-x-4">
-            {navigation.map((item) => (
-              item.dropdown ? (
-                <DropdownMenu key={item.name}>
-                  <DropdownMenuTrigger className="flex items-center text-gray-700 hover:text-amber-600 font-medium transition-colors">
-                    {item.name} <ChevronDown className="ml-1 h-4 w-4" />
-                  </DropdownMenuTrigger>
-                  <DropdownMenuContent>
-                    {item.dropdown.map((dropdownItem) => (
-                      <DropdownMenuItem key={dropdownItem.name} asChild>
-                        <Link href={dropdownItem.href} className="w-full">
-                          {dropdownItem.name}
-                        </Link>
-                      </DropdownMenuItem>
-                    ))}
-                  </DropdownMenuContent>
-                </DropdownMenu>
-              ) : (
-                <Link
-                  key={item.name}
-                  href={item.href}
-                  className="text-gray-700 hover:text-amber-600 font-medium transition-colors"
-                >
-                  {item.name}
-                </Link>
-              )
-            ))}
+          <nav className="hidden lg:flex items-center">
+            <ul className="flex space-x-6">
+              {navigation.map((item) => (
+                <li key={item.name}>
+                  {item.dropdown ? (
+                    <DropdownMenu>
+                      <DropdownMenuTrigger className="flex items-center text-gray-700 hover:text-amber-600 font-medium transition-colors px-1 py-2">
+                        {item.name} <ChevronDown className="ml-1 h-4 w-4" />
+                      </DropdownMenuTrigger>
+                      <DropdownMenuContent align="center" className="w-48">
+                        {item.dropdown.map((dropdownItem) => (
+                          <DropdownMenuItem key={dropdownItem.name} asChild className="py-2">
+                            <Link href={dropdownItem.href} className="w-full">
+                              {dropdownItem.name}
+                            </Link>
+                          </DropdownMenuItem>
+                        ))}
+                      </DropdownMenuContent>
+                    </DropdownMenu>
+                  ) : (
+                    <Link
+                      href={item.href}
+                      className="text-gray-700 hover:text-amber-600 font-medium transition-colors px-1 py-2 block"
+                    >
+                      {item.name}
+                    </Link>
+                  )}
+                </li>
+              ))}
+            </ul>
           </nav>
 
-          <div className="flex items-center space-x-4">
+          <div className="flex items-center space-x-5">
             <a
               href="tel:+18662272708"
               className="hidden md:flex items-center text-gray-700 hover:text-amber-600 font-medium"
             >
               <Phone className="h-4 w-4 mr-2" />
-              (866) 227-2708
+              <span className="whitespace-nowrap">(866) 227-2708</span>
             </a>
             <div className="hidden md:block">
               <AppointmentWidget />

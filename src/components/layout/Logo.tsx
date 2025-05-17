@@ -9,8 +9,8 @@ export default function Logo() {
         <Image
           src="/ahycc-transparent-logo-mar6gb1g.png"
           alt="A Healthier You Counseling Center Logo"
-          width={128}
-          height={32}
+          width={120}
+          height={30}
           className="object-contain"
           priority
         />
