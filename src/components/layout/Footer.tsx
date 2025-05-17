@@ -28,14 +28,13 @@ export default function Footer() {
                 className="bg-gray-950 hover:bg-amber-600 h-10 w-10 rounded-full flex items-center justify-center transition-colors"
                 aria-label="Psychology Today Profile"
               >
-                <div className="relative h-6 w-6">
-                  <Image 
-                    src="/image-maskb6tt.webp"
-                    alt="Psychology Today Logo"
-                    fill
-                    className="object-contain brightness-200"
-                  />
-                </div>
+                <Image 
+                  src="/image-maskb6tt.webp"
+                  alt="Psychology Today Logo"
+                  width={24}
+                  height={24}
+                  className="brightness-200"
+                />
               </a>
               
               {/* TherapyDen Logo */}
@@ -46,14 +45,13 @@ export default function Footer() {
                 className="bg-gray-950 hover:bg-amber-600 h-10 w-10 rounded-full flex items-center justify-center transition-colors"
                 aria-label="TherapyDen Profile"
               >
-                <div className="relative h-6 w-6">
-                  <Image 
-                    src="/therapyden-maskffef.webp"
-                    alt="TherapyDen Logo"
-                    fill
-                    className="object-contain brightness-200"
-                  />
-                </div>
+                <Image 
+                  src="/therapyden-maskffef.webp"
+                  alt="TherapyDen Logo"
+                  width={24}
+                  height={24}
+                  className="brightness-200"
+                />
               </a>
               
               {/* Monarch Logo */}
@@ -64,14 +62,12 @@ export default function Footer() {
                 className="bg-white hover:bg-amber-100 h-10 w-10 rounded-full flex items-center justify-center transition-colors"
                 aria-label="Monarch Profile"
               >
-                <div className="relative h-6 w-6">
-                  <Image 
-                    src="/monarch-maskhjkg.webp"
-                    alt="Monarch Logo"
-                    fill
-                    className="object-contain"
-                  />
-                </div>
+                <Image 
+                  src="/monarch-maskhjkg.webp"
+                  alt="Monarch Logo"
+                  width={24}
+                  height={24}
+                />
               </a>
             </div>
           </div>
