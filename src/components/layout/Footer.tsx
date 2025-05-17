@@ -1,7 +1,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { MapPin, Phone, Mail, Clock, Printer, Square, Circle, Star } from "lucide-react";
+import { MapPin, Phone, Mail, Clock, Printer } from "lucide-react";
 import AppointmentWidget from "@/components/scheduling/AppointmentWidget";
 import Logo from "@/components/layout/Logo";
 
@@ -33,7 +33,7 @@ export default function Footer() {
                     src="/image-maskb6tt.webp"
                     alt="Psychology Today Logo"
                     fill
-                    className="object-contain"
+                    className="object-contain brightness-200"
                   />
                 </div>
               </a>
@@ -51,7 +51,7 @@ export default function Footer() {
                     src="/therapyden-maskffef.webp"
                     alt="TherapyDen Logo"
                     fill
-                    className="object-contain"
+                    className="object-contain brightness-200"
                   />
                 </div>
               </a>
@@ -69,7 +69,7 @@ export default function Footer() {
                     src="/monarch-maskhjkg.webp"
                     alt="Monarch Logo"
                     fill
-                    className="object-contain"
+                    className="object-contain brightness-200 contrast-200"
                   />
                 </div>
               </a>
