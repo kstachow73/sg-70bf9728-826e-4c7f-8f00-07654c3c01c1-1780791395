@@ -25,7 +25,7 @@ export default function Footer() {
                 href="https://www.psychologytoday.com/us/therapists/kevin-stachowiak-grand-blanc-mi/959978"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="bg-gray-950 hover:bg-amber-600 h-10 w-10 rounded-full flex items-center justify-center transition-colors"
+                className="bg-black hover:bg-amber-800 h-10 w-10 rounded-full flex items-center justify-center transition-colors"
                 aria-label="Psychology Today Profile"
               >
                 <Image 
@@ -42,7 +42,7 @@ export default function Footer() {
                 href="https://www.therapyden.com/therapist/kevin-stachowiak-grand-blanc-mi"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="bg-gray-950 hover:bg-amber-600 h-10 w-10 rounded-full flex items-center justify-center transition-colors"
+                className="bg-black hover:bg-amber-800 h-10 w-10 rounded-full flex items-center justify-center transition-colors"
                 aria-label="TherapyDen Profile"
               >
                 <Image 
