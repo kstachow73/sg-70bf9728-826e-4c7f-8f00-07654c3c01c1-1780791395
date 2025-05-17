@@ -18,6 +18,26 @@ export default function ServicesPage() {
             </p>
           </div>
 
+          {/* Therapist Introduction */}
+          <div className="mb-16 flex flex-col md:flex-row items-center justify-center gap-8">
+            <div className="w-48 h-48 rounded-full overflow-hidden border-4 border-amber-100 shadow-lg flex-shrink-0">
+              <img
+                src="/portrait-bottom-right-maspdqw7.png"
+                alt="Kevin Stachowiak, LMSW"
+                className="w-full h-full object-cover object-center"
+              />
+            </div>
+            <div className="max-w-2xl text-center md:text-left">
+              <h2 className="text-2xl font-bold text-gray-900 mb-3">Kevin Stachowiak, MSW, LMSW</h2>
+              <p className="text-lg text-gray-700 mb-4">
+                As a Licensed Master Social Worker, I provide evidence-based therapy for individuals facing depression, anxiety, and other mental health challenges. My approach is collaborative, compassionate, and focused on helping you develop practical skills for lasting change.
+              </p>
+              <p className="text-lg text-gray-700">
+                Below you'll find information about the services I offer. Each is tailored to meet your unique needs and goals.
+              </p>
+            </div>
+          </div>
+
           {/* Depression & Anxiety */}
           <div id="depression-anxiety" className="scroll-mt-20">
             <Card className="mb-16 border-amber-200 overflow-hidden">
