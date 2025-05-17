@@ -5,7 +5,6 @@ import VideoIntroduction from "@/components/home/VideoIntroduction";
 import Services from "@/components/home/Services";
 import About from "@/components/home/About";
 import ClientJourney from "@/components/home/ClientJourney";
-import Testimonials from "@/components/home/Testimonials";
 import FAQ from "@/components/home/FAQ";
 import ResourcesPreview from "@/components/home/ResourcesPreview";
 import Contact from "@/components/home/Contact";
@@ -49,7 +48,10 @@ export default function Home() {
       <SchemaMarkup type="LocalBusiness" data={businessData} />
       <SiteMapGenerator />
       
+      {/* Hero Section */}
       <Hero />
+      
+      {/* Video Introduction */}
       <VideoIntroduction />
       
       {/* Trust Badges Section */}
@@ -95,8 +97,13 @@ export default function Home() {
         </div>
       </section>
       
+      {/* Services Section */}
       <Services />
+      
+      {/* Therapist Bio Section */}
       <TherapistBio />
+      
+      {/* About the Practice Section */}
       <About />
       
       {/* Quick Assessment Section */}
@@ -115,9 +122,10 @@ export default function Home() {
         </div>
       </section>
       
+      {/* Client Journey Section */}
       <ClientJourney />
       
-      {/* Enhanced Testimonials Section */}
+      {/* Testimonials Section */}
       <section className="py-16 bg-white">
         <div className="container mx-auto px-4 md:px-6 lg:px-8 max-w-[2000px]">
           <div className="text-center mb-12">
@@ -139,6 +147,7 @@ export default function Home() {
         </div>
       </section>
       
+      {/* FAQ Section */}
       <FAQ />
       
       {/* Personalized Resources Section */}
@@ -160,6 +169,7 @@ export default function Home() {
         </div>
       </section>
       
+      {/* Resources Preview Section */}
       <ResourcesPreview />
       
       {/* Newsletter Section */}
@@ -202,7 +212,10 @@ export default function Home() {
         </div>
       </section>
       
+      {/* Contact Section */}
       <Contact />
+      
+      {/* Chatbot */}
       <Chatbot />
     </Layout>
   );
