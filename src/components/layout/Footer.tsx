@@ -33,7 +33,6 @@ export default function Footer() {
                   alt="Psychology Today Logo"
                   width={24}
                   height={24}
-                  className="brightness-200"
                 />
               </a>
               
@@ -50,7 +49,6 @@ export default function Footer() {
                   alt="TherapyDen Logo"
                   width={24}
                   height={24}
-                  className="brightness-200"
                 />
               </a>
               
