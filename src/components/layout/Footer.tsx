@@ -61,7 +61,7 @@ export default function Footer() {
                 href="https://www.monarchtherapyservices.com/therapist/kevin-stachowiak"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="bg-gray-800 hover:bg-amber-600 h-10 w-10 rounded-full flex items-center justify-center transition-colors"
+                className="bg-white hover:bg-amber-100 h-10 w-10 rounded-full flex items-center justify-center transition-colors"
                 aria-label="Monarch Profile"
               >
                 <div className="relative h-6 w-6">
@@ -69,7 +69,7 @@ export default function Footer() {
                     src="/monarch-maskhjkg.webp"
                     alt="Monarch Logo"
                     fill
-                    className="object-contain brightness-200 contrast-200"
+                    className="object-contain"
                   />
                 </div>
               </a>
