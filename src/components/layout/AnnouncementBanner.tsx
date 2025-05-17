@@ -48,7 +48,7 @@ export default function AnnouncementBanner({
         <div className="flex items-center justify-between py-3 md:py-4 relative">
           <div className="flex-shrink-0">
             <Link href="/">
-              <div className="relative h-10 w-36">
+              <div className="relative h-16 w-56 md:h-20 md:w-72">
                 <Image
                   src="/ahycc-transparent-logo-mar6gb1g.png"
                   alt="A Healthier You Counseling Center Logo"
@@ -66,7 +66,7 @@ export default function AnnouncementBanner({
             </span>
           </div>
           
-          <div className="flex-shrink-0 w-36">
+          <div className="flex-shrink-0 w-56 md:w-72">
             {showCloseButton && (
               <button
                 onClick={handleClose}
