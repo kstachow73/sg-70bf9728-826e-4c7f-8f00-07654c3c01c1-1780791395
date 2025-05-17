@@ -95,13 +95,25 @@ interface SchemaMarkupProps {
 }
 
 export default function SchemaMarkup({ type, data }: SchemaMarkupProps) {
-  let schemaData: any = {};
+  let schemaData: any = {
+    "@context": "https://schema.org"
+  };
 
   switch (type) {
     case "LocalBusiness":
       const businessData = data as LocalBusinessData;
+      const openingHoursSpec = businessData.openingHours.split(",").map(day => {
+        const dayOfWeek = day.trim();
+        return {
+          "@type": "OpeningHoursSpecification",
+          dayOfWeek: `https://schema.org/${dayOfWeek}`,
+          opens: "09:00",
+          closes: "17:00"
+        };
+      });
+
       schemaData = {
-        "@context": "https://schema.org",
+        ...schemaData,
         "@type": "MedicalBusiness",
         "@id": `${businessData.url}#organization`,
         name: businessData.name,
@@ -122,16 +134,7 @@ export default function SchemaMarkup({ type, data }: SchemaMarkupProps) {
           latitude: businessData.geo.latitude,
           longitude: businessData.geo.longitude
         },
-        openingHoursSpecification: businessData.openingHours.split(",").map(day => {
-          const [dayOfWeek, hours] = day.trim().split(" ");
-          const [open, close] = hours.split("-");
-          return {
-            "@type": "OpeningHoursSpecification",
-            dayOfWeek: `https://schema.org/${dayOfWeek}`,
-            opens: open,
-            closes: close
-          };
-        }),
+        openingHoursSpecification: openingHoursSpec,
         image: businessData.image,
         sameAs: businessData.sameAs,
         additionalType: "http://schema.org/MentalHealthService"
@@ -141,23 +144,23 @@ export default function SchemaMarkup({ type, data }: SchemaMarkupProps) {
     case "WebPage":
       const pageData = data as WebPageData;
       schemaData = {
-        "@context": "https://schema.org",
+        ...schemaData,
         "@type": "WebPage",
         name: pageData.title,
         description: pageData.description,
         url: pageData.url,
         lastReviewed: pageData.lastReviewed,
-        reviewedBy: {
+        reviewedBy: pageData.reviewedBy ? {
           "@type": "Person",
           name: pageData.reviewedBy
-        }
+        } : undefined
       };
       break;
 
     case "Person":
       const therapistData = data as TherapistData;
       schemaData = {
-        "@context": "https://schema.org",
+        ...schemaData,
         "@type": "Person",
         name: therapistData.name,
         description: therapistData.description,
@@ -180,7 +183,7 @@ export default function SchemaMarkup({ type, data }: SchemaMarkupProps) {
     case "FAQPage":
       const faqData = data as FAQData;
       schemaData = {
-        "@context": "https://schema.org",
+        ...schemaData,
         "@type": "FAQPage",
         mainEntity: faqData.questions.map(q => ({
           "@type": "Question",
@@ -196,7 +199,7 @@ export default function SchemaMarkup({ type, data }: SchemaMarkupProps) {
     case "Service":
       const serviceData = data as ServiceData;
       schemaData = {
-        "@context": "https://schema.org",
+        ...schemaData,
         "@type": "Service",
         name: serviceData.name,
         description: serviceData.description,
@@ -214,7 +217,7 @@ export default function SchemaMarkup({ type, data }: SchemaMarkupProps) {
     case "Article":
       const articleData = data as ArticleData;
       schemaData = {
-        "@context": "https://schema.org",
+        ...schemaData,
         "@type": "Article",
         headline: articleData.headline,
         description: articleData.description,

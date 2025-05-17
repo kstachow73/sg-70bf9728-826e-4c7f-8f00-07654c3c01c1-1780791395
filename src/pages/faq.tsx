@@ -6,6 +6,7 @@ import { Plus, Minus } from "lucide-react";
 import { useState } from "react";
 import SchemaMarkup from "@/components/seo/SchemaMarkup";
 import MetaTags from "@/components/seo/MetaTags";
+import Link from "next/link";
 
 export default function FAQPage() {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
@@ -45,9 +46,17 @@ export default function FAQPage() {
     }
   ];
 
+  // Transform FAQs for schema markup
+  const faqSchemaData = {
+    questions: allFaqs.map(faq => ({
+      question: faq.question,
+      answer: faq.answer
+    }))
+  };
+
   return (
     <Layout>
-      <SchemaMarkup type="FAQPage" data={{ questions: allFaqs }} />
+      <SchemaMarkup type="FAQPage" data={faqSchemaData} />
       
       <MetaTags
         title="Frequently Asked Questions | A Healthier You Counseling Center"
