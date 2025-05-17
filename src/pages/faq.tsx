@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import Link from "next/link";
 import AppointmentWidget from "@/components/scheduling/AppointmentWidget";
+import SchemaMarkup from "@/components/seo/SchemaMarkup";
 
 export default function FAQPage() {
   const faqCategories = [
@@ -110,8 +111,15 @@ export default function FAQPage() {
     }
   ];
 
+  // Flatten all FAQs for schema markup
+  const allFaqs = faqCategories.flatMap(category => 
+    category.questions.map(q => ({ question: q.question, answer: q.answer }))
+  );
+
   return (
     <Layout>
+      <SchemaMarkup type="FAQPage" data={{ faqs: allFaqs }} />
+      
       <section className="py-16 bg-gradient-to-b from-amber-50 to-white">
         <div className="container mx-auto px-4 md:px-6 lg:px-8 max-w-[2000px]">
           <div className="text-center mb-12">

@@ -6,6 +6,8 @@ import { Calendar, User, ArrowRight } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
 import AppointmentWidget from "@/components/scheduling/AppointmentWidget";
+import SchemaMarkup from "@/components/seo/SchemaMarkup";
+import NewsletterSignup from "@/components/newsletter/NewsletterSignup";
 
 export default function BlogPage() {
   const blogPosts = [
@@ -76,8 +78,17 @@ export default function BlogPage() {
     "Self-Care"
   ];
 
+  // Schema markup data
+  const pageData = {
+    title: "Mental Health Blog | A Healthier You Counseling Center",
+    description: "Insights, tips, and resources to support your mental health journey. Browse articles on anxiety, depression, mindfulness, and more.",
+    url: "https://ahycc.com/blog"
+  };
+
   return (
     <Layout>
+      <SchemaMarkup type="WebPage" data={pageData} />
+      
       <section className="py-16 bg-gradient-to-b from-amber-50 to-white">
         <div className="container mx-auto px-4 md:px-6 lg:px-8 max-w-[2000px]">
           <div className="text-center mb-12">
@@ -141,6 +152,10 @@ export default function BlogPage() {
             <Button variant="outline" className="border-amber-300 text-amber-700 hover:bg-amber-50 h-11 min-w-[180px]">
               Load More Articles
             </Button>
+          </div>
+
+          <div className="mt-16 max-w-3xl mx-auto">
+            <NewsletterSignup />
           </div>
 
           <div className="mt-16 bg-amber-50 p-8 rounded-lg max-w-3xl mx-auto text-center">

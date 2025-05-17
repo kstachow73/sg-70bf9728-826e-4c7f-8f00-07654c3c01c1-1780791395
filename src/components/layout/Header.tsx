@@ -49,12 +49,21 @@ export default function Header() {
       ]
     },
     { name: "About", href: "/about" },
-    { name: "Resources", href: "/resources" },
+    { 
+      name: "Resources", 
+      href: "/resources",
+      dropdown: [
+        { name: "Mental Health Articles", href: "/resources" },
+        { name: "Self-Assessments", href: "/mental-health-assessments" },
+        { name: "Recommended Books", href: "/resources#reading-list" },
+        { name: "Coping Skills", href: "/resources#anxiety" },
+      ]
+    },
     { name: "Insurance", href: "/insurance-fees" },
     { name: "New Clients", href: "/new-clients" },
     { name: "FAQ", href: "/faq" },
-    { name: "Contact", href: "/#contact" },
     { name: "Blog", href: "/blog" },
+    { name: "Contact", href: "/#contact" },
   ];
 
   return (
@@ -68,15 +77,15 @@ export default function Header() {
           </div>
 
           <nav className="hidden lg:flex items-center">
-            <ul className="flex space-x-4">
+            <ul className="flex space-x-1">
               {navigation.map((item) => (
                 <li key={item.name}>
                   {item.dropdown ? (
                     <DropdownMenu>
-                      <DropdownMenuTrigger className="flex items-center text-gray-700 hover:text-amber-600 font-medium transition-colors px-1 py-2 whitespace-nowrap">
+                      <DropdownMenuTrigger className="flex items-center text-gray-700 hover:text-amber-600 font-medium transition-colors px-3 py-2 whitespace-nowrap">
                         {item.name} <ChevronDown className="ml-1 h-4 w-4" />
                       </DropdownMenuTrigger>
-                      <DropdownMenuContent align="center" className="w-48">
+                      <DropdownMenuContent align="center" className="w-56">
                         {item.dropdown.map((dropdownItem) => (
                           <DropdownMenuItem key={dropdownItem.name} asChild className="py-2">
                             <Link href={dropdownItem.href} className="w-full">
@@ -89,7 +98,7 @@ export default function Header() {
                   ) : (
                     <Link
                       href={item.href}
-                      className="text-gray-700 hover:text-amber-600 font-medium transition-colors px-1 py-2 block whitespace-nowrap"
+                      className="text-gray-700 hover:text-amber-600 font-medium transition-colors px-3 py-2 block whitespace-nowrap"
                     >
                       {item.name}
                     </Link>
