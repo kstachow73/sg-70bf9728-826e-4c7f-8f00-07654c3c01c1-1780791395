@@ -1,234 +1,252 @@
 
 import Head from "next/head";
 
+interface LocalBusinessData {
+  name: string;
+  description: string;
+  url: string;
+  telephone: string;
+  priceRange: string;
+  address: {
+    streetAddress: string;
+    addressLocality: string;
+    addressRegion: string;
+    postalCode: string;
+    addressCountry: string;
+  };
+  geo: {
+    latitude: string;
+    longitude: string;
+  };
+  openingHours: string;
+  image?: string;
+  sameAs?: string[];
+}
+
+interface WebPageData {
+  title: string;
+  description: string;
+  url: string;
+  lastReviewed?: string;
+  reviewedBy?: string;
+}
+
+interface TherapistData {
+  name: string;
+  description: string;
+  url: string;
+  image?: string;
+  jobTitle: string;
+  worksFor: {
+    name: string;
+    url: string;
+  };
+  credentials?: string[];
+  sameAs?: string[];
+}
+
+interface FAQData {
+  questions: Array<{
+    question: string;
+    answer: string;
+  }>;
+}
+
+interface ServiceData {
+  name: string;
+  description: string;
+  provider: {
+    name: string;
+    url: string;
+  };
+  serviceType: string;
+  areaServed?: string;
+  audience?: string;
+}
+
+interface ArticleData {
+  headline: string;
+  description: string;
+  image: string;
+  datePublished: string;
+  dateModified?: string;
+  author: {
+    name: string;
+    url?: string;
+  };
+  publisher: {
+    name: string;
+    logo?: string;
+  };
+  url: string;
+}
+
+type SchemaData = 
+  | LocalBusinessData 
+  | WebPageData 
+  | TherapistData 
+  | FAQData 
+  | ServiceData 
+  | ArticleData;
+
 interface SchemaMarkupProps {
-  type: "LocalBusiness" | "FAQPage" | "ProfessionalService" | "Article" | "WebPage";
-  data: any;
+  type: "LocalBusiness" | "WebPage" | "Person" | "FAQPage" | "Service" | "Article";
+  data: SchemaData;
 }
 
 export default function SchemaMarkup({ type, data }: SchemaMarkupProps) {
-  let schema;
+  let schemaData: any = {};
 
   switch (type) {
     case "LocalBusiness":
-      schema = {
+      const businessData = data as LocalBusinessData;
+      schemaData = {
         "@context": "https://schema.org",
-        "@type": "MentalHealthService",
-        name: "A Healthier You Counseling Center",
-        image: "https://ahycc.com/logo.png",
-        "@id": "https://ahycc.com",
-        url: "https://ahycc.com",
-        telephone: "(866) 227-2708",
-        priceRange: "$$",
-        description: "Professional mental health therapy services in Grand Blanc, Michigan specializing in depression, anxiety, and other mental health concerns.",
-        slogan: "Begin Your Journey to Mental Wellness",
+        "@type": "MedicalBusiness",
+        "@id": `${businessData.url}#organization`,
+        name: businessData.name,
+        description: businessData.description,
+        url: businessData.url,
+        telephone: businessData.telephone,
+        priceRange: businessData.priceRange,
         address: {
           "@type": "PostalAddress",
-          streetAddress: "10751 S. Saginaw Street, Suite L",
-          addressLocality: "Grand Blanc",
-          addressRegion: "MI",
-          postalCode: "48439",
-          addressCountry: "US"
+          streetAddress: businessData.address.streetAddress,
+          addressLocality: businessData.address.addressLocality,
+          addressRegion: businessData.address.addressRegion,
+          postalCode: businessData.address.postalCode,
+          addressCountry: businessData.address.addressCountry
         },
         geo: {
           "@type": "GeoCoordinates",
-          latitude: 42.927563,
-          longitude: -83.628977
+          latitude: businessData.geo.latitude,
+          longitude: businessData.geo.longitude
         },
-        openingHoursSpecification: [
-          {
+        openingHoursSpecification: businessData.openingHours.split(",").map(day => {
+          const [dayOfWeek, hours] = day.trim().split(" ");
+          const [open, close] = hours.split("-");
+          return {
             "@type": "OpeningHoursSpecification",
-            dayOfWeek: [
-              "Monday",
-              "Tuesday",
-              "Wednesday",
-              "Thursday",
-              "Friday"
-            ],
-            opens: "09:00",
-            closes: "17:00"
-          },
-          {
-            "@type": "OpeningHoursSpecification",
-            dayOfWeek: "Saturday",
-            opens: "09:00",
-            closes: "17:00",
-            description: "By appointment only"
-          }
-        ],
-        sameAs: [
-          "https://www.psychologytoday.com/us/therapists/kevin-stachowiak-grand-blanc-mi/959978",
-          "https://www.linkedin.com/in/kstachowiak/",
-          "https://www.therapyden.com/therapist/kevin-stachowiak-grand-blanc-mi"
-        ],
-        areaServed: {
-          "@type": "GeoCircle",
-          geoMidpoint: {
-            "@type": "GeoCoordinates",
-            latitude: 42.927563,
-            longitude: -83.628977
-          },
-          geoRadius: "30000"
-        },
-        serviceType: ["Depression Treatment", "Anxiety Treatment", "Individual Therapy", "Family Therapy", "Telehealth Services"],
-        availableChannel: {
-          "@type": "ServiceChannel",
-          serviceUrl: "https://ahealthieryoucounselingcenter.clientsecure.me",
-          servicePhone: "(866) 227-2708"
+            dayOfWeek: `https://schema.org/${dayOfWeek}`,
+            opens: open,
+            closes: close
+          };
+        }),
+        image: businessData.image,
+        sameAs: businessData.sameAs,
+        additionalType: "http://schema.org/MentalHealthService"
+      };
+      break;
+
+    case "WebPage":
+      const pageData = data as WebPageData;
+      schemaData = {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        name: pageData.title,
+        description: pageData.description,
+        url: pageData.url,
+        lastReviewed: pageData.lastReviewed,
+        reviewedBy: {
+          "@type": "Person",
+          name: pageData.reviewedBy
         }
       };
       break;
 
+    case "Person":
+      const therapistData = data as TherapistData;
+      schemaData = {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        name: therapistData.name,
+        description: therapistData.description,
+        url: therapistData.url,
+        image: therapistData.image,
+        jobTitle: therapistData.jobTitle,
+        worksFor: {
+          "@type": "Organization",
+          name: therapistData.worksFor.name,
+          url: therapistData.worksFor.url
+        },
+        hasCredential: therapistData.credentials?.map(credential => ({
+          "@type": "EducationalOccupationalCredential",
+          name: credential
+        })),
+        sameAs: therapistData.sameAs
+      };
+      break;
+
     case "FAQPage":
-      schema = {
+      const faqData = data as FAQData;
+      schemaData = {
         "@context": "https://schema.org",
         "@type": "FAQPage",
-        mainEntity: data.faqs.map((faq: any) => ({
+        mainEntity: faqData.questions.map(q => ({
           "@type": "Question",
-          name: faq.question,
+          name: q.question,
           acceptedAnswer: {
             "@type": "Answer",
-            text: faq.answer
+            text: q.answer
           }
         }))
       };
       break;
 
-    case "ProfessionalService":
-      schema = {
+    case "Service":
+      const serviceData = data as ServiceData;
+      schemaData = {
         "@context": "https://schema.org",
-        "@type": "ProfessionalService",
-        name: "Kevin B. Stachowiak, MSW, LMSW",
-        description: "Licensed Master Social Worker specializing in depression, anxiety, and mental health therapy in Grand Blanc, Michigan.",
-        url: "https://ahycc.com",
-        telephone: "(866) 227-2708",
-        address: {
-          "@type": "PostalAddress",
-          streetAddress: "10751 S. Saginaw Street, Suite L",
-          addressLocality: "Grand Blanc",
-          addressRegion: "MI",
-          postalCode: "48439",
-          addressCountry: "US"
+        "@type": "Service",
+        name: serviceData.name,
+        description: serviceData.description,
+        provider: {
+          "@type": "Organization",
+          name: serviceData.provider.name,
+          url: serviceData.provider.url
         },
-        priceRange: "$$",
-        hasOfferCatalog: {
-          "@type": "OfferCatalog",
-          name: "Mental Health Services",
-          itemListElement: [
-            {
-              "@type": "Offer",
-              itemOffered: {
-                "@type": "Service",
-                name: "Depression & Anxiety Treatment"
-              }
-            },
-            {
-              "@type": "Offer",
-              itemOffered: {
-                "@type": "Service",
-                name: "Individual Therapy"
-              }
-            },
-            {
-              "@type": "Offer",
-              itemOffered: {
-                "@type": "Service",
-                name: "Family Therapy"
-              }
-            },
-            {
-              "@type": "Offer",
-              itemOffered: {
-                "@type": "Service",
-                name: "Telehealth Services"
-              }
-            }
-          ]
-        },
-        makesOffer: [
-          {
-            "@type": "Offer",
-            itemOffered: {
-              "@type": "Service",
-              name: "Depression & Anxiety Treatment",
-              description: "Evidence-based therapy to help manage symptoms of depression and anxiety, develop coping skills, and improve overall well-being."
-            }
-          },
-          {
-            "@type": "Offer",
-            itemOffered: {
-              "@type": "Service",
-              name: "Individual Therapy",
-              description: "One-on-one sessions tailored to your specific needs, goals, and challenges using various therapeutic approaches."
-            }
-          }
-        ]
+        serviceType: serviceData.serviceType,
+        areaServed: serviceData.areaServed,
+        audience: serviceData.audience
       };
       break;
 
     case "Article":
-      schema = {
+      const articleData = data as ArticleData;
+      schemaData = {
         "@context": "https://schema.org",
         "@type": "Article",
-        headline: data.title,
-        description: data.description,
-        image: data.image,
+        headline: articleData.headline,
+        description: articleData.description,
+        image: articleData.image,
+        datePublished: articleData.datePublished,
+        dateModified: articleData.dateModified || articleData.datePublished,
         author: {
           "@type": "Person",
-          name: "Kevin B. Stachowiak, MSW, LMSW",
-          jobTitle: "Licensed Master Social Worker",
-          url: "https://ahycc.com/about"
+          name: articleData.author.name,
+          url: articleData.author.url
         },
         publisher: {
           "@type": "Organization",
-          name: "A Healthier You Counseling Center",
-          logo: {
+          name: articleData.publisher.name,
+          logo: articleData.publisher.logo ? {
             "@type": "ImageObject",
-            url: "https://ahycc.com/logo.png"
-          }
+            url: articleData.publisher.logo
+          } : undefined
         },
-        datePublished: data.datePublished,
-        dateModified: data.dateModified,
-        keywords: data.keywords || "mental health, therapy, depression, anxiety, Grand Blanc"
-      };
-      break;
-
-    case "WebPage":
-      schema = {
-        "@context": "https://schema.org",
-        "@type": "WebPage",
-        name: data.title,
-        description: data.description,
-        url: data.url,
-        breadcrumb: data.breadcrumb || {
-          "@type": "BreadcrumbList",
-          itemListElement: [
-            {
-              "@type": "ListItem",
-              position: 1,
-              name: "Home",
-              item: "https://ahycc.com"
-            },
-            {
-              "@type": "ListItem",
-              position: 2,
-              name: data.title,
-              item: data.url
-            }
-          ]
+        mainEntityOfPage: {
+          "@type": "WebPage",
+          "@id": articleData.url
         }
       };
       break;
-
-    default:
-      schema = {};
   }
 
   return (
     <Head>
-      <script
+      <script 
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaData) }}
       />
     </Head>
   );
