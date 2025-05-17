@@ -28,9 +28,12 @@ export default function HeadshotEditor() {
 
     setIsProcessing(true);
     
-    const imgElement = new Image();
-    imgElement.crossOrigin = "anonymous";
-    imgElement.onload = () => {
+    // Create a temporary image element
+    const tempImage = document.createElement('img');
+    tempImage.crossOrigin = "anonymous";
+    
+    tempImage.onload = () => {
+      // Create a canvas element
       const canvas = document.createElement("canvas");
       const ctx = canvas.getContext("2d");
       
@@ -56,7 +59,7 @@ export default function HeadshotEditor() {
       
       // Draw only the cropped portion to the canvas
       ctx.drawImage(
-        imgElement,
+        tempImage,
         cropX, cropY, cropWidth, cropHeight, // Source rectangle
         0, 0, cropWidth, cropHeight // Destination rectangle
       );
@@ -73,7 +76,7 @@ export default function HeadshotEditor() {
       });
     };
     
-    imgElement.onerror = () => {
+    tempImage.onerror = () => {
       setIsProcessing(false);
       toast({
         title: "Image Loading Error",
@@ -82,7 +85,8 @@ export default function HeadshotEditor() {
       });
     };
 
-    imgElement.src = originalImage;
+    // Set the source of the temporary image
+    tempImage.src = originalImage;
   };
 
   const handleImageUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
