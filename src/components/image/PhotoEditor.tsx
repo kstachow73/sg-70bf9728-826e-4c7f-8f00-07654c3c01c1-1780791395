@@ -22,17 +22,26 @@ export default function PhotoEditor({
   className = "",
 }: PhotoEditorProps) {
   const [activeTab, setActiveTab] = useState("preview");
-  const [editedImage, setEditedImage] = useState<string | null>(processedImage || null);
-  const [cropMode, setCropMode] = useState(false);
+  const [editedImage, setEditedImage] = useState<string | null>(null);
   const [zoomLevel, setZoomLevel] = useState(1);
   const [brightness, setBrightness] = useState(105);
   const [contrast, setContrast] = useState(110);
   const [saturation, setSaturation] = useState(100);
+  const [isClient, setIsClient] = useState(false);
+  
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const imageRef = useRef<HTMLImageElement>(null);
+  const imageRef = useRef<HTMLImageElement | null>(null);
 
-  // Define applyFilters as a useCallback to avoid dependency issues
+  // Set isClient to true on mount
+  useEffect(() => {
+    setIsClient(true);
+    if (processedImage) {
+      setEditedImage(processedImage);
+    }
+  }, [processedImage]);
+
   const applyFilters = useCallback(() => {
+    if (typeof window === 'undefined') return;
     if (!canvasRef.current || !imageRef.current) return;
     
     const canvas = canvasRef.current;
@@ -51,34 +60,28 @@ export default function PhotoEditor({
   }, [brightness, contrast, saturation]);
 
   useEffect(() => {
-    if (processedImage) {
-      setEditedImage(processedImage);
-    }
-  }, [processedImage]);
-
-  // Apply initial enhancements when image is loaded
-  useEffect(() => {
-    if (processedImage && canvasRef.current && imageRef.current) {
-      const imgElement = document.createElement("img");
-      imgElement.onload = () => {
-        if (imageRef.current) {
-          imageRef.current.src = processedImage;
-          applyFilters();
-        }
+    if (!isClient) return;
+    
+    if (processedImage && canvasRef.current) {
+      const img = new Image();
+      img.crossOrigin = "anonymous";
+      img.onload = () => {
+        imageRef.current = img;
+        applyFilters();
       };
-      imgElement.src = processedImage;
+      img.src = processedImage;
     }
-  }, [processedImage, applyFilters]);
+  }, [processedImage, applyFilters, isClient]);
 
   const handleDownload = () => {
-    if (editedImage) {
-      const link = document.createElement("a");
-      link.href = editedImage;
-      link.download = "professional-headshot.png";
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-    }
+    if (!isClient || !editedImage) return;
+    
+    const link = document.createElement("a");
+    link.href = editedImage;
+    link.download = "professional-headshot.png";
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
   };
 
   const handleSave = () => {
@@ -95,6 +98,10 @@ export default function PhotoEditor({
       setEditedImage(processedImage);
     }
   };
+
+  if (!isClient) {
+    return null; // Return null on server-side to prevent hydration mismatch
+  }
 
   return (
     <Card className={`w-full max-w-4xl mx-auto ${className}`}>
@@ -131,6 +138,7 @@ export default function PhotoEditor({
                   width={400}
                   height={400}
                   className="rounded-lg max-h-[400px] w-auto object-contain"
+                  unoptimized
                 />
               </div>
             </div>
@@ -149,13 +157,13 @@ export default function PhotoEditor({
                   <>
                     <div className="relative h-full w-full flex items-center justify-center">
                       <Image
-                        ref={imageRef as any}
                         src={editedImage}
                         alt="Image to edit"
                         width={300}
                         height={300}
                         className="max-h-full max-w-full object-contain"
                         style={{ transform: `scale(${zoomLevel})` }}
+                        unoptimized
                       />
                     </div>
                     <canvas ref={canvasRef} className="hidden" />
