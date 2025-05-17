@@ -12,7 +12,6 @@ import Chatbot from "@/components/chatbot/Chatbot";
 import NewsletterSignup from "@/components/newsletter/NewsletterSignup";
 import QuickAssessment from "@/components/assessments/QuickAssessment";
 import TestimonialCarousel from "@/components/testimonials/TestimonialCarousel";
-import TherapistBio from "@/components/home/TherapistBio";
 import SchemaMarkup from "@/components/seo/SchemaMarkup";
 import SiteMapGenerator from "@/components/seo/SiteMapGenerator";
 import ContentPersonalizer from "@/components/personalization/ContentPersonalizer";
@@ -99,9 +98,6 @@ export default function Home() {
       
       {/* Services Section */}
       <Services />
-      
-      {/* Therapist Bio Section */}
-      <TherapistBio />
       
       {/* About the Practice Section */}
       <About />
