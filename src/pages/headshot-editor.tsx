@@ -28,13 +28,9 @@ export default function HeadshotEditor() {
 
     setIsProcessing(true);
     
-    // Create an image element to load the original image
-    const img = new Image();
-    img.crossOrigin = "anonymous";
-    img.src = originalImage;
-    
-    img.onload = () => {
-      // Create a canvas to draw and crop the image
+    const imgElement = document.createElement("img");
+    imgElement.crossOrigin = "anonymous";
+    imgElement.onload = () => {
       const canvas = document.createElement("canvas");
       const ctx = canvas.getContext("2d");
       
@@ -49,7 +45,6 @@ export default function HeadshotEditor() {
       }
       
       // The headshot in the ID badge is approximately in this region
-      // These values are estimated based on the uploaded image
       const cropX = 300; // X position to start cropping
       const cropY = 130; // Y position to start cropping
       const cropWidth = 220; // Width of the crop
@@ -61,7 +56,7 @@ export default function HeadshotEditor() {
       
       // Draw only the cropped portion to the canvas
       ctx.drawImage(
-        img,
+        imgElement,
         cropX, cropY, cropWidth, cropHeight, // Source rectangle
         0, 0, cropWidth, cropHeight // Destination rectangle
       );
@@ -78,7 +73,7 @@ export default function HeadshotEditor() {
       });
     };
     
-    img.onerror = () => {
+    imgElement.onerror = () => {
       setIsProcessing(false);
       toast({
         title: "Image Loading Error",
@@ -86,6 +81,8 @@ export default function HeadshotEditor() {
         variant: "destructive",
       });
     };
+
+    imgElement.src = originalImage;
   };
 
   const handleImageUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -114,8 +111,6 @@ export default function HeadshotEditor() {
   };
 
   const handleSaveHeadshot = (imageUrl: string) => {
-    // In a real application, you might want to save this to a server
-    // For now, we'll just show a success message
     toast({
       title: "Headshot Saved",
       description: "Your professional headshot has been saved and is ready to use on your website.",
