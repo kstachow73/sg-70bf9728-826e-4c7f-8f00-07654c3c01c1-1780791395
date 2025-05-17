@@ -50,11 +50,11 @@ export default function Header() {
     },
     { name: "About", href: "/about" },
     { name: "Resources", href: "/resources" },
-    { name: "Insurance & Fees", href: "/insurance-fees" },
-    { name: "Blog", href: "/blog" },
-    { name: "For New Clients", href: "/new-clients" },
+    { name: "Insurance", href: "/insurance-fees" },
+    { name: "New Clients", href: "/new-clients" },
     { name: "FAQ", href: "/faq" },
     { name: "Contact", href: "/#contact" },
+    { name: "Blog", href: "/blog" },
   ];
 
   return (
@@ -68,12 +68,12 @@ export default function Header() {
           </div>
 
           <nav className="hidden lg:flex items-center">
-            <ul className="flex space-x-6">
+            <ul className="flex space-x-4">
               {navigation.map((item) => (
                 <li key={item.name}>
                   {item.dropdown ? (
                     <DropdownMenu>
-                      <DropdownMenuTrigger className="flex items-center text-gray-700 hover:text-amber-600 font-medium transition-colors px-1 py-2">
+                      <DropdownMenuTrigger className="flex items-center text-gray-700 hover:text-amber-600 font-medium transition-colors px-1 py-2 whitespace-nowrap">
                         {item.name} <ChevronDown className="ml-1 h-4 w-4" />
                       </DropdownMenuTrigger>
                       <DropdownMenuContent align="center" className="w-48">
@@ -89,7 +89,7 @@ export default function Header() {
                   ) : (
                     <Link
                       href={item.href}
-                      className="text-gray-700 hover:text-amber-600 font-medium transition-colors px-1 py-2 block"
+                      className="text-gray-700 hover:text-amber-600 font-medium transition-colors px-1 py-2 block whitespace-nowrap"
                     >
                       {item.name}
                     </Link>
@@ -99,7 +99,7 @@ export default function Header() {
             </ul>
           </nav>
 
-          <div className="flex items-center space-x-5">
+          <div className="flex items-center space-x-4">
             <a
               href="tel:+18662272708"
               className="hidden md:flex items-center text-gray-700 hover:text-amber-600 font-medium"
