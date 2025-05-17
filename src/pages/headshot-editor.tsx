@@ -28,7 +28,7 @@ export default function HeadshotEditor() {
 
     setIsProcessing(true);
     
-    const imgElement = document.createElement("img");
+    const imgElement = new Image();
     imgElement.crossOrigin = "anonymous";
     imgElement.onload = () => {
       const canvas = document.createElement("canvas");
@@ -183,6 +183,7 @@ export default function HeadshotEditor() {
                             width={300}
                             height={300}
                             className="h-full w-full object-contain rounded-lg"
+                            unoptimized
                           />
                         </div>
                       ) : (
@@ -234,6 +235,7 @@ export default function HeadshotEditor() {
                             width={400}
                             height={300}
                             className="max-h-[300px] w-auto object-contain"
+                            unoptimized
                           />
                           <div className="absolute inset-0 border-4 border-amber-500 opacity-50 pointer-events-none"></div>
                         </div>
