@@ -22,8 +22,8 @@ export default function FAQ() {
       answer: "In-person sessions take place at my office in Grand Blanc, while telehealth sessions are conducted via a secure video platform. Both formats are equally effective for most clients. Telehealth offers convenience and accessibility, while in-person sessions provide a dedicated space away from your daily environment. We can discuss which option might work best for your specific situation."
     },
     {
-      question: "How do I know if I have a substance use disorder?",
-      answer: "Substance use disorders exist on a spectrum and can manifest differently for each person. Some signs include using substances in larger amounts or for longer than intended, unsuccessful attempts to cut down, spending significant time obtaining or recovering from substances, experiencing cravings, or continued use despite negative consequences. A professional assessment can help determine if your substance use is problematic and what level of support might be beneficial."
+      question: "What types of mental health concerns do you treat?",
+      answer: "I work with a wide range of mental health concerns including depression, anxiety, stress management, relationship issues, grief and loss, life transitions, and trauma. While I do have experience with substance use concerns, my practice primarily focuses on general mental health issues."
     },
     {
       question: "Is everything I share in therapy confidential?",
@@ -31,7 +31,7 @@ export default function FAQ() {
     },
     {
       question: "How do I schedule an appointment?",
-      answer: "Scheduling is easy! You can book directly through our secure online portal at ahealthieryoucounselingcenter.clientsecure.me, call our office at (810) 344-9125, or use the contact form on this website. The online portal is available 24/7 and allows you to see all available appointment times and choose what works best for your schedule."
+      answer: "Scheduling is easy! You can book directly through our secure online portal at ahealthieryoucounselingcenter.clientsecure.me, call our office at (866) 227-2708, or use the contact form on this website. The online portal is available 24/7 and allows you to see all available appointment times and choose what works best for your schedule."
     }
   ];
 

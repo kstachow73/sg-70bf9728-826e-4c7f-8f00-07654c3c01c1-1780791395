@@ -4,15 +4,15 @@ import { Card, CardContent } from "@/components/ui/card";
 export default function Testimonials() {
   const testimonials = [
     {
-      quote: "Working with Kevin at A Healthier You has been truly transformative. His compassionate approach and practical guidance helped me overcome my addiction and manage my anxiety in ways I never thought possible. I'm now equipped with tools that help me maintain my sobriety and navigate daily challenges.",
+      quote: "Working with Kevin at A Healthier You has been truly transformative. His compassionate approach and practical guidance helped me manage my anxiety in ways I never thought possible. I'm now equipped with tools that help me navigate daily challenges with confidence.",
       author: "Michael R."
     },
     {
-      quote: "After struggling with depression and alcohol use for years, I finally found the support I needed with Kevin. His approach was understanding yet direct, helping me address both issues simultaneously. I'm forever grateful for his expertise and guidance on my recovery journey.",
+      quote: "After struggling with depression for years, I finally found the support I needed with Kevin. His approach was understanding yet direct, helping me develop practical strategies for managing my symptoms. I'm forever grateful for his expertise and guidance on my healing journey.",
       author: "Jennifer S."
     },
     {
-      quote: "Kevin's dual diagnosis approach made all the difference for me. He helped me understand how my anxiety and substance use were connected, and worked with me to develop practical strategies for both. His telehealth option made it possible for me to get consistent help despite my busy schedule.",
+      quote: "Kevin's holistic approach made all the difference for me. He helped me understand how my anxiety was affecting different areas of my life, and worked with me to develop practical strategies for each. His telehealth option made it possible for me to get consistent help despite my busy schedule.",
       author: "David T."
     }
   ];

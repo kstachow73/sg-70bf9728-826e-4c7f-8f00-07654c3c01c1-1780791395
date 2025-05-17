@@ -7,11 +7,11 @@ import { BookOpen, FileText, Video } from "lucide-react";
 export default function ResourcesPreview() {
   const resources = [
     {
-      title: "Understanding Substance Use Disorders",
-      description: "Learn about the signs, symptoms, and treatment options for substance use disorders.",
+      title: "Understanding Depression and Anxiety",
+      description: "Learn about the signs, symptoms, and treatment options for common mental health concerns.",
       type: "Article",
       icon: <FileText className="h-6 w-6 text-amber-600" />,
-      link: "/resources#substance-use"
+      link: "/resources#depression"
     },
     {
       title: "Coping Skills for Anxiety and Stress",
@@ -21,11 +21,11 @@ export default function ResourcesPreview() {
       link: "/resources#anxiety"
     },
     {
-      title: "Trauma and the Recovery Process",
-      description: "Understanding how trauma affects the mind and body, and pathways to healing.",
-      type: "Video",
+      title: "Mindfulness Practices for Daily Life",
+      description: "Simple mindfulness exercises to reduce stress and increase well-being.",
+      type: "Guide",
       icon: <Video className="h-6 w-6 text-amber-600" />,
-      link: "/resources#trauma"
+      link: "/resources#mindfulness"
     }
   ];
 

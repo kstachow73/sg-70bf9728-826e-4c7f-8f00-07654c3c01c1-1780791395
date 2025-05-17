@@ -11,11 +11,11 @@ export default function Hero() {
           <div className="text-center lg:text-left">
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 mb-6 leading-tight">
               Your Journey to<br />
-              <span className="text-amber-600">Healing and Recovery</span>
+              <span className="text-amber-600">Mental Health</span>
               <span className="text-gray-900"> Begins Here</span>
             </h1>
             <p className="text-xl md:text-2xl text-gray-700 mb-8 max-w-2xl mx-auto lg:mx-0">
-              Specialized therapy for substance use disorders and mental health concerns in Grand Blanc, Michigan. Compassionate, evidence-based care tailored to your unique needs.
+              Specialized therapy for depression, anxiety, and other mental health concerns in Grand Blanc, Michigan. Compassionate, evidence-based care tailored to your unique needs.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
               <div className="inline-block">
@@ -50,19 +50,19 @@ export default function Hero() {
                       <svg className="h-5 w-5 text-amber-600 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                       </svg>
-                      <span>Overcome Substance Use Disorders</span>
-                    </li>
-                    <li className="flex items-center">
-                      <svg className="h-5 w-5 text-amber-600 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                      </svg>
                       <span>Manage Depression & Anxiety</span>
                     </li>
                     <li className="flex items-center">
                       <svg className="h-5 w-5 text-amber-600 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                       </svg>
-                      <span>Address Co-Occurring Disorders</span>
+                      <span>Navigate Life Transitions</span>
+                    </li>
+                    <li className="flex items-center">
+                      <svg className="h-5 w-5 text-amber-600 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                      </svg>
+                      <span>Improve Relationships</span>
                     </li>
                     <li className="flex items-center">
                       <svg className="h-5 w-5 text-amber-600 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">

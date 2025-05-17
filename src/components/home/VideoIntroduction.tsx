@@ -11,7 +11,7 @@ export default function VideoIntroduction() {
           <div>
             <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-6">Meet Kevin B. Stachowiak, MSW, LMSW</h2>
             <p className="text-xl text-gray-700 mb-6">
-              Hello, I'm Kevin. I specialize in helping <span className="italic">you</span> overcome substance use disorders and mental health challenges through evidence-based, compassionate care.
+              Hello, I'm Kevin. I specialize in helping <span className="italic">you</span> navigate mental health challenges through evidence-based, compassionate care.
             </p>
             <p className="text-lg text-gray-700 mb-6">
               In this video, I share my approach to therapy and how we'll work together to create lasting positive change. I believe in meeting you where you are and collaborating to develop practical strategies for your healing and growth.
@@ -21,7 +21,7 @@ export default function VideoIntroduction() {
               <ul className="space-y-3 text-gray-700">
                 <li className="flex items-start">
                   <span className="text-amber-600 mr-2 text-xl">✓</span>
-                  <span>Specialized expertise in substance use disorders</span>
+                  <span>Expertise in depression, anxiety, and stress management</span>
                 </li>
                 <li className="flex items-start">
                   <span className="text-amber-600 mr-2 text-xl">✓</span>
@@ -50,7 +50,7 @@ export default function VideoIntroduction() {
                   </div>
                   <h3 className="text-xl font-medium text-gray-900 mb-2">Personal Video Introduction</h3>
                   <p className="text-gray-700 mb-4">
-                    Watch this short video to learn about my approach to therapy and how I can help you on your journey to recovery and healing.
+                    Watch this short video to learn about my approach to therapy and how I can help you on your journey to better mental health.
                   </p>
                   <Button className="bg-amber-600 hover:bg-amber-700 text-white h-11 min-w-[180px]">
                     Watch Video
