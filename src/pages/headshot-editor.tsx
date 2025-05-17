@@ -5,10 +5,9 @@ import PhotoEditor from "@/components/image/PhotoEditor";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Upload, Image as ImageIcon, User, FileImage, Video } from "lucide-react";
+import { Upload, Image as ImageIcon, User, FileImage } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import MetaTags from "@/components/seo/MetaTags";
-import Link from "next/link";
 import Image from "next/image";
 
 export default function HeadshotEditor() {
@@ -121,9 +120,6 @@ export default function HeadshotEditor() {
       title: "Headshot Saved",
       description: "Your professional headshot has been saved and is ready to use on your website.",
     });
-    
-    // You could also implement functionality to use this image in the user's profile
-    // or other parts of the website
   };
 
   return (
@@ -287,29 +283,6 @@ export default function HeadshotEditor() {
               )}
             </TabsContent>
           </Tabs>
-          
-          {/* Video Creator Callout */}
-          <div className="mt-12 bg-amber-50 p-6 rounded-lg border border-amber-200">
-            <div className="flex flex-col md:flex-row items-center gap-6">
-              <div className="md:w-1/4 flex justify-center">
-                <div className="bg-white p-4 rounded-full">
-                  <Video className="h-16 w-16 text-amber-600" />
-                </div>
-              </div>
-              <div className="md:w-3/4">
-                <h2 className="text-2xl font-bold text-gray-900 mb-2">Create a Talking Head Video</h2>
-                <p className="text-gray-700 mb-4">
-                  Want to bring your headshot to life? Use our Talking Head Video Creator to make your photo speak! 
-                  Perfect for creating engaging introductions for your website or social media.
-                </p>
-                <Button asChild className="bg-amber-600 hover:bg-amber-700">
-                  <Link href="/talking-head-creator">
-                    Go to Video Creator
-                  </Link>
-                </Button>
-              </div>
-            </div>
-          </div>
         </div>
       </div>
     </Layout>
