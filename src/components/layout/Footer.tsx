@@ -64,7 +64,14 @@ export default function Footer() {
                 className="bg-gray-800 hover:bg-amber-600 h-10 w-10 rounded-full flex items-center justify-center transition-colors"
                 aria-label="Monarch Profile"
               >
-                <Star className="h-5 w-5" />
+                <div className="relative h-6 w-6">
+                  <Image 
+                    src="/monarch-maskhjkg.webp"
+                    alt="Monarch Logo"
+                    fill
+                    className="object-contain"
+                  />
+                </div>
               </a>
             </div>
           </div>
