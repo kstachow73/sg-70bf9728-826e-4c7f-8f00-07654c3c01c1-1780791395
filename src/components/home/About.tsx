@@ -16,10 +16,10 @@ export default function About() {
               </div>
               <h3 className="text-2xl font-bold text-gray-900 mb-4 mt-2">Professional Background</h3>
               <p className="text-gray-600 mb-4">
-                As a Licensed Master Social Worker (LMSW) with specialized training in substance use disorders and mental health treatment, I bring extensive experience to my practice at A Healthier You Counseling Center in Grand Blanc, Michigan.
+                As a Licensed Master Social Worker (LMSW) with specialized training in mental health treatment, I bring extensive experience to my practice at A Healthier You Counseling Center in Grand Blanc, Michigan.
               </p>
               <p className="text-gray-600 mb-4">
-                My approach combines evidence-based techniques with compassionate, client-centered care. I believe in treating the whole person, addressing both the symptoms and underlying causes of substance use and mental health challenges.
+                My approach combines evidence-based techniques with compassionate, client-centered care. I believe in treating the whole person, addressing both the symptoms and underlying causes of mental health challenges.
               </p>
               <div className="mt-6 space-y-3">
                 <div className="flex items-center">
@@ -29,14 +29,6 @@ export default function About() {
                     </svg>
                   </div>
                   <span className="text-gray-700">MSW, Licensed Master Social Worker (LMSW)</span>
-                </div>
-                <div className="flex items-center">
-                  <div className="bg-amber-100 p-2 rounded-full mr-3">
-                    <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 text-amber-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
-                    </svg>
-                  </div>
-                  <span className="text-gray-700">Specialized in Substance Use Disorders</span>
                 </div>
                 <div className="flex items-center">
                   <div className="bg-amber-100 p-2 rounded-full mr-3">
@@ -52,13 +44,13 @@ export default function About() {
           <div className="order-1 lg:order-2">
             <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-6">About Kevin</h2>
             <p className="text-xl text-gray-600 mb-6">
-              I'm dedicated to helping individuals overcome substance use disorders and mental health challenges through compassionate, evidence-based care.
+              I'm dedicated to helping individuals overcome mental health challenges through compassionate, evidence-based care.
             </p>
             <p className="text-lg text-gray-600 mb-6">
               My approach to therapy is collaborative and strengths-based. I believe that each person has the internal resources needed for healing and growth, and my role is to help you access those resources and develop new skills to overcome challenges.
             </p>
             <p className="text-lg text-gray-600 mb-6">
-              Whether you're struggling with substance use, depression, anxiety, or other mental health concerns, I provide a safe, non-judgmental space where you can explore your experiences and work toward positive change.
+              Whether you're struggling with depression, anxiety, or other mental health concerns, I provide a safe, non-judgmental space where you can explore your experiences and work toward positive change.
             </p>
             <div className="mt-8">
               <Button asChild className="bg-amber-600 hover:bg-amber-700 h-11 min-w-[180px]">
