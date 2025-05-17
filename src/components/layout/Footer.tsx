@@ -28,7 +28,7 @@ export default function Footer() {
                 aria-label="Psychology Today Profile"
               >
                 <Image 
-                  src="https://cdn.psychologytoday.com/sites/all/themes/psychologytoday/img/pt-logo-color.svg" 
+                  src="/images/logos/psychology-today-logo.svg" 
                   alt="Psychology Today Logo" 
                   width={20} 
                   height={20}
@@ -43,7 +43,7 @@ export default function Footer() {
                 aria-label="TherapyDen Profile"
               >
                 <Image 
-                  src="https://www.therapyden.com/assets/therapyden-icon-white-9c9df2a3b9e5b1e0e7f67b31a513a2a4.png" 
+                  src="/images/logos/therapyden-logo.svg" 
                   alt="TherapyDen Logo" 
                   width={20} 
                   height={20}
@@ -58,7 +58,7 @@ export default function Footer() {
                 aria-label="Monarch Profile"
               >
                 <Image 
-                  src="https://assets.website-files.com/5e6c01bb5212506d6c119069/5e6c01bb5212501e53119096_Monarch-Icon.svg" 
+                  src="/images/logos/monarch-logo.svg" 
                   alt="Monarch Logo" 
                   width={20} 
                   height={20}
