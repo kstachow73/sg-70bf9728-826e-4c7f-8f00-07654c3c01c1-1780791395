@@ -1,7 +1,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { MapPin, Phone, Mail, Clock, Printer, Facebook, Instagram, Twitter, BookOpen, Video } from "lucide-react";
+import { MapPin, Phone, Mail, Clock, Printer, Facebook, Instagram, Twitter, BookOpen } from "lucide-react";
 import AppointmentWidget from "@/components/scheduling/AppointmentWidget";
 import Logo from "@/components/layout/Logo";
 import { useState, useEffect } from "react";
@@ -180,12 +180,6 @@ export default function Footer() {
               <li>
                 <Link href="/resources" className="hover:text-amber-400 transition-colors">
                   Resources
-                </Link>
-              </li>
-              <li>
-                <Link href="/talking-head-creator" className="hover:text-amber-400 transition-colors flex items-center">
-                  <Video className="h-4 w-4 mr-2" />
-                  Video Creator
                 </Link>
               </li>
               <li>
