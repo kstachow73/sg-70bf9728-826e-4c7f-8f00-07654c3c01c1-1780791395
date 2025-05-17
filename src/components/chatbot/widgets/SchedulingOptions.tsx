@@ -1,13 +1,13 @@
 
 import React from "react";
-import { Button } from "@/components/ui/button";
 
 const SchedulingOptions = () => {
   return (
-    <div className="scheduling-options-container p-2">
+    <div className="scheduling-options-container p-3 bg-amber-50 border border-amber-200 rounded-md">
+      <p className="font-medium text-gray-800 mb-2">You can schedule an appointment in these ways:</p>
       <ol className="list-decimal pl-5 mb-4 space-y-2 text-gray-700">
         <li>
-          <strong>Online:</strong> Book directly through our secure client portal at{" "}
+          <strong>Secure Client Portal (Recommended):</strong> Book directly through our HIPAA-compliant portal at{" "}
           <a 
             href="https://ahealthieryoucounselingcenter.clientsecure.me" 
             target="_blank" 
@@ -28,9 +28,10 @@ const SchedulingOptions = () => {
           >
             help@ahycc.com
           </a>
+          {" "}(for general inquiries only, not protected health information)
         </li>
         <li>
-          <strong>Contact Form:</strong> Use the contact form on this website
+          <strong>Contact Form:</strong> Use the contact form on this website for general inquiries
         </li>
       </ol>
       <div className="mt-4 flex justify-center">
@@ -43,6 +44,9 @@ const SchedulingOptions = () => {
           Schedule Now
         </a>
       </div>
+      <p className="text-xs text-gray-500 mt-3 text-center">
+        Our secure client portal complies with HIPAA privacy regulations
+      </p>
     </div>
   );
 };

@@ -12,7 +12,7 @@ class ActionProvider {
 
   handleGreeting() {
     const message = this.createChatBotMessage(
-      "Hello! I'm Kevin's virtual assistant. How can I help you today? I can provide information about services, scheduling appointments, or answer questions about mental health treatment.",
+      "Hello! I'm an automated assistant for A Healthier You Counseling Center. I can provide general information about our services, help with scheduling, or answer basic questions. How can I assist you today?",
       {
         delay: 500,
       }
@@ -23,14 +23,24 @@ class ActionProvider {
 
   handleCrisis() {
     const message = this.createChatBotMessage(
-      "I notice you may be in distress. If you're experiencing a mental health emergency or crisis, please call 988 for the Suicide & Crisis Lifeline, text HOME to 741741 for the Crisis Text Line, or call 911. These services are available 24/7.",
+      "I notice you may be in distress. This chatbot is not equipped to handle crisis situations. If you're experiencing a mental health emergency, please use these resources immediately:",
       {
         widget: "crisisResources",
         delay: 300,
       }
     );
 
+    const followUpMessage = this.createChatBotMessage(
+      "For non-emergency support, please call our office at (866) 227-2708 during business hours to speak with our staff.",
+      {
+        delay: 1000,
+      }
+    );
+
     this.addMessageToState(message);
+    setTimeout(() => {
+      this.addMessageToState(followUpMessage);
+    }, 1000);
   }
 
   handleScheduling() {
@@ -42,7 +52,17 @@ class ActionProvider {
       }
     );
 
+    const followUpMessage = this.createChatBotMessage(
+      "Please note that this scheduling information is for general guidance only. Your actual appointment details and any health information will be handled securely in compliance with HIPAA regulations when you schedule directly.",
+      {
+        delay: 1000,
+      }
+    );
+
     this.addMessageToState(message);
+    setTimeout(() => {
+      this.addMessageToState(followUpMessage);
+    }, 1000);
   }
 
   handleServices() {
@@ -58,29 +78,29 @@ class ActionProvider {
 
   handleInsurance() {
     const message = this.createChatBotMessage(
-      "Kevin accepts many major insurance plans. For specific information about your coverage, please contact the office with your insurance details at (866) 227-2708 or email help@ahycc.com. Self-pay options and superbills for out-of-network reimbursement are also available.",
+      "Kevin accepts many major insurance plans. For specific information about your coverage, please contact our office with your insurance details at (866) 227-2708 or email help@ahycc.com. Self-pay options and superbills for out-of-network reimbursement are also available.",
       {
         delay: 500,
       }
     );
 
+    const privacyMessage = this.createChatBotMessage(
+      "Please do not share specific insurance policy numbers or other personal health information through this chat. Our staff will collect this information securely when you contact the office directly.",
+      {
+        widget: "privacyNotice",
+        delay: 1000,
+      }
+    );
+
     this.addMessageToState(message);
+    setTimeout(() => {
+      this.addMessageToState(privacyMessage);
+    }, 1000);
   }
 
   handleLocation() {
     const message = this.createChatBotMessage(
       "A Healthier You Counseling Center is located at:\n\n10751 S. Saginaw Street, Suite L\nGrand Blanc, MI 48439\n\nPhone: (866) 227-2708 (Toll Free)\nLocal: (810) 207-5384\nFax: (866) 228-0042\nEmail: help@ahycc.com\n\nOffice Hours:\nMonday-Friday: 9:00 AM - 5:00 PM\nSaturday: By appointment\nSunday: Closed",
-      {
-        delay: 500,
-      }
-    );
-
-    this.addMessageToState(message);
-  }
-
-  handleSubstanceUse() {
-    const message = this.createChatBotMessage(
-      "While Kevin has experience with substance use concerns, he currently focuses on providing therapy for mental health issues like depression and anxiety. He can help with developing coping skills and improving overall well-being through evidence-based approaches. Would you like to learn more about his approach or schedule a consultation?",
       {
         delay: 500,
       }
@@ -97,18 +117,38 @@ class ActionProvider {
       }
     );
 
+    const disclaimerMessage = this.createChatBotMessage(
+      "Please note that this chatbot provides general information only and is not a substitute for professional mental health assessment or treatment. Each person's situation is unique and requires personalized care.",
+      {
+        delay: 1000,
+      }
+    );
+
     this.addMessageToState(message);
+    setTimeout(() => {
+      this.addMessageToState(disclaimerMessage);
+    }, 1000);
   }
 
   handleTelehealth() {
     const message = this.createChatBotMessage(
-      "Kevin offers convenient and confidential telehealth sessions for those unable to attend in-person appointments. These virtual sessions are conducted through a secure platform and are equally effective for most clients. Telehealth provides flexibility while maintaining the same quality of care as in-office sessions. Would you like to know more about telehealth options or schedule a telehealth appointment?",
+      "Kevin offers convenient and confidential telehealth sessions for those unable to attend in-person appointments. These virtual sessions are conducted through a secure, HIPAA-compliant platform and are equally effective for most clients. Telehealth provides flexibility while maintaining the same quality of care as in-office sessions.",
       {
         delay: 500,
       }
     );
 
+    const followUpMessage = this.createChatBotMessage(
+      "Would you like information about scheduling a telehealth appointment?",
+      {
+        delay: 1000,
+      }
+    );
+
     this.addMessageToState(message);
+    setTimeout(() => {
+      this.addMessageToState(followUpMessage);
+    }, 1000);
   }
 
   handleAboutTherapist() {
@@ -122,9 +162,21 @@ class ActionProvider {
     this.addMessageToState(message);
   }
 
+  handlePrivacyQuestion() {
+    const message = this.createChatBotMessage(
+      "Your privacy is important to us. All therapy sessions and clinical information are protected under HIPAA privacy laws. This chatbot is designed to provide general information only and does not collect or store personal health information.",
+      {
+        widget: "privacyNotice",
+        delay: 500,
+      }
+    );
+
+    this.addMessageToState(message);
+  }
+
   handleDefault() {
     const message = this.createChatBotMessage(
-      "I'm not sure I understand. You can ask me about Kevin's services, scheduling appointments, mental health therapy, insurance, or contact information. How can I help you today?",
+      "I'm not sure I understand. As an automated assistant, I can provide general information about Kevin's services, scheduling appointments, or contact information. For specific questions about your situation, please contact our office directly at (866) 227-2708 or email help@ahycc.com.",
       {
         delay: 500,
       }

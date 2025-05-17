@@ -11,14 +11,14 @@ class MessageParser {
   parse(message) {
     const lowerCaseMessage = message.toLowerCase();
     
+    // Check for crisis keywords - highest priority
+    if (this.containsCrisisTerms(lowerCaseMessage)) {
+      return this.actionProvider.handleCrisis();
+    }
+    
     // Check for greetings
     if (this.containsGreeting(lowerCaseMessage)) {
       return this.actionProvider.handleGreeting();
-    }
-    
-    // Check for crisis keywords
-    if (this.containsCrisisTerms(lowerCaseMessage)) {
-      return this.actionProvider.handleCrisis();
     }
     
     // Check for appointment/scheduling related queries
@@ -41,11 +41,6 @@ class MessageParser {
       return this.actionProvider.handleLocation();
     }
     
-    // Check for substance use related queries
-    if (this.containsSubstanceUseTerms(lowerCaseMessage)) {
-      return this.actionProvider.handleSubstanceUse();
-    }
-    
     // Check for mental health related queries
     if (this.containsMentalHealthTerms(lowerCaseMessage)) {
       return this.actionProvider.handleMentalHealth();
@@ -61,6 +56,11 @@ class MessageParser {
       return this.actionProvider.handleAboutTherapist();
     }
     
+    // Check for privacy/HIPAA related queries
+    if (this.containsPrivacyTerms(lowerCaseMessage)) {
+      return this.actionProvider.handlePrivacyQuestion();
+    }
+    
     // Default response for unrecognized messages
     return this.actionProvider.handleDefault();
   }
@@ -71,48 +71,81 @@ class MessageParser {
   }
   
   containsCrisisTerms(message) {
-    const crisisTerms = ["suicide", "kill myself", "end my life", "want to die", "harm myself", "emergency", "crisis", "urgent help"];
+    const crisisTerms = [
+      "suicide", "kill myself", "end my life", "want to die", "harm myself", 
+      "emergency", "crisis", "urgent help", "hurt myself", "hurting myself",
+      "end it all", "no reason to live", "can't go on", "self harm", "self-harm"
+    ];
     return crisisTerms.some(term => message.includes(term));
   }
   
   containsAppointmentTerms(message) {
-    const appointmentTerms = ["appointment", "schedule", "book", "session", "consultation", "meet", "availability", "when can i see", "first session"];
+    const appointmentTerms = [
+      "appointment", "schedule", "book", "session", "consultation", 
+      "meet", "availability", "when can i see", "first session", "visit",
+      "time slot", "opening", "calendar"
+    ];
     return appointmentTerms.some(term => message.includes(term));
   }
   
   containsServiceTerms(message) {
-    const serviceTerms = ["service", "offer", "provide", "therapy", "counseling", "treatment", "help with", "work with", "specialize"];
+    const serviceTerms = [
+      "service", "offer", "provide", "therapy", "counseling", "treatment", 
+      "help with", "work with", "specialize", "what do you do", "what can you help with"
+    ];
     return serviceTerms.some(term => message.includes(term));
   }
   
   containsInsuranceTerms(message) {
-    const insuranceTerms = ["insurance", "cover", "payment", "cost", "fee", "price", "afford", "pay", "out of pocket", "blue cross", "aetna", "cigna", "united", "medicare", "medicaid"];
+    const insuranceTerms = [
+      "insurance", "cover", "coverage", "payment", "cost", "fee", "price", 
+      "afford", "pay", "out of pocket", "blue cross", "aetna", "cigna", 
+      "united", "medicare", "medicaid", "financial", "billing"
+    ];
     return insuranceTerms.some(term => message.includes(term));
   }
   
   containsLocationTerms(message) {
-    const locationTerms = ["location", "address", "office", "where", "grand blanc", "michigan", "directions", "parking", "contact", "phone", "email", "call"];
+    const locationTerms = [
+      "location", "address", "office", "where", "grand blanc", "michigan", 
+      "directions", "parking", "contact", "phone", "email", "call", "hours",
+      "open", "find you", "get there"
+    ];
     return locationTerms.some(term => message.includes(term));
   }
   
-  containsSubstanceUseTerms(message) {
-    const substanceTerms = ["substance", "addiction", "alcohol", "drug", "recovery", "sober", "using", "drink", "relapse", "withdrawal", "detox"];
-    return substanceTerms.some(term => message.includes(term));
-  }
-  
   containsMentalHealthTerms(message) {
-    const mentalHealthTerms = ["depression", "anxiety", "stress", "trauma", "ptsd", "bipolar", "ocd", "mental health", "panic", "worry", "sad", "mood", "emotion"];
+    const mentalHealthTerms = [
+      "depression", "anxiety", "stress", "trauma", "ptsd", "bipolar", "ocd", 
+      "mental health", "panic", "worry", "sad", "mood", "emotion", "feeling down",
+      "nervous", "anxious", "depressed", "overwhelmed"
+    ];
     return mentalHealthTerms.some(term => message.includes(term));
   }
   
   containsTelehealthTerms(message) {
-    const telehealthTerms = ["telehealth", "virtual", "online", "video", "remote", "zoom", "distance", "from home"];
+    const telehealthTerms = [
+      "telehealth", "virtual", "online", "video", "remote", "zoom", 
+      "distance", "from home", "telemedicine", "digital", "virtual visit"
+    ];
     return telehealthTerms.some(term => message.includes(term));
   }
   
   containsAboutTherapistTerms(message) {
-    const aboutTerms = ["about you", "experience", "background", "education", "approach", "kevin", "stachowiak", "therapist", "credentials", "license", "qualifications"];
+    const aboutTerms = [
+      "about you", "experience", "background", "education", "approach", 
+      "kevin", "stachowiak", "therapist", "credentials", "license", 
+      "qualifications", "training", "specialty", "expertise"
+    ];
     return aboutTerms.some(term => message.includes(term));
+  }
+  
+  containsPrivacyTerms(message) {
+    const privacyTerms = [
+      "privacy", "confidential", "hipaa", "secure", "private", "information", 
+      "data", "record", "confidentiality", "protected", "share", "disclosure"
+    ];
+    return privacyTerms.some(term => message.includes(term));
   }
 }
 
