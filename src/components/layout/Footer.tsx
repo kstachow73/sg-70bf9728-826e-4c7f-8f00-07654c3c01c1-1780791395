@@ -1,6 +1,6 @@
 
 import Link from "next/link";
-import { MapPin, Phone, Mail, Clock, Printer } from "lucide-react";
+import { MapPin, Phone, Mail, Clock, Printer, Square, Circle, Star } from "lucide-react";
 import AppointmentWidget from "@/components/scheduling/AppointmentWidget";
 import Logo from "@/components/layout/Logo";
 
@@ -27,10 +27,10 @@ export default function Footer() {
                 className="bg-gray-800 hover:bg-amber-600 h-10 w-10 rounded-full flex items-center justify-center transition-colors"
                 aria-label="Psychology Today Profile"
               >
-                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                  <rect x="4" y="4" width="16" height="16" rx="2" />
-                  <circle cx="12" cy="12" r="3" />
-                </svg>
+                <div className="relative">
+                  <Square className="h-5 w-5" />
+                  <Circle className="h-3 w-3 absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2" />
+                </div>
               </a>
               
               {/* TherapyDen Logo */}
@@ -41,10 +41,10 @@ export default function Footer() {
                 className="bg-gray-800 hover:bg-amber-600 h-10 w-10 rounded-full flex items-center justify-center transition-colors"
                 aria-label="TherapyDen Profile"
               >
-                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                  <rect x="3" y="3" width="18" height="18" />
-                  <circle cx="12" cy="12" r="3" />
-                </svg>
+                <div className="relative">
+                  <Square className="h-5 w-5" />
+                  <Circle className="h-3 w-3 absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2" />
+                </div>
               </a>
               
               {/* Monarch Logo */}
@@ -55,10 +55,7 @@ export default function Footer() {
                 className="bg-gray-800 hover:bg-amber-600 h-10 w-10 rounded-full flex items-center justify-center transition-colors"
                 aria-label="Monarch Profile"
               >
-                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                  <circle cx="12" cy="12" r="10" />
-                  <polygon points="12 2 15 10 22 10 16 15 19 22 12 18 5 22 8 15 2 10 9 10" />
-                </svg>
+                <Star className="h-5 w-5" />
               </a>
             </div>
           </div>
