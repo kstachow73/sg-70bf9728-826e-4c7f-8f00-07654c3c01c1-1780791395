@@ -28,12 +28,14 @@ export default function Footer() {
                 className="bg-black hover:bg-amber-800 h-10 w-10 rounded-full flex items-center justify-center transition-colors"
                 aria-label="Psychology Today Profile"
               >
-                <Image 
-                  src="/image-maskb6tt.webp"
-                  alt="Psychology Today Logo"
-                  width={24}
-                  height={24}
-                />
+                <div className="w-6 h-6 flex items-center justify-center">
+                  <Image 
+                    src="/image-maskb6tt.webp"
+                    alt="Psychology Today Logo"
+                    width={24}
+                    height={24}
+                  />
+                </div>
               </a>
               
               {/* TherapyDen Logo */}
@@ -44,12 +46,14 @@ export default function Footer() {
                 className="bg-black hover:bg-amber-800 h-10 w-10 rounded-full flex items-center justify-center transition-colors"
                 aria-label="TherapyDen Profile"
               >
-                <Image 
-                  src="/therapyden-maskffef.webp"
-                  alt="TherapyDen Logo"
-                  width={24}
-                  height={24}
-                />
+                <div className="w-6 h-6 flex items-center justify-center">
+                  <Image 
+                    src="/therapyden-maskffef.webp"
+                    alt="TherapyDen Logo"
+                    width={24}
+                    height={24}
+                  />
+                </div>
               </a>
               
               {/* Monarch Logo */}
@@ -60,12 +64,14 @@ export default function Footer() {
                 className="bg-white hover:bg-amber-100 h-10 w-10 rounded-full flex items-center justify-center transition-colors"
                 aria-label="Monarch Profile"
               >
-                <Image 
-                  src="/monarch-maskhjkg.webp"
-                  alt="Monarch Logo"
-                  width={24}
-                  height={24}
-                />
+                <div className="w-6 h-6 flex items-center justify-center">
+                  <Image 
+                    src="/monarch-maskhjkg.webp"
+                    alt="Monarch Logo"
+                    width={24}
+                    height={24}
+                  />
+                </div>
               </a>
             </div>
           </div>
