@@ -113,7 +113,7 @@ export default function TherapistBio() {
               <CardContent className="p-0">
                 <div className="relative h-[500px] w-full">
                   <Image
-                    src="/kevin-badge-pic-masmn2ft.jpg"
+                    src="/portrait-bottom-right-maspdqw7.png"
                     alt="Kevin Stachowiak, LMSW"
                     fill
                     className="object-cover object-center"
