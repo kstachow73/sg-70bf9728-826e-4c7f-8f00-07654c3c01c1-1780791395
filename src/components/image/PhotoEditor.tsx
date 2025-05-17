@@ -27,20 +27,20 @@ export default function PhotoEditor({
   const [brightness, setBrightness] = useState(105);
   const [contrast, setContrast] = useState(110);
   const [saturation, setSaturation] = useState(100);
-  const [isClient, setIsClient] = useState(false);
+  const [mounted, setMounted] = useState(false);
   
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const imageRef = useRef<HTMLImageElement | null>(null);
 
   useEffect(() => {
-    setIsClient(true);
+    setMounted(true);
     if (processedImage) {
       setEditedImage(processedImage);
     }
   }, [processedImage]);
 
   const applyFilters = useCallback(() => {
-    if (!isClient || !canvasRef.current || !imageRef.current) return;
+    if (!mounted || !canvasRef.current || !imageRef.current) return;
     
     const canvas = canvasRef.current;
     const ctx = canvas.getContext("2d");
@@ -55,22 +55,24 @@ export default function PhotoEditor({
     ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
     
     setEditedImage(canvas.toDataURL("image/png"));
-  }, [brightness, contrast, saturation, isClient]);
+  }, [brightness, contrast, saturation, mounted]);
 
   useEffect(() => {
-    if (!isClient || !processedImage || !canvasRef.current) return;
+    if (!mounted || !processedImage || !canvasRef.current) return;
 
-    const img = document.createElement("img");
-    img.crossOrigin = "anonymous";
-    img.onload = () => {
-      imageRef.current = img;
-      applyFilters();
-    };
-    img.src = processedImage;
-  }, [processedImage, applyFilters, isClient]);
+    if (typeof window !== "undefined") {
+      const img = document.createElement("img") as HTMLImageElement;
+      img.crossOrigin = "anonymous";
+      img.onload = () => {
+        imageRef.current = img;
+        applyFilters();
+      };
+      img.src = processedImage;
+    }
+  }, [processedImage, applyFilters, mounted]);
 
   const handleDownload = () => {
-    if (!isClient || !editedImage) return;
+    if (!mounted || !editedImage) return;
     
     const link = document.createElement("a");
     link.href = editedImage;
@@ -95,7 +97,7 @@ export default function PhotoEditor({
     }
   };
 
-  if (!isClient) {
+  if (!mounted) {
     return null;
   }
 
