@@ -28,6 +28,7 @@ export default function Hero() {
                   size="lg" 
                   className="bg-amber-600 hover:bg-amber-700 text-white h-12 px-6 text-lg"
                   onClick={() => window.open("https://ahealthieryoucounselingcenter.clientsecure.me", "_blank")}
+                  aria-label="Schedule an appointment"
                 >
                   Schedule Appointment
                 </Button>
@@ -38,7 +39,7 @@ export default function Hero() {
                   className="border-amber-300 text-amber-700 hover:bg-amber-50 h-12 px-6 text-lg"
                   asChild
                 >
-                  <Link href="/services">
+                  <Link href="/services" aria-label="Learn more about our services">
                     Explore Services
                   </Link>
                 </Button>
@@ -52,7 +53,10 @@ export default function Hero() {
                 fill
                 className="object-cover"
                 priority
+                sizes="(max-width: 768px) 100vw, 50vw"
+                loading="eager"
               />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent"></div>
             </div>
           </div>
         </div>

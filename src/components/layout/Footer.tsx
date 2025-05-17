@@ -3,6 +3,7 @@ import Link from "next/link";
 import { MapPin, Phone, Mail, Clock, Printer } from "lucide-react";
 import AppointmentWidget from "@/components/scheduling/AppointmentWidget";
 import Logo from "@/components/layout/Logo";
+import Image from "next/image";
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
@@ -26,21 +27,13 @@ export default function Footer() {
                 className="bg-gray-800 hover:bg-amber-600 h-10 w-10 rounded-full flex items-center justify-center transition-colors"
                 aria-label="Psychology Today Profile"
               >
-                <svg className="h-5 w-5 fill-current" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M12 2C6.486 2 2 6.486 2 12s4.486 10 10 10 10-4.486 10-10S17.514 2 12 2zm0 18c-4.411 0-8-3.589-8-8s3.589-8 8-8 8 3.589 8 8-3.589 8-8 8z" />
-                  <path d="M13 7h-2v6h2v-6zm0 8h-2v2h2v-2z" />
-                </svg>
-              </a>
-              <a
-                href="https://www.linkedin.com/in/kstachowiak/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="bg-gray-800 hover:bg-amber-600 h-10 w-10 rounded-full flex items-center justify-center transition-colors"
-                aria-label="LinkedIn Profile"
-              >
-                <svg className="h-5 w-5 fill-current" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
-                </svg>
+                <Image 
+                  src="https://cdn.psychologytoday.com/sites/all/themes/psychologytoday/img/pt-logo-color.svg" 
+                  alt="Psychology Today Logo" 
+                  width={20} 
+                  height={20}
+                  className="h-5 w-5"
+                />
               </a>
               <a
                 href="https://www.therapyden.com/therapist/kevin-stachowiak-grand-blanc-mi"
@@ -49,9 +42,28 @@ export default function Footer() {
                 className="bg-gray-800 hover:bg-amber-600 h-10 w-10 rounded-full flex items-center justify-center transition-colors"
                 aria-label="TherapyDen Profile"
               >
-                <svg className="h-5 w-5 fill-current" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M19 2H5c-1.103 0-2 .897-2 2v16c0 1.103.897 2 2 2h14c1.103 0 2-.897 2-2V4c0-1.103-.897-2-2-2zm-6.8 15h-2.4v-1.5h2.4V17zm4.8-4h-12v-1.5h12V13zm0-3h-12v-1.5h12V10zm0-3h-12V5.5h12V7z" />
-                </svg>
+                <Image 
+                  src="https://www.therapyden.com/assets/therapyden-icon-white-9c9df2a3b9e5b1e0e7f67b31a513a2a4.png" 
+                  alt="TherapyDen Logo" 
+                  width={20} 
+                  height={20}
+                  className="h-5 w-5"
+                />
+              </a>
+              <a
+                href="https://www.monarchtherapyservices.com/therapist/kevin-stachowiak"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="bg-gray-800 hover:bg-amber-600 h-10 w-10 rounded-full flex items-center justify-center transition-colors"
+                aria-label="Monarch Profile"
+              >
+                <Image 
+                  src="https://assets.website-files.com/5e6c01bb5212506d6c119069/5e6c01bb5212501e53119096_Monarch-Icon.svg" 
+                  alt="Monarch Logo" 
+                  width={20} 
+                  height={20}
+                  className="h-5 w-5"
+                />
               </a>
             </div>
           </div>

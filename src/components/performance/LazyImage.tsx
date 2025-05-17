@@ -10,6 +10,7 @@ interface LazyImageProps {
   className?: string;
   priority?: boolean;
   objectFit?: "contain" | "cover" | "fill" | "none" | "scale-down";
+  sizes?: string;
 }
 
 export default function LazyImage({
@@ -20,9 +21,11 @@ export default function LazyImage({
   className = "",
   priority = false,
   objectFit = "cover",
+  sizes = "(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw",
 }: LazyImageProps) {
   const [isLoaded, setIsLoaded] = useState(false);
   const [isInView, setIsInView] = useState(false);
+  const uniqueId = `lazy-image-${src.replace(/\W/g, "")}`;
 
   useEffect(() => {
     if (!priority) {
@@ -38,7 +41,7 @@ export default function LazyImage({
         { rootMargin: "200px" }
       );
 
-      const currentElement = document.getElementById(`lazy-image-${src.replace(/\W/g, "")}`);
+      const currentElement = document.getElementById(uniqueId);
       if (currentElement) {
         observer.observe(currentElement);
       }
@@ -51,13 +54,14 @@ export default function LazyImage({
     } else {
       setIsInView(true);
     }
-  }, [src, priority]);
+  }, [src, priority, uniqueId]);
 
   return (
     <div
-      id={`lazy-image-${src.replace(/\W/g, "")}`}
+      id={uniqueId}
       className={`relative overflow-hidden ${className}`}
       style={{ width: `${width}px`, height: `${height}px` }}
+      aria-label={!isLoaded ? "Loading image..." : undefined}
     >
       {(isInView || priority) && (
         <Image
@@ -69,12 +73,15 @@ export default function LazyImage({
           onLoad={() => setIsLoaded(true)}
           priority={priority}
           style={{ objectFit }}
+          sizes={sizes}
+          quality={85}
         />
       )}
       {!isLoaded && (
         <div
           className="absolute inset-0 bg-gray-200 animate-pulse"
           style={{ width: `${width}px`, height: `${height}px` }}
+          role="presentation"
         />
       )}
     </div>
