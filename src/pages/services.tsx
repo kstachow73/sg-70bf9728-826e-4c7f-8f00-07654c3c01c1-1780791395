@@ -2,7 +2,7 @@
 import Layout from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { Brain, Users, Clock, Sparkles } from "lucide-react";
+import { Brain, Users, Clock, Sparkles, Heart } from "lucide-react";
 import AppointmentWidget from "@/components/scheduling/AppointmentWidget";
 import Link from "next/link";
 import MetaTags from "@/components/seo/MetaTags";
@@ -92,7 +92,7 @@ export default function ServicesPage() {
                       Our sessions will be collaborative and strengths-based, drawing from evidence-based approaches that best fit your needs. You'll gain insights into patterns that may be holding you back, develop new perspectives, and learn practical skills to navigate life's challenges more effectively.
                     </p>
                     <p className="text-gray-600 mb-6">
-                      Many clients report improved self-awareness, better relationships, enhanced coping skills, and greater overall well-being through individual therapy.
+                      I provide a safe, affirming space for all clients, including those from diverse backgrounds, faiths, and the LGBTQ+ community. Many clients report improved self-awareness, better relationships, enhanced coping skills, and greater overall well-being through individual therapy.
                     </p>
                     <div className="flex flex-col sm:flex-row gap-4">
                       <AppointmentWidget />
@@ -170,6 +170,65 @@ export default function ServicesPage() {
                     <p className="text-gray-600 mb-6">
                       Telehealth is ideal if you have a busy schedule, mobility limitations, childcare responsibilities, or simply prefer the convenience of virtual sessions. You'll receive the same quality care and personal attention as you would in my office.
                     </p>
+                    <div className="flex flex-col sm:flex-row gap-4">
+                      <AppointmentWidget />
+                      <Button asChild variant="outline" className="border-amber-300 text-amber-700 hover:bg-amber-50 h-11 min-w-[180px]">
+                        <Link href="/#contact">
+                          Contact Me
+                        </Link>
+                      </Button>
+                    </div>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+          </div>
+
+          {/* Specialized Services */}
+          <div id="specialized" className="scroll-mt-20">
+            <Card className="mb-16 border-amber-200 overflow-hidden">
+              <CardContent className="p-0">
+                <div className="grid grid-cols-1 lg:grid-cols-3">
+                  <div className="bg-amber-50 p-8 flex items-center justify-center">
+                    <div className="text-center">
+                      <div className="inline-block bg-white p-6 rounded-full mb-4">
+                        <Heart className="h-16 w-16 text-amber-600" />
+                      </div>
+                      <h2 className="text-2xl font-bold text-gray-900 mb-2">Specialized Services</h2>
+                    </div>
+                  </div>
+                  <div className="lg:col-span-2 p-8">
+                    <h3 className="text-xl font-semibold text-gray-900 mb-4">Additional Areas of Expertise</h3>
+                    <p className="text-gray-600 mb-6">
+                      In addition to my core services, I offer specialized care in several areas to address specific needs:
+                    </p>
+                    
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+                      <div className="bg-amber-50 p-4 rounded-lg">
+                        <h4 className="font-medium text-gray-900 mb-2">Trauma-Informed Therapy</h4>
+                        <p className="text-gray-600 text-sm">Specialized approaches for healing from past trauma and building resilience.</p>
+                      </div>
+                      
+                      <div className="bg-amber-50 p-4 rounded-lg">
+                        <h4 className="font-medium text-gray-900 mb-2">Grief and Loss Counseling</h4>
+                        <p className="text-gray-600 text-sm">Support through the grieving process and adjusting to significant life changes.</p>
+                      </div>
+                      
+                      <div className="bg-amber-50 p-4 rounded-lg">
+                        <h4 className="font-medium text-gray-900 mb-2">Gender-Affirming Care</h4>
+                        <p className="text-gray-600 text-sm">Supportive therapy for gender exploration, including pre-surgical evaluations and letters of support when appropriate.</p>
+                      </div>
+                      
+                      <div className="bg-amber-50 p-4 rounded-lg">
+                        <h4 className="font-medium text-gray-900 mb-2">Life Transitions</h4>
+                        <p className="text-gray-600 text-sm">Guidance through major life changes such as career shifts, relationship changes, or relocations.</p>
+                      </div>
+                    </div>
+                    
+                    <p className="text-gray-600 mb-6">
+                      Each specialized service draws on evidence-based approaches tailored to your specific situation and goals. I'm committed to providing compassionate, effective care for all clients in a safe and affirming environment.
+                    </p>
+                    
                     <div className="flex flex-col sm:flex-row gap-4">
                       <AppointmentWidget />
                       <Button asChild variant="outline" className="border-amber-300 text-amber-700 hover:bg-amber-50 h-11 min-w-[180px]">
