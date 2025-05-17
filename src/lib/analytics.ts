@@ -1,10 +1,20 @@
 
     
+interface FbqFunction {
+  (...args: any[]): void;
+  callMethod?: (...args: any[]) => void;
+  queue?: any[][];
+  push?: FbqFunction;
+  loaded?: boolean;
+  version?: string;
+}
+
 declare global {
   interface Window {
     dataLayer: any[];
     gtag: (...args: any[]) => void;
-    fbq: (...args: any[]) => void;
+    fbq: FbqFunction;
+    _fbq?: FbqFunction;
   }
 }
 
@@ -61,14 +71,28 @@ class Analytics {
   }
   
   private initFacebookPixel(fbPixelId: string) {
-    window.fbq = window.fbq || function(...args: any[]) {
-      if (window.fbq.q) {
-        window.fbq.q.push(args);
-      } else {
-        window.fbq.q = [args];
-      }
-    };
-    
+    if (typeof window === "undefined") return;
+
+    let n: FbqFunction;
+    if (window.fbq) { 
+      n = window.fbq;
+    } else {
+      n = window.fbq = function(...args: any[]) {
+        if (n.callMethod) {
+          n.callMethod.apply(n, args);
+        } else {
+          n.queue = n.queue || [];
+          n.queue.push(args);
+        }
+      };
+    }
+
+    if (!(window as any)._fbq) (window as any)._fbq = n;
+    n.push = n;
+    n.loaded = true; 
+    n.version = "2.0";
+    n.queue = n.queue || []; 
+
     const script = document.createElement("script");
     script.async = true;
     script.src = "https://connect.facebook.net/en_US/fbevents.js";
@@ -113,6 +137,10 @@ class Analytics {
           value: value,
           currency: "USD",
         });
+      } else {
+        // For other events, you might want a generic track or a specific mapping
+        // For now, let's assume only specific categories are tracked with fbq.
+        // Or, you could do: window.fbq("trackCustom", action, { category, label, value });
       }
     }
   }
