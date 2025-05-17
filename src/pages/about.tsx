@@ -33,11 +33,14 @@ export default function AboutPage() {
             </div>
             <div className="flex flex-col items-center">
               {/* Circular portrait with border */}
-              <div className="w-72 h-72 rounded-full overflow-hidden border-4 border-amber-100 shadow-lg mb-6">
-                <img
+              <div className="w-72 h-72 rounded-full overflow-hidden border-4 border-amber-100 shadow-lg mb-6 relative">
+                <Image
                   src="/portrait-bottom-right-maspdqw7.png"
                   alt="Kevin Stachowiak, LMSW"
-                  className="w-full h-full object-cover object-center"
+                  fill
+                  sizes="(max-width: 768px) 100vw, 288px"
+                  className="object-cover object-center"
+                  priority
                 />
               </div>
               
@@ -147,11 +150,13 @@ export default function AboutPage() {
                 <div className="flex flex-col md:flex-row gap-8 items-center">
                   <div className="md:w-1/3 flex justify-center">
                     {/* Circular portrait */}
-                    <div className="w-48 h-48 rounded-full overflow-hidden border-4 border-white shadow-lg">
-                      <img
+                    <div className="w-48 h-48 rounded-full overflow-hidden border-4 border-white shadow-lg relative">
+                      <Image
                         src="/portrait-bottom-right-maspdqw7.png"
                         alt="Kevin Stachowiak, LMSW"
-                        className="w-full h-full object-cover object-center"
+                        fill
+                        sizes="(max-width: 768px) 100vw, 192px"
+                        className="object-cover object-center"
                       />
                     </div>
                   </div>

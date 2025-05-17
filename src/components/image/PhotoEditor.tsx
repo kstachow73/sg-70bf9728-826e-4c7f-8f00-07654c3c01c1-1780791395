@@ -1,11 +1,12 @@
 
-import { useState, useRef, useEffect } from "react";
+import { useState, useRef, useEffect, useCallback } from "react";
 import { Button } from "@/components/ui/button";
 import { Slider } from "@/components/ui/slider";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Download, Crop, Image as ImageIcon, Save, Undo, Redo, ZoomIn, ZoomOut, RotateCcw } from "lucide-react";
 import BeforeAfterSlider from "@/components/interactive/BeforeAfterSlider";
+import Image from "next/image";
 
 interface PhotoEditorProps {
   originalImage: string;
@@ -30,6 +31,25 @@ export default function PhotoEditor({
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const imageRef = useRef<HTMLImageElement>(null);
 
+  // Define applyFilters as a useCallback to avoid dependency issues
+  const applyFilters = useCallback(() => {
+    if (!canvasRef.current || !imageRef.current) return;
+    
+    const canvas = canvasRef.current;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+    
+    const img = imageRef.current;
+    
+    canvas.width = img.naturalWidth;
+    canvas.height = img.naturalHeight;
+    
+    ctx.filter = `brightness(${brightness}%) contrast(${contrast}%) saturate(${saturation}%)`;
+    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+    
+    setEditedImage(canvas.toDataURL("image/png"));
+  }, [brightness, contrast, saturation]);
+
   useEffect(() => {
     if (processedImage) {
       setEditedImage(processedImage);
@@ -39,13 +59,16 @@ export default function PhotoEditor({
   // Apply initial enhancements when image is loaded
   useEffect(() => {
     if (processedImage && canvasRef.current && imageRef.current) {
-      const img = new Image();
-      img.onload = () => {
-        applyFilters();
+      const imgElement = document.createElement("img");
+      imgElement.onload = () => {
+        if (imageRef.current) {
+          imageRef.current.src = processedImage;
+          applyFilters();
+        }
       };
-      img.src = processedImage;
+      imgElement.src = processedImage;
     }
-  }, [processedImage]);
+  }, [processedImage, applyFilters]);
 
   const handleDownload = () => {
     if (editedImage) {
@@ -62,24 +85,6 @@ export default function PhotoEditor({
     if (editedImage && onSave) {
       onSave(editedImage);
     }
-  };
-
-  const applyFilters = () => {
-    if (!canvasRef.current || !imageRef.current) return;
-    
-    const canvas = canvasRef.current;
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
-    
-    const img = imageRef.current;
-    
-    canvas.width = img.naturalWidth;
-    canvas.height = img.naturalHeight;
-    
-    ctx.filter = `brightness(${brightness}%) contrast(${contrast}%) saturate(${saturation}%)`;
-    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-    
-    setEditedImage(canvas.toDataURL("image/png"));
   };
 
   const resetFilters = () => {
@@ -119,11 +124,15 @@ export default function PhotoEditor({
         <TabsContent value="preview" className="flex justify-center p-4">
           {editedImage ? (
             <div className="relative max-w-md">
-              <img
-                src={editedImage}
-                alt="Enhanced professional headshot"
-                className="rounded-lg shadow-md max-h-[400px] w-auto"
-              />
+              <div className="relative rounded-lg shadow-md max-h-[400px] w-auto">
+                <Image
+                  src={editedImage}
+                  alt="Enhanced professional headshot"
+                  width={400}
+                  height={400}
+                  className="rounded-lg max-h-[400px] w-auto object-contain"
+                />
+              </div>
             </div>
           ) : (
             <div className="flex items-center justify-center h-[400px] bg-gray-100 rounded-lg">
@@ -138,13 +147,17 @@ export default function PhotoEditor({
               <div className="relative h-[300px] bg-gray-100 rounded-lg flex items-center justify-center overflow-hidden">
                 {editedImage ? (
                   <>
-                    <img
-                      ref={imageRef}
-                      src={editedImage}
-                      alt="Image to edit"
-                      className="max-h-full max-w-full object-contain"
-                      style={{ transform: `scale(${zoomLevel})` }}
-                    />
+                    <div className="relative h-full w-full flex items-center justify-center">
+                      <Image
+                        ref={imageRef as any}
+                        src={editedImage}
+                        alt="Image to edit"
+                        width={300}
+                        height={300}
+                        className="max-h-full max-w-full object-contain"
+                        style={{ transform: `scale(${zoomLevel})` }}
+                      />
+                    </div>
                     <canvas ref={canvasRef} className="hidden" />
                   </>
                 ) : (
@@ -157,6 +170,7 @@ export default function PhotoEditor({
                   variant="outline" 
                   size="sm"
                   onClick={() => setZoomLevel(Math.max(0.5, zoomLevel - 0.1))}
+                  aria-label="Zoom out"
                 >
                   <ZoomOut className="h-4 w-4" />
                 </Button>
@@ -164,6 +178,7 @@ export default function PhotoEditor({
                   variant="outline" 
                   size="sm"
                   onClick={() => setZoomLevel(Math.min(2, zoomLevel + 0.1))}
+                  aria-label="Zoom in"
                 >
                   <ZoomIn className="h-4 w-4" />
                 </Button>
@@ -171,6 +186,7 @@ export default function PhotoEditor({
                   variant="outline" 
                   size="sm"
                   onClick={resetFilters}
+                  aria-label="Reset filters"
                 >
                   <Undo className="h-4 w-4 mr-1" />
                   Reset
@@ -181,40 +197,46 @@ export default function PhotoEditor({
             <div className="space-y-6">
               <div className="space-y-2">
                 <div className="flex justify-between">
-                  <label className="text-sm font-medium">Brightness: {brightness}%</label>
+                  <label htmlFor="brightness-slider" className="text-sm font-medium">Brightness: {brightness}%</label>
                 </div>
                 <Slider
+                  id="brightness-slider"
                   value={[brightness]}
                   min={50}
                   max={150}
                   step={1}
                   onValueChange={(value) => setBrightness(value[0])}
+                  aria-label="Adjust brightness"
                 />
               </div>
               
               <div className="space-y-2">
                 <div className="flex justify-between">
-                  <label className="text-sm font-medium">Contrast: {contrast}%</label>
+                  <label htmlFor="contrast-slider" className="text-sm font-medium">Contrast: {contrast}%</label>
                 </div>
                 <Slider
+                  id="contrast-slider"
                   value={[contrast]}
                   min={50}
                   max={150}
                   step={1}
                   onValueChange={(value) => setContrast(value[0])}
+                  aria-label="Adjust contrast"
                 />
               </div>
               
               <div className="space-y-2">
                 <div className="flex justify-between">
-                  <label className="text-sm font-medium">Saturation: {saturation}%</label>
+                  <label htmlFor="saturation-slider" className="text-sm font-medium">Saturation: {saturation}%</label>
                 </div>
                 <Slider
+                  id="saturation-slider"
                   value={[saturation]}
                   min={0}
                   max={200}
                   step={1}
                   onValueChange={(value) => setSaturation(value[0])}
+                  aria-label="Adjust saturation"
                 />
               </div>
               
@@ -244,11 +266,20 @@ export default function PhotoEditor({
       </Tabs>
       
       <CardFooter className="flex justify-between border-t p-4">
-        <Button variant="outline" onClick={handleDownload} disabled={!editedImage}>
+        <Button 
+          variant="outline" 
+          onClick={handleDownload} 
+          disabled={!editedImage}
+          aria-label="Download edited image"
+        >
           <Download className="h-4 w-4 mr-2" />
           Download
         </Button>
-        <Button onClick={handleSave} disabled={!editedImage}>
+        <Button 
+          onClick={handleSave} 
+          disabled={!editedImage}
+          aria-label="Save and use image on website"
+        >
           <Save className="h-4 w-4 mr-2" />
           Use on Website
         </Button>

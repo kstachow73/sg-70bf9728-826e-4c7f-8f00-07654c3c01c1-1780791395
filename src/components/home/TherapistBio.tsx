@@ -4,6 +4,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { BookOpen, Award, GraduationCap, Heart } from "lucide-react";
 import Link from "next/link";
+import Image from "next/image";
 
 export default function TherapistBio() {
   return (
@@ -110,11 +111,14 @@ export default function TherapistBio() {
           <div className="order-1 md:order-2 flex justify-center">
             <div className="flex flex-col items-center">
               {/* Circular portrait with border */}
-              <div className="w-64 h-64 rounded-full overflow-hidden border-4 border-amber-100 shadow-lg mb-6">
-                <img
+              <div className="w-64 h-64 rounded-full overflow-hidden border-4 border-amber-100 shadow-lg mb-6 relative">
+                <Image
                   src="/portrait-bottom-right-maspdqw7.png"
                   alt="Kevin Stachowiak, LMSW"
-                  className="w-full h-full object-cover object-center"
+                  fill
+                  sizes="(max-width: 768px) 100vw, 256px"
+                  className="object-cover object-center"
+                  priority
                 />
               </div>
               
