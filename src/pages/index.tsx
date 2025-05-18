@@ -1,6 +1,5 @@
 
 import Layout from "@/components/layout/Layout";
-import Hero from "@/components/home/Hero";
 import dynamic from "next/dynamic";
 import Services from "@/components/home/Services";
 import About from "@/components/home/About";
@@ -8,11 +7,8 @@ import ClientJourney from "@/components/home/ClientJourney";
 import FAQ from "@/components/home/FAQ";
 import ResourcesPreview from "@/components/home/ResourcesPreview";
 import Contact from "@/components/home/Contact";
-import NewsletterSignup from "@/components/newsletter/NewsletterSignup";
-import QuickAssessment from "@/components/assessments/QuickAssessment";
 import SchemaMarkup from "@/components/seo/SchemaMarkup";
 import SiteMapGenerator from "@/components/seo/SiteMapGenerator";
-import ContentPersonalizer from "@/components/personalization/ContentPersonalizer";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
@@ -20,9 +16,13 @@ import { Shield, Award, CheckCircle } from "lucide-react";
 import ClientOnly from "@/components/ClientOnly";
 
 // Dynamically import components with client-side state to prevent hydration errors
+const Hero = dynamic(() => import("@/components/home/Hero"), { ssr: false });
 const VideoIntroduction = dynamic(() => import("@/components/home/VideoIntroduction"), { ssr: false });
 const TestimonialCarousel = dynamic(() => import("@/components/testimonials/TestimonialCarousel"), { ssr: false });
 const Chatbot = dynamic(() => import("@/components/chatbot/Chatbot"), { ssr: false });
+const NewsletterSignup = dynamic(() => import("@/components/newsletter/NewsletterSignup"), { ssr: false });
+const QuickAssessment = dynamic(() => import("@/components/assessments/QuickAssessment"), { ssr: false });
+const ContentPersonalizer = dynamic(() => import("@/components/personalization/ContentPersonalizer"), { ssr: false });
 
 export default function Home() {
   // Data for schema markup

@@ -1,7 +1,9 @@
 
-import Header from "./Header";
+import dynamic from "next/dynamic";
 import Footer from "./Footer";
-import AnnouncementBanner from "./AnnouncementBanner";
+
+// Import Header normally since we'll handle client components within it
+const Header = dynamic(() => import("./Header"), { ssr: false });
 
 interface LayoutProps {
   children: React.ReactNode;
@@ -10,7 +12,6 @@ interface LayoutProps {
 export default function Layout({ children }: LayoutProps) {
   return (
     <div className="flex flex-col min-h-screen">
-      <AnnouncementBanner />
       <Header />
       <main className="flex-grow">{children}</main>
       <Footer />

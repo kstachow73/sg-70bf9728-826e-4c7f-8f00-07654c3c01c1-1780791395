@@ -7,6 +7,9 @@ import dynamic from "next/dynamic";
 import { useState, useEffect } from "react";
 import Image from "next/image";
 
+// Import AnnouncementBanner dynamically
+const AnnouncementBanner = dynamic(() => import("./AnnouncementBanner"), { ssr: false });
+
 const navItems = [
   { href: "/", label: "Home" },
   { 
@@ -125,7 +128,7 @@ function NavigationMenu({ isMobile }: { isMobile: boolean }) {
   );
 }
 
-const HeaderComponent = () => {
+export default function Header() {
   // Handle mobile detection on client side only
   const [isMobile, setIsMobile] = useState(false);
   
@@ -140,9 +143,6 @@ const HeaderComponent = () => {
     window.addEventListener("resize", checkScreenSize);
     return () => window.removeEventListener("resize", checkScreenSize);
   }, []);
-
-  // Import AnnouncementBanner dynamically
-  const AnnouncementBanner = dynamic(() => import("./AnnouncementBanner"), { ssr: false });
 
   return (
     <>
@@ -173,7 +173,4 @@ const HeaderComponent = () => {
       </header>
     </>
   );
-};
-
-// Export as a client-only component with SSR completely disabled
-export default dynamic(() => Promise.resolve(HeaderComponent), { ssr: false });
+}

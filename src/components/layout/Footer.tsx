@@ -1,9 +1,11 @@
 
 import Link from "next/link";
-import Logo from "./Logo";
 import { Facebook, Linkedin, Instagram, MapPin } from "lucide-react";
 import ClientOnly from "@/components/ClientOnly";
 import Image from "next/image";
+import dynamic from "next/dynamic";
+
+const Logo = dynamic(() => import("./Logo"), { ssr: false });
 
 const quickLinks = [
   { href: "/", label: "Home" },
@@ -61,7 +63,9 @@ export default function Footer() {
           {/* About Section */}
           <div>
             <Link href="/" className="flex items-center space-x-2 mb-4">
-              <Logo width={40} height={40} /> 
+              <ClientOnly>
+                <Logo width={40} height={40} />
+              </ClientOnly>
               <span className="font-bold text-xl text-gray-800">
                 A Healthier You Counseling Center
               </span>
