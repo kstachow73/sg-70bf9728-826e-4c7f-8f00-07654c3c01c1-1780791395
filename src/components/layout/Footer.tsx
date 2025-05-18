@@ -147,23 +147,23 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* Pride Flag Rainbow Divider with Animation */}
+        {/* Thinner Pride Flag Rainbow Divider with Subtle Animation */}
         <div className="relative mt-12 mb-8">
-          <div className="h-4 rounded-full shadow-md overflow-hidden">
+          <div className="h-1 rounded-full shadow-sm overflow-hidden">
             <div className="flex h-full">
-              <div className="w-1/6 bg-red-600"></div>
-              <div className="w-1/6 bg-orange-500"></div>
-              <div className="w-1/6 bg-yellow-400"></div>
-              <div className="w-1/6 bg-green-500"></div>
-              <div className="w-1/6 bg-blue-600"></div>
-              <div className="w-1/6 bg-purple-600"></div>
+              <div className="w-1/6 bg-red-500"></div>
+              <div className="w-1/6 bg-orange-400"></div>
+              <div className="w-1/6 bg-yellow-300"></div>
+              <div className="w-1/6 bg-green-400"></div>
+              <div className="w-1/6 bg-blue-500"></div>
+              <div className="w-1/6 bg-purple-500"></div>
             </div>
           </div>
           <div 
             className="absolute top-0 left-0 w-full h-full"
             style={{
-              background: "linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.5) 50%, rgba(255,255,255,0) 100%)",
-              animation: "rainbow-shine 3s linear infinite",
+              background: "linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.3) 50%, rgba(255,255,255,0) 100%)",
+              animation: "rainbow-shine 5s linear infinite",
               backgroundSize: "200% 100%"
             }}
           ></div>
