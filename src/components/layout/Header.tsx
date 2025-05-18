@@ -2,9 +2,9 @@
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetTrigger, SheetContent } from "@/components/ui/sheet";
-import { Menu, MountainIcon } from "lucide-react";
+import { Menu } from "lucide-react"; // Removed MountainIcon as it's not used
 import Logo from "./Logo"; 
-import useMobile from "@/hooks/use-mobile";
+import { useMobile } from "@/hooks/use-mobile"; // Corrected import to named import
 import AnnouncementBanner from "./AnnouncementBanner";
 
 const navItems = [

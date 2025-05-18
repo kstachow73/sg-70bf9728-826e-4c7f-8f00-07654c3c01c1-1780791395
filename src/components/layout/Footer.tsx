@@ -61,7 +61,7 @@ export default function Footer() {
           {/* About Section */}
           <div>
             <Link href="/" className="flex items-center space-x-2 mb-4">
-              <Logo width={40} height={40} />
+              <Logo /> 
               <span className="font-bold text-xl text-gray-800">
                 A Healthier You Counseling Center
               </span>
@@ -106,7 +106,7 @@ export default function Footer() {
               </p>
             </address>
             <div className="mt-4 h-40 rounded-lg overflow-hidden shadow-md">
-              <MapComponent apiKey={process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY || ""} />
+              <MapComponent />
             </div>
           </div>
           
