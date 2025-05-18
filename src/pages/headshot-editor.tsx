@@ -20,16 +20,24 @@ export default function HeadshotEditor() {
   const [processedImage, setProcessedImage] = useState<string | null>(null);
   const [isProcessing, setIsProcessing] = useState(false);
   const [activeTab, setActiveTab] = useState("upload");
+  const [clientSide, setClientSide] = useState(false);
   const { toast } = useToast();
+
+  // Set clientSide to true when component mounts on client
+  useEffect(() => {
+    setClientSide(true);
+  }, []);
 
   // Pre-load the ID badge image
   useEffect(() => {
-    setOriginalImage("/kevin-badge-pic-masmn2ft.jpg");
-  }, []);
+    if (clientSide) {
+      setOriginalImage("/kevin-badge-pic-masmn2ft.jpg");
+    }
+  }, [clientSide]);
 
   // Function to extract the headshot from the ID badge
   const extractHeadshot = () => {
-    if (!originalImage) return;
+    if (!originalImage || !clientSide) return;
 
     setIsProcessing(true);
     
@@ -95,6 +103,8 @@ export default function HeadshotEditor() {
   };
 
   const handleImageUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
+    if (!clientSide) return;
+    
     const file = event.target.files?.[0];
     if (!file) return;
     
@@ -142,155 +152,161 @@ export default function HeadshotEditor() {
             </p>
           </div>
           
-          <Tabs value={activeTab} onValueChange={setActiveTab} className="mb-8">
-            <TabsList className="grid w-full grid-cols-3">
-              <TabsTrigger value="upload" className="flex items-center gap-2">
-                <Upload className="h-4 w-4" />
-                Upload
-              </TabsTrigger>
-              <TabsTrigger value="extract" className="flex items-center gap-2" disabled={!originalImage}>
-                <User className="h-4 w-4" />
-                Extract
-              </TabsTrigger>
-              <TabsTrigger value="edit" className="flex items-center gap-2" disabled={!processedImage}>
-                <ImageIcon className="h-4 w-4" />
-                Edit
-              </TabsTrigger>
-            </TabsList>
-            
-            <TabsContent value="upload" className="mt-6">
-              <Card>
-                <CardHeader>
-                  <CardTitle>Upload Your Photo</CardTitle>
-                  <CardDescription>
-                    Upload a photo containing your face, such as an ID badge or professional photo.
-                  </CardDescription>
-                </CardHeader>
-                <CardContent>
-                  <div className="grid gap-6 md:grid-cols-2">
-                    <div className="flex flex-col items-center justify-center border-2 border-dashed border-gray-300 rounded-lg p-6 h-64">
-                      <label htmlFor="image-upload" className="cursor-pointer text-center">
-                        <FileImage className="h-12 w-12 text-gray-400 mb-4 mx-auto" />
-                        <span className="text-sm font-medium text-gray-900 block mb-1">Click to upload</span>
-                        <span className="text-xs text-gray-500">SVG, PNG, JPG or GIF</span>
-                        <input 
-                          id="image-upload" 
-                          type="file" 
-                          className="hidden" 
-                          accept="image/*"
-                          onChange={handleImageUpload}
-                        />
-                      </label>
-                    </div>
-                    
-                    <div className="flex items-center justify-center">
-                      {originalImage ? (
-                        <div className="relative h-64 w-full">
-                          <Image 
-                            src={originalImage} 
-                            alt="Original uploaded image" 
-                            width={300}
-                            height={300}
-                            className="h-full w-full object-contain rounded-lg"
-                            unoptimized
+          {clientSide && (
+            <Tabs value={activeTab} onValueChange={setActiveTab} className="mb-8">
+              <TabsList className="grid w-full grid-cols-3">
+                <TabsTrigger value="upload" className="flex items-center gap-2">
+                  <Upload className="h-4 w-4" />
+                  Upload
+                </TabsTrigger>
+                <TabsTrigger value="extract" className="flex items-center gap-2" disabled={!originalImage}>
+                  <User className="h-4 w-4" />
+                  Extract
+                </TabsTrigger>
+                <TabsTrigger value="edit" className="flex items-center gap-2" disabled={!processedImage}>
+                  <ImageIcon className="h-4 w-4" />
+                  Edit
+                </TabsTrigger>
+              </TabsList>
+              
+              <TabsContent value="upload" className="mt-6">
+                <Card>
+                  <CardHeader>
+                    <CardTitle>Upload Your Photo</CardTitle>
+                    <CardDescription>
+                      Upload a photo containing your face, such as an ID badge or professional photo.
+                    </CardDescription>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="grid gap-6 md:grid-cols-2">
+                      <div className="flex flex-col items-center justify-center border-2 border-dashed border-gray-300 rounded-lg p-6 h-64">
+                        <label htmlFor="image-upload" className="cursor-pointer text-center">
+                          <FileImage className="h-12 w-12 text-gray-400 mb-4 mx-auto" />
+                          <span className="text-sm font-medium text-gray-900 block mb-1">Click to upload</span>
+                          <span className="text-xs text-gray-500">SVG, PNG, JPG or GIF</span>
+                          <input 
+                            id="image-upload" 
+                            type="file" 
+                            className="hidden" 
+                            accept="image/*"
+                            onChange={handleImageUpload}
                           />
-                        </div>
-                      ) : (
-                        <div className="flex flex-col items-center justify-center text-center">
-                          <ImageIcon className="h-12 w-12 text-gray-300 mb-2" />
-                          <p className="text-gray-500">Your uploaded image will appear here</p>
-                        </div>
-                      )}
+                        </label>
+                      </div>
+                      
+                      <div className="flex items-center justify-center">
+                        {originalImage ? (
+                          <div className="relative h-64 w-full">
+                            <Image 
+                              src={originalImage} 
+                              alt="Original uploaded image" 
+                              width={300}
+                              height={300}
+                              className="h-full w-full object-contain rounded-lg"
+                              unoptimized
+                            />
+                          </div>
+                        ) : (
+                          <div className="flex flex-col items-center justify-center text-center">
+                            <ImageIcon className="h-12 w-12 text-gray-300 mb-2" />
+                            <p className="text-gray-500">Your uploaded image will appear here</p>
+                          </div>
+                        )}
+                      </div>
                     </div>
-                  </div>
-                </CardContent>
-                <CardFooter className="flex justify-end">
-                  <Button 
-                    onClick={() => {
-                      if (originalImage) {
-                        setActiveTab("extract");
-                      } else {
-                        toast({
-                          title: "No Image Selected",
-                          description: "Please upload an image first.",
-                          variant: "destructive",
-                        });
-                      }
-                    }}
-                    disabled={!originalImage}
-                  >
-                    Continue to Extract
-                  </Button>
-                </CardFooter>
-              </Card>
-            </TabsContent>
-            
-            <TabsContent value="extract" className="mt-6">
-              <Card>
-                <CardHeader>
-                  <CardTitle>Extract Your Headshot</CardTitle>
-                  <CardDescription>
-                    We'll automatically detect and extract your headshot from the uploaded image.
-                  </CardDescription>
-                </CardHeader>
-                <CardContent>
-                  <div className="grid gap-6 md:grid-cols-2">
-                    <div className="flex items-center justify-center">
-                      {originalImage && (
-                        <div className="relative max-h-[300px] overflow-hidden rounded-lg">
-                          <Image 
-                            src={originalImage} 
-                            alt="Original uploaded image" 
-                            width={400}
-                            height={300}
-                            className="max-h-[300px] w-auto object-contain"
-                            unoptimized
-                          />
-                          <div className="absolute inset-0 border-4 border-amber-500 opacity-50 pointer-events-none"></div>
-                        </div>
-                      )}
+                  </CardContent>
+                  <CardFooter className="flex justify-end">
+                    <Button 
+                      onClick={() => {
+                        if (originalImage) {
+                          setActiveTab("extract");
+                        } else {
+                          toast({
+                            title: "No Image Selected",
+                            description: "Please upload an image first.",
+                            variant: "destructive",
+                          });
+                        }
+                      }}
+                      disabled={!originalImage}
+                    >
+                      Continue to Extract
+                    </Button>
+                  </CardFooter>
+                </Card>
+              </TabsContent>
+              
+              <TabsContent value="extract" className="mt-6">
+                <Card>
+                  <CardHeader>
+                    <CardTitle>Extract Your Headshot</CardTitle>
+                    <CardDescription>
+                      We'll automatically detect and extract your headshot from the uploaded image.
+                    </CardDescription>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="grid gap-6 md:grid-cols-2">
+                      <div className="flex items-center justify-center">
+                        {originalImage && (
+                          <div className="relative max-h-[300px] overflow-hidden rounded-lg">
+                            <Image 
+                              src={originalImage} 
+                              alt="Original uploaded image" 
+                              width={400}
+                              height={300}
+                              className="max-h-[300px] w-auto object-contain"
+                              unoptimized
+                            />
+                            <div className="absolute inset-0 border-4 border-amber-500 opacity-50 pointer-events-none"></div>
+                          </div>
+                        )}
+                      </div>
+                      
+                      <div className="flex flex-col items-center justify-center">
+                        <p className="text-gray-600 mb-6 text-center">
+                          Click the button below to automatically extract your headshot from the uploaded image.
+                        </p>
+                        <Button 
+                          onClick={extractHeadshot}
+                          disabled={isProcessing || !originalImage}
+                          className="min-w-[200px]"
+                        >
+                          {isProcessing ? "Processing..." : "Extract Headshot"}
+                        </Button>
+                      </div>
                     </div>
-                    
-                    <div className="flex flex-col items-center justify-center">
-                      <p className="text-gray-600 mb-6 text-center">
-                        Click the button below to automatically extract your headshot from the uploaded image.
-                      </p>
-                      <Button 
-                        onClick={extractHeadshot}
-                        disabled={isProcessing || !originalImage}
-                        className="min-w-[200px]"
-                      >
-                        {isProcessing ? "Processing..." : "Extract Headshot"}
-                      </Button>
-                    </div>
-                  </div>
-                </CardContent>
-                <CardFooter className="flex justify-between">
-                  <Button variant="outline" onClick={() => setActiveTab("upload")}>
-                    Back to Upload
-                  </Button>
-                  <Button 
-                    onClick={() => setActiveTab("edit")}
-                    disabled={!processedImage}
-                  >
-                    Continue to Edit
-                  </Button>
-                </CardFooter>
-              </Card>
-            </TabsContent>
-            
-            <TabsContent value="edit" className="mt-6">
-              {processedImage && originalImage && (
-                <div className="client-only">
+                  </CardContent>
+                  <CardFooter className="flex justify-between">
+                    <Button variant="outline" onClick={() => setActiveTab("upload")}>
+                      Back to Upload
+                    </Button>
+                    <Button 
+                      onClick={() => setActiveTab("edit")}
+                      disabled={!processedImage}
+                    >
+                      Continue to Edit
+                    </Button>
+                  </CardFooter>
+                </Card>
+              </TabsContent>
+              
+              <TabsContent value="edit" className="mt-6">
+                {processedImage && originalImage && (
                   <PhotoEditor 
                     originalImage={originalImage}
                     processedImage={processedImage}
                     onSave={handleSaveHeadshot}
                   />
-                </div>
-              )}
-            </TabsContent>
-          </Tabs>
+                )}
+              </TabsContent>
+            </Tabs>
+          )}
+          
+          {!clientSide && (
+            <div className="flex items-center justify-center p-12 bg-gray-50 rounded-lg">
+              <p className="text-gray-500">Loading headshot editor...</p>
+            </div>
+          )}
         </div>
       </div>
     </Layout>
