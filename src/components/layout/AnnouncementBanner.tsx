@@ -1,7 +1,10 @@
 
+"use client";
+
 import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import ClientOnly from "@/components/ClientOnly";
 
 export default function AnnouncementBanner() {
   const [isVisible, setIsVisible] = useState(true);
@@ -14,13 +17,16 @@ export default function AnnouncementBanner() {
         <div className="flex items-center justify-center">
           <div className="flex items-center space-x-4">
             <div className="flex-shrink-0">
-              <Image 
-                src="/ahycc-transparent-logo-matz3jhl.png"
-                alt="A Healthier You Counseling Center Logo"
-                width={100}
-                height={100}
-                className="object-contain drop-shadow-lg"
-              />
+              <ClientOnly>
+                <Image 
+                  src="/ahycc-transparent-logo-matz3jhl.png"
+                  alt="A Healthier You Counseling Center Logo"
+                  width={100}
+                  height={100}
+                  className="object-contain drop-shadow-lg"
+                  priority
+                />
+              </ClientOnly>
             </div>
             <div className="text-center">
               <Link href="/" className="font-bold text-xl sm:text-2xl md:text-3xl tracking-tight hover:text-amber-100 transition-colors">
