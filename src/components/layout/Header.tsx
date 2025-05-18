@@ -5,7 +5,6 @@ import { Sheet, SheetTrigger, SheetContent } from "@/components/ui/sheet";
 import { Menu } from "lucide-react";
 import dynamic from "next/dynamic";
 import { useState, useEffect } from "react";
-import Image from "next/image";
 
 // Import AnnouncementBanner dynamically
 const AnnouncementBanner = dynamic(() => import("./AnnouncementBanner"), { ssr: false });
@@ -150,17 +149,7 @@ export default function Header() {
       <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
         <div className="container mx-auto flex h-16 max-w-[2000px] items-center justify-between px-4 md:px-6 lg:px-8">
           <Link href="/" className="mr-6 flex items-center space-x-2">
-            <div className="relative" style={{ width: isMobile ? "30px" : "40px", height: isMobile ? "30px" : "40px" }}>
-              <Image 
-                src="/image-maskb6tt.webp" 
-                alt="A Healthier You Counseling Center Logo"
-                width={isMobile ? 30 : 40}
-                height={isMobile ? 30 : 40}
-                className="object-contain"
-                priority
-              />
-            </div>
-            <span className="hidden font-bold sm:inline-block text-lg">
+            <span className="font-bold sm:inline-block text-lg">
               A Healthier You Counseling Center
             </span>
             <span className="font-bold sm:hidden text-base">AHYCC</span>
