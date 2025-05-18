@@ -1,7 +1,7 @@
 
-import Header from "@/components/layout/Header";
-import Footer from "@/components/layout/Footer";
-import AnnouncementBanner from "@/components/layout/AnnouncementBanner";
+import Header from "./Header";
+import Footer from "./Footer";
+import AnnouncementBanner from "./AnnouncementBanner";
 
 interface LayoutProps {
   children: React.ReactNode;
@@ -12,7 +12,7 @@ export default function Layout({ children }: LayoutProps) {
     <div className="flex flex-col min-h-screen">
       <AnnouncementBanner />
       <Header />
-      <main className="flex-1">{children}</main>
+      <main className="flex-grow">{children}</main>
       <Footer />
     </div>
   );

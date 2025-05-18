@@ -36,9 +36,13 @@ export default function Hero() {
                 </div>
               </div>
               
-              <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-gray-900 mb-6">
+              <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-gray-900 mb-3">
                 Begin Your Journey to <span className="text-amber-600">Mental Wellness</span>
               </h1>
+              
+              <p className="text-xl md:text-2xl text-amber-700 font-semibold mb-6">
+                Empowering You to Thrive, Not Just Survive
+              </p>
               
               <p className="text-xl text-gray-600 mb-8">
                 Professional therapy services in Grand Blanc, Michigan. Specializing in depression, anxiety, and helping you achieve a healthier, more balanced life.
