@@ -13,12 +13,12 @@ export default function AnnouncementBanner() {
       <div className="container mx-auto px-4 md:px-6 lg:px-8 max-w-[2000px]">
         <div className="flex items-center justify-center">
           <div className="flex items-center space-x-4">
-            <div className="hidden sm:block">
+            <div className="flex-shrink-0">
               <Image 
                 src="/ahycc-transparent-logo-matz3jhl.png"
                 alt="A Healthier You Counseling Center Logo"
-                width={60}
-                height={60}
+                width={80}
+                height={80}
                 className="object-contain drop-shadow-lg"
               />
             </div>
