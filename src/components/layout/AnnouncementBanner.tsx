@@ -13,8 +13,8 @@ const AnnouncementBannerComponent = () => {
   return (
     <div className="relative bg-gradient-to-r from-amber-700 to-amber-600 text-white py-4 px-4 shadow-md">
       <div className="container mx-auto px-4 md:px-6 lg:px-8 max-w-[2000px]">
-        <div className="flex items-center justify-center">
-          <div className="flex items-center space-x-4">
+        <div className="flex flex-col items-center justify-center">
+          <div className="flex items-center space-x-4 mb-2">
             <div className="flex-shrink-0">
               <Image 
                 src="/ahycc-transparent-logo-matz3jhl.png"
@@ -30,10 +30,10 @@ const AnnouncementBannerComponent = () => {
                 A Healthier You Counseling Center
               </Link>
               <p className="text-sm sm:text-base md:text-lg font-medium text-amber-100 mt-1">
-                Empowering You to Thrive, Not Just Survive
+                Empowering you to thrive, not just survive. Compassionate mental health therapy in Grand Blanc, Michigan.
               </p>
               <p className="text-xs sm:text-sm text-amber-200 mt-1">
-                Grand Blanc's Premier Mental Health Practice
+                Kevin B. Stachowiak, MSW, LMSW
               </p>
             </div>
           </div>

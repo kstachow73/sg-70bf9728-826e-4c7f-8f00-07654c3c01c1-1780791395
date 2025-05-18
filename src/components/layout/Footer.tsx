@@ -3,9 +3,6 @@ import Link from "next/link";
 import { Facebook, Linkedin, Instagram, MapPin } from "lucide-react";
 import ClientOnly from "@/components/ClientOnly";
 import Image from "next/image";
-import dynamic from "next/dynamic";
-
-const Logo = dynamic(() => import("./Logo"), { ssr: false });
 
 const quickLinks = [
   { href: "/", label: "Home" },
@@ -59,23 +56,7 @@ export default function Footer() {
   return (
     <footer className="bg-amber-50 text-gray-700 border-t border-amber-200">
       <div className="container mx-auto px-4 md:px-6 lg:px-8 py-12 max-w-[2000px]">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-          {/* About Section */}
-          <div>
-            <Link href="/" className="flex items-center space-x-2 mb-4">
-              <ClientOnly>
-                <Logo width={40} height={40} />
-              </ClientOnly>
-              <span className="font-bold text-xl text-gray-800">
-                A Healthier You Counseling Center
-              </span>
-            </Link>
-            <p className="text-sm mb-4">
-              Empowering you to thrive, not just survive. Compassionate mental health therapy in Grand Blanc, Michigan.
-            </p>
-            <p className="text-sm">Kevin B. Stachowiak, MSW, LMSW</p>
-          </div>
-
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {/* Quick Links Section */}
           <div>
             <h3 className="text-lg font-semibold text-gray-800 mb-4">Quick Links</h3>
