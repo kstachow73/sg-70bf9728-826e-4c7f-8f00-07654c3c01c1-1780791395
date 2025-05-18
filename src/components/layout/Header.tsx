@@ -30,7 +30,7 @@ const navItems = [
     ]
   },
   { href: "/insurance-fees", label: "Insurance" },
-  { href: "/new-clients", label: "New Clients" },
+  { href: "/new-clients", label: "New-Clients" },
   { href: "/faq", label: "FAQ" },
   { href: "/contact", label: "Contact" },
 ];
@@ -184,18 +184,18 @@ export default function Header() {
       <AnnouncementBanner />
       <header className={`sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 transition-all duration-300 ${scrolled ? 'shadow-sm' : ''}`}>
         <div className="container mx-auto flex h-16 max-w-[1400px] items-center justify-between px-4 md:px-6 lg:px-8">
-          <Link href="/" className="flex items-center space-x-3">
-            <div className="relative h-8 w-8 overflow-hidden">
+          <Link href="/" className="flex items-center space-x-3 flex-shrink-0">
+            <div className={`relative transition-all duration-300 ${scrolled ? 'h-7 w-7' : 'h-8 w-8'} overflow-hidden flex-shrink-0`}>
               <Image 
                 src="/ahycc-transparent-logo-mar6gb1g.png"
                 alt="A Healthier You Counseling Center Logo"
-                width={32}
-                height={32}
+                width={scrolled ? 28 : 32}
+                height={scrolled ? 28 : 32}
                 className="object-contain"
                 priority
               />
             </div>
-            <div className={`transition-all duration-300 ${scrolled ? 'scale-95 origin-left' : ''}`}>
+            <div className={`transition-all duration-300 ${scrolled ? 'scale-90 origin-left' : ''}`}>
               <span className="font-bold hidden md:inline-block text-base">
                 A Healthier You Counseling Center
               </span>
