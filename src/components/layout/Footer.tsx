@@ -29,7 +29,12 @@ export default function Footer() {
                 onClick={(e) => e.preventDefault()}
                 className="bg-white p-1 rounded-full"
               >
-                <span className="text-blue-900 font-bold text-xs">Psychology Today</span>
+                <Image 
+                  src="/psychologytoday-matwj84l.webp" 
+                  alt="Psychology Today" 
+                  width={32} 
+                  height={32} 
+                />
               </a>
               <a 
                 href="#" 
@@ -37,7 +42,7 @@ export default function Footer() {
                 className="bg-white p-1 rounded-full"
               >
                 <Image 
-                  src="/images/logos/therapyden-logo.svg" 
+                  src="/therapyden-matwhv1e.webp" 
                   alt="TherapyDen" 
                   width={32} 
                   height={32} 
@@ -49,7 +54,7 @@ export default function Footer() {
                 className="bg-white p-1 rounded-full"
               >
                 <Image 
-                  src="/images/logos/monarch-logo.svg" 
+                  src="/monarch-matwjlz8.webp" 
                   alt="Monarch" 
                   width={32} 
                   height={32} 
