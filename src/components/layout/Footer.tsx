@@ -87,7 +87,7 @@ export default function Footer() {
                 Fax: (810) 207-5777
               </p>
               <p>
-                Email: <a href="mailto:info@ahycc.com" className="hover:text-amber-600 hover:underline">info@ahycc.com</a>
+                Email: <a href="mailto:help@ahycc.com" className="hover:text-amber-600 hover:underline">help@ahycc.com</a>
               </p>
             </address>
             <div className="mt-4">
@@ -147,8 +147,11 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* Rainbow Divider */}
-        <div className="mt-12 mb-8 h-1 bg-gradient-to-r from-red-400 via-yellow-400 to-blue-400 opacity-70 rounded-full"></div>
+        {/* Enhanced Rainbow Divider */}
+        <div className="relative mt-12 mb-8">
+          <div className="h-2 bg-gradient-to-r from-red-400 via-yellow-400 to-blue-400 opacity-85 rounded-full shadow-sm"></div>
+          <div className="absolute top-0 left-0 w-full h-full bg-gradient-to-r from-purple-400 via-pink-400 to-red-400 opacity-0 rounded-full animate-pulse" style={{ animationDuration: '3s' }}></div>
+        </div>
 
         {/* Bottom Bar */}
         <div className="text-center text-xs">
