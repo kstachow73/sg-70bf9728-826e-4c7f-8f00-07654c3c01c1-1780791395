@@ -54,7 +54,6 @@ export default function VideoCreator() {
     const file = e.target.files?.[0];
     if (!file) return;
     
-    // Check if the file is an image
     if (!file.type.startsWith("image/")) {
       toast({
         title: "Invalid File Type",
@@ -64,7 +63,6 @@ export default function VideoCreator() {
       return;
     }
     
-    // Read the file as a data URL
     const reader = new FileReader();
     reader.onload = (event) => {
       const result = event.target?.result;
@@ -80,7 +78,6 @@ export default function VideoCreator() {
   const processHeadshot = (imageSrc: string) => {
     setIsProcessing(true);
     
-    // Simulate image processing
     setTimeout(() => {
       setProcessedImage(imageSrc);
       setIsProcessing(false);
@@ -97,7 +94,6 @@ export default function VideoCreator() {
     const file = e.target.files?.[0];
     if (!file) return;
     
-    // Check if the file is an audio
     if (!file.type.startsWith("audio/")) {
       toast({
         title: "Invalid File Type",
@@ -107,7 +103,6 @@ export default function VideoCreator() {
       return;
     }
     
-    // Read the file as a data URL
     const reader = new FileReader();
     reader.onload = (event) => {
       const result = event.target?.result;
@@ -141,7 +136,6 @@ export default function VideoCreator() {
         setAudioSrc(audioUrl);
         simulateTranscription();
         
-        // Stop all tracks in the stream to release the microphone
         stream.getTracks().forEach(track => track.stop());
       };
       
@@ -178,10 +172,8 @@ export default function VideoCreator() {
   
   // Simulate transcript generation
   const simulateTranscription = () => {
-    // Show loading state
     setTranscript("");
     
-    // Simulate API delay
     setTimeout(() => {
       setTranscript(
         "Hello, I'm Kevin Stachowiak, a licensed therapist at A Healthier You Counseling Center. " +
@@ -204,7 +196,6 @@ export default function VideoCreator() {
     setIsGenerating(true);
     setGenerationProgress(0);
     
-    // Simulate video generation with progress updates
     const interval = setInterval(() => {
       setGenerationProgress((prev) => {
         const newProgress = prev + 5;
@@ -212,7 +203,6 @@ export default function VideoCreator() {
         if (newProgress >= 100) {
           clearInterval(interval);
           
-          // Complete the generation after reaching 100%
           setTimeout(() => {
             setVideoSrc(processedImage);
             setIsGenerating(false);
@@ -264,7 +254,7 @@ export default function VideoCreator() {
     };
   }, []);
   
-  // If not mounted yet (server-side), return null
+  // If not mounted yet (server-side), return loading placeholder
   if (!mounted) {
     return (
       <Layout>
