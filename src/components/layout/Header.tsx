@@ -3,7 +3,7 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
-import { Menu } from "lucide-react";
+import { Menu, User } from "lucide-react";
 import AppointmentWidget from "@/components/scheduling/AppointmentWidget";
 import { useIsMobile } from "@/hooks/use-mobile";
 
@@ -51,7 +51,14 @@ export default function Header() {
                 </Button>
               </SheetTrigger>
               <SheetContent side="left" className="w-[300px] sm:w-[400px]">
-                <nav className="flex flex-col gap-4 mt-8">
+                <div className="flex items-center mb-6 mt-4">
+                  <User className="h-5 w-5 text-amber-600 mr-2" />
+                  <div>
+                    <h3 className="font-semibold text-gray-900">Kevin B. Stachowiak, MSW, LMSW</h3>
+                    <p className="text-sm text-gray-600">Licensed Masters Social Worker</p>
+                  </div>
+                </div>
+                <nav className="flex flex-col gap-4">
                   <Link href="/" className="text-lg font-medium px-2 py-2 rounded-md hover:bg-gray-100">
                     Home
                   </Link>
@@ -84,9 +91,15 @@ export default function Header() {
             </Sheet>
           </div>
           
-          {/* Site Logo - Empty div to maintain spacing */}
-          <div className="invisible lg:visible">
-            {/* This empty div maintains the spacing without showing content */}
+          {/* Therapist Info - Desktop */}
+          <div className="hidden lg:flex items-center">
+            <div className="flex items-center">
+              <User className="h-5 w-5 text-amber-600 mr-2" />
+              <div>
+                <h3 className="font-semibold text-gray-900">Kevin B. Stachowiak, MSW, LMSW</h3>
+                <p className="text-xs text-gray-600">Licensed Masters Social Worker</p>
+              </div>
+            </div>
           </div>
           
           {/* Desktop Navigation */}
