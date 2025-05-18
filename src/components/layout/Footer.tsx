@@ -29,12 +29,7 @@ export default function Footer() {
                 onClick={(e) => e.preventDefault()}
                 className="bg-white p-1 rounded-full"
               >
-                <Image 
-                  src="/images/logos/psychology-today-logo.svg" 
-                  alt="Psychology Today" 
-                  width={32} 
-                  height={32} 
-                />
+                <span className="text-blue-900 font-bold text-xs">Psychology Today</span>
               </a>
               <a 
                 href="#" 
@@ -133,8 +128,7 @@ export default function Footer() {
               <li>
                 <Button 
                   onClick={(e) => e.preventDefault()}
-                  variant="outline" 
-                  className="mt-2 border-amber-400 text-amber-400 hover:bg-amber-400 hover:text-gray-900"
+                  className="mt-2 bg-amber-500 hover:bg-amber-600 text-white"
                 >
                   <Calendar className="mr-2 h-4 w-4" />
                   Schedule Appointment
