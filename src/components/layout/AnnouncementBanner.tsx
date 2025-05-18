@@ -9,30 +9,31 @@ export default function AnnouncementBanner() {
   if (!isVisible) return null;
 
   return (
-    <div className="relative bg-amber-600 text-white py-3 px-4">
+    <div className="relative bg-gradient-to-r from-amber-700 to-amber-600 text-white py-4 px-4 shadow-md">
       <div className="container mx-auto px-4 md:px-6 lg:px-8 max-w-[2000px]">
         <div className="flex items-center justify-center">
-          <div className="flex items-center space-x-3">
+          <div className="flex items-center space-x-4">
             <div className="hidden sm:block">
               <Image 
                 src="/ahycc-transparent-logo-matz3jhl.png"
                 alt="A Healthier You Counseling Center Logo"
-                width={40}
-                height={40}
-                className="object-contain"
+                width={60}
+                height={60}
+                className="object-contain drop-shadow-lg"
               />
             </div>
             <div className="text-center">
-              <Link href="/" className="font-bold text-lg sm:text-xl">
+              <Link href="/" className="font-bold text-xl sm:text-2xl tracking-tight hover:text-amber-100 transition-colors">
                 A Healthier You Counseling Center
               </Link>
-              <p className="text-sm sm:text-base font-medium text-amber-100">
+              <p className="text-sm sm:text-base font-medium text-amber-100 mt-1">
                 Empowering You to Thrive, Not Just Survive
               </p>
             </div>
           </div>
         </div>
       </div>
+      <div className="absolute bottom-0 left-0 w-full h-1 bg-gradient-to-r from-amber-300 via-amber-200 to-amber-300 opacity-30"></div>
     </div>
   );
 }
