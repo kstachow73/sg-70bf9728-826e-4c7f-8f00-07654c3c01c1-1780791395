@@ -36,7 +36,7 @@ export default function ResourcesPreview() {
     }
   ];
 
-  // Educational resources with fixed heights for consistent button alignment
+  // Educational resources with standardized structure for perfect alignment
   const educationalResources = [
     {
       title: "Understanding Anxiety: Causes and Management",
@@ -65,25 +65,23 @@ export default function ResourcesPreview() {
           </p>
         </div>
 
-        {/* Educational Resources - Fixed alignment */}
+        {/* Educational Resources - Fixed alignment with flexbox */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
           {educationalResources.map((resource, index) => (
-            <Card key={index} className="border-amber-200 hover:shadow-md transition-shadow duration-300">
-              <CardContent className="p-6 flex flex-col" style={{ height: "240px" }}>
-                <div className="flex flex-col h-full">
-                  <h3 className="text-xl font-bold text-gray-900 mb-3">{resource.title}</h3>
-                  <p className="text-gray-600 mb-6">{resource.description}</p>
-                  <div className="mt-auto">
-                    <Button 
-                      asChild 
-                      variant="outline" 
-                      className="w-full border-amber-300 text-amber-700 hover:bg-amber-50 h-10"
-                    >
-                      <Link href={resource.link}>
-                        Learn More
-                      </Link>
-                    </Button>
-                  </div>
+            <Card key={index} className="border-amber-200 hover:shadow-md transition-shadow duration-300 flex flex-col">
+              <CardContent className="p-6 flex flex-col h-full">
+                <h3 className="text-xl font-bold text-gray-900 mb-3">{resource.title}</h3>
+                <p className="text-gray-600 mb-6 flex-grow">{resource.description}</p>
+                <div className="mt-auto pt-4">
+                  <Button 
+                    asChild 
+                    variant="outline" 
+                    className="w-full border-amber-300 text-amber-700 hover:bg-amber-50 h-10"
+                  >
+                    <Link href={resource.link}>
+                      Learn More
+                    </Link>
+                  </Button>
                 </div>
               </CardContent>
             </Card>
@@ -93,22 +91,24 @@ export default function ResourcesPreview() {
         {/* Regional Resources */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-10">
           {resources.map((resource) => (
-            <Card key={resource.id} className="border-amber-200 hover:shadow-md transition-shadow duration-300 h-full">
+            <Card key={resource.id} className="border-amber-200 hover:shadow-md transition-shadow duration-300 flex flex-col">
               <CardContent className="p-6 flex flex-col h-full">
                 <div className="bg-amber-50 p-3 rounded-full w-16 h-16 flex items-center justify-center mb-4">
                   {resource.icon}
                 </div>
                 <h3 className="text-xl font-bold text-gray-900 mb-3">{resource.title}</h3>
                 <p className="text-gray-600 mb-6 flex-grow">{resource.description}</p>
-                <Button 
-                  asChild 
-                  variant="outline" 
-                  className="mt-auto w-full border-amber-300 text-amber-700 hover:bg-amber-50 h-10"
-                >
-                  <Link href={resource.link}>
-                    Access Resource
-                  </Link>
-                </Button>
+                <div className="mt-auto pt-4">
+                  <Button 
+                    asChild 
+                    variant="outline" 
+                    className="w-full border-amber-300 text-amber-700 hover:bg-amber-50 h-10"
+                  >
+                    <Link href={resource.link}>
+                      Access Resource
+                    </Link>
+                  </Button>
+                </div>
               </CardContent>
             </Card>
           ))}
@@ -124,7 +124,7 @@ export default function ResourcesPreview() {
               <p className="text-gray-600 mb-4">
                 Our extensive library includes Michigan-specific resources, self-help workbooks, and evidence-based guides organized by condition, life stage, and treatment approach.
               </p>
-              <Button asChild size="lg" className="bg-amber-600 hover:bg-amber-700 h-12">
+              <Button asChild size="lg" className="bg-amber-600 hover:bg-amber-700 h-12 px-8 text-base font-medium">
                 <Link href="/resources">
                   Explore Full Resource Library
                 </Link>
