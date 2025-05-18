@@ -13,8 +13,6 @@ const nextConfig = {
     ],
     unoptimized: true,
   },
-  // Completely disable server-side rendering for specific pages
-  unstable_runtimeJS: true,
   // Disable server-side rendering for components that use browser APIs
   compiler: {
     styledComponents: true,
@@ -34,6 +32,20 @@ const nextConfig = {
       : `static/chunks/[name].[contenthash].js`;
     
     return config;
+  },
+  // Allow cross-origin requests during development
+  async headers() {
+    return [
+      {
+        source: '/(.*)',
+        headers: [
+          {
+            key: 'Access-Control-Allow-Origin',
+            value: '*',
+          },
+        ],
+      },
+    ];
   },
 };
 

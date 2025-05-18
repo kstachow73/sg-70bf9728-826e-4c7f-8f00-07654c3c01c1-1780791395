@@ -9,6 +9,9 @@ import MapComponent from "@/components/layout/MapComponent";
 export default function Footer() {
   const currentYear = new Date().getFullYear();
   
+  // Get the current base URL for internal links
+  const baseUrl = typeof window !== "undefined" ? window.location.origin : "";
+  
   return (
     <footer className="bg-gray-900 text-gray-200 pt-12 pb-6">
       <div className="container mx-auto px-4 md:px-6 lg:px-8 max-w-[2000px]">
@@ -22,9 +25,8 @@ export default function Footer() {
             </p>
             <div className="flex items-center space-x-4">
               <a 
-                href="https://www.psychologytoday.com/us/therapists/a-healthier-you-counseling-center-grand-blanc-mi/1234567" 
-                target="_blank" 
-                rel="noopener noreferrer"
+                href="#" 
+                onClick={(e) => e.preventDefault()}
                 className="bg-white p-1 rounded-full"
               >
                 <Image 
@@ -35,9 +37,8 @@ export default function Footer() {
                 />
               </a>
               <a 
-                href="https://www.therapyden.com/therapist/a-healthier-you-counseling-center-grand-blanc-mi" 
-                target="_blank" 
-                rel="noopener noreferrer"
+                href="#" 
+                onClick={(e) => e.preventDefault()}
                 className="bg-white p-1 rounded-full"
               >
                 <Image 
@@ -48,9 +49,8 @@ export default function Footer() {
                 />
               </a>
               <a 
-                href="https://portal.monarchtherapy.com/" 
-                target="_blank" 
-                rel="noopener noreferrer"
+                href="#" 
+                onClick={(e) => e.preventDefault()}
                 className="bg-white p-1 rounded-full"
               >
                 <Image 
@@ -120,26 +120,24 @@ export default function Footer() {
               </li>
               <li className="flex items-center">
                 <Phone className="h-5 w-5 text-amber-400 mr-2" />
-                <a href="tel:+18662272708" className="text-gray-300 hover:text-white transition-colors">
+                <a href="#" onClick={(e) => e.preventDefault()} className="text-gray-300 hover:text-white transition-colors">
                   (866) 227-2708
                 </a>
               </li>
               <li className="flex items-center">
                 <Mail className="h-5 w-5 text-amber-400 mr-2" />
-                <a href="mailto:info@ahycc.com" className="text-gray-300 hover:text-white transition-colors">
+                <a href="#" onClick={(e) => e.preventDefault()} className="text-gray-300 hover:text-white transition-colors">
                   info@ahycc.com
                 </a>
               </li>
               <li>
                 <Button 
-                  asChild
+                  onClick={(e) => e.preventDefault()}
                   variant="outline" 
                   className="mt-2 border-amber-400 text-amber-400 hover:bg-amber-400 hover:text-gray-900"
                 >
-                  <a href="https://portal.monarchtherapy.com/" target="_blank" rel="noopener noreferrer">
-                    <Calendar className="mr-2 h-4 w-4" />
-                    Schedule Appointment
-                  </a>
+                  <Calendar className="mr-2 h-4 w-4" />
+                  Schedule Appointment
                 </Button>
               </li>
             </ul>
@@ -152,9 +150,8 @@ export default function Footer() {
               <MapComponent />
             </div>
             <a 
-              href="https://maps.google.com/?q=10751+S.+Saginaw+Street,+Suite+L,+Grand+Blanc,+MI+48439" 
-              target="_blank" 
-              rel="noopener noreferrer"
+              href="#" 
+              onClick={(e) => e.preventDefault()}
               className="flex items-center mt-2 text-amber-400 hover:text-amber-300 transition-colors"
             >
               <span>Get Directions</span>
@@ -175,15 +172,15 @@ export default function Footer() {
               </p>
             </div>
             <div className="flex space-x-4">
-              <Link href="/privacy-policy" className="text-white hover:text-amber-300 text-sm transition-colors">
+              <Link href="/privacy-policy" className="text-amber-300 hover:text-amber-200 text-sm transition-colors">
                 Privacy Policy
               </Link>
               <Separator orientation="vertical" className="h-4 bg-gray-700" />
-              <Link href="/terms-of-service" className="text-white hover:text-amber-300 text-sm transition-colors">
+              <Link href="/terms-of-service" className="text-amber-300 hover:text-amber-200 text-sm transition-colors">
                 Terms of Service
               </Link>
               <Separator orientation="vertical" className="h-4 bg-gray-700" />
-              <Link href="/accessibility" className="text-white hover:text-amber-300 text-sm transition-colors">
+              <Link href="/accessibility" className="text-amber-300 hover:text-amber-200 text-sm transition-colors">
                 Accessibility
               </Link>
             </div>
