@@ -16,21 +16,10 @@ export default function Hero() {
       </div>
 
       <div className="container mx-auto px-4 md:px-6 lg:px-8 max-w-[2000px] relative z-10">
-        <div className="py-12 md:py-16 lg:py-20">
-          <div className="grid md:grid-cols-2 gap-8 items-center">
+        <div className="py-16 md:py-20 lg:py-24">
+          <div className="grid md:grid-cols-2 gap-10 items-center">
             <div className="text-center md:text-left">
-              <div className="flex items-center mb-6 justify-center md:justify-start">
-                <div className="mr-4">
-                  <span className="text-xl md:text-2xl font-bold text-gray-900">
-                    A Healthier You
-                  </span>
-                  <span className="ml-2 text-lg md:text-xl text-gray-600">
-                    Counseling Center
-                  </span>
-                </div>
-              </div>
-              
-              <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-gray-900 mb-3">
+              <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-gray-900 mb-4 leading-tight">
                 Take Your First Step Toward <span className="text-amber-600">Healing and Growth</span>
               </h1>
               
@@ -38,14 +27,14 @@ export default function Hero() {
                 Empowering You to Thrive, Not Just Survive
               </p>
               
-              <p className="text-xl text-gray-600 mb-8">
+              <p className="text-lg text-gray-700 mb-8 max-w-xl mx-auto md:mx-0 leading-relaxed">
                 Finding relief from anxiety, depression, or relationship challenges starts here. Compassionate, evidence-based therapy tailored to your unique needs in Grand Blanc, Michigan.
               </p>
               
               <div className="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
                 <Button 
                   size="lg" 
-                  className="bg-amber-600 hover:bg-amber-700 text-white h-12 px-6 text-lg"
+                  className="bg-amber-600 hover:bg-amber-700 text-white h-12 px-6 text-lg shadow-sm"
                   onClick={handleScheduleClick}
                   aria-label="Schedule an appointment"
                 >

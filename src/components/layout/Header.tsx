@@ -84,16 +84,9 @@ export default function Header() {
             </Sheet>
           </div>
           
-          {/* Site Title/Logo */}
-          <div className={`transition-all duration-200 ${isScrolled ? "scale-90" : "scale-100"}`}>
-            <Link href="/" className="flex items-center">
-              <span className="text-xl md:text-2xl font-bold text-gray-900">
-                A Healthier You
-              </span>
-              <span className="ml-2 text-lg md:text-xl text-gray-600">
-                Counseling Center
-              </span>
-            </Link>
+          {/* Site Logo - Empty div to maintain spacing */}
+          <div className="invisible lg:visible">
+            {/* This empty div maintains the spacing without showing content */}
           </div>
           
           {/* Desktop Navigation */}
