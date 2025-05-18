@@ -14,15 +14,19 @@ interface ClientOnlyProps {
  * @param fallback Optional content to show during server-side rendering
  */
 export default function ClientOnly({ children, fallback }: ClientOnlyProps) {
-  const [isMounted, setIsMounted] = useState(false);
+  const [hasMounted, setHasMounted] = useState(false);
 
   useEffect(() => {
-    setIsMounted(true);
+    // Set mounted state after component mounts on client
+    setHasMounted(true);
   }, []);
 
-  if (!isMounted) {
+  // Only render children on client-side
+  if (!hasMounted) {
+    // Return fallback or null during SSR and first client render
     return fallback ? <>{fallback}</> : null;
   }
 
+  // Return children after component has mounted on client
   return <>{children}</>;
 }
