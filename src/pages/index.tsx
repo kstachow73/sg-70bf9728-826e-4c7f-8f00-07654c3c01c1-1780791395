@@ -175,7 +175,7 @@ export default function Home() {
           />
           
           <div className="mt-8 text-center">
-            <Button asChild variant="outline">
+            <Button asChild variant="outline" className="bg-white border-amber-300 text-amber-700 hover:bg-amber-50">
               <Link href="/resources">
                 View All Resources
               </Link>
@@ -218,7 +218,7 @@ export default function Home() {
           </div>
           
           <div className="text-center mt-8">
-            <Button asChild variant="outline" className="border-amber-300 text-amber-700 hover:bg-amber-50 h-11 min-w-[180px]">
+            <Button asChild variant="outline" className="bg-white border-amber-300 text-amber-700 hover:bg-amber-50 h-11 min-w-[180px]">
               <Link href="/insurance-fees">
                 View Insurance & Fees Details
               </Link>

@@ -175,15 +175,15 @@ export default function Footer() {
               </p>
             </div>
             <div className="flex space-x-4">
-              <Link href="/privacy-policy" className="text-gray-400 hover:text-white text-sm transition-colors">
+              <Link href="/privacy-policy" className="text-gray-300 hover:text-white text-sm transition-colors">
                 Privacy Policy
               </Link>
               <Separator orientation="vertical" className="h-4 bg-gray-700" />
-              <Link href="/terms-of-service" className="text-gray-400 hover:text-white text-sm transition-colors">
+              <Link href="/terms-of-service" className="text-gray-300 hover:text-white text-sm transition-colors">
                 Terms of Service
               </Link>
               <Separator orientation="vertical" className="h-4 bg-gray-700" />
-              <Link href="/accessibility" className="text-gray-400 hover:text-white text-sm transition-colors">
+              <Link href="/accessibility" className="text-gray-300 hover:text-white text-sm transition-colors">
                 Accessibility
               </Link>
             </div>
