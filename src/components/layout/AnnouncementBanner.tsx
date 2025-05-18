@@ -45,7 +45,7 @@ const AnnouncementBannerComponent = () => {
             <div className="flex items-center mb-2">
               <div className="w-16 h-16 rounded-full overflow-hidden border-2 border-amber-300 mr-3 bg-white">
                 <Image 
-                  src="/ahycc-transparent-logo-mar6gb1g.png"
+                  src="/portrait-bottom-right-maspdqw7.png"
                   alt="Kevin B. Stachowiak, MSW, LMSW"
                   width={64}
                   height={64}
@@ -57,7 +57,7 @@ const AnnouncementBannerComponent = () => {
                   Kevin B. Stachowiak, MSW, LMSW
                 </p>
                 <p className="text-base text-amber-700">
-                  Licensed Master Social Worker
+                  Licensed Masters Social Worker
                 </p>
               </div>
             </div>
