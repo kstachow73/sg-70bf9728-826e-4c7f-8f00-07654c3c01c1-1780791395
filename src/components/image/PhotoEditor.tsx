@@ -1,10 +1,10 @@
 
-import { useState, useRef, useEffect, useCallback } from "react";
+import { useState, useRef, useCallback } from "react";
 import { Button } from "@/components/ui/button";
 import { Slider } from "@/components/ui/slider";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Download, Crop, Image as ImageIcon, Save, Undo, Redo, ZoomIn, ZoomOut, RotateCcw } from "lucide-react";
+import { Download, Crop, Image as ImageIcon, Save, Undo, ZoomIn, ZoomOut, RotateCcw } from "lucide-react";
 import BeforeAfterSlider from "@/components/interactive/BeforeAfterSlider";
 import Image from "next/image";
 
@@ -22,25 +22,31 @@ export default function PhotoEditor({
   className = "",
 }: PhotoEditorProps) {
   const [activeTab, setActiveTab] = useState("preview");
-  const [editedImage, setEditedImage] = useState<string | null>(null);
+  const [editedImage, setEditedImage] = useState<string | null>(processedImage || null);
   const [zoomLevel, setZoomLevel] = useState(1);
   const [brightness, setBrightness] = useState(105);
   const [contrast, setContrast] = useState(110);
   const [saturation, setSaturation] = useState(100);
-  const [mounted, setMounted] = useState(false);
   
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const imageRef = useRef<HTMLImageElement | null>(null);
 
-  useEffect(() => {
-    setMounted(true);
-    if (processedImage) {
-      setEditedImage(processedImage);
-    }
+  // Initialize image reference
+  const initImage = useCallback(() => {
+    if (!processedImage) return;
+    
+    const img = document.createElement("img");
+    img.crossOrigin = "anonymous";
+    img.onload = () => {
+      imageRef.current = img;
+      applyFilters();
+    };
+    img.src = processedImage;
   }, [processedImage]);
 
+  // Apply filters to the image
   const applyFilters = useCallback(() => {
-    if (!mounted || !canvasRef.current || !imageRef.current) return;
+    if (!canvasRef.current || !imageRef.current) return;
     
     const canvas = canvasRef.current;
     const ctx = canvas.getContext("2d");
@@ -55,24 +61,15 @@ export default function PhotoEditor({
     ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
     
     setEditedImage(canvas.toDataURL("image/png"));
-  }, [brightness, contrast, saturation, mounted]);
+  }, [brightness, contrast, saturation]);
 
-  useEffect(() => {
-    if (!mounted || !processedImage || !canvasRef.current) return;
-
-    if (typeof window !== "undefined") {
-      const img = document.createElement("img") as HTMLImageElement;
-      img.crossOrigin = "anonymous";
-      img.onload = () => {
-        imageRef.current = img;
-        applyFilters();
-      };
-      img.src = processedImage;
-    }
-  }, [processedImage, applyFilters, mounted]);
+  // Initialize the component
+  if (processedImage && !imageRef.current) {
+    initImage();
+  }
 
   const handleDownload = () => {
-    if (!mounted || !editedImage) return;
+    if (!editedImage) return;
     
     const link = document.createElement("a");
     link.href = editedImage;
@@ -96,10 +93,6 @@ export default function PhotoEditor({
       setEditedImage(processedImage);
     }
   };
-
-  if (!mounted) {
-    return null;
-  }
 
   return (
     <Card className={`w-full max-w-4xl mx-auto ${className}`}>
