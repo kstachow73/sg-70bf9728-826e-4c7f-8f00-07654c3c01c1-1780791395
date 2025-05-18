@@ -17,21 +17,21 @@ const AnnouncementBannerComponent = () => {
         <div className="absolute inset-0 bg-[radial-gradient(#ffffff_1px,transparent_1px)] [background-size:16px_16px]"></div>
       </div>
       
-      <div className="container mx-auto px-4 md:px-6 lg:px-8 max-w-[2000px] relative z-10">
+      <div className="container mx-auto px-4 md:px-6 lg:px-8 max-w-[1400px] relative z-10">
         <div className="flex flex-col md:flex-row items-center justify-center md:justify-between">
           <div className="flex items-center space-x-3 mb-2 md:mb-0">
             <div className="flex-shrink-0 bg-white/10 p-1.5 rounded-full backdrop-blur-sm">
               <Image 
                 src="/ahycc-transparent-logo-mar6gb1g.png"
                 alt="A Healthier You Counseling Center Logo"
-                width={60}
-                height={60}
+                width={48}
+                height={48}
                 className="object-contain drop-shadow-md"
                 priority
               />
             </div>
             <div className="text-center md:text-left">
-              <Link href="/" className="font-bold text-xl sm:text-2xl tracking-tight hover:text-amber-100 transition-colors">
+              <Link href="/" className="font-bold text-xl tracking-tight hover:text-amber-100 transition-colors">
                 A Healthier You Counseling Center
               </Link>
               <p className="text-sm font-medium text-amber-100 mt-0.5">

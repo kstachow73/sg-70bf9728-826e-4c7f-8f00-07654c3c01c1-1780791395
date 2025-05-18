@@ -29,7 +29,7 @@ export default function Home() {
   const businessData = {
     name: "A Healthier You Counseling Center",
     description: "Mental health therapy services in Grand Blanc, Michigan specializing in depression, anxiety, and other mental health concerns.",
-    url: "https://ahycc.com", // Replace with actual domain when live
+    url: "https://ahycc.com",
     address: {
       "@type": "PostalAddress",
       streetAddress: "10751 S. Saginaw Street, Suite L",
@@ -44,13 +44,13 @@ export default function Home() {
       longitude: "-83.628977"
     },
     telephone: "+18662272708",
-    priceRange: "$$", // Example: $, $$, $$$
-    openingHours: "Mo,Tu,We,Th,Fr 09:00-17:00" // Adjust as needed
+    priceRange: "$$",
+    openingHours: "Mo,Tu,We,Th,Fr 09:00-17:00"
   };
 
   // Data for sitemap
   const siteMapData = {
-    domain: "https://ahycc.com", // Replace with actual domain when live
+    domain: "https://ahycc.com",
     routes: [
       "/",
       "/about",
@@ -83,44 +83,38 @@ export default function Home() {
       <VideoIntroduction />
       
       {/* Trust Badges Section */}
-      <section className="py-8 bg-white border-y border-amber-100">
-        <div className="container mx-auto px-4 md:px-6 lg:px-8 max-w-[2000px]">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="flex items-center justify-center">
-              <div className="flex items-center space-x-3">
-                <div className="bg-amber-100 p-2 rounded-full">
-                  <Shield className="h-6 w-6 text-amber-600" />
-                </div>
-                <div>
-                  <h3 className="font-semibold text-gray-900">HIPAA Compliant</h3>
-                  <p className="text-sm text-gray-600">Your privacy is protected</p>
-                </div>
-              </div>
-            </div>
-            
-            <div className="flex items-center justify-center">
-              <div className="flex items-center space-x-3">
-                <div className="bg-amber-100 p-2 rounded-full">
-                  <Award className="h-6 w-6 text-amber-600" />
-                </div>
-                <div>
-                  <h3 className="font-semibold text-gray-900">Licensed Professional</h3>
-                  <p className="text-sm text-gray-600">LMSW with specialized training</p>
-                </div>
-              </div>
-            </div>
-            
-            <div className="flex items-center justify-center">
-              <div className="flex items-center space-x-3">
-                <div className="bg-amber-100 p-2 rounded-full">
-                  <CheckCircle className="h-6 w-6 text-amber-600" />
-                </div>
-                <div>
-                  <h3 className="font-semibold text-gray-900">Insurance Accepted</h3>
-                  <p className="text-sm text-gray-600">Most major plans covered</p>
+      <section className="py-10 bg-white border-y border-amber-100">
+        <div className="container mx-auto px-4 md:px-6 lg:px-8 max-w-[1400px]">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {[
+              {
+                icon: <Shield className="h-6 w-6 text-amber-600" />,
+                title: "HIPAA Compliant",
+                description: "Your privacy is protected"
+              },
+              {
+                icon: <Award className="h-6 w-6 text-amber-600" />,
+                title: "Licensed Professional",
+                description: "LMSW with specialized training"
+              },
+              {
+                icon: <CheckCircle className="h-6 w-6 text-amber-600" />,
+                title: "Insurance Accepted",
+                description: "Most major plans covered"
+              }
+            ].map((badge, index) => (
+              <div key={index} className="flex items-center justify-center">
+                <div className="flex items-center space-x-4">
+                  <div className="bg-amber-100 p-3 rounded-full flex items-center justify-center w-12 h-12">
+                    {badge.icon}
+                  </div>
+                  <div>
+                    <h3 className="font-semibold text-gray-900 text-lg">{badge.title}</h3>
+                    <p className="text-gray-600">{badge.description}</p>
+                  </div>
                 </div>
               </div>
-            </div>
+            ))}
           </div>
         </div>
       </section>
@@ -132,8 +126,8 @@ export default function Home() {
       <About />
       
       {/* Quick Assessment Section */}
-      <section className="py-16 bg-amber-50">
-        <div className="container mx-auto px-4 md:px-6 lg:px-8 max-w-[2000px]">
+      <section className="py-20 bg-amber-50">
+        <div className="container mx-auto px-4 md:px-6 lg:px-8 max-w-[1400px]">
           <div className="text-center mb-12">
             <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">How Are You Feeling Today?</h2>
             <p className="text-xl text-gray-600 max-w-3xl mx-auto">
@@ -141,7 +135,7 @@ export default function Home() {
             </p>
           </div>
           
-          <div className="max-w-3xl mx-auto">
+          <div className="max-w-3xl mx-auto bg-white p-8 rounded-xl shadow-sm border border-amber-100">
             <ClientOnly>
               <QuickAssessment />
             </ClientOnly>
@@ -153,8 +147,8 @@ export default function Home() {
       <ClientJourney />
       
       {/* Testimonials Section */}
-      <section className="py-16 bg-white">
-        <div className="container mx-auto px-4 md:px-6 lg:px-8 max-w-[2000px]">
+      <section className="py-20 bg-white">
+        <div className="container mx-auto px-4 md:px-6 lg:px-8 max-w-[1400px]">
           <div className="text-center mb-12">
             <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Client Stories</h2>
             <p className="text-xl text-gray-600 max-w-3xl mx-auto">
@@ -162,11 +156,11 @@ export default function Home() {
             </p>
           </div>
           
-          <div className="max-w-4xl mx-auto">
+          <div className="max-w-4xl mx-auto bg-amber-50/50 p-8 rounded-xl">
             <TestimonialCarousel />
           </div>
           
-          <div className="mt-10 text-center">
+          <div className="mt-8 text-center">
             <p className="text-gray-500 text-sm">
               Testimonials are from real clients with permission. Names have been changed to protect privacy.
             </p>
@@ -178,18 +172,31 @@ export default function Home() {
       <FAQ />
       
       {/* Personalized Resources Section */}
-      <section className="py-16 bg-amber-50">
-        <div className="container mx-auto px-4 md:px-6 lg:px-8 max-w-[2000px]">
-          <ClientOnly>
-            <ContentPersonalizer 
-              title="Resources Tailored For You"
-              description="Content based on your interests and needs"
-              maxItems={3}
-            />
-          </ClientOnly>
+      <section className="py-20 bg-amber-50">
+        <div className="container mx-auto px-4 md:px-6 lg:px-8 max-w-[1400px]">
+          <div className="text-center mb-10">
+            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Resources Tailored For You</h2>
+            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+              Content based on your interests and needs to support your mental health journey.
+            </p>
+          </div>
           
-          <div className="mt-8 text-center">
-            <Button asChild variant="outline" className="bg-white border-amber-300 text-amber-700 hover:bg-amber-50">
+          <div className="bg-white p-8 rounded-xl shadow-sm border border-amber-100">
+            <ClientOnly>
+              <ContentPersonalizer 
+                title=""
+                description=""
+                maxItems={3}
+              />
+            </ClientOnly>
+          </div>
+          
+          <div className="mt-10 text-center">
+            <Button 
+              asChild 
+              variant="outline" 
+              className="bg-white border-amber-300 text-amber-700 hover:bg-amber-50 h-12 px-8 text-base font-medium"
+            >
               <Link href="/resources">
                 View All Resources
               </Link>
@@ -202,9 +209,9 @@ export default function Home() {
       <ResourcesPreview />
       
       {/* Newsletter Section */}
-      <section className="py-16 bg-white">
-        <div className="container mx-auto px-4 md:px-6 lg:px-8 max-w-[2000px]">
-          <div className="max-w-3xl mx-auto">
+      <section className="py-20 bg-white">
+        <div className="container mx-auto px-4 md:px-6 lg:px-8 max-w-[1400px]">
+          <div className="max-w-3xl mx-auto bg-amber-50/50 p-8 rounded-xl shadow-sm border border-amber-100">
             <ClientOnly>
               <NewsletterSignup />
             </ClientOnly>
@@ -213,28 +220,32 @@ export default function Home() {
       </section>
       
       {/* Insurance Accepted Section */}
-      <section className="py-12 bg-amber-50">
-        <div className="container mx-auto px-4 md:px-6 lg:px-8 max-w-[2000px]">
-          <div className="text-center mb-8">
-            <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-2">Insurance Plans Accepted</h2>
-            <p className="text-gray-600">
+      <section className="py-20 bg-amber-50">
+        <div className="container mx-auto px-4 md:px-6 lg:px-8 max-w-[1400px]">
+          <div className="text-center mb-10">
+            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Insurance Plans Accepted</h2>
+            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
               We work with most major insurance providers to make therapy accessible.
             </p>
           </div>
           
-          <div className="flex flex-wrap justify-center gap-4 max-w-4xl mx-auto">
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 max-w-4xl mx-auto">
             {["Blue Cross Blue Shield", "Blue Care Network", "Aetna", "Cigna", "United Healthcare", 
               "Medicare", "Meridian", "Optum", "Beacon Health Options", "McLaren Health Plan"].map((insurance, index) => (
-              <Card key={index} className="border-amber-200 bg-white">
-                <CardContent className="p-4 flex items-center justify-center h-16">
-                  <span className="font-medium text-gray-800">{insurance}</span>
+              <Card key={index} className="border-amber-200 bg-white h-24 flex items-center justify-center">
+                <CardContent className="p-4 flex items-center justify-center h-full w-full">
+                  <span className="font-medium text-gray-800 text-center">{insurance}</span>
                 </CardContent>
               </Card>
             ))}
           </div>
           
-          <div className="text-center mt-8">
-            <Button asChild variant="outline" className="bg-white border-amber-300 text-amber-700 hover:bg-amber-50 h-11 min-w-[180px]">
+          <div className="text-center mt-10">
+            <Button 
+              asChild 
+              variant="outline" 
+              className="bg-white border-amber-300 text-amber-700 hover:bg-amber-50 h-12 px-8 text-base font-medium"
+            >
               <Link href="/insurance-fees">
                 View Insurance & Fees Details
               </Link>

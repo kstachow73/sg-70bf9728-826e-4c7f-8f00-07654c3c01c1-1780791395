@@ -42,8 +42,8 @@ function NavigationMenu({ isMobile }: { isMobile: boolean }) {
       {isMobile ? (
         <Sheet>
           <SheetTrigger asChild>
-            <Button variant="outline" size="icon" className="lg:hidden">
-              <Menu className="h-6 w-6" />
+            <Button variant="outline" size="icon" className="lg:hidden h-10 w-10 flex items-center justify-center">
+              <Menu className="h-5 w-5" />
               <span className="sr-only">Toggle navigation menu</span>
             </Button>
           </SheetTrigger>
@@ -52,8 +52,8 @@ function NavigationMenu({ isMobile }: { isMobile: boolean }) {
               <Image 
                 src="/ahycc-transparent-logo-mar6gb1g.png"
                 alt="A Healthier You Counseling Center Logo"
-                width={50}
-                height={50}
+                width={40}
+                height={40}
                 className="mr-3"
               />
               <div>
@@ -107,13 +107,13 @@ function NavigationMenu({ isMobile }: { isMobile: boolean }) {
         </Sheet>
       ) : (
         <>
-          <nav className="hidden items-center gap-1 text-sm font-medium lg:flex">
+          <nav className="hidden lg:flex items-center space-x-1">
             {navItems.map((item) => (
               item.dropdown ? (
-                <div key={item.label} className="relative group px-3">
+                <div key={item.label} className="relative group">
                   <Link
                     href={item.href}
-                    className="flex items-center py-2 text-foreground/80 transition-colors hover:text-amber-600"
+                    className="flex items-center px-3 py-2 text-sm font-medium text-foreground/80 transition-colors hover:text-amber-600 whitespace-nowrap"
                   >
                     {item.label}
                     <ChevronDown className="ml-1 h-4 w-4 opacity-70" />
@@ -137,14 +137,14 @@ function NavigationMenu({ isMobile }: { isMobile: boolean }) {
                 <Link
                   key={item.label}
                   href={item.href}
-                  className="px-3 py-2 text-foreground/80 transition-colors hover:text-amber-600"
+                  className="px-3 py-2 text-sm font-medium text-foreground/80 transition-colors hover:text-amber-600 whitespace-nowrap"
                 >
                   {item.label}
                 </Link>
               )
             ))}
           </nav>
-          <Button asChild className="ml-4 bg-amber-600 hover:bg-amber-700 text-white h-10 px-5 shadow-sm">
+          <Button asChild className="ml-4 bg-amber-600 hover:bg-amber-700 text-white h-10 px-5 text-sm font-medium shadow-sm">
             <Link href="https://ahealthieryoucounselingcenter.clientsecure.me">Schedule Appointment</Link>
           </Button>
         </>
@@ -183,20 +183,20 @@ export default function Header() {
     <>
       <AnnouncementBanner />
       <header className={`sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 transition-all duration-300 ${scrolled ? 'shadow-sm' : ''}`}>
-        <div className="container mx-auto flex h-16 max-w-[2000px] items-center justify-between px-4 md:px-6 lg:px-8">
+        <div className="container mx-auto flex h-16 max-w-[1400px] items-center justify-between px-4 md:px-6 lg:px-8">
           <Link href="/" className="flex items-center space-x-3">
-            <div className="relative h-10 w-10 overflow-hidden">
+            <div className="relative h-8 w-8 overflow-hidden">
               <Image 
                 src="/ahycc-transparent-logo-mar6gb1g.png"
                 alt="A Healthier You Counseling Center Logo"
-                width={40}
-                height={40}
+                width={32}
+                height={32}
                 className="object-contain"
                 priority
               />
             </div>
-            <div className={`transition-all duration-300 ${scrolled ? 'scale-90 origin-left' : ''}`}>
-              <span className="font-bold hidden md:inline-block text-base lg:text-lg">
+            <div className={`transition-all duration-300 ${scrolled ? 'scale-95 origin-left' : ''}`}>
+              <span className="font-bold hidden md:inline-block text-base">
                 A Healthier You Counseling Center
               </span>
               <span className="font-bold md:hidden text-base">AHYCC</span>

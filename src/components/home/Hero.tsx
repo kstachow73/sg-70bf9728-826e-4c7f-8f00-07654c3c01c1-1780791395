@@ -30,7 +30,7 @@ export default function Hero() {
         <div className="absolute inset-0 bg-[radial-gradient(#f59e0b_1px,transparent_1px)] [background-size:20px_20px]"></div>
       </div>
 
-      <div className="container mx-auto px-4 md:px-6 lg:px-8 max-w-[2000px] relative z-10">
+      <div className="container mx-auto px-4 md:px-6 lg:px-8 max-w-[1400px] relative z-10">
         <div className="py-12 md:py-16 lg:py-20">
           <div className="grid md:grid-cols-2 gap-10 items-center">
             <div className="text-center md:text-left">
@@ -57,7 +57,7 @@ export default function Hero() {
                 <ClientOnly fallback={
                   <Button 
                     size="lg" 
-                    className="bg-amber-600 hover:bg-amber-700 text-white h-12 px-6 text-lg shadow-md"
+                    className="bg-amber-600 hover:bg-amber-700 text-white h-12 px-6 text-base font-medium shadow-md"
                     aria-label="Schedule an appointment"
                   >
                     Schedule Consultation
@@ -65,7 +65,7 @@ export default function Hero() {
                 }>
                   <Button 
                     size="lg" 
-                    className="bg-amber-600 hover:bg-amber-700 text-white h-12 px-6 text-lg shadow-md transition-all duration-300 hover:shadow-lg transform hover:-translate-y-1"
+                    className="bg-amber-600 hover:bg-amber-700 text-white h-12 px-6 text-base font-medium shadow-md transition-all duration-300 hover:shadow-lg transform hover:-translate-y-1"
                     onClick={handleScheduleClick}
                     aria-label="Schedule an appointment"
                   >
@@ -77,7 +77,7 @@ export default function Hero() {
                 <Button 
                   variant="outline" 
                   size="lg" 
-                  className="border-amber-300 text-amber-700 hover:bg-amber-50 h-12 px-6 text-lg group"
+                  className="border-amber-300 text-amber-700 hover:bg-amber-50 h-12 px-6 text-base font-medium group"
                   asChild
                 >
                   <Link href="/services" aria-label="Learn more about our services">
