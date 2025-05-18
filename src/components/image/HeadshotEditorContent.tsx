@@ -9,7 +9,7 @@ import { Upload, Image as ImageIcon, User, FileImage } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import Image from "next/image";
 import dynamic from "next/dynamic";
-import { executeOnClient } from "@/utils/clientUtils";
+import { executeOnClient, createBrowserImage } from "@/utils/clientUtils";
 import ClientOnly from "@/components/ClientOnly";
 
 // Import PhotoEditor component with dynamic import to prevent hydration errors
@@ -30,7 +30,12 @@ const processImage = async (
   return executeOnClient(async () => {
     try {
       return new Promise((resolve, reject) => {
-        const img = new Image();
+        const img = createBrowserImage();
+        if (!img) {
+          reject(new Error("Failed to create image object"));
+          return;
+        }
+        
         img.crossOrigin = "anonymous";
         
         img.onload = () => {

@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Slider } from "@/components/ui/slider";
 import ClientOnly from "@/components/ClientOnly";
+import { createBrowserImage } from "@/utils/clientUtils";
 
 interface PhotoEditorProps {
   originalImage: string;
@@ -31,14 +32,16 @@ function PhotoEditor({ originalImage, processedImage, onSave }: PhotoEditorProps
   });
 
   const applyFilters = useCallback(() => {
-    if (!canvasRef.current || !imageLoaded) return;
+    if (!canvasRef.current || !imageLoaded || typeof window === "undefined") return;
     
     try {
       const canvas = canvasRef.current;
       const ctx = canvas.getContext("2d");
       if (!ctx) return;
 
-      const img = new Image();
+      const img = createBrowserImage();
+      if (!img) return;
+      
       img.crossOrigin = "anonymous";
       
       img.onload = () => {
@@ -60,7 +63,9 @@ function PhotoEditor({ originalImage, processedImage, onSave }: PhotoEditorProps
     if (!processedImage || typeof window === "undefined") return;
     
     try {
-      const img = new Image();
+      const img = createBrowserImage();
+      if (!img) return;
+      
       img.crossOrigin = "anonymous";
       img.onload = () => {
         setImageLoaded(true);
@@ -81,7 +86,7 @@ function PhotoEditor({ originalImage, processedImage, onSave }: PhotoEditorProps
   }, []);
 
   const handleSave = useCallback(() => {
-    if (!canvasRef.current) return;
+    if (!canvasRef.current || typeof window === "undefined") return;
     try {
       const imageUrl = canvasRef.current.toDataURL("image/png");
       onSave(imageUrl);
