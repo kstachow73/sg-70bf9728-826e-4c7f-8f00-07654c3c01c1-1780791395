@@ -1,7 +1,8 @@
 
-    
-import { useState, useRef, useEffect, useCallback } from "react";
-import { useAccessibility } from "@/components/accessibility/AccessibilityProvider";
+"use client";
+
+import { useState, useRef, useEffect } from "react";
+import Image from "next/image";
 
 interface BeforeAfterSliderProps {
   beforeImage: string;
@@ -17,13 +18,12 @@ export default function BeforeAfterSlider({
   afterImage,
   beforeLabel = "Before",
   afterLabel = "After",
-  height = 400,
+  height = 300,
   className = "",
 }: BeforeAfterSliderProps) {
   const [sliderPosition, setSliderPosition] = useState(50);
   const [isDragging, setIsDragging] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
-  const { reducedMotion } = useAccessibility();
 
   const handleMouseDown = (e: React.MouseEvent) => {
     e.preventDefault();
@@ -34,36 +34,39 @@ export default function BeforeAfterSlider({
     setIsDragging(true);
   };
 
-  const handleMouseUp = useCallback(() => {
+  const handleMouseUp = () => {
     setIsDragging(false);
-  }, []);
+  };
 
-  const handleTouchEnd = useCallback(() => {
+  const handleTouchEnd = () => {
     setIsDragging(false);
-  }, []);
+  };
 
-  const calculateSliderPosition = useCallback((clientX: number) => {
+  const calculateSliderPosition = (clientX: number) => {
     if (!containerRef.current) return;
 
     const containerRect = containerRef.current.getBoundingClientRect();
     const containerWidth = containerRect.width;
-    const offsetX = clientX - containerRect.left;
+    const containerLeft = containerRect.left;
     
-    let newPosition = (offsetX / containerWidth) * 100;
+    // Calculate position as a percentage
+    let newPosition = ((clientX - containerLeft) / containerWidth) * 100;
+    
+    // Clamp the position between 0 and 100
     newPosition = Math.max(0, Math.min(100, newPosition));
     
     setSliderPosition(newPosition);
-  }, []);
+  };
 
-  const handleMouseMove = useCallback((e: MouseEvent) => {
+  const handleMouseMove = (e: MouseEvent) => {
     if (!isDragging) return;
     calculateSliderPosition(e.clientX);
-  }, [isDragging, calculateSliderPosition]);
+  };
 
-  const handleTouchMove = useCallback((e: TouchEvent) => {
-    if (!isDragging || e.touches.length === 0) return;
+  const handleTouchMove = (e: TouchEvent) => {
+    if (!isDragging || !e.touches[0]) return;
     calculateSliderPosition(e.touches[0].clientX);
-  }, [isDragging, calculateSliderPosition]);
+  };
 
   useEffect(() => {
     if (isDragging) {
@@ -79,70 +82,59 @@ export default function BeforeAfterSlider({
       window.removeEventListener("touchmove", handleTouchMove);
       window.removeEventListener("touchend", handleTouchEnd);
     };
-  }, [isDragging, handleMouseMove, handleMouseUp, handleTouchMove, handleTouchEnd]);
+  }, [isDragging]);
 
   return (
-    <div
+    <div 
       ref={containerRef}
-      className={`relative overflow-hidden select-none ${className}`}
+      className={`relative select-none ${className}`}
       style={{ height: `${height}px` }}
-      aria-label="Before and after comparison slider"
     >
-      <div
-        className="absolute top-0 left-0 w-full h-full bg-cover bg-center"
-        style={{ backgroundImage: `url(${beforeImage})` }}
-        aria-label={beforeLabel}
-      >
-        <div className="absolute bottom-4 left-4 bg-black/70 text-white px-3 py-1 rounded-md text-sm">
+      {/* Before Image (Full Width) */}
+      <div className="absolute inset-0 overflow-hidden">
+        <Image
+          src={beforeImage}
+          alt={beforeLabel}
+          fill
+          style={{ objectFit: "cover" }}
+          unoptimized
+        />
+        <div className="absolute top-4 left-4 bg-black/70 text-white px-2 py-1 text-sm rounded">
           {beforeLabel}
         </div>
       </div>
-
-      <div
-        className="absolute top-0 left-0 h-full bg-cover bg-center"
-        style={{
-          backgroundImage: `url(${afterImage})`,
-          width: `${sliderPosition}%`,
-          transition: reducedMotion ? "none" : "width 0.1s ease-out",
-        }}
-        aria-label={afterLabel}
+      
+      {/* After Image (Partial Width based on slider) */}
+      <div 
+        className="absolute inset-0 overflow-hidden"
+        style={{ width: `${sliderPosition}%` }}
       >
-        <div className="absolute bottom-4 right-4 bg-black/70 text-white px-3 py-1 rounded-md text-sm">
+        <Image
+          src={afterImage}
+          alt={afterLabel}
+          fill
+          style={{ objectFit: "cover" }}
+          unoptimized
+        />
+        <div className="absolute top-4 left-4 bg-black/70 text-white px-2 py-1 text-sm rounded">
           {afterLabel}
         </div>
       </div>
-
-      <div
+      
+      {/* Slider Handle */}
+      <div 
         className="absolute top-0 bottom-0 w-1 bg-white cursor-ew-resize"
-        style={{
-          left: `calc(${sliderPosition}% - 0.5px)`,
-          transition: reducedMotion ? "none" : "left 0.1s ease-out",
-        }}
+        style={{ left: `${sliderPosition}%`, transform: "translateX(-50%)" }}
         onMouseDown={handleMouseDown}
         onTouchStart={handleTouchStart}
       >
-        <div
-          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-white shadow-md flex items-center justify-center cursor-ew-resize"
-          aria-label="Drag to compare before and after"
-        >
-          <svg
-            width="16"
-            height="16"
-            viewBox="0 0 24 24"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-          >
-            <path
-              d="M8 5L5 8M5 8L8 11M5 8H13M16 13L13 16M13 16L16 19M13 16H21"
-              stroke="black"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-          </svg>
+        <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-8 h-8 bg-white rounded-full border-2 border-gray-300 flex items-center justify-center">
+          <div className="flex flex-col items-center justify-center">
+            <span className="transform -rotate-90 text-xs text-gray-500">◄</span>
+            <span className="transform rotate-90 text-xs text-gray-500">◄</span>
+          </div>
         </div>
       </div>
     </div>
   );
 }
-  

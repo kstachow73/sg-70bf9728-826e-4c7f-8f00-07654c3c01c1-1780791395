@@ -13,6 +13,11 @@ import dynamic from "next/dynamic";
 // Import PhotoEditor component with dynamic import to prevent hydration errors
 const PhotoEditor = dynamic(() => import("@/components/image/PhotoEditor"), {
   ssr: false,
+  loading: () => (
+    <div className="flex items-center justify-center p-12 bg-gray-50 rounded-lg h-[400px]">
+      <p className="text-gray-500">Loading photo editor...</p>
+    </div>
+  )
 });
 
 export default function HeadshotEditor() {
@@ -41,65 +46,85 @@ export default function HeadshotEditor() {
 
     setIsProcessing(true);
     
-    // Create a temporary image element
-    const tempImage = document.createElement('img');
-    tempImage.crossOrigin = "anonymous";
-    
-    tempImage.onload = () => {
-      // Create a canvas element
-      const canvas = document.createElement("canvas");
-      const ctx = canvas.getContext("2d");
+    try {
+      // Create a temporary image element
+      const tempImage = new Image();
+      tempImage.crossOrigin = "anonymous";
       
-      if (!ctx) {
+      tempImage.onload = () => {
+        try {
+          // Create a canvas element
+          const canvas = document.createElement("canvas");
+          const ctx = canvas.getContext("2d");
+          
+          if (!ctx) {
+            setIsProcessing(false);
+            toast({
+              title: "Processing Error",
+              description: "Unable to process the image. Please try again.",
+              variant: "destructive",
+            });
+            return;
+          }
+          
+          // The headshot in the ID badge is approximately in this region
+          const cropX = 300; // X position to start cropping
+          const cropY = 130; // Y position to start cropping
+          const cropWidth = 220; // Width of the crop
+          const cropHeight = 220; // Height of the crop
+          
+          // Set canvas dimensions to the crop size
+          canvas.width = cropWidth;
+          canvas.height = cropHeight;
+          
+          // Draw only the cropped portion to the canvas
+          ctx.drawImage(
+            tempImage,
+            cropX, cropY, cropWidth, cropHeight, // Source rectangle
+            0, 0, cropWidth, cropHeight // Destination rectangle
+          );
+          
+          // Convert the canvas to a data URL
+          const croppedImageUrl = canvas.toDataURL("image/png");
+          setProcessedImage(croppedImageUrl);
+          setIsProcessing(false);
+          setActiveTab("edit");
+          
+          toast({
+            title: "Headshot Extracted",
+            description: "Your headshot has been extracted. You can now edit and refine it.",
+          });
+        } catch (err) {
+          console.error("Canvas error:", err);
+          setIsProcessing(false);
+          toast({
+            title: "Processing Error",
+            description: "An error occurred while processing the image.",
+            variant: "destructive",
+          });
+        }
+      };
+      
+      tempImage.onerror = () => {
         setIsProcessing(false);
         toast({
-          title: "Processing Error",
-          description: "Unable to process the image. Please try again.",
+          title: "Image Loading Error",
+          description: "Unable to load the image. Please try uploading again.",
           variant: "destructive",
         });
-        return;
-      }
-      
-      // The headshot in the ID badge is approximately in this region
-      const cropX = 300; // X position to start cropping
-      const cropY = 130; // Y position to start cropping
-      const cropWidth = 220; // Width of the crop
-      const cropHeight = 220; // Height of the crop
-      
-      // Set canvas dimensions to the crop size
-      canvas.width = cropWidth;
-      canvas.height = cropHeight;
-      
-      // Draw only the cropped portion to the canvas
-      ctx.drawImage(
-        tempImage,
-        cropX, cropY, cropWidth, cropHeight, // Source rectangle
-        0, 0, cropWidth, cropHeight // Destination rectangle
-      );
-      
-      // Convert the canvas to a data URL
-      const croppedImageUrl = canvas.toDataURL("image/png");
-      setProcessedImage(croppedImageUrl);
-      setIsProcessing(false);
-      setActiveTab("edit");
-      
-      toast({
-        title: "Headshot Extracted",
-        description: "Your headshot has been extracted. You can now edit and refine it.",
-      });
-    };
-    
-    tempImage.onerror = () => {
+      };
+
+      // Set the source of the temporary image
+      tempImage.src = originalImage;
+    } catch (err) {
+      console.error("Image processing error:", err);
       setIsProcessing(false);
       toast({
-        title: "Image Loading Error",
-        description: "Unable to load the image. Please try uploading again.",
+        title: "Processing Error",
+        description: "An error occurred while processing the image.",
         variant: "destructive",
       });
-    };
-
-    // Set the source of the temporary image
-    tempImage.src = originalImage;
+    }
   };
 
   const handleImageUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -303,7 +328,7 @@ export default function HeadshotEditor() {
             </TabsContent>
             
             <TabsContent value="edit" className="mt-6">
-              {processedImage && originalImage && (
+              {processedImage && originalImage && mounted && (
                 <PhotoEditor 
                   originalImage={originalImage}
                   processedImage={processedImage}
