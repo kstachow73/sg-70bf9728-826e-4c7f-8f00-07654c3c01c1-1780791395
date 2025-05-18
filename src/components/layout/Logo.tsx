@@ -15,8 +15,9 @@ export default function Logo({ width = 50, height = 50, className }: LogoProps) 
         <Image
           src="/image-maskb6tt.webp" 
           alt="A Healthier You Counseling Center Logo"
-          layout="fill"
-          objectFit="contain"
+          fill
+          sizes="(max-width: 768px) 30px, 40px"
+          style={{ objectFit: "contain" }}
           priority
         />
       </div>
