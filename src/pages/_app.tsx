@@ -1,46 +1,28 @@
 
 import "@/styles/globals.css";
+import "@/styles/mindful-greens.css";
 import type { AppProps } from "next/app";
-import { useEffect } from "react";
-import { useRouter } from "next/router";
-import { Toaster } from "@/components/ui/toaster";
-import AccessibilityProvider from "@/components/accessibility/AccessibilityProvider";
-import AccessibilityMenu from "@/components/accessibility/AccessibilityMenu";
-import MobileOptimizer from "@/components/mobile/MobileOptimizer";
-import analytics from "@/lib/analytics";
+import { Inter } from "next/font/google";
+import { Analytics } from "@/lib/analytics";
+
+// If loading a variable font, you don't need to specify the font weight
+const inter = Inter({
+  subsets: ["latin"],
+  display: "swap",
+});
 
 export default function App({ Component, pageProps }: AppProps) {
-  const router = useRouter();
-
-  useEffect(() => {
-    // Initialize analytics
-    analytics.init("G-XXXXXXXXXX"); // Replace with your actual Google Analytics ID
-
-    // Track page views
-    const handleRouteChange = (url: string) => {
-      analytics.pageView({
-        path: url,
-        title: document.title,
-      });
-    };
-
-    router.events.on("routeChangeComplete", handleRouteChange);
-    
-    // Track initial page load
-    handleRouteChange(router.asPath);
-
-    return () => {
-      router.events.off("routeChangeComplete", handleRouteChange);
-    };
-  }, [router]);
-
   return (
-    <AccessibilityProvider>
-      <MobileOptimizer>
+    <>
+      <style jsx global>{`
+        :root {
+          --font-sans: ${inter.style.fontFamily}, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Oxygen, Ubuntu, Cantarell, Fira Sans, Droid Sans, Helvetica Neue, sans-serif;
+        }
+      `}</style>
+      <main className={inter.className}>
         <Component {...pageProps} />
-        <Toaster />
-        <AccessibilityMenu />
-      </MobileOptimizer>
-    </AccessibilityProvider>
+      </main>
+      <Analytics />
+    </>
   );
 }
