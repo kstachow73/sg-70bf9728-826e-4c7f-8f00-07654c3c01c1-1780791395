@@ -1,35 +1,22 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useState } from "react";
 
-export default function Logo() {
-  const [scrolled, setScrolled] = useState(false);
+interface LogoProps {
+  width?: number;
+  height?: number;
+  className?: string;
+}
 
-  useEffect(() => {
-    const handleScroll = () => {
-      const offset = window.scrollY;
-      if (offset > 50) {
-        setScrolled(true);
-      } else {
-        setScrolled(false);
-      }
-    };
-
-    window.addEventListener("scroll", handleScroll);
-    return () => {
-      window.removeEventListener("scroll", handleScroll);
-    };
-  }, []);
-
+export default function Logo({ width = 50, height = 50, className }: LogoProps) {
   return (
-    <Link href="/" className="flex items-center">
-      <div className={`relative transition-all duration-300 ${scrolled ? "h-8 w-28" : "h-10 w-36"}`}>
+    <Link href="/" passHref>
+      <div className={`relative ${className}`} style={{ width: `${width}px`, height: `${height}px` }}>
         <Image
-          src="/ahycc-transparent-logo-mar6gb1g.png"
+          src="/image-maskb6tt.webp" 
           alt="A Healthier You Counseling Center Logo"
-          fill
-          className="object-contain"
+          layout="fill"
+          objectFit="contain"
           priority
         />
       </div>

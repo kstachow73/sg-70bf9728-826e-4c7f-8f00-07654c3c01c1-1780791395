@@ -2,9 +2,9 @@
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetTrigger, SheetContent } from "@/components/ui/sheet";
-import { Menu } from "lucide-react"; // Removed MountainIcon as it's not used
+import { Menu } from "lucide-react";
 import Logo from "./Logo"; 
-import { useMobile } from "@/hooks/use-mobile"; // Corrected import to named import
+import { useIsMobile } from "@/hooks/use-mobile"; // Corrected import to useIsMobile
 import AnnouncementBanner from "./AnnouncementBanner";
 
 const navItems = [
@@ -35,7 +35,7 @@ const navItems = [
 ];
 
 export default function Header() {
-  const isMobile = useMobile();
+  const isMobile = useIsMobile(); // Corrected usage
 
   return (
     <>
