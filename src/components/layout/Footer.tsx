@@ -183,6 +183,11 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
+                <Link href="/video-creator" className="hover:text-amber-400 transition-colors">
+                  Video Creator
+                </Link>
+              </li>
+              <li>
                 <Link href="/#contact" className="hover:text-amber-400 transition-colors">
                   Contact
                 </Link>

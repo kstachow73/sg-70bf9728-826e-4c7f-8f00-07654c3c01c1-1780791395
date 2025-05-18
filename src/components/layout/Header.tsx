@@ -85,6 +85,12 @@ export default function Header() {
               Insurance & Fees
             </Link>
             <Link
+              href="/video-creator"
+              className="px-3 py-2 text-gray-700 hover:text-amber-600 transition-colors"
+            >
+              Video Creator
+            </Link>
+            <Link
               href="/faq"
               className="px-3 py-2 text-gray-700 hover:text-amber-600 transition-colors"
             >
@@ -163,6 +169,13 @@ export default function Header() {
                 onClick={closeMenu}
               >
                 Insurance & Fees
+              </Link>
+              <Link
+                href="/video-creator"
+                className="px-3 py-2 text-gray-700 hover:text-amber-600 transition-colors"
+                onClick={closeMenu}
+              >
+                Video Creator
               </Link>
               <Link
                 href="/faq"
