@@ -1,17 +1,15 @@
 
 import Layout from "@/components/layout/Layout";
 import Hero from "@/components/home/Hero";
-import VideoIntroduction from "@/components/home/VideoIntroduction";
+import dynamic from "next/dynamic";
 import Services from "@/components/home/Services";
 import About from "@/components/home/About";
 import ClientJourney from "@/components/home/ClientJourney";
 import FAQ from "@/components/home/FAQ";
 import ResourcesPreview from "@/components/home/ResourcesPreview";
 import Contact from "@/components/home/Contact";
-import Chatbot from "@/components/chatbot/Chatbot";
 import NewsletterSignup from "@/components/newsletter/NewsletterSignup";
 import QuickAssessment from "@/components/assessments/QuickAssessment";
-import TestimonialCarousel from "@/components/testimonials/TestimonialCarousel";
 import SchemaMarkup from "@/components/seo/SchemaMarkup";
 import SiteMapGenerator from "@/components/seo/SiteMapGenerator";
 import ContentPersonalizer from "@/components/personalization/ContentPersonalizer";
@@ -19,6 +17,12 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import { Shield, Award, CheckCircle } from "lucide-react";
+import ClientOnly from "@/components/ClientOnly";
+
+// Dynamically import components with client-side state to prevent hydration errors
+const VideoIntroduction = dynamic(() => import("@/components/home/VideoIntroduction"), { ssr: false });
+const TestimonialCarousel = dynamic(() => import("@/components/testimonials/TestimonialCarousel"), { ssr: false });
+const Chatbot = dynamic(() => import("@/components/chatbot/Chatbot"), { ssr: false });
 
 export default function Home() {
   // Data for schema markup
@@ -138,7 +142,9 @@ export default function Home() {
           </div>
           
           <div className="max-w-3xl mx-auto">
-            <QuickAssessment />
+            <ClientOnly>
+              <QuickAssessment />
+            </ClientOnly>
           </div>
         </div>
       </section>
@@ -174,11 +180,13 @@ export default function Home() {
       {/* Personalized Resources Section */}
       <section className="py-16 bg-amber-50">
         <div className="container mx-auto px-4 md:px-6 lg:px-8 max-w-[2000px]">
-          <ContentPersonalizer 
-            title="Resources Tailored For You"
-            description="Content based on your interests and needs"
-            maxItems={3}
-          />
+          <ClientOnly>
+            <ContentPersonalizer 
+              title="Resources Tailored For You"
+              description="Content based on your interests and needs"
+              maxItems={3}
+            />
+          </ClientOnly>
           
           <div className="mt-8 text-center">
             <Button asChild variant="outline" className="bg-white border-amber-300 text-amber-700 hover:bg-amber-50">
@@ -197,7 +205,9 @@ export default function Home() {
       <section className="py-16 bg-white">
         <div className="container mx-auto px-4 md:px-6 lg:px-8 max-w-[2000px]">
           <div className="max-w-3xl mx-auto">
-            <NewsletterSignup />
+            <ClientOnly>
+              <NewsletterSignup />
+            </ClientOnly>
           </div>
         </div>
       </section>
