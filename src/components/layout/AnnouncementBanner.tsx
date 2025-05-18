@@ -15,11 +15,11 @@ export default function AnnouncementBanner() {
           <div className="flex items-center space-x-3">
             <div className="hidden sm:block">
               <Image 
-                src="/portrait-bottom-right-maspdqw7.png"
+                src="/ahycc-transparent-logo-matz3jhl.png"
                 alt="A Healthier You Counseling Center Logo"
                 width={40}
                 height={40}
-                className="rounded-full border-2 border-white"
+                className="object-contain"
               />
             </div>
             <div className="text-center">

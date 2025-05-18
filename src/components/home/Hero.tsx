@@ -20,24 +20,18 @@ export default function Hero() {
           <div className="grid md:grid-cols-2 gap-8 items-center">
             <div className="text-center md:text-left">
               <div className="flex items-center mb-6 justify-center md:justify-start">
-                <div className="w-24 h-24 md:w-32 md:h-32 rounded-full overflow-hidden border-4 border-amber-100 shadow-lg mr-4 relative">
-                  <Image
-                    src="/portrait-bottom-right-maspdqw7.png"
-                    alt="Kevin B. Stachowiak, MSW, LMSW"
-                    fill
-                    className="object-cover"
-                    sizes="(max-width: 768px) 96px, 128px"
-                    priority
-                  />
-                </div>
-                <div>
-                  <h2 className="text-xl md:text-2xl font-semibold text-gray-900">Kevin B. Stachowiak, MSW, LMSW</h2>
-                  <p className="text-gray-600">Licensed Masters Social Worker</p>
+                <div className="mr-4">
+                  <span className="text-xl md:text-2xl font-bold text-gray-900">
+                    A Healthier You
+                  </span>
+                  <span className="ml-2 text-lg md:text-xl text-gray-600">
+                    Counseling Center
+                  </span>
                 </div>
               </div>
               
               <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-gray-900 mb-3">
-                Begin Your Journey to <span className="text-amber-600">Mental Wellness</span>
+                Take Your First Step Toward <span className="text-amber-600">Healing and Growth</span>
               </h1>
               
               <p className="text-xl md:text-2xl text-amber-700 font-semibold mb-6">
@@ -45,7 +39,7 @@ export default function Hero() {
               </p>
               
               <p className="text-xl text-gray-600 mb-8">
-                Professional therapy services in Grand Blanc, Michigan. Specializing in depression, anxiety, and helping you achieve a healthier, more balanced life.
+                Finding relief from anxiety, depression, or relationship challenges starts here. Compassionate, evidence-based therapy tailored to your unique needs in Grand Blanc, Michigan.
               </p>
               
               <div className="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
@@ -55,7 +49,7 @@ export default function Hero() {
                   onClick={handleScheduleClick}
                   aria-label="Schedule an appointment"
                 >
-                  Schedule Appointment
+                  Start Your Healing Journey
                 </Button>
                 
                 <Button 
@@ -65,7 +59,7 @@ export default function Hero() {
                   asChild
                 >
                   <Link href="/services" aria-label="Learn more about our services">
-                    Explore Services
+                    See How I Can Help
                   </Link>
                 </Button>
               </div>
