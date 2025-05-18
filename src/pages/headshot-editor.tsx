@@ -15,7 +15,8 @@ const HeadshotEditorContent = dynamic(() => import("@/components/image/HeadshotE
   )
 });
 
-export default function HeadshotEditor() {
+// Use a client-only wrapper for the entire page
+const ClientHeadshotEditor = () => {
   return (
     <Layout>
       <MetaTags 
@@ -25,4 +26,8 @@ export default function HeadshotEditor() {
       <HeadshotEditorContent />
     </Layout>
   );
-}
+};
+
+export default dynamic(() => Promise.resolve(ClientHeadshotEditor), {
+  ssr: false
+});
