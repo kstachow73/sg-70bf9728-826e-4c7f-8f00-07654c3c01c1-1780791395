@@ -3,6 +3,7 @@
 
 import { useState, useRef, useEffect } from "react";
 import Image from "next/image";
+import ClientOnly from "@/components/ClientOnly";
 
 interface BeforeAfterSliderProps {
   beforeImage: string;
@@ -77,7 +78,7 @@ export default function BeforeAfterSlider({
   };
 
   useEffect(() => {
-    if (isDragging && typeof window !== 'undefined') {
+    if (isDragging) {
       window.addEventListener("mousemove", handleMouseMove);
       window.addEventListener("mouseup", handleMouseUp);
       window.addEventListener("touchmove", handleTouchMove);
@@ -85,66 +86,75 @@ export default function BeforeAfterSlider({
     }
 
     return () => {
-      if (typeof window !== 'undefined') {
-        window.removeEventListener("mousemove", handleMouseMove);
-        window.removeEventListener("mouseup", handleMouseUp);
-        window.removeEventListener("touchmove", handleTouchMove);
-        window.removeEventListener("touchend", handleTouchEnd);
-      }
+      window.removeEventListener("mousemove", handleMouseMove);
+      window.removeEventListener("mouseup", handleMouseUp);
+      window.removeEventListener("touchmove", handleTouchMove);
+      window.removeEventListener("touchend", handleTouchEnd);
     };
   }, [isDragging]);
 
   return (
-    <div 
-      ref={containerRef}
-      className={`relative select-none ${className}`}
-      style={{ height: `${height}px` }}
-    >
-      {/* Before Image (Full Width) */}
-      <div className="absolute inset-0 overflow-hidden">
-        <Image
-          src={beforeImage}
-          alt={beforeLabel}
-          fill
-          style={{ objectFit: "cover" }}
-          unoptimized
-        />
-        <div className="absolute top-4 left-4 bg-black/70 text-white px-2 py-1 text-sm rounded">
-          {beforeLabel}
+    <ClientOnly fallback={
+      <div 
+        className={`relative select-none ${className}`}
+        style={{ height: `${height}px`, backgroundColor: "#f3f4f6" }}
+      >
+        <div className="absolute inset-0 flex items-center justify-center">
+          <p className="text-gray-500">Loading comparison slider...</p>
         </div>
       </div>
-      
-      {/* After Image (Partial Width based on slider) */}
+    }>
       <div 
-        className="absolute inset-0 overflow-hidden"
-        style={{ width: `${sliderPosition}%` }}
+        ref={containerRef}
+        className={`relative select-none ${className}`}
+        style={{ height: `${height}px` }}
       >
-        <Image
-          src={afterImage}
-          alt={afterLabel}
-          fill
-          style={{ objectFit: "cover" }}
-          unoptimized
-        />
-        <div className="absolute top-4 left-4 bg-black/70 text-white px-2 py-1 text-sm rounded">
-          {afterLabel}
+        {/* Before Image (Full Width) */}
+        <div className="absolute inset-0 overflow-hidden">
+          <Image
+            src={beforeImage}
+            alt={beforeLabel}
+            fill
+            style={{ objectFit: "cover" }}
+            unoptimized
+          />
+          <div className="absolute top-4 left-4 bg-black/70 text-white px-2 py-1 text-sm rounded">
+            {beforeLabel}
+          </div>
         </div>
-      </div>
-      
-      {/* Slider Handle */}
-      <div 
-        className="absolute top-0 bottom-0 w-1 bg-white cursor-ew-resize"
-        style={{ left: `${sliderPosition}%`, transform: "translateX(-50%)" }}
-        onMouseDown={handleMouseDown}
-        onTouchStart={handleTouchStart}
-      >
-        <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-8 h-8 bg-white rounded-full border-2 border-gray-300 flex items-center justify-center">
-          <div className="flex flex-col items-center justify-center">
-            <span className="transform -rotate-90 text-xs text-gray-500">◄</span>
-            <span className="transform rotate-90 text-xs text-gray-500">◄</span>
+        
+        {/* After Image (Partial Width based on slider) */}
+        <div 
+          className="absolute inset-0 overflow-hidden"
+          style={{ width: `${sliderPosition}%` }}
+        >
+          <Image
+            src={afterImage}
+            alt={afterLabel}
+            fill
+            style={{ objectFit: "cover" }}
+            unoptimized
+          />
+          <div className="absolute top-4 left-4 bg-black/70 text-white px-2 py-1 text-sm rounded">
+            {afterLabel}
+          </div>
+        </div>
+        
+        {/* Slider Handle */}
+        <div 
+          className="absolute top-0 bottom-0 w-1 bg-white cursor-ew-resize"
+          style={{ left: `${sliderPosition}%`, transform: "translateX(-50%)" }}
+          onMouseDown={handleMouseDown}
+          onTouchStart={handleTouchStart}
+        >
+          <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-8 h-8 bg-white rounded-full border-2 border-gray-300 flex items-center justify-center">
+            <div className="flex flex-col items-center justify-center">
+              <span className="transform -rotate-90 text-xs text-gray-500">◄</span>
+              <span className="transform rotate-90 text-xs text-gray-500">◄</span>
+            </div>
           </div>
         </div>
       </div>
-    </div>
+    </ClientOnly>
   );
 }
