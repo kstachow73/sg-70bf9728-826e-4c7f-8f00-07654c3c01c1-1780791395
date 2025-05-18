@@ -1,76 +1,87 @@
 
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
+import { BookOpen, FileText, Download, MapPin, Brain, HeartPulse } from "lucide-react";
 import Link from "next/link";
-import { BookOpen, FileText, Video } from "lucide-react";
 
 export default function ResourcesPreview() {
   const resources = [
     {
-      title: "Understanding Depression and Anxiety",
-      description: "Learn about the signs, symptoms, and treatment options for common mental health concerns.",
-      type: "Article",
-      icon: <FileText className="h-6 w-6 text-amber-600" />,
-      link: "/resources#depression"
+      id: "michigan-resources",
+      icon: <MapPin className="h-10 w-10 text-amber-600" />,
+      title: "Michigan Mental Health Resources",
+      description: "Access local support networks, Michigan-specific insurance information, and regional mental health services in Grand Blanc and surrounding areas.",
+      link: "/resources/michigan"
     },
     {
-      title: "Coping Skills for Anxiety and Stress",
-      description: "Practical techniques you can use to manage anxiety and stress in your daily life.",
-      type: "Guide",
-      icon: <BookOpen className="h-6 w-6 text-amber-600" />,
-      link: "/resources#anxiety"
+      id: "seasonal-depression",
+      icon: <Brain className="h-10 w-10 text-amber-600" />,
+      title: "Seasonal Affective Disorder in Michigan",
+      description: "Learn about coping strategies for Michigan's long winters and how to manage seasonal depression with evidence-based approaches.",
+      link: "/resources/seasonal-depression"
     },
     {
-      title: "Mindfulness Practices for Daily Life",
-      description: "Simple mindfulness exercises to reduce stress and increase well-being.",
-      type: "Guide",
-      icon: <Video className="h-6 w-6 text-amber-600" />,
-      link: "/resources#mindfulness"
+      id: "anxiety-workbook",
+      icon: <Download className="h-10 w-10 text-amber-600" />,
+      title: "Anxiety Management Toolkit",
+      description: "Download our comprehensive workbook with practical exercises, journaling prompts, and mindfulness techniques for managing anxiety.",
+      link: "/resources/anxiety-toolkit"
+    },
+    {
+      id: "community-support",
+      icon: <HeartPulse className="h-10 w-10 text-amber-600" />,
+      title: "Grand Blanc Community Support",
+      description: "Discover local support groups, community resources, and partnerships with Grand Blanc schools and organizations.",
+      link: "/resources/community"
     }
   ];
 
   return (
-    <section className="py-16 bg-amber-50">
+    <section id="resources" className="py-16 bg-white">
       <div className="container mx-auto px-4 md:px-6 lg:px-8 max-w-[2000px]">
         <div className="text-center mb-12">
-          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Helpful Resources</h2>
+          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Mental Health Resources</h2>
           <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-            Educational materials to support your mental health journey, whether you're a client or just looking for information.
+            Access our library of evidence-based resources to support your mental health journey, including Michigan-specific guides and downloadable tools.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
-          {resources.map((resource, index) => (
-            <Card key={index} className="border-amber-200 bg-white hover:shadow-md transition-shadow duration-300">
-              <CardHeader className="pb-2">
-                <div className="flex items-center mb-2">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-10">
+          {resources.map((resource) => (
+            <Card key={resource.id} className="border-amber-200 hover:shadow-md transition-shadow duration-300 h-full">
+              <CardContent className="p-6 flex flex-col h-full">
+                <div className="bg-amber-50 p-3 rounded-full w-16 h-16 flex items-center justify-center mb-4">
                   {resource.icon}
-                  <span className="ml-2 text-sm font-medium text-amber-600">{resource.type}</span>
                 </div>
-                <CardTitle className="text-xl font-bold text-gray-900">{resource.title}</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <CardDescription className="text-gray-600 text-base">
-                  {resource.description}
-                </CardDescription>
-              </CardContent>
-              <CardFooter>
-                <Button asChild variant="outline" className="w-full border-amber-300 text-amber-700 hover:bg-amber-50 h-11 min-w-[180px]">
+                <h3 className="text-xl font-bold text-gray-900 mb-3">{resource.title}</h3>
+                <p className="text-gray-600 mb-6 flex-grow">{resource.description}</p>
+                <Button asChild variant="outline" className="mt-auto w-full border-amber-300 text-amber-700 hover:bg-amber-50">
                   <Link href={resource.link}>
                     Access Resource
                   </Link>
                 </Button>
-              </CardFooter>
+              </CardContent>
             </Card>
           ))}
         </div>
 
-        <div className="mt-12 text-center">
-          <Button asChild className="bg-amber-600 hover:bg-amber-700 h-11 min-w-[180px]">
-            <Link href="/resources">
-              View All Resources
-            </Link>
-          </Button>
+        <div className="bg-amber-50 p-8 rounded-lg border border-amber-100 max-w-4xl mx-auto">
+          <div className="flex flex-col md:flex-row items-center gap-6">
+            <div className="bg-white p-4 rounded-full">
+              <BookOpen className="h-12 w-12 text-amber-600" />
+            </div>
+            <div className="flex-grow text-center md:text-left">
+              <h3 className="text-2xl font-bold text-gray-900 mb-2">Comprehensive Resource Library</h3>
+              <p className="text-gray-600 mb-4">
+                Our extensive library includes Michigan-specific resources, self-help workbooks, and evidence-based guides organized by condition, life stage, and treatment approach.
+              </p>
+              <Button asChild size="lg" className="bg-amber-600 hover:bg-amber-700">
+                <Link href="/resources">
+                  Explore Full Resource Library
+                </Link>
+              </Button>
+            </div>
+          </div>
         </div>
       </div>
     </section>
