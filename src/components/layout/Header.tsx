@@ -18,7 +18,8 @@ const navItems = [
     dropdown: [
       { href: "/services/depression-anxiety", label: "Depression & Anxiety" },
       { href: "/services/transgender-care", label: "Transgender Care" },
-      { href: "/telehealth", label: "Telehealth Services" }
+      { href: "/telehealth", label: "Telehealth Services" },
+      { href: "/workshops-groups", label: "Workshops & Groups" }
     ]
   },
   { href: "/about", label: "About" },
@@ -35,7 +36,17 @@ const navItems = [
   { href: "/insurance-fees", label: "Insurance & Fees" },
   { href: "/new-clients", label: "New Clients" },
   { href: "/testimonials", label: "Testimonials" },
+  { href: "/blog", label: "Blog" },
   { href: "/faq", label: "FAQ" },
+  { 
+    href: "/privacy", 
+    label: "Privacy",
+    dropdown: [
+      { href: "/privacy-policy", label: "Privacy Policy" },
+      { href: "/hipaa-practices", label: "HIPAA Practices" },
+      { href: "/terms-of-service", label: "Terms of Service" }
+    ]
+  },
   { href: "/contact", label: "Contact" },
 ];
 
@@ -71,17 +82,17 @@ function NavigationMenu({ isMobile }: { isMobile: boolean }) {
                   <div key={item.label} className="space-y-3">
                     <Link
                       href={item.href}
-                      className="flex items-center justify-between font-medium text-lg text-foreground hover:text-amber-600 transition-colors"
+                      className="flex items-center justify-between font-medium text-lg text-foreground hover:text-primary transition-colors"
                     >
                       {item.label}
                       <ChevronDown className="h-4 w-4 opacity-70" />
                     </Link>
-                    <div className="ml-4 grid gap-2 border-l-2 border-amber-200 pl-4">
+                    <div className="ml-4 grid gap-2 border-l-2 border-primary/20 pl-4">
                       {item.dropdown.map((subItem) => (
                         <Link
                           key={subItem.label}
                           href={subItem.href}
-                          className="text-base text-muted-foreground hover:text-amber-600 transition-colors"
+                          className="text-base text-muted-foreground hover:text-primary transition-colors"
                         >
                           {subItem.label}
                         </Link>
@@ -92,18 +103,18 @@ function NavigationMenu({ isMobile }: { isMobile: boolean }) {
                   <Link
                     key={item.label}
                     href={item.href}
-                    className="font-medium text-lg text-foreground hover:text-amber-600 transition-colors"
+                    className="font-medium text-lg text-foreground hover:text-primary transition-colors"
                   >
                     {item.label}
                   </Link>
                 )
               ))}
               <div className="mt-6 pt-6 border-t">
-                <Button asChild className="w-full bg-amber-600 hover:bg-amber-700 text-white h-12 text-base shadow-sm">
+                <Button asChild className="w-full bg-primary hover:bg-primary/90 text-white h-12 text-base shadow-sm">
                   <Link href="https://ahealthieryoucounselingcenter.clientsecure.me">Schedule Appointment</Link>
                 </Button>
                 <div className="mt-4 text-center text-sm text-muted-foreground">
-                  <p>Call: <a href="tel:+18662272708" className="text-amber-600 hover:underline">(866) 227-2708</a></p>
+                  <p>Call: <a href="tel:+18662272708" className="text-primary hover:underline">(866) 227-2708</a></p>
                 </div>
               </div>
             </nav>
@@ -117,7 +128,7 @@ function NavigationMenu({ isMobile }: { isMobile: boolean }) {
                 <div key={item.label} className="relative group">
                   <Link
                     href={item.href}
-                    className="flex items-center px-3 py-2 text-sm font-medium text-foreground/80 transition-colors hover:text-amber-600 whitespace-nowrap"
+                    className="flex items-center px-3 py-2 text-sm font-medium text-foreground/80 transition-colors hover:text-primary whitespace-nowrap"
                   >
                     {item.label}
                     <ChevronDown className="ml-1 h-4 w-4 opacity-70" />
@@ -128,7 +139,7 @@ function NavigationMenu({ isMobile }: { isMobile: boolean }) {
                         <Link
                           key={subItem.label}
                           href={subItem.href}
-                          className="block px-4 py-2 text-sm text-foreground/80 hover:bg-amber-50 hover:text-amber-600"
+                          className="block px-4 py-2 text-sm text-foreground/80 hover:bg-primary/5 hover:text-primary"
                           role="menuitem"
                         >
                           {subItem.label}
@@ -141,14 +152,14 @@ function NavigationMenu({ isMobile }: { isMobile: boolean }) {
                 <Link
                   key={item.label}
                   href={item.href}
-                  className="px-3 py-2 text-sm font-medium text-foreground/80 transition-colors hover:text-amber-600 whitespace-nowrap"
+                  className="px-3 py-2 text-sm font-medium text-foreground/80 transition-colors hover:text-primary whitespace-nowrap"
                 >
                   {item.label}
                 </Link>
               )
             ))}
           </nav>
-          <Button asChild className="ml-4 bg-amber-600 hover:bg-amber-700 text-white h-10 px-5 text-sm font-medium shadow-sm">
+          <Button asChild className="ml-4 bg-primary hover:bg-primary/90 text-white h-10 px-5 text-sm font-medium shadow-sm">
             <Link href="https://ahealthieryoucounselingcenter.clientsecure.me">Schedule Appointment</Link>
           </Button>
         </>

@@ -58,7 +58,7 @@ export default function Footer() {
             
             <div className="space-y-3 mt-6">
               <div className="flex items-start space-x-3">
-                <MapPin className="h-5 w-5 text-amber-600 mt-0.5 flex-shrink-0" />
+                <MapPin className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" />
                 <div>
                   <p className="text-gray-700">10751 S. Saginaw Street, Suite L</p>
                   <p className="text-gray-700">Grand Blanc, MI 48439</p>
@@ -66,7 +66,7 @@ export default function Footer() {
                     href="https://maps.google.com/?q=10751+S.+Saginaw+Street,+Suite+L,+Grand+Blanc,+MI+48439" 
                     target="_blank" 
                     rel="noopener noreferrer"
-                    className="text-amber-600 hover:underline text-sm inline-flex items-center mt-1"
+                    className="text-primary hover:underline text-sm inline-flex items-center mt-1"
                   >
                     Get Directions
                     <ExternalLink className="h-3 w-3 ml-1" />
@@ -75,9 +75,9 @@ export default function Footer() {
               </div>
               
               <div className="flex items-center space-x-3">
-                <Phone className="h-5 w-5 text-amber-600 flex-shrink-0" />
+                <Phone className="h-5 w-5 text-primary flex-shrink-0" />
                 <div>
-                  <a href="tel:+18662272708" className="text-gray-700 hover:text-amber-600">
+                  <a href="tel:+18662272708" className="text-gray-700 hover:text-primary">
                     (866) 227-2708 Toll Free
                   </a>
                   <p className="text-sm text-gray-500">
@@ -90,8 +90,8 @@ export default function Footer() {
               </div>
               
               <div className="flex items-center space-x-3">
-                <Mail className="h-5 w-5 text-amber-600 flex-shrink-0" />
-                <a href="mailto:help@ahycc.com" className="text-gray-700 hover:text-amber-600">
+                <Mail className="h-5 w-5 text-primary flex-shrink-0" />
+                <a href="mailto:help@ahycc.com" className="text-gray-700 hover:text-primary">
                   help@ahycc.com
                 </a>
               </div>
@@ -99,7 +99,7 @@ export default function Footer() {
             
             <Button 
               asChild 
-              className="w-full bg-amber-600 hover:bg-amber-700 text-white h-12 mt-4"
+              className="w-full bg-primary hover:bg-primary/90 text-white h-12 mt-4"
             >
               <Link href="https://ahealthieryoucounselingcenter.clientsecure.me">
                 Schedule Appointment
@@ -115,7 +115,7 @@ export default function Footer() {
                 <li key={link.href}>
                   <Link 
                     href={link.href}
-                    className="text-gray-600 hover:text-amber-600 transition-colors"
+                    className="text-gray-600 hover:text-primary transition-colors"
                   >
                     {link.label}
                   </Link>
@@ -132,7 +132,7 @@ export default function Footer() {
                 <li key={service.href}>
                   <Link 
                     href={service.href}
-                    className="text-gray-600 hover:text-amber-600 transition-colors"
+                    className="text-gray-600 hover:text-primary transition-colors"
                   >
                     {service.label}
                   </Link>
@@ -146,7 +146,7 @@ export default function Footer() {
                 <li key={resource.href}>
                   <Link 
                     href={resource.href}
-                    className="text-gray-600 hover:text-amber-600 transition-colors"
+                    className="text-gray-600 hover:text-primary transition-colors"
                   >
                     {resource.label}
                   </Link>
@@ -215,11 +215,11 @@ export default function Footer() {
               >
                 <div className="absolute inset-0 flex items-center justify-center bg-gray-100">
                   <div className="text-center p-4">
-                    <MapPin className="h-8 w-8 text-amber-600 mx-auto mb-2" />
+                    <MapPin className="h-8 w-8 text-primary mx-auto mb-2" />
                     <p className="font-medium text-gray-900">A Healthier You Counseling Center</p>
                     <p className="text-sm text-gray-600">10751 S. Saginaw St, Suite L</p>
                     <p className="text-sm text-gray-600">Grand Blanc, MI 48439</p>
-                    <p className="text-xs text-amber-600 mt-2">Click to view on Google Maps</p>
+                    <p className="text-xs text-primary mt-2">Click to view on Google Maps</p>
                   </div>
                 </div>
               </a>
@@ -244,19 +244,19 @@ export default function Footer() {
             <div className="flex space-x-4">
               <Link 
                 href="/privacy-policy"
-                className="text-sm text-gray-600 hover:text-amber-600 transition-colors"
+                className="text-sm text-gray-600 hover:text-primary transition-colors"
               >
                 Privacy Policy
               </Link>
               <Link 
                 href="/terms-of-service"
-                className="text-sm text-gray-600 hover:text-amber-600 transition-colors"
+                className="text-sm text-gray-600 hover:text-primary transition-colors"
               >
                 Terms of Service
               </Link>
               <Link 
                 href="/sitemap.xml"
-                className="text-sm text-gray-600 hover:text-amber-600 transition-colors"
+                className="text-sm text-gray-600 hover:text-primary transition-colors"
               >
                 Sitemap
               </Link>
