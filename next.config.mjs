@@ -1,7 +1,7 @@
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  reactStrictMode: true,
+  reactStrictMode: false, // Disable strict mode to prevent double-rendering
   images: {
     domains: [
       'images.unsplash.com',
@@ -13,6 +13,8 @@ const nextConfig = {
     ],
     unoptimized: true,
   },
+  // Completely disable server-side rendering for specific pages
+  unstable_runtimeJS: true,
   // Disable server-side rendering for components that use browser APIs
   compiler: {
     styledComponents: true,
@@ -23,6 +25,15 @@ const nextConfig = {
     maxInactiveAge: 25 * 1000,
     // number of pages that should be kept simultaneously without being disposed
     pagesBufferLength: 2,
+  },
+  // Force specific pages to be completely client-side rendered
+  webpack: (config, { isServer }) => {
+    // Add a cache-busting query parameter to dynamic imports
+    config.output.chunkFilename = isServer
+      ? `[name].js`
+      : `static/chunks/[name].[contenthash].js`;
+    
+    return config;
   },
 };
 

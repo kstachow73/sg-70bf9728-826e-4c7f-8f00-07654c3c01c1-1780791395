@@ -1,7 +1,15 @@
 
-import Layout from "@/components/layout/Layout";
-import MetaTags from "@/components/seo/MetaTags";
 import dynamic from "next/dynamic";
+
+// Import Layout dynamically to prevent SSR
+const Layout = dynamic(() => import("@/components/layout/Layout"), {
+  ssr: false
+});
+
+// Import MetaTags dynamically to prevent SSR
+const MetaTags = dynamic(() => import("@/components/seo/MetaTags"), {
+  ssr: false
+});
 
 // Completely disable SSR for the HeadshotEditorContent component
 const HeadshotEditorContent = dynamic(() => import("@/components/image/HeadshotEditorContent"), {
@@ -15,8 +23,8 @@ const HeadshotEditorContent = dynamic(() => import("@/components/image/HeadshotE
   )
 });
 
-// Use a client-only wrapper for the entire page
-const ClientHeadshotEditor = () => {
+// Client-only component with no SSR
+function HeadshotEditorPage() {
   return (
     <Layout>
       <MetaTags 
@@ -26,8 +34,9 @@ const ClientHeadshotEditor = () => {
       <HeadshotEditorContent />
     </Layout>
   );
-};
+}
 
-export default dynamic(() => Promise.resolve(ClientHeadshotEditor), {
+// Ensure the entire page is client-side rendered
+export default dynamic(() => Promise.resolve(HeadshotEditorPage), {
   ssr: false
 });
