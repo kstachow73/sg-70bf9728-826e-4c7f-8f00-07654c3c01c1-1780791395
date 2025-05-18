@@ -3,8 +3,13 @@ import "@/styles/globals.css";
 import "@/styles/mindful-greens.css";
 import type { AppProps } from "next/app";
 import { Inter } from "next/font/google";
-import analytics from "@/lib/analytics";
 import { useEffect } from "react";
+import dynamic from "next/dynamic";
+
+// Dynamically import analytics to prevent SSR issues
+const DynamicAnalytics = dynamic(() => import("@/lib/analytics"), {
+  ssr: false,
+});
 
 // If loading a variable font, you don't need to specify the font weight
 const inter = Inter({
@@ -16,7 +21,11 @@ export default function App({ Component, pageProps }: AppProps) {
   // Initialize analytics on the client side only
   useEffect(() => {
     if (typeof window !== "undefined") {
-      analytics.init();
+      // Use the dynamically imported analytics
+      import("@/lib/analytics").then((module) => {
+        const analytics = module.default;
+        analytics.init();
+      });
     }
   }, []);
 

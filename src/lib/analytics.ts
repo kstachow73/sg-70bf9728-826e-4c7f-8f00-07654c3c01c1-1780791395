@@ -1,5 +1,5 @@
 
-    
+// Define types for Facebook Pixel tracking
 interface FbqFunction {
   (...args: any[]): void;
   callMethod?: (...args: any[]) => void;
@@ -170,7 +170,6 @@ class Analytics {
   }
 }
 
+// Create and export a single instance
 const analytics = new Analytics();
-
 export default analytics;
-  
