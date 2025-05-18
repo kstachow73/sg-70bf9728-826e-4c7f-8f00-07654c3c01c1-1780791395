@@ -11,7 +11,7 @@ const AnnouncementBannerComponent = () => {
   if (!isVisible) return null;
 
   return (
-    <div className="relative bg-gradient-to-r from-amber-100 via-amber-50 to-amber-100 py-5 shadow-sm overflow-hidden border-b border-amber-200">
+    <div className="relative bg-gradient-to-r from-amber-50 via-amber-100 to-amber-50 py-6 shadow-sm overflow-hidden border-b border-amber-200">
       {/* Animated background pattern */}
       <div className="absolute inset-0 opacity-5">
         <div className="absolute inset-0 bg-[radial-gradient(#f59e0b_1px,transparent_1px)] [background-size:16px_16px]"></div>
@@ -24,18 +24,18 @@ const AnnouncementBannerComponent = () => {
               <Image 
                 src="/ahycc-transparent-logo-mar6gb1g.png"
                 alt="A Healthier You Counseling Center Logo"
-                width={80}
-                height={80}
+                width={100}
+                height={100}
                 className="object-contain drop-shadow-sm"
                 priority
               />
             </div>
             
             <div className="text-center md:text-left">
-              <Link href="/" className="font-bold text-2xl md:text-3xl tracking-tight text-amber-800 hover:text-amber-700 transition-colors">
+              <Link href="/" className="font-bold text-2xl md:text-4xl tracking-tight text-amber-800 hover:text-amber-700 transition-colors">
                 A Healthier You Counseling Center
               </Link>
-              <p className="text-lg font-medium text-amber-700 mt-1">
+              <p className="text-xl font-medium text-amber-700 mt-1">
                 Empowering you to thrive, not just survive
               </p>
             </div>
@@ -43,20 +43,20 @@ const AnnouncementBannerComponent = () => {
           
           <div className="flex flex-col items-center md:items-end">
             <div className="flex items-center mb-2">
-              <div className="w-12 h-12 rounded-full overflow-hidden border-2 border-amber-300 mr-3 bg-white">
+              <div className="w-16 h-16 rounded-full overflow-hidden border-2 border-amber-300 mr-3 bg-white">
                 <Image 
-                  src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=200&q=80"
+                  src="/ahycc-transparent-logo-mar6gb1g.png"
                   alt="Kevin B. Stachowiak, MSW, LMSW"
-                  width={48}
-                  height={48}
+                  width={64}
+                  height={64}
                   className="object-cover w-full h-full"
                 />
               </div>
               <div>
-                <p className="text-lg font-bold text-amber-800">
+                <p className="text-xl font-bold text-amber-800">
                   Kevin B. Stachowiak, MSW, LMSW
                 </p>
-                <p className="text-sm text-amber-700">
+                <p className="text-base text-amber-700">
                   Licensed Master Social Worker
                 </p>
               </div>
