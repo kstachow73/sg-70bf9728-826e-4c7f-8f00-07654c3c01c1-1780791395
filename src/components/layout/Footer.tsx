@@ -49,6 +49,8 @@ const profileLinks = [
   },
 ];
 
+// Static copyright year to prevent hydration mismatch
+const CURRENT_YEAR = "2025";
 
 export default function Footer() {
   return (
@@ -157,7 +159,7 @@ export default function Footer() {
         {/* Bottom Bar */}
         <div className="text-center text-xs">
           <p>
-            &copy; {new Date().getFullYear()} A Healthier You Counseling Center, PLLC. All rights reserved.
+            &copy; {CURRENT_YEAR} A Healthier You Counseling Center, PLLC. All rights reserved.
           </p>
           <p className="mt-1">
             Website designed and developed by Softgen.
