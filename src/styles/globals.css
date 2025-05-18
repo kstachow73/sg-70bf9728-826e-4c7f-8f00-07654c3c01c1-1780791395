@@ -5,7 +5,7 @@
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
+    --background: 39 100% 97%;
     --foreground: 20 14.3% 4.1%;
     --card: 0 0% 100%;
     --card-foreground: 20 14.3% 4.1%;
@@ -13,18 +13,18 @@
     --popover-foreground: 20 14.3% 4.1%;
     --primary: 38 92% 50%;
     --primary-foreground: 26 83.3% 14.1%;
-    --secondary: 38 100% 97%;
+    --secondary: 60 4.8% 95.9%;
     --secondary-foreground: 24 9.8% 10%;
     --muted: 60 4.8% 95.9%;
     --muted-foreground: 25 5.3% 44.7%;
-    --accent: 38 100% 97%;
+    --accent: 60 4.8% 95.9%;
     --accent-foreground: 24 9.8% 10%;
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 60 9.1% 97.8%;
-    --border: 38 12% 90%;
-    --input: 38 12% 90%;
+    --border: 20 5.9% 90%;
+    --input: 20 5.9% 90%;
     --ring: 35 91% 65%;
-    --radius: 0.75rem;
+    --radius: 0.5rem;
   }
 
   .dark {
@@ -39,7 +39,7 @@
     --secondary: 12 6.5% 15.1%;
     --secondary-foreground: 60 9.1% 97.8%;
     --muted: 12 6.5% 15.1%;
-    --muted-foreground: 24 5.3% 64.7%;
+    --muted-foreground: 24 5.4% 63.9%;
     --accent: 12 6.5% 15.1%;
     --accent-foreground: 60 9.1% 97.8%;
     --destructive: 0 62.8% 30.6%;
@@ -58,165 +58,109 @@
     @apply bg-background text-foreground;
     font-feature-settings: "rlig" 1, "calt" 1;
   }
-  h1, h2, h3, h4, h5, h6 {
-    @apply tracking-tight font-bold;
+}
+
+/* Animation for rainbow divider */
+@keyframes pulse-slow {
+  0%, 100% {
+    opacity: 0.7;
   }
-  p, li, a, span, div {
-    @apply text-base;
+  50% {
+    opacity: 1;
   }
 }
 
-/* Typography System */
-@layer components {
-  .heading-1 {
-    @apply text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-gray-900;
-  }
-  .heading-2 {
-    @apply text-3xl md:text-4xl font-bold text-gray-900;
-  }
-  .heading-3 {
-    @apply text-2xl md:text-3xl font-bold text-gray-900;
-  }
-  .heading-4 {
-    @apply text-xl font-bold text-gray-900;
-  }
-  .subtitle-large {
-    @apply text-xl md:text-2xl text-amber-700 font-semibold;
-  }
-  .subtitle-medium {
-    @apply text-lg md:text-xl text-gray-600;
-  }
-  .body-large {
-    @apply text-lg text-gray-700 leading-relaxed;
-  }
-  .body-medium {
-    @apply text-base text-gray-700 leading-relaxed;
-  }
-  .body-small {
-    @apply text-sm text-gray-600;
-  }
-  .caption {
-    @apply text-xs text-gray-500;
-  }
+.animate-pulse-slow {
+  animation: pulse-slow 3s ease-in-out infinite;
 }
 
-/* Button System */
-@layer components {
-  .btn-primary {
-    @apply bg-amber-600 hover:bg-amber-700 text-white font-medium rounded-md shadow-sm transition-all duration-200;
-  }
-  .btn-secondary {
-    @apply bg-white border border-amber-300 text-amber-700 hover:bg-amber-50 font-medium rounded-md transition-colors;
-  }
-  .btn-tertiary {
-    @apply bg-transparent text-amber-700 hover:text-amber-800 font-medium underline-offset-4 hover:underline transition-colors;
-  }
-  .btn-lg {
-    @apply h-12 px-6 text-base;
-  }
-  .btn-md {
-    @apply h-10 px-5 text-sm;
-  }
-  .btn-sm {
-    @apply h-8 px-4 text-xs;
-  }
+.delay-100 {
+  animation-delay: 0.5s;
 }
 
-/* Card System */
-@layer components {
-  .card-primary {
-    @apply bg-white border border-amber-200 rounded-lg shadow-sm overflow-hidden;
-  }
-  .card-secondary {
-    @apply bg-amber-50 border border-amber-100 rounded-lg overflow-hidden;
-  }
-  .card-interactive {
-    @apply bg-white border border-amber-200 rounded-lg shadow-sm overflow-hidden hover:shadow-md transition-shadow;
-  }
+.delay-200 {
+  animation-delay: 1s;
 }
 
-/* Section Spacing */
-@layer components {
-  .section-padding {
-    @apply py-16;
-  }
-  .section-spacing {
-    @apply space-y-12;
-  }
-  .container-padding {
-    @apply px-4 md:px-6 lg:px-8;
-  }
+.delay-300 {
+  animation-delay: 1.5s;
 }
 
-/* Animation Utilities */
-@layer utilities {
-  .transition-standard {
-    @apply transition-all duration-300 ease-in-out;
-  }
-  .hover-lift {
-    @apply hover:-translate-y-1 hover:shadow-md transition-all duration-300;
-  }
-  .hover-scale {
-    @apply hover:scale-105 transition-transform duration-300;
-  }
+.delay-400 {
+  animation-delay: 2s;
 }
 
-/* Aspect Ratio Fixes */
-.aspect-w-16 {
-  position: relative;
-  padding-bottom: 56.25%;
+.delay-500 {
+  animation-delay: 2.5s;
 }
 
-.aspect-w-16 > * {
-  position: absolute;
-  height: 100%;
-  width: 100%;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  left: 0;
+/* Standardized button styles */
+.btn-primary {
+  @apply bg-amber-600 hover:bg-amber-700 text-white h-12 px-6 text-base font-medium shadow-md transition-all duration-300;
 }
 
-/* Custom Scrollbar */
-::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+.btn-secondary {
+  @apply border-amber-300 text-amber-700 hover:bg-amber-50 h-12 px-6 text-base font-medium;
 }
 
-::-webkit-scrollbar-track {
-  background: #f1f1f1;
-  border-radius: 4px;
+.btn-outline {
+  @apply bg-white border-amber-300 text-amber-700 hover:bg-amber-50 h-12 px-6 text-base font-medium;
 }
 
-::-webkit-scrollbar-thumb {
-  background: #d97706;
-  border-radius: 4px;
+/* Standardized card styles */
+.card-standard {
+  @apply border-amber-200 hover:shadow-md transition-shadow duration-300 flex flex-col;
 }
 
-::-webkit-scrollbar-thumb:hover {
-  background: #b45309;
+.card-content-standard {
+  @apply p-6 flex flex-col h-full;
 }
 
-/* Focus Styles for Accessibility */
-:focus-visible {
-  outline: 2px solid #d97706;
-  outline-offset: 2px;
+/* Standardized section styles */
+.section-padding {
+  @apply py-16 md:py-20;
 }
 
-/* Print Styles */
-@media print {
-  .no-print {
-    display: none;
-  }
-  
-  body {
-    font-size: 12pt;
-    color: #000;
-    background-color: #fff;
-  }
-  
-  a {
-    text-decoration: underline;
-    color: #000;
-  }
+.container-standard {
+  @apply container mx-auto px-4 md:px-6 lg:px-8 max-w-[1400px];
+}
+
+/* Standardized heading styles */
+.heading-1 {
+  @apply text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-gray-900 leading-tight;
+}
+
+.heading-2 {
+  @apply text-3xl md:text-4xl font-bold text-gray-900;
+}
+
+.heading-3 {
+  @apply text-2xl font-bold text-gray-900;
+}
+
+.heading-4 {
+  @apply text-xl font-bold text-gray-900;
+}
+
+/* Standardized text styles */
+.text-standard {
+  @apply text-base text-gray-700;
+}
+
+.text-large {
+  @apply text-lg text-gray-700;
+}
+
+.text-small {
+  @apply text-sm text-gray-600;
+}
+
+/* Accessibility improvements */
+.focus-visible:focus-visible {
+  @apply outline-none ring-2 ring-amber-500 ring-offset-2;
+}
+
+/* Skip to content link for accessibility */
+.skip-to-content {
+  @apply sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-white focus:text-amber-700 focus:shadow-md focus:rounded;
 }
