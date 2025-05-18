@@ -25,8 +25,9 @@ export default function Home() {
   const businessData = {
     name: "A Healthier You Counseling Center",
     description: "Mental health therapy services in Grand Blanc, Michigan specializing in depression, anxiety, and other mental health concerns.",
-    url: "https://ahycc.com",
+    url: "https://ahycc.com", // Replace with actual domain when live
     address: {
+      "@type": "PostalAddress",
       streetAddress: "10751 S. Saginaw Street, Suite L",
       addressLocality: "Grand Blanc",
       addressRegion: "MI",
@@ -34,22 +35,27 @@ export default function Home() {
       addressCountry: "US"
     },
     geo: {
+      "@type": "GeoCoordinates",
       latitude: "42.927563",
       longitude: "-83.628977"
     },
     telephone: "+18662272708",
-    priceRange: "$$",
-    openingHours: "Mo,Tu,We,Th,Fr 09:00-17:00"
+    priceRange: "$$", // Example: $, $$, $$$
+    openingHours: "Mo,Tu,We,Th,Fr 09:00-17:00" // Adjust as needed
   };
 
   // Data for sitemap
   const siteMapData = {
-    domain: "https://ahycc.com",
+    domain: "https://ahycc.com", // Replace with actual domain when live
     routes: [
       "/",
       "/about",
       "/services",
+      "/services/depression-anxiety",
+      "/services/transgender-care",
+      "/therapy-approaches",
       "/resources",
+      "/resources/michigan",
       "/blog",
       "/insurance-fees",
       "/new-clients",

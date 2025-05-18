@@ -17,14 +17,12 @@ export default function TransgenderCarePage() {
     name: "Gender-Affirming Mental Health Evaluations & Support Letters",
     description: "Professional mental health evaluations and support letters for transgender individuals seeking gender-affirming surgery in Michigan.",
     provider: {
+      "@type": "Organization",
       name: "A Healthier You Counseling Center",
       url: "https://ahycc.com"
     },
     serviceType: "Mental Health Evaluation",
-    areaServed: {
-      "@type": "State",
-      name: "Michigan"
-    }
+    areaServed: "Michigan" // Changed to string as per SchemaData expectation for Service
   };
 
   return (
@@ -51,8 +49,8 @@ export default function TransgenderCarePage() {
                 Compassionate, affirming evaluations and support letters for transgender individuals seeking gender-affirming procedures, following WPATH Standards of Care.
               </p>
               <div className="flex flex-col sm:flex-row gap-4">
-                <Button className="bg-amber-600 hover:bg-amber-700 text-white h-12 px-6">
-                  Schedule a Consultation
+                <Button asChild className="bg-amber-600 hover:bg-amber-700 text-white h-12 px-6">
+                  <Link href="#appointment">Schedule a Consultation</Link>
                 </Button>
                 <Button variant="outline" className="border-amber-300 text-amber-700 hover:bg-amber-50 h-12 px-6">
                   <Link href="#faq">
@@ -83,6 +81,7 @@ export default function TransgenderCarePage() {
                 alt="Supportive therapy environment"
                 fill
                 style={{ objectFit: "cover" }}
+                priority
               />
             </div>
           </div>
@@ -639,7 +638,7 @@ export default function TransgenderCarePage() {
       </section>
       
       {/* Appointment Scheduling Section */}
-      <section className="py-16 bg-white">
+      <section className="py-16 bg-white" id="appointment">
         <div className="container mx-auto px-4 md:px-6 lg:px-8 max-w-[2000px]">
           <div className="text-center mb-12">
             <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
@@ -731,22 +730,22 @@ export default function TransgenderCarePage() {
                 <h3 className="text-xl font-bold text-gray-900 mb-3">Michigan Transgender Resources</h3>
                 <ul className="space-y-2">
                   <li>
-                    <Link href="https://www.standwithtrans.org/" className="text-amber-600 hover:text-amber-700 underline">
+                    <Link href="https://www.standwithtrans.org/" target="_blank" rel="noopener noreferrer" className="text-amber-600 hover:text-amber-700 underline">
                       Stand with Trans
                     </Link>
                   </li>
                   <li>
-                    <Link href="https://www.umich.edu/~inqueery/" className="text-amber-600 hover:text-amber-700 underline">
+                    <Link href="https://www.uofmhealth.org/conditions-treatments/transgender-services" target="_blank" rel="noopener noreferrer" className="text-amber-600 hover:text-amber-700 underline">
                       University of Michigan Comprehensive Gender Services
                     </Link>
                   </li>
                   <li>
-                    <Link href="https://www.henryford.com/services/transgender" className="text-amber-600 hover:text-amber-700 underline">
+                    <Link href="https://www.henryford.com/services/transgender" target="_blank" rel="noopener noreferrer" className="text-amber-600 hover:text-amber-700 underline">
                       Henry Ford Health LGBTQ+ Health Services
                     </Link>
                   </li>
                   <li>
-                    <Link href="https://www.transgendermichigan.org/" className="text-amber-600 hover:text-amber-700 underline">
+                    <Link href="https://www.transgendermichigan.org/" target="_blank" rel="noopener noreferrer" className="text-amber-600 hover:text-amber-700 underline">
                       Transgender Michigan
                     </Link>
                   </li>
@@ -759,22 +758,22 @@ export default function TransgenderCarePage() {
                 <h3 className="text-xl font-bold text-gray-900 mb-3">Surgery Information</h3>
                 <ul className="space-y-2">
                   <li>
-                    <Link href="https://www.wpath.org/publications/soc" className="text-amber-600 hover:text-amber-700 underline">
+                    <Link href="https://www.wpath.org/publications/soc" target="_blank" rel="noopener noreferrer" className="text-amber-600 hover:text-amber-700 underline">
                       WPATH Standards of Care
                     </Link>
                   </li>
                   <li>
-                    <Link href="https://transhealthproject.org/" className="text-amber-600 hover:text-amber-700 underline">
+                    <Link href="https://transhealthproject.org/" target="_blank" rel="noopener noreferrer" className="text-amber-600 hover:text-amber-700 underline">
                       Trans Health Project (Insurance Info)
                     </Link>
                   </li>
                   <li>
-                    <Link href="https://www.topsurgery.net/" className="text-amber-600 hover:text-amber-700 underline">
+                    <Link href="https://www.topsurgery.net/" target="_blank" rel="noopener noreferrer" className="text-amber-600 hover:text-amber-700 underline">
                       Top Surgery Resource Guide
                     </Link>
                   </li>
                   <li>
-                    <Link href="https://www.genderspectrum.org/" className="text-amber-600 hover:text-amber-700 underline">
+                    <Link href="https://www.genderspectrum.org/" target="_blank" rel="noopener noreferrer" className="text-amber-600 hover:text-amber-700 underline">
                       Gender Spectrum
                     </Link>
                   </li>
@@ -787,22 +786,22 @@ export default function TransgenderCarePage() {
                 <h3 className="text-xl font-bold text-gray-900 mb-3">Support Groups</h3>
                 <ul className="space-y-2">
                   <li>
-                    <Link href="https://pflag.org/find-a-chapter/" className="text-amber-600 hover:text-amber-700 underline">
+                    <Link href="https://pflag.org/find-a-chapter/" target="_blank" rel="noopener noreferrer" className="text-amber-600 hover:text-amber-700 underline">
                       PFLAG Chapters
                     </Link>
                   </li>
                   <li>
-                    <Link href="https://www.glaad.org/resourcelist" className="text-amber-600 hover:text-amber-700 underline">
+                    <Link href="https://www.glaad.org/resourcelist" target="_blank" rel="noopener noreferrer" className="text-amber-600 hover:text-amber-700 underline">
                       GLAAD Resource List
                     </Link>
                   </li>
                   <li>
-                    <Link href="https://www.thetrevorproject.org/" className="text-amber-600 hover:text-amber-700 underline">
+                    <Link href="https://www.thetrevorproject.org/" target="_blank" rel="noopener noreferrer" className="text-amber-600 hover:text-amber-700 underline">
                       The Trevor Project
                     </Link>
                   </li>
                   <li>
-                    <Link href="https://www.nami.org/Your-Journey/Identity-and-Cultural-Dimensions/LGBTQI" className="text-amber-600 hover:text-amber-700 underline">
+                    <Link href="https://www.nami.org/Your-Journey/Identity-and-Cultural-Dimensions/LGBTQI" target="_blank" rel="noopener noreferrer" className="text-amber-600 hover:text-amber-700 underline">
                       NAMI LGBTQ+ Resources
                     </Link>
                   </li>
