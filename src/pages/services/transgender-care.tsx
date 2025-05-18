@@ -10,6 +10,7 @@ import AppointmentWidget from "@/components/scheduling/AppointmentWidget";
 import Link from "next/link";
 import { CheckCircle, Clock, FileText, Heart, ShieldCheck, Users } from "lucide-react";
 import ClientOnly from "@/components/ClientOnly";
+import Image from "next/image";
 
 export default function TransgenderCarePage() {
   // Data for schema markup
@@ -76,11 +77,14 @@ export default function TransgenderCarePage() {
             </div>
             
             <div className="relative h-[400px] rounded-xl overflow-hidden shadow-lg">
-              <img 
-                src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80"
-                alt="Supportive therapy environment"
-                className="w-full h-full object-cover"
-              />
+              <ClientOnly>
+                <Image 
+                  src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80"
+                  alt="Supportive therapy environment"
+                  fill
+                  className="object-cover"
+                />
+              </ClientOnly>
             </div>
           </div>
         </div>
@@ -353,11 +357,14 @@ export default function TransgenderCarePage() {
             </div>
             
             <div className="relative h-[400px] rounded-xl overflow-hidden shadow-lg">
-              <img 
-                src="https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80"
-                alt="Professional mental health support"
-                className="w-full h-full object-cover"
-              />
+              <ClientOnly>
+                <Image 
+                  src="https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80"
+                  alt="Professional mental health support"
+                  fill
+                  className="object-cover"
+                />
+              </ClientOnly>
             </div>
           </div>
         </div>

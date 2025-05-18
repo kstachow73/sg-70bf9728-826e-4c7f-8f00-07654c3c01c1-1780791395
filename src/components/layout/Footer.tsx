@@ -3,6 +3,7 @@ import Link from "next/link";
 import Logo from "./Logo";
 import { Facebook, Linkedin, Instagram, MapPin } from "lucide-react";
 import ClientOnly from "@/components/ClientOnly";
+import Image from "next/image";
 
 const quickLinks = [
   { href: "/", label: "Home" },
@@ -130,7 +131,15 @@ export default function Footer() {
                   aria-label={`Visit our ${profile.label} profile`}
                   className="flex items-center justify-center h-10 w-10 rounded-full bg-white hover:bg-gray-100 transition-colors shadow-sm"
                 >
-                  <img src={profile.logoSrc} alt={profile.alt} width={24} height={24} className="object-contain"/>
+                  <ClientOnly>
+                    <Image 
+                      src={profile.logoSrc} 
+                      alt={profile.alt} 
+                      width={24} 
+                      height={24} 
+                      className="object-contain"
+                    />
+                  </ClientOnly>
                 </a>
               ))}
             </div>

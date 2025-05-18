@@ -1,8 +1,11 @@
 
+"use client";
+
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import { ArrowRight, MapPin } from "lucide-react";
 import ClientOnly from "@/components/ClientOnly";
+import Image from "next/image";
 
 export default function Hero() {
   const handleScheduleClick = () => {
@@ -76,11 +79,14 @@ export default function Hero() {
             </div>
             
             <div className="relative h-[400px] rounded-xl overflow-hidden shadow-xl">
-              <img 
-                src="https://images.unsplash.com/photo-1573497620053-ea5300f94f21?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" 
-                alt="Comfortable therapy office with warm lighting and professional setting"
-                className="w-full h-full object-cover"
-              />
+              <ClientOnly>
+                <Image 
+                  src="https://images.unsplash.com/photo-1573497620053-ea5300f94f21?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" 
+                  alt="Comfortable therapy office with warm lighting and professional setting"
+                  fill
+                  className="object-cover"
+                />
+              </ClientOnly>
               <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent"></div>
               
               {/* Floating badge */}
