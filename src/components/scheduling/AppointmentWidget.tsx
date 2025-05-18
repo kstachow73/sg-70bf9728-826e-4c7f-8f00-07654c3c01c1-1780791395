@@ -1,34 +1,24 @@
 
-"use client";
-
-import { Button } from "@/components/ui/button";
-import { Calendar } from "lucide-react";
+import ClientOnly from "@/components/ClientOnly";
 
 export default function AppointmentWidget() {
-  const handleAppointmentClick = () => {
-    // Open the scheduling portal in a new tab
-    window.open("https://portal.monarchtherapy.com/", "_blank", "noopener,noreferrer");
-    
-    // Track event if we're in the browser
-    if (typeof window !== "undefined") {
-      // Import analytics dynamically to avoid SSR issues
-      import("@/lib/analytics").then(({ trackEvent }) => {
-        trackEvent("Appointment Button Click", {
-          category: "Conversion",
-          action: "Appointment Button Click",
-          label: "Header"
-        });
-      });
-    }
-  };
-
   return (
-    <Button 
-      onClick={handleAppointmentClick}
-      className="bg-amber-500 hover:bg-amber-600 text-white h-11"
-    >
-      <Calendar className="mr-2 h-4 w-4" />
-      Schedule Appointment
-    </Button>
+    <ClientOnly fallback={<div className="h-12 bg-amber-100 rounded flex items-center justify-center">Loading appointment scheduler...</div>}>
+      <div className="flex flex-col items-center">
+        <a 
+          href="https://monarch.health/therapist/kevin-stachowiak-grand-blanc-mi" 
+          target="_blank" 
+          rel="noopener noreferrer" 
+          className="w-full mb-4"
+        >
+          <button className="w-full bg-amber-500 hover:bg-amber-600 text-white font-semibold py-3 px-6 rounded-md transition-colors">
+            Schedule on Monarch
+          </button>
+        </a>
+        <p className="text-sm text-gray-500 text-center">
+          Click to schedule your appointment through our secure online portal
+        </p>
+      </div>
+    </ClientOnly>
   );
 }

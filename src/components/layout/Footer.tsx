@@ -33,19 +33,19 @@ const socialLinks = [
 
 const profileLinks = [
   { 
-    href: "https://www.psychologytoday.com/us/therapists/amanda-s-morgan-grand-blanc-mi/1000909", 
+    href: "https://www.psychologytoday.com/us/therapists/kevin-stachowiak-grand-blanc-mi", 
     label: "Psychology Today", 
     logoSrc: "/psychologytoday-matwj84l.webp",
     alt: "Psychology Today Profile"
   },
   { 
-    href: "https://www.therapyden.com/therapist/amanda-s-morgan-grand-blanc-mi", 
+    href: "https://www.therapyden.com/therapist/kevin-stachowiak-grand-blanc-mi", 
     label: "TherapyDen", 
     logoSrc: "/therapyden-matwhv1e.webp",
     alt: "TherapyDen Profile"
   },
   { 
-    href: "https://www.monarch.com/therapist/amanda-morgan-lmsw-grand-blanc-mi", 
+    href: "https://www.monarch.com/therapist/kevin-stachowiak-grand-blanc-mi", 
     label: "Monarch", 
     logoSrc: "/monarch-matwjlz8.webp",
     alt: "Monarch Profile"
@@ -73,7 +73,7 @@ export default function Footer() {
             <p className="text-sm mb-4">
               Empowering you to thrive, not just survive. Compassionate mental health therapy in Grand Blanc, Michigan.
             </p>
-            <p className="text-sm">Amanda S. Morgan, LMSW</p>
+            <p className="text-sm">Kevin B. Stachowiak, MSW, LMSW</p>
           </div>
 
           {/* Quick Links Section */}

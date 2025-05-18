@@ -166,7 +166,7 @@ export default function Header() {
             <span className="font-bold sm:hidden text-base">AHYCC</span>
           </Link>
           <div className="flex items-center">
-            <p className="text-sm text-muted-foreground mr-4 hidden md:block">Amanda S. Morgan, LMSW</p>
+            <p className="text-sm text-muted-foreground mr-4 hidden md:block">Kevin B. Stachowiak, MSW, LMSW</p>
             <NavigationMenu isMobile={isMobile} />
           </div>
         </div>
