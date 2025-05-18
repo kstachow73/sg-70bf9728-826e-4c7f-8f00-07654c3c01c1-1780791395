@@ -1,56 +1,73 @@
 
 import React from "react";
-import { BookOpen } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { BookOpen, FileText, ExternalLink } from "lucide-react";
 
-const ResourceLinks = () => {
-  const resources = [
-    {
-      title: "Coping Skills for Anxiety and Stress",
-      link: "/resources#anxiety",
-      description: "Practical techniques for managing anxiety symptoms"
-    },
-    {
-      title: "Depression Resources",
-      link: "/resources#depression",
-      description: "Information about depression and treatment approaches"
-    },
-    {
-      title: "Mental Health Education",
-      link: "/resources#mental-health",
-      description: "General educational materials about mental health"
-    },
-    {
-      title: "Therapy FAQ",
-      link: "/#faq",
-      description: "Answers to common questions about therapy"
-    },
-  ];
+interface ResourceLinksProps {
+  setState: Function;
+  actionProvider: any;
+}
+
+const ResourceLinks: React.FC<ResourceLinksProps> = ({ setState, actionProvider }) => {
+  const handleResourceClick = (resource: string, url: string) => {
+    // Add the user's selection to the message list
+    setState((prev: any) => ({
+      ...prev,
+      messages: [
+        ...prev.messages,
+        {
+          type: "user",
+          message: `I'd like to check out ${resource}`,
+        },
+      ],
+    }));
+
+    // Open the resource link
+    window.open(url, "_blank", "noopener,noreferrer");
+    
+    // Send a follow-up message
+    setTimeout(() => {
+      const message = actionProvider.createChatBotMessage(
+        "I've opened that resource for you. Is there anything specific about it you'd like to discuss?",
+        { delay: 500 }
+      );
+      actionProvider.addMessageToState(message);
+    }, 1000);
+  };
 
   return (
-    <div className="resource-links-container p-3 bg-amber-50 border border-amber-200 rounded-md">
-      <div className="flex items-center mb-2">
-        <BookOpen size={16} className="text-amber-600 mr-2" />
-        <p className="font-medium text-gray-800">Educational Resources</p>
+    <div className="resource-links-widget">
+      <div className="flex flex-col gap-2 mt-2 mb-4">
+        <Button
+          variant="outline"
+          className="flex items-center justify-start gap-2 border-amber-200 hover:bg-amber-50 hover:text-amber-700"
+          onClick={() => handleResourceClick("Mental Health Resources", "/resources")}
+        >
+          <BookOpen className="h-4 w-4" />
+          <span>Mental Health Resources</span>
+          <ExternalLink className="h-3 w-3 ml-auto" />
+        </Button>
+        
+        <Button
+          variant="outline"
+          className="flex items-center justify-start gap-2 border-amber-200 hover:bg-amber-50 hover:text-amber-700"
+          onClick={() => handleResourceClick("Insurance & Fees Information", "/insurance-fees")}
+        >
+          <FileText className="h-4 w-4" />
+          <span>Insurance & Fees Information</span>
+          <ExternalLink className="h-3 w-3 ml-auto" />
+        </Button>
+        
+        <Button
+          variant="outline"
+          className="flex items-center justify-start gap-2 border-amber-200 hover:bg-amber-50 hover:text-amber-700"
+          onClick={() => handleResourceClick("New Client Information", "/new-clients")}
+        >
+          <FileText className="h-4 w-4" />
+          <span>New Client Information</span>
+          <ExternalLink className="h-3 w-3 ml-auto" />
+        </Button>
       </div>
-      <p className="mb-3 text-sm text-gray-700">
-        These resources provide general information and are not a substitute for professional mental health advice:
-      </p>
-      <ul className="space-y-2">
-        {resources.map((resource, index) => (
-          <li key={index} className="bg-white p-2 rounded border border-amber-100">
-            <a
-              href={resource.link}
-              className="text-amber-600 hover:text-amber-700 font-medium"
-            >
-              {resource.title}
-            </a>
-            <p className="text-xs text-gray-600 mt-1">{resource.description}</p>
-          </li>
-        ))}
-      </ul>
-      <p className="text-xs text-gray-500 mt-3 text-center">
-        For personalized guidance, please schedule an appointment with Kevin
-      </p>
     </div>
   );
 };

@@ -1,19 +1,26 @@
 
 import React from "react";
-import { AlertTriangle } from "lucide-react";
+import { Shield } from "lucide-react";
 
-const HIPAADisclaimer = () => {
+interface HIPAADisclaimerProps {
+  setState: Function;
+  actionProvider: any;
+}
+
+const HIPAADisclaimer: React.FC<HIPAADisclaimerProps> = () => {
   return (
-    <div className="hipaa-disclaimer-container p-3 bg-amber-50 border border-amber-200 rounded-md mt-2 mb-2">
-      <div className="flex items-start">
-        <AlertTriangle size={16} className="text-amber-600 mr-2 mt-0.5 flex-shrink-0" />
-        <div>
-          <p className="text-sm text-gray-700 mb-1">
-            <strong>Important:</strong> This chatbot assistant is for general information only and is not a secure channel for sharing personal health information.
-          </p>
-          <p className="text-sm text-gray-700">
-            For specific questions about your health or treatment, please call our office at (866) 227-2708 or use our secure client portal.
-          </p>
+    <div className="hipaa-disclaimer-widget">
+      <div className="bg-blue-50 border border-blue-200 rounded-md p-3 mt-2 mb-2">
+        <div className="flex items-start">
+          <Shield className="h-5 w-5 text-blue-500 mr-2 mt-0.5 flex-shrink-0" />
+          <div>
+            <p className="text-sm text-blue-700 font-medium mb-1">
+              HIPAA & Privacy Notice
+            </p>
+            <p className="text-xs text-blue-600">
+              This chatbot is for general information only. For confidential discussions about your health, please schedule an appointment or call our office directly. Your privacy is important to us.
+            </p>
+          </div>
         </div>
       </div>
     </div>

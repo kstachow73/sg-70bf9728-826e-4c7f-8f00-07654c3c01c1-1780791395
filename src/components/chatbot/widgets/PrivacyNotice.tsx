@@ -1,25 +1,28 @@
 
 import React from "react";
-import { Shield } from "lucide-react";
+import { Lock } from "lucide-react";
 
-const PrivacyNotice = () => {
+interface PrivacyNoticeProps {
+  setState: Function;
+  actionProvider: any;
+}
+
+const PrivacyNotice: React.FC<PrivacyNoticeProps> = () => {
   return (
-    <div className="privacy-notice-container p-3 bg-blue-50 border border-blue-200 rounded-md">
-      <div className="flex items-center mb-2">
-        <Shield size={16} className="text-blue-600 mr-2" />
-        <p className="font-bold text-blue-700">HIPAA Privacy Notice</p>
+    <div className="privacy-notice-widget">
+      <div className="bg-amber-50 border border-amber-200 rounded-md p-3 mt-2 mb-2">
+        <div className="flex items-start">
+          <Lock className="h-5 w-5 text-amber-500 mr-2 mt-0.5 flex-shrink-0" />
+          <div>
+            <p className="text-sm text-amber-700 font-medium mb-1">
+              Privacy Reminder
+            </p>
+            <p className="text-xs text-amber-600">
+              Please do not share sensitive personal health information through this chat. For protected health information discussions, please call our office at (866) 227-2708 or use our secure client portal.
+            </p>
+          </div>
+        </div>
       </div>
-      <p className="text-sm text-gray-700 mb-2">
-        A Healthier You Counseling Center complies with all HIPAA regulations to protect your privacy. This chatbot:
-      </p>
-      <ul className="text-sm text-gray-700 list-disc pl-5 space-y-1">
-        <li>Does not collect or store personal health information</li>
-        <li>Is for general information purposes only</li>
-        <li>Is not a substitute for secure communication with our office</li>
-      </ul>
-      <p className="text-sm text-gray-700 mt-2">
-        For questions about your specific health information or treatment, please contact our office directly at (866) 227-2708.
-      </p>
     </div>
   );
 };

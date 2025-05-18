@@ -1,15 +1,15 @@
 
 import React from "react";
-import Image from "next/image";
+import { User } from "lucide-react";
 
-const BotAvatar = () => {
+interface BotAvatarProps {
+  className?: string;
+}
+
+const BotAvatar: React.FC<BotAvatarProps> = ({ className }) => {
   return (
-    <div className="react-chatbot-kit-chat-bot-avatar">
-      <div className="react-chatbot-kit-chat-bot-avatar-container" style={{ background: "none" }}>
-        <div className="h-8 w-8 rounded-full bg-amber-600 flex items-center justify-center text-white font-semibold">
-          AHY
-        </div>
-      </div>
+    <div className={`flex items-center justify-center bg-amber-600 text-white rounded-full w-8 h-8 ${className}`}>
+      <User size={16} />
     </div>
   );
 };

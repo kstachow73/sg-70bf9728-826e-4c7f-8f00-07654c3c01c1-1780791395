@@ -24,13 +24,28 @@ const ChatbotComponent = () => {
     message: ""
   });
   const [formSubmitted, setFormSubmitted] = useState(false);
+  const [autoResponseSent, setAutoResponseSent] = useState(false);
 
   const toggleBot = () => {
     setShowBot(!showBot);
+    
+    if (!showBot) {
+      // Track chatbot open event
+      trackEvent("Chatbot Opened", {
+        category: "Engagement",
+        action: "Chatbot Open"
+      });
+    }
   };
 
   const handleConsentGiven = () => {
     setConsentGiven(true);
+    
+    // Track consent given event
+    trackEvent("Chatbot Consent Given", {
+      category: "Engagement",
+      action: "Consent Given"
+    });
   };
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
@@ -55,14 +70,16 @@ const ChatbotComponent = () => {
         action: "Chatbot Form Submit"
       });
       
-      // In a real implementation, you would send an automated text/email with FAQs
-      // For demo purposes, we'll just show a notification
-      console.log("Contact form submitted:", contactInfo);
-      
-      // Show notification to admin (simulated)
+      // Simulate sending an automated text with FAQs (as mentioned in the video)
       setTimeout(() => {
-        console.log("Admin notification: New chat inquiry received");
+        setAutoResponseSent(true);
+        console.log("Automated FAQ text sent to client's phone:", contactInfo.phone);
       }, 1000);
+      
+      // Simulate notification to therapist about new inquiry
+      setTimeout(() => {
+        console.log("Notification sent to therapist about new chat inquiry");
+      }, 1500);
     }
     
     setFormSubmitted(true);
@@ -159,7 +176,7 @@ const ChatbotComponent = () => {
                 
                 <div>
                   <label htmlFor="phone" className="text-sm font-medium text-gray-700 flex items-center">
-                    <Phone size={14} className="mr-1" /> Phone (optional)
+                    <Phone size={14} className="mr-1" /> Phone
                   </label>
                   <Input
                     id="phone"
@@ -168,6 +185,7 @@ const ChatbotComponent = () => {
                     onChange={handleInputChange}
                     placeholder="Your phone number"
                     className="mt-1 border-amber-200"
+                    required
                   />
                 </div>
                 
@@ -215,7 +233,10 @@ const ChatbotComponent = () => {
                 {formSubmitted && (
                   <div className="mt-2 pt-2 border-t border-gray-200">
                     <p className="font-semibold text-amber-700">Thank you, {contactInfo.name}!</p>
-                    <p>We've received your information and will follow up if needed. You can also reach us directly at (866) 227-2708.</p>
+                    <p>We've received your information and will follow up if needed.</p>
+                    {autoResponseSent && (
+                      <p className="mt-1">An automated text with FAQs has been sent to your phone. You can reply to that text to continue the conversation with our team.</p>
+                    )}
                   </div>
                 )}
               </div>
