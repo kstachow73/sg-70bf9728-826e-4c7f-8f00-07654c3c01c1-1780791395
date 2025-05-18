@@ -4,6 +4,7 @@ import Logo from "./Logo";
 import { Facebook, Linkedin, Instagram, Twitter, Youtube } from "lucide-react";
 import MapComponent from "./MapComponent";
 import Image from "next/image";
+import ClientOnly from "@/components/ClientOnly";
 
 const quickLinks = [
   { href: "/", label: "Home" },
@@ -106,7 +107,13 @@ export default function Footer() {
               </p>
             </address>
             <div className="mt-4 h-40 rounded-lg overflow-hidden shadow-md">
-              <MapComponent />
+              <ClientOnly fallback={
+                <div className="w-full h-full bg-gray-100 flex items-center justify-center">
+                  <p className="text-gray-500 text-sm">Map loading...</p>
+                </div>
+              }>
+                <MapComponent />
+              </ClientOnly>
             </div>
           </div>
           
