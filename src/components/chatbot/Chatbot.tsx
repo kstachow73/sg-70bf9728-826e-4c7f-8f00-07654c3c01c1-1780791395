@@ -1,4 +1,3 @@
-
 "use client";
 
 import React, { useState, useEffect } from "react";
@@ -12,6 +11,7 @@ import { MessageCircle, X, Shield, User, Mail, Phone, Calendar, ArrowRight } fro
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { trackEvent } from "@/lib/analytics";
+import Link from "next/link";
 
 const ChatbotComponent = () => {
   const [showBot, setShowBot] = useState(false);
