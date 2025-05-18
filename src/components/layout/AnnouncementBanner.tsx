@@ -1,6 +1,5 @@
 
 import { useState } from "react";
-import { X } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
 
@@ -12,8 +11,8 @@ export default function AnnouncementBanner() {
   return (
     <div className="relative bg-amber-600 text-white py-3 px-4">
       <div className="container mx-auto px-4 md:px-6 lg:px-8 max-w-[2000px]">
-        <div className="flex items-center justify-between">
-          <div className="flex items-center space-x-3 mx-auto">
+        <div className="flex items-center justify-center">
+          <div className="flex items-center space-x-3">
             <div className="hidden sm:block">
               <Image 
                 src="/portrait-bottom-right-maspdqw7.png"
@@ -32,13 +31,6 @@ export default function AnnouncementBanner() {
               </p>
             </div>
           </div>
-          <button 
-            onClick={() => setIsVisible(false)}
-            className="text-white hover:text-amber-200 transition-colors"
-            aria-label="Close announcement"
-          >
-            <X className="h-5 w-5" />
-          </button>
         </div>
       </div>
     </div>
