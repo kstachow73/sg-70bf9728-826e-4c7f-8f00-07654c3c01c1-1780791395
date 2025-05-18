@@ -36,7 +36,7 @@ export default function ResourcesPreview() {
     }
   ];
 
-  // Educational resources that need alignment fixed
+  // Educational resources with fixed heights for consistent button alignment
   const educationalResources = [
     {
       title: "Understanding Anxiety: Causes and Management",
@@ -68,19 +68,23 @@ export default function ResourcesPreview() {
         {/* Educational Resources - Fixed alignment */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
           {educationalResources.map((resource, index) => (
-            <Card key={index} className="border-amber-200 hover:shadow-md transition-shadow duration-300 h-full flex flex-col">
-              <CardContent className="p-6 flex flex-col h-full">
-                <h3 className="text-xl font-bold text-gray-900 mb-3">{resource.title}</h3>
-                <p className="text-gray-600 mb-6 flex-grow">{resource.description}</p>
-                <Button 
-                  asChild 
-                  variant="outline" 
-                  className="mt-auto w-full border-amber-300 text-amber-700 hover:bg-amber-50 h-10"
-                >
-                  <Link href={resource.link}>
-                    Learn More
-                  </Link>
-                </Button>
+            <Card key={index} className="border-amber-200 hover:shadow-md transition-shadow duration-300">
+              <CardContent className="p-6 flex flex-col" style={{ height: "240px" }}>
+                <div className="flex flex-col h-full">
+                  <h3 className="text-xl font-bold text-gray-900 mb-3">{resource.title}</h3>
+                  <p className="text-gray-600 mb-6">{resource.description}</p>
+                  <div className="mt-auto">
+                    <Button 
+                      asChild 
+                      variant="outline" 
+                      className="w-full border-amber-300 text-amber-700 hover:bg-amber-50 h-10"
+                    >
+                      <Link href={resource.link}>
+                        Learn More
+                      </Link>
+                    </Button>
+                  </div>
+                </div>
               </CardContent>
             </Card>
           ))}
