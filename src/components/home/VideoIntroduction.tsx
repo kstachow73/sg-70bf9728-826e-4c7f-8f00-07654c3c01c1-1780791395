@@ -1,16 +1,13 @@
 
-"use client";
-
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import { Play } from "lucide-react";
 import { useState } from "react";
-import ClientOnly from "@/components/ClientOnly";
 import dynamic from "next/dynamic";
 
-// Dynamically import the video component to prevent SSR issues
-const VideoIntroduction = () => {
+// Export as a client-only component with SSR completely disabled
+export default dynamic(() => Promise.resolve(() => {
   const [videoPlaying, setVideoPlaying] = useState(false);
 
   return (
@@ -48,70 +45,45 @@ const VideoIntroduction = () => {
             </div>
           </div>
           <div>
-            <ClientOnly fallback={
-              <Card className="overflow-hidden border-amber-200 shadow-lg">
-                <div className="aspect-w-16 aspect-h-9 bg-gray-100 relative">
-                  <div className="absolute inset-0 flex items-center justify-center bg-amber-100/50">
+            <Card className="overflow-hidden border-amber-200 shadow-lg">
+              <div className="aspect-w-16 aspect-h-9 bg-gray-100 relative">
+                {videoPlaying ? (
+                  <iframe 
+                    className="absolute inset-0 w-full h-full"
+                    src="https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1" 
+                    title="Therapist Introduction"
+                    frameBorder="0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowFullScreen
+                  ></iframe>
+                ) : (
+                  <div className="absolute inset-0 flex items-center justify-center bg-amber-100/50 cursor-pointer" onClick={() => setVideoPlaying(true)}>
                     <div className="text-center p-8">
-                      <div className="w-20 h-20 bg-amber-600 rounded-full flex items-center justify-center mx-auto mb-4 shadow-lg">
+                      <div className="w-20 h-20 bg-amber-600 rounded-full flex items-center justify-center mx-auto mb-4 shadow-lg hover:bg-amber-700 transition-colors">
                         <Play className="h-10 w-10 text-white ml-1" />
                       </div>
                       <h3 className="text-xl font-medium text-gray-900 mb-2">Watch My Introduction</h3>
                       <p className="text-gray-700 mb-4">
-                        Loading video player...
+                        Learn about my approach to therapy and how I can help you on your journey to better mental health.
                       </p>
                     </div>
                   </div>
-                </div>
-              </Card>
-            }>
-              <Card className="overflow-hidden border-amber-200 shadow-lg">
-                <div className="aspect-w-16 aspect-h-9 bg-gray-100 relative">
-                  {videoPlaying ? (
-                    <iframe 
-                      className="absolute inset-0 w-full h-full"
-                      src="https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1" 
-                      title="Therapist Introduction"
-                      frameBorder="0"
-                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                      allowFullScreen
-                    ></iframe>
-                  ) : (
-                    <div className="absolute inset-0 flex items-center justify-center bg-amber-100/50 cursor-pointer" onClick={() => setVideoPlaying(true)}>
-                      <div className="text-center p-8">
-                        <div className="w-20 h-20 bg-amber-600 rounded-full flex items-center justify-center mx-auto mb-4 shadow-lg hover:bg-amber-700 transition-colors">
-                          <Play className="h-10 w-10 text-white ml-1" />
-                        </div>
-                        <h3 className="text-xl font-medium text-gray-900 mb-2">Watch My Introduction</h3>
-                        <p className="text-gray-700 mb-4">
-                          Learn about my approach to therapy and how I can help you on your journey to better mental health.
-                        </p>
-                      </div>
-                    </div>
-                  )}
-                </div>
-              </Card>
-            </ClientOnly>
+                )}
+              </div>
+            </Card>
             <p className="text-sm text-gray-600 mt-4 text-center">
               "Seeing and hearing your therapist before the first session helps reduce anxiety and builds trust from the start."
             </p>
             <div className="mt-6 text-center">
-              <ClientOnly>
-                <Button asChild variant="outline" className="border-amber-300 text-amber-700 hover:bg-amber-50 h-11 min-w-[180px]">
-                  <a href="https://ahealthieryoucounselingcenter.clientsecure.me/" target="_blank" rel="noopener noreferrer">
-                    Schedule Your Consultation
-                  </a>
-                </Button>
-              </ClientOnly>
+              <Button asChild variant="outline" className="border-amber-300 text-amber-700 hover:bg-amber-50 h-11 min-w-[180px]">
+                <a href="https://ahealthieryoucounselingcenter.clientsecure.me/" target="_blank" rel="noopener noreferrer">
+                  Schedule Your Consultation
+                </a>
+              </Button>
             </div>
           </div>
         </div>
       </div>
     </section>
   );
-};
-
-// Export as a dynamic component with SSR disabled
-export default dynamic(() => Promise.resolve(VideoIntroduction), {
-  ssr: false
-});
+}), { ssr: false });

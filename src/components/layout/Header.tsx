@@ -1,12 +1,9 @@
 
-"use client";
-
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetTrigger, SheetContent } from "@/components/ui/sheet";
 import { Menu } from "lucide-react";
-import AnnouncementBanner from "./AnnouncementBanner";
-import ClientOnly from "@/components/ClientOnly";
+import dynamic from "next/dynamic";
 import { useState, useEffect } from "react";
 import Image from "next/image";
 
@@ -34,57 +31,6 @@ const navItems = [
   { href: "/blog", label: "Blog" },
   { href: "/contact", label: "Contact" },
 ];
-
-export default function Header() {
-  // Handle mobile detection on client side only
-  const [isMobile, setIsMobile] = useState(false);
-  
-  useEffect(() => {
-    if (typeof window === "undefined") return;
-    
-    const checkScreenSize = () => {
-      setIsMobile(window.innerWidth < 768);
-    };
-    
-    checkScreenSize();
-    window.addEventListener("resize", checkScreenSize);
-    return () => window.removeEventListener("resize", checkScreenSize);
-  }, []);
-
-  return (
-    <>
-      <AnnouncementBanner />
-      <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-        <div className="container mx-auto flex h-16 max-w-[2000px] items-center justify-between px-4 md:px-6 lg:px-8">
-          <Link href="/" className="mr-6 flex items-center space-x-2">
-            <div className="relative" style={{ width: isMobile ? "30px" : "40px", height: isMobile ? "30px" : "40px" }}>
-              <ClientOnly>
-                <Image 
-                  src="/image-maskb6tt.webp" 
-                  alt="A Healthier You Counseling Center Logo"
-                  width={isMobile ? 30 : 40}
-                  height={isMobile ? 30 : 40}
-                  className="object-contain"
-                  priority
-                />
-              </ClientOnly>
-            </div>
-            <span className="hidden font-bold sm:inline-block text-lg">
-              A Healthier You Counseling Center
-            </span>
-            <span className="font-bold sm:hidden text-base">AHYCC</span>
-          </Link>
-          <div className="flex items-center">
-            <p className="text-sm text-muted-foreground mr-4 hidden md:block">Amanda S. Morgan, LMSW</p>
-            <ClientOnly>
-              <NavigationMenu isMobile={isMobile} />
-            </ClientOnly>
-          </div>
-        </div>
-      </header>
-    </>
-  );
-}
 
 // Separate client component for navigation
 function NavigationMenu({ isMobile }: { isMobile: boolean }) {
@@ -178,3 +124,56 @@ function NavigationMenu({ isMobile }: { isMobile: boolean }) {
     </>
   );
 }
+
+const HeaderComponent = () => {
+  // Handle mobile detection on client side only
+  const [isMobile, setIsMobile] = useState(false);
+  
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    
+    const checkScreenSize = () => {
+      setIsMobile(window.innerWidth < 768);
+    };
+    
+    checkScreenSize();
+    window.addEventListener("resize", checkScreenSize);
+    return () => window.removeEventListener("resize", checkScreenSize);
+  }, []);
+
+  // Import AnnouncementBanner dynamically
+  const AnnouncementBanner = dynamic(() => import("./AnnouncementBanner"), { ssr: false });
+
+  return (
+    <>
+      <AnnouncementBanner />
+      <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+        <div className="container mx-auto flex h-16 max-w-[2000px] items-center justify-between px-4 md:px-6 lg:px-8">
+          <Link href="/" className="mr-6 flex items-center space-x-2">
+            <div className="relative" style={{ width: isMobile ? "30px" : "40px", height: isMobile ? "30px" : "40px" }}>
+              <Image 
+                src="/image-maskb6tt.webp" 
+                alt="A Healthier You Counseling Center Logo"
+                width={isMobile ? 30 : 40}
+                height={isMobile ? 30 : 40}
+                className="object-contain"
+                priority
+              />
+            </div>
+            <span className="hidden font-bold sm:inline-block text-lg">
+              A Healthier You Counseling Center
+            </span>
+            <span className="font-bold sm:hidden text-base">AHYCC</span>
+          </Link>
+          <div className="flex items-center">
+            <p className="text-sm text-muted-foreground mr-4 hidden md:block">Amanda S. Morgan, LMSW</p>
+            <NavigationMenu isMobile={isMobile} />
+          </div>
+        </div>
+      </header>
+    </>
+  );
+};
+
+// Export as a client-only component with SSR completely disabled
+export default dynamic(() => Promise.resolve(HeaderComponent), { ssr: false });

@@ -1,9 +1,7 @@
 
-"use client";
-
 import Link from "next/link";
 import Image from "next/image";
-import ClientOnly from "@/components/ClientOnly";
+import dynamic from "next/dynamic";
 
 interface LogoProps {
   width?: number;
@@ -11,21 +9,22 @@ interface LogoProps {
   className?: string;
 }
 
-export default function Logo({ width = 50, height = 50, className }: LogoProps) {
+const LogoComponent = ({ width = 50, height = 50, className }: LogoProps) => {
   return (
     <Link href="/" passHref>
       <div className={`relative ${className}`} style={{ width: `${width}px`, height: `${height}px` }}>
-        <ClientOnly>
-          <Image
-            src="/image-maskb6tt.webp" 
-            alt="A Healthier You Counseling Center Logo"
-            width={width}
-            height={height}
-            className="object-contain"
-            priority
-          />
-        </ClientOnly>
+        <Image
+          src="/image-maskb6tt.webp" 
+          alt="A Healthier You Counseling Center Logo"
+          width={width}
+          height={height}
+          className="object-contain"
+          priority
+        />
       </div>
     </Link>
   );
-}
+};
+
+// Export as a client-only component with SSR completely disabled
+export default dynamic(() => Promise.resolve(LogoComponent), { ssr: false });

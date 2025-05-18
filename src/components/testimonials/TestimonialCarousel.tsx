@@ -1,13 +1,12 @@
 
-"use client";
-
 import { useState, useEffect, useRef } from "react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { ChevronLeft, ChevronRight, Quote } from "lucide-react";
-import ClientOnly from "@/components/ClientOnly";
+import dynamic from "next/dynamic";
 
-export default function TestimonialCarousel() {
+// Export as a client-only component
+const TestimonialCarouselComponent = () => {
   const [activeIndex, setActiveIndex] = useState(0);
   const [autoplay, setAutoplay] = useState(true);
   const isMounted = useRef(false);
@@ -80,79 +79,70 @@ export default function TestimonialCarousel() {
   };
 
   return (
-    <ClientOnly fallback={
-      <div className="relative">
-        <Card className="border-amber-200 bg-amber-50 overflow-hidden">
-          <CardContent className="p-8 relative">
+    <div className="relative">
+      <Card className="border-amber-200 bg-amber-50 overflow-hidden">
+        <CardContent className="p-8 relative">
+          <div className="absolute top-6 left-6 text-amber-300">
+            <Quote size={48} />
+          </div>
+          
+          <div className="relative z-10">
             <div className="min-h-[200px] flex items-center justify-center">
-              <p className="text-gray-500">Loading testimonials...</p>
-            </div>
-          </CardContent>
-        </Card>
-      </div>
-    }>
-      <div className="relative">
-        <Card className="border-amber-200 bg-amber-50 overflow-hidden">
-          <CardContent className="p-8 relative">
-            <div className="absolute top-6 left-6 text-amber-300">
-              <Quote size={48} />
-            </div>
-            
-            <div className="relative z-10">
-              <div className="min-h-[200px] flex items-center justify-center">
-                <div className="text-center max-w-3xl mx-auto">
-                  <p className="text-lg md:text-xl text-gray-700 italic mb-6 relative z-10">
-                    "{testimonials[activeIndex].quote}"
-                  </p>
-                  <div className="flex flex-col items-center">
-                    <p className="font-semibold text-gray-900">— {testimonials[activeIndex].author}</p>
-                    <div className="flex mt-2">
-                      {[...Array(testimonials[activeIndex].rating)].map((_, i) => (
-                        <svg key={i} className="w-5 h-5 text-amber-500 fill-current" viewBox="0 0 24 24">
-                          <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
-                        </svg>
-                      ))}
-                    </div>
+              <div className="text-center max-w-3xl mx-auto">
+                <p className="text-lg md:text-xl text-gray-700 italic mb-6 relative z-10">
+                  "{testimonials[activeIndex].quote}"
+                </p>
+                <div className="flex flex-col items-center">
+                  <p className="font-semibold text-gray-900">— {testimonials[activeIndex].author}</p>
+                  <div className="flex mt-2">
+                    {[...Array(testimonials[activeIndex].rating)].map((_, i) => (
+                      <svg key={i} className="w-5 h-5 text-amber-500 fill-current" viewBox="0 0 24 24">
+                        <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
+                      </svg>
+                    ))}
                   </div>
                 </div>
               </div>
             </div>
-          </CardContent>
-        </Card>
-        
-        <div className="flex justify-center mt-4 space-x-2">
-          {testimonials.map((_, index) => (
-            <button
-              key={index}
-              onClick={() => handleDotClick(index)}
-              className={`w-2.5 h-2.5 rounded-full transition-colors ${
-                index === activeIndex ? "bg-amber-600" : "bg-amber-200"
-              }`}
-              aria-label={`Go to testimonial ${index + 1}`}
-            />
-          ))}
-        </div>
-        
-        <Button
-          variant="outline"
-          size="icon"
-          className="absolute top-1/2 left-4 -translate-y-1/2 bg-white/80 border-amber-200 text-amber-700 hover:bg-amber-50 rounded-full hidden md:flex"
-          onClick={handlePrev}
-          aria-label="Previous testimonial"
-        >
-          <ChevronLeft className="h-5 w-5" />
-        </Button>
-        
-        <Button
-          variant="outline"
-          size="icon"
-          className="absolute top-1/2 right-4 -translate-y-1/2 bg-white/80 border-amber-200 text-amber-700 hover:bg-amber-50 rounded-full hidden md:flex"
-          onClick={handleNext}
-          aria-label="Next testimonial"
-        >
-          <ChevronRight className="h-5 w-5" />
-        </Button>
+          </div>
+        </CardContent>
+      </Card>
+      
+      <div className="flex justify-center mt-4 space-x-2">
+        {testimonials.map((_, index) => (
+          <button
+            key={index}
+            onClick={() => handleDotClick(index)}
+            className={`w-2.5 h-2.5 rounded-full transition-colors ${
+              index === activeIndex ? "bg-amber-600" : "bg-amber-200"
+            }`}
+            aria-label={`Go to testimonial ${index + 1}`}
+          />
+        ))}
       </div>
-    </ClientOnly>
+      
+      <Button
+        variant="outline"
+        size="icon"
+        className="absolute top-1/2 left-4 -translate-y-1/2 bg-white/80 border-amber-200 text-amber-700 hover:bg-amber-50 rounded-full hidden md:flex"
+        onClick={handlePrev}
+        aria-label="Previous testimonial"
+      >
+        <ChevronLeft className="h-5 w-5" />
+      </Button>
+      
+      <Button
+        variant="outline"
+        size="icon"
+        className="absolute top-1/2 right-4 -translate-y-1/2 bg-white/80 border-amber-200 text-amber-700 hover:bg-amber-50 rounded-full hidden md:flex"
+        onClick={handleNext}
+        aria-label="Next testimonial"
+      >
+        <ChevronRight className="h-5 w-5" />
+      </Button>
+    </div>
   );
-}
+};
+
+// Export as a client-only component with SSR completely disabled
+export default dynamic(() => Promise.resolve(TestimonialCarouselComponent), { ssr: false });
