@@ -18,6 +18,7 @@ const navItems = [
     dropdown: [
       { href: "/services/depression-anxiety", label: "Depression & Anxiety" },
       { href: "/services/transgender-care", label: "Transgender Care" },
+      { href: "/telehealth", label: "Telehealth Services" }
     ]
   },
   { href: "/about", label: "About" },
@@ -27,10 +28,13 @@ const navItems = [
     label: "Resources",
     dropdown: [
       { href: "/resources/michigan", label: "Michigan Resources" },
+      { href: "/blog", label: "Blog & Articles" },
+      { href: "/mental-health-assessments", label: "Assessments" }
     ]
   },
-  { href: "/insurance-fees", label: "Insurance" },
-  { href: "/new-clients", label: "New-Clients" },
+  { href: "/insurance-fees", label: "Insurance & Fees" },
+  { href: "/new-clients", label: "New Clients" },
+  { href: "/testimonials", label: "Testimonials" },
   { href: "/faq", label: "FAQ" },
   { href: "/contact", label: "Contact" },
 ];
