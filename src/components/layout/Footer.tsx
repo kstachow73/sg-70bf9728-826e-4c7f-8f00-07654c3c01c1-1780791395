@@ -31,18 +31,22 @@ export default function Footer() {
               We specialize in therapy for depression, anxiety, trauma, and other mental health concerns.
             </p>
             <div className="flex items-center space-x-4">
-              <button 
-                onClick={() => handleExternalLink("https://www.psychologytoday.com/us/therapists/kevin-stachowiak-grand-blanc-mi/1234567")}
-                className="bg-white p-1 rounded-full"
+              <a 
+                href="https://www.psychologytoday.com/us/therapists/kevin-stachowiak-grand-blanc-mi/1234567"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="bg-white rounded-full hover:opacity-90 transition-opacity"
                 aria-label="Psychology Today Profile"
               >
                 <div className="bg-blue-600 rounded-full w-[32px] h-[32px] flex items-center justify-center">
                   <span className="text-white font-bold text-sm">PT</span>
                 </div>
-              </button>
-              <button 
-                onClick={() => handleExternalLink("https://www.therapyden.com/therapist/kevin-stachowiak-grand-blanc-mi")}
-                className="bg-white p-1 rounded-full"
+              </a>
+              <a 
+                href="https://www.therapyden.com/therapist/kevin-stachowiak-grand-blanc-mi"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="bg-white rounded-full hover:opacity-90 transition-opacity"
                 aria-label="TherapyDen Profile"
               >
                 <Image 
@@ -51,10 +55,12 @@ export default function Footer() {
                   width={32} 
                   height={32} 
                 />
-              </button>
-              <button 
-                onClick={() => handleExternalLink("https://www.monarchtherapy.com/therapist/kevin-stachowiak")}
-                className="bg-white p-1 rounded-full"
+              </a>
+              <a 
+                href="https://www.monarchtherapy.com/therapist/kevin-stachowiak"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="bg-white rounded-full hover:opacity-90 transition-opacity"
                 aria-label="Monarch Profile"
               >
                 <Image 
@@ -63,7 +69,22 @@ export default function Footer() {
                   width={32} 
                   height={32} 
                 />
-              </button>
+              </a>
+              <a 
+                href="https://www.therapyden.com/therapist/kevin-stachowiak-grand-blanc-mi" 
+                title="Proud Member of TherapyDen" 
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:opacity-90 transition-opacity"
+              >
+                <Image 
+                  src="https://s3-us-west-2.amazonaws.com/therapyden1/logos/therapyden-web-badge.png" 
+                  alt="Proud Member of TherapyDen"
+                  width={80}
+                  height={30}
+                  className="h-auto"
+                />
+              </a>
             </div>
           </div>
           
