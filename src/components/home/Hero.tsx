@@ -1,26 +1,12 @@
 
-"use client";
-
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
-import { ArrowRight, MapPin } from "lucide-react";
-import ClientOnly from "@/components/ClientOnly";
 import Image from "next/image";
-import { useState, useEffect } from "react";
+import { ArrowRight, MapPin } from "lucide-react";
 
 export default function Hero() {
-  // Use state for client-side functionality
-  const [mounted, setMounted] = useState(false);
-  
-  // Only run client-side code after mounting
-  useEffect(() => {
-    setMounted(true);
-  }, []);
-  
   const handleScheduleClick = () => {
-    if (typeof window !== "undefined") {
-      window.open("https://portal.monarchtherapy.com/", "_blank", "noopener,noreferrer");
-    }
+    window.open("https://portal.monarchtherapy.com/", "_blank", "noopener,noreferrer");
   };
 
   return (
@@ -51,16 +37,14 @@ export default function Hero() {
               </p>
               
               <div className="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
-                <ClientOnly>
-                  <Button 
-                    size="lg" 
-                    className="bg-amber-600 hover:bg-amber-700 text-white h-12 px-6 text-lg shadow-md transition-all duration-300 hover:shadow-lg transform hover:-translate-y-1"
-                    onClick={handleScheduleClick}
-                    aria-label="Schedule an appointment"
-                  >
-                    Start Your Healing Journey
-                  </Button>
-                </ClientOnly>
+                <Button 
+                  size="lg" 
+                  className="bg-amber-600 hover:bg-amber-700 text-white h-12 px-6 text-lg shadow-md transition-all duration-300 hover:shadow-lg transform hover:-translate-y-1"
+                  onClick={handleScheduleClick}
+                  aria-label="Schedule an appointment"
+                >
+                  Start Your Healing Journey
+                </Button>
                 
                 <Button 
                   variant="outline" 
@@ -84,20 +68,21 @@ export default function Hero() {
                   ))}
                 </div>
                 <p className="ml-3 text-sm text-gray-600">
-                  <span className="font-semibold">Helping clients</span> in Grand Blanc
+                  <span className="font-semibold">200+ clients</span> helped in Grand Blanc
                 </p>
               </div>
             </div>
             
             <div className="relative h-[400px] rounded-xl overflow-hidden shadow-xl">
-              <ClientOnly>
-                <Image 
-                  src="https://images.unsplash.com/photo-1573497620053-ea5300f94f21?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" 
-                  alt="Comfortable therapy office with warm lighting and professional setting"
-                  fill
-                  className="object-cover"
-                />
-              </ClientOnly>
+              <Image 
+                src="https://images.unsplash.com/photo-1573497620053-ea5300f94f21?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" 
+                alt="Comfortable therapy office with warm lighting and professional setting"
+                fill
+                className="object-cover"
+                priority
+                sizes="(max-width: 768px) 100vw, 50vw"
+                loading="eager"
+              />
               <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent"></div>
               
               {/* Floating badge */}

@@ -1,28 +1,32 @@
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, ReactNode } from "react";
 
 interface ClientOnlyProps {
-  children: React.ReactNode;
-  fallback?: React.ReactNode;
+  children: ReactNode;
+  fallback?: ReactNode;
 }
 
 /**
- * ClientOnly component to prevent hydration errors by only rendering children on the client side.
- * This is useful for components that use browser-specific APIs.
+ * ClientOnly component ensures content only renders on the client side
+ * to prevent hydration errors with browser-specific APIs.
  * 
- * @param children The content to render only on the client side
+ * @param children Content to render only on client-side
  * @param fallback Optional content to show during server-side rendering
  */
-export default function ClientOnly({ children, fallback = null }: ClientOnlyProps) {
+export default function ClientOnly({ children, fallback }: ClientOnlyProps) {
   const [hasMounted, setHasMounted] = useState(false);
 
   useEffect(() => {
+    // Set mounted state after component mounts on client
     setHasMounted(true);
   }, []);
 
+  // Only render children on client-side
   if (!hasMounted) {
-    return <>{fallback}</>;
+    // Return fallback or null during SSR and first client render
+    return fallback ? <>{fallback}</> : null;
   }
 
+  // Return children after component has mounted on client
   return <>{children}</>;
 }

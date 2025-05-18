@@ -1,14 +1,13 @@
 
-"use client";
-
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import { Play } from "lucide-react";
 import { useState } from "react";
-import ClientOnly from "@/components/ClientOnly";
 
 export default function VideoIntroduction() {
+  const [videoPlaying, setVideoPlaying] = useState(false);
+
   return (
     <section className="py-16 bg-amber-50/50">
       <div className="container mx-auto px-4 md:px-6 lg:px-8 max-w-[2000px]">
@@ -44,9 +43,32 @@ export default function VideoIntroduction() {
             </div>
           </div>
           <div>
-            <ClientOnly>
-              <VideoPlayer />
-            </ClientOnly>
+            <Card className="overflow-hidden border-amber-200 shadow-lg">
+              <div className="aspect-w-16 aspect-h-9 bg-gray-100 relative">
+                {videoPlaying ? (
+                  <iframe 
+                    className="absolute inset-0 w-full h-full"
+                    src="https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1" 
+                    title="Therapist Introduction"
+                    frameBorder="0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowFullScreen
+                  ></iframe>
+                ) : (
+                  <div className="absolute inset-0 flex items-center justify-center bg-amber-100/50 cursor-pointer" onClick={() => setVideoPlaying(true)}>
+                    <div className="text-center p-8">
+                      <div className="w-20 h-20 bg-amber-600 rounded-full flex items-center justify-center mx-auto mb-4 shadow-lg hover:bg-amber-700 transition-colors">
+                        <Play className="h-10 w-10 text-white ml-1" />
+                      </div>
+                      <h3 className="text-xl font-medium text-gray-900 mb-2">Watch My Introduction</h3>
+                      <p className="text-gray-700 mb-4">
+                        Learn about my approach to therapy and how I can help you on your journey to better mental health.
+                      </p>
+                    </div>
+                  </div>
+                )}
+              </div>
+            </Card>
             <p className="text-sm text-gray-600 mt-4 text-center">
               "Seeing and hearing your therapist before the first session helps reduce anxiety and builds trust from the start."
             </p>
@@ -61,39 +83,5 @@ export default function VideoIntroduction() {
         </div>
       </div>
     </section>
-  );
-}
-
-// Separate client component to handle video player state
-function VideoPlayer() {
-  const [videoPlaying, setVideoPlaying] = useState(false);
-  
-  return (
-    <Card className="overflow-hidden border-amber-200 shadow-lg">
-      <div className="aspect-w-16 aspect-h-9 bg-gray-100 relative">
-        {videoPlaying ? (
-          <iframe 
-            className="absolute inset-0 w-full h-full"
-            src="https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1" 
-            title="Therapist Introduction"
-            frameBorder="0"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-            allowFullScreen
-          ></iframe>
-        ) : (
-          <div className="absolute inset-0 flex items-center justify-center bg-amber-100/50 cursor-pointer" onClick={() => setVideoPlaying(true)}>
-            <div className="text-center p-8">
-              <div className="w-20 h-20 bg-amber-600 rounded-full flex items-center justify-center mx-auto mb-4 shadow-lg hover:bg-amber-700 transition-colors">
-                <Play className="h-10 w-10 text-white ml-1" />
-              </div>
-              <h3 className="text-xl font-medium text-gray-900 mb-2">Watch My Introduction</h3>
-              <p className="text-gray-700 mb-4">
-                Learn about my approach to therapy and how I can help you on your journey to better mental health.
-              </p>
-            </div>
-          </div>
-        )}
-      </div>
-    </Card>
   );
 }

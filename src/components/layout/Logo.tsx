@@ -1,9 +1,6 @@
 
-"use client";
-
-import Link from "next/link";
 import Image from "next/image";
-import ClientOnly from "@/components/ClientOnly";
+import Link from "next/link";
 
 interface LogoProps {
   width?: number;
@@ -15,15 +12,13 @@ export default function Logo({ width = 50, height = 50, className }: LogoProps) 
   return (
     <Link href="/" passHref>
       <div className={`relative ${className}`} style={{ width: `${width}px`, height: `${height}px` }}>
-        <ClientOnly>
-          <Image
-            src="/image-maskb6tt.webp" 
-            alt="A Healthier You Counseling Center Logo"
-            width={width}
-            height={height}
-            className="object-contain"
-          />
-        </ClientOnly>
+        <Image
+          src="/image-maskb6tt.webp" 
+          alt="A Healthier You Counseling Center Logo"
+          layout="fill"
+          objectFit="contain"
+          priority
+        />
       </div>
     </Link>
   );

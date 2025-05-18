@@ -8,9 +8,8 @@ import SchemaMarkup from "@/components/seo/SchemaMarkup";
 import MetaTags from "@/components/seo/MetaTags";
 import AppointmentWidget from "@/components/scheduling/AppointmentWidget";
 import Link from "next/link";
-import { CheckCircle, Clock, FileText, Heart, ShieldCheck, Users } from "lucide-react";
-import ClientOnly from "@/components/ClientOnly";
 import Image from "next/image";
+import { CheckCircle, Clock, FileText, Heart, ShieldCheck, Users } from "lucide-react";
 
 export default function TransgenderCarePage() {
   // Data for schema markup
@@ -77,14 +76,13 @@ export default function TransgenderCarePage() {
             </div>
             
             <div className="relative h-[400px] rounded-xl overflow-hidden shadow-lg">
-              <ClientOnly>
-                <Image 
-                  src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80"
-                  alt="Supportive therapy environment"
-                  fill
-                  className="object-cover"
-                />
-              </ClientOnly>
+              <Image 
+                src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80"
+                alt="Supportive therapy environment"
+                fill
+                style={{ objectFit: "cover" }}
+                priority
+              />
             </div>
           </div>
         </div>
@@ -357,14 +355,12 @@ export default function TransgenderCarePage() {
             </div>
             
             <div className="relative h-[400px] rounded-xl overflow-hidden shadow-lg">
-              <ClientOnly>
-                <Image 
-                  src="https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80"
-                  alt="Professional mental health support"
-                  fill
-                  className="object-cover"
-                />
-              </ClientOnly>
+              <Image 
+                src="https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80"
+                alt="Professional mental health support"
+                fill
+                style={{ objectFit: "cover" }}
+              />
             </div>
           </div>
         </div>
@@ -383,99 +379,97 @@ export default function TransgenderCarePage() {
           </div>
           
           <div className="max-w-4xl mx-auto">
-            <ClientOnly>
-              <Tabs defaultValue="top" className="w-full">
-                <TabsList className="grid w-full grid-cols-3 mb-8">
-                  <TabsTrigger value="top">Top Surgery</TabsTrigger>
-                  <TabsTrigger value="bottom">Bottom Surgery</TabsTrigger>
-                  <TabsTrigger value="other">Other Procedures</TabsTrigger>
-                </TabsList>
-                
-                <TabsContent value="top" className="bg-white p-6 rounded-lg shadow-sm border border-amber-100">
-                  <h3 className="text-xl font-bold text-gray-900 mb-4">Top Surgery Letter Requirements</h3>
-                  <p className="text-gray-600 mb-6">
-                    For chest/breast surgeries (mastectomy, breast augmentation), most surgeons require:
-                  </p>
-                  <ul className="space-y-3">
-                    <li className="flex items-start gap-3">
-                      <CheckCircle className="h-5 w-5 text-amber-600 mt-0.5 flex-shrink-0" />
-                      <span className="text-gray-700">One letter from a qualified mental health professional</span>
-                    </li>
-                    <li className="flex items-start gap-3">
-                      <CheckCircle className="h-5 w-5 text-amber-600 mt-0.5 flex-shrink-0" />
-                      <span className="text-gray-700">Confirmation of persistent gender dysphoria</span>
-                    </li>
-                    <li className="flex items-start gap-3">
-                      <CheckCircle className="h-5 w-5 text-amber-600 mt-0.5 flex-shrink-0" />
-                      <span className="text-gray-700">Capacity to consent to treatment</span>
-                    </li>
-                    <li className="flex items-start gap-3">
-                      <CheckCircle className="h-5 w-5 text-amber-600 mt-0.5 flex-shrink-0" />
-                      <span className="text-gray-700">Assessment of mental health stability</span>
-                    </li>
-                  </ul>
-                  <p className="mt-6 text-gray-600">
-                    The evaluation process typically requires 1-2 sessions to complete.
-                  </p>
-                </TabsContent>
-                
-                <TabsContent value="bottom" className="bg-white p-6 rounded-lg shadow-sm border border-amber-100">
-                  <h3 className="text-xl font-bold text-gray-900 mb-4">Bottom Surgery Letter Requirements</h3>
-                  <p className="text-gray-600 mb-6">
-                    For genital surgeries (vaginoplasty, phalloplasty, metoidioplasty), most surgeons require:
-                  </p>
-                  <ul className="space-y-3">
-                    <li className="flex items-start gap-3">
-                      <CheckCircle className="h-5 w-5 text-amber-600 mt-0.5 flex-shrink-0" />
-                      <span className="text-gray-700">Two letters from qualified mental health professionals</span>
-                    </li>
-                    <li className="flex items-start gap-3">
-                      <CheckCircle className="h-5 w-5 text-amber-600 mt-0.5 flex-shrink-0" />
-                      <span className="text-gray-700">12+ months of living in congruence with gender identity</span>
-                    </li>
-                    <li className="flex items-start gap-3">
-                      <CheckCircle className="h-5 w-5 text-amber-600 mt-0.5 flex-shrink-0" />
-                      <span className="text-gray-700">12+ months of hormone therapy (if appropriate)</span>
-                    </li>
-                    <li className="flex items-start gap-3">
-                      <CheckCircle className="h-5 w-5 text-amber-600 mt-0.5 flex-shrink-0" />
-                      <span className="text-gray-700">Well-controlled mental health conditions</span>
-                    </li>
-                  </ul>
-                  <p className="mt-6 text-gray-600">
-                    I can provide one of the required letters and can coordinate with another provider for the second letter if needed.
-                  </p>
-                </TabsContent>
-                
-                <TabsContent value="other" className="bg-white p-6 rounded-lg shadow-sm border border-amber-100">
-                  <h3 className="text-xl font-bold text-gray-900 mb-4">Other Gender-Affirming Procedures</h3>
-                  <p className="text-gray-600 mb-6">
-                    For facial feminization/masculinization surgery, tracheal shave, voice surgery, and other procedures:
-                  </p>
-                  <ul className="space-y-3">
-                    <li className="flex items-start gap-3">
-                      <CheckCircle className="h-5 w-5 text-amber-600 mt-0.5 flex-shrink-0" />
-                      <span className="text-gray-700">Requirements vary by surgeon and procedure</span>
-                    </li>
-                    <li className="flex items-start gap-3">
-                      <CheckCircle className="h-5 w-5 text-amber-600 mt-0.5 flex-shrink-0" />
-                      <span className="text-gray-700">Some surgeons require one letter</span>
-                    </li>
-                    <li className="flex items-start gap-3">
-                      <CheckCircle className="h-5 w-5 text-amber-600 mt-0.5 flex-shrink-0" />
-                      <span className="text-gray-700">Some procedures may not require formal letters</span>
-                    </li>
-                    <li className="flex items-start gap-3">
-                      <CheckCircle className="h-5 w-5 text-amber-600 mt-0.5 flex-shrink-0" />
-                      <span className="text-gray-700">Insurance coverage often requires documentation</span>
-                    </li>
-                  </ul>
-                  <p className="mt-6 text-gray-600">
-                    During your consultation, we'll discuss your specific surgeon's requirements and create a plan to meet them.
-                  </p>
-                </TabsContent>
-              </Tabs>
-            </ClientOnly>
+            <Tabs defaultValue="top" className="w-full">
+              <TabsList className="grid w-full grid-cols-3 mb-8">
+                <TabsTrigger value="top">Top Surgery</TabsTrigger>
+                <TabsTrigger value="bottom">Bottom Surgery</TabsTrigger>
+                <TabsTrigger value="other">Other Procedures</TabsTrigger>
+              </TabsList>
+              
+              <TabsContent value="top" className="bg-white p-6 rounded-lg shadow-sm border border-amber-100">
+                <h3 className="text-xl font-bold text-gray-900 mb-4">Top Surgery Letter Requirements</h3>
+                <p className="text-gray-600 mb-6">
+                  For chest/breast surgeries (mastectomy, breast augmentation), most surgeons require:
+                </p>
+                <ul className="space-y-3">
+                  <li className="flex items-start gap-3">
+                    <CheckCircle className="h-5 w-5 text-amber-600 mt-0.5 flex-shrink-0" />
+                    <span className="text-gray-700">One letter from a qualified mental health professional</span>
+                  </li>
+                  <li className="flex items-start gap-3">
+                    <CheckCircle className="h-5 w-5 text-amber-600 mt-0.5 flex-shrink-0" />
+                    <span className="text-gray-700">Confirmation of persistent gender dysphoria</span>
+                  </li>
+                  <li className="flex items-start gap-3">
+                    <CheckCircle className="h-5 w-5 text-amber-600 mt-0.5 flex-shrink-0" />
+                    <span className="text-gray-700">Capacity to consent to treatment</span>
+                  </li>
+                  <li className="flex items-start gap-3">
+                    <CheckCircle className="h-5 w-5 text-amber-600 mt-0.5 flex-shrink-0" />
+                    <span className="text-gray-700">Assessment of mental health stability</span>
+                  </li>
+                </ul>
+                <p className="mt-6 text-gray-600">
+                  The evaluation process typically requires 1-2 sessions to complete.
+                </p>
+              </TabsContent>
+              
+              <TabsContent value="bottom" className="bg-white p-6 rounded-lg shadow-sm border border-amber-100">
+                <h3 className="text-xl font-bold text-gray-900 mb-4">Bottom Surgery Letter Requirements</h3>
+                <p className="text-gray-600 mb-6">
+                  For genital surgeries (vaginoplasty, phalloplasty, metoidioplasty), most surgeons require:
+                </p>
+                <ul className="space-y-3">
+                  <li className="flex items-start gap-3">
+                    <CheckCircle className="h-5 w-5 text-amber-600 mt-0.5 flex-shrink-0" />
+                    <span className="text-gray-700">Two letters from qualified mental health professionals</span>
+                  </li>
+                  <li className="flex items-start gap-3">
+                    <CheckCircle className="h-5 w-5 text-amber-600 mt-0.5 flex-shrink-0" />
+                    <span className="text-gray-700">12+ months of living in congruence with gender identity</span>
+                  </li>
+                  <li className="flex items-start gap-3">
+                    <CheckCircle className="h-5 w-5 text-amber-600 mt-0.5 flex-shrink-0" />
+                    <span className="text-gray-700">12+ months of hormone therapy (if appropriate)</span>
+                  </li>
+                  <li className="flex items-start gap-3">
+                    <CheckCircle className="h-5 w-5 text-amber-600 mt-0.5 flex-shrink-0" />
+                    <span className="text-gray-700">Well-controlled mental health conditions</span>
+                  </li>
+                </ul>
+                <p className="mt-6 text-gray-600">
+                  I can provide one of the required letters and can coordinate with another provider for the second letter if needed.
+                </p>
+              </TabsContent>
+              
+              <TabsContent value="other" className="bg-white p-6 rounded-lg shadow-sm border border-amber-100">
+                <h3 className="text-xl font-bold text-gray-900 mb-4">Other Gender-Affirming Procedures</h3>
+                <p className="text-gray-600 mb-6">
+                  For facial feminization/masculinization surgery, tracheal shave, voice surgery, and other procedures:
+                </p>
+                <ul className="space-y-3">
+                  <li className="flex items-start gap-3">
+                    <CheckCircle className="h-5 w-5 text-amber-600 mt-0.5 flex-shrink-0" />
+                    <span className="text-gray-700">Requirements vary by surgeon and procedure</span>
+                  </li>
+                  <li className="flex items-start gap-3">
+                    <CheckCircle className="h-5 w-5 text-amber-600 mt-0.5 flex-shrink-0" />
+                    <span className="text-gray-700">Some surgeons require one letter</span>
+                  </li>
+                  <li className="flex items-start gap-3">
+                    <CheckCircle className="h-5 w-5 text-amber-600 mt-0.5 flex-shrink-0" />
+                    <span className="text-gray-700">Some procedures may not require formal letters</span>
+                  </li>
+                  <li className="flex items-start gap-3">
+                    <CheckCircle className="h-5 w-5 text-amber-600 mt-0.5 flex-shrink-0" />
+                    <span className="text-gray-700">Insurance coverage often requires documentation</span>
+                  </li>
+                </ul>
+                <p className="mt-6 text-gray-600">
+                  During your consultation, we'll discuss your specific surgeon's requirements and create a plan to meet them.
+                </p>
+              </TabsContent>
+            </Tabs>
           </div>
         </div>
       </section>
@@ -493,81 +487,79 @@ export default function TransgenderCarePage() {
           </div>
           
           <div className="max-w-3xl mx-auto">
-            <ClientOnly>
-              <Accordion type="single" collapsible className="w-full">
-                <AccordionItem value="item-1">
-                  <AccordionTrigger className="text-left">How long does the evaluation process take?</AccordionTrigger>
-                  <AccordionContent>
-                    <p className="text-gray-600">
-                      The timeline varies based on the type of surgery and your individual circumstances. For top surgery letters, the process can often be completed in 1-2 sessions over 2-3 weeks. For bottom surgery letters, which typically require more extensive evaluation, the process may take 3-4 sessions over 4-6 weeks. I strive to be efficient while still providing thorough, ethical evaluations.
-                    </p>
-                  </AccordionContent>
-                </AccordionItem>
-                
-                <AccordionItem value="item-2">
-                  <AccordionTrigger className="text-left">What if I don't have a surgeon yet?</AccordionTrigger>
-                  <AccordionContent>
-                    <p className="text-gray-600">
-                      You don't need to have a surgeon selected before starting the evaluation process. I can provide a general letter that meets WPATH standards, which can later be updated with specific surgeon information when you choose one. I can also provide referrals to transgender-affirming surgeons in Michigan and surrounding areas if needed.
-                    </p>
-                  </AccordionContent>
-                </AccordionItem>
-                
-                <AccordionItem value="item-3">
-                  <AccordionTrigger className="text-left">Is hormone therapy required before surgery?</AccordionTrigger>
-                  <AccordionContent>
-                    <p className="text-gray-600">
-                      This depends on the type of surgery. For top surgery, hormone therapy is generally not required, though some surgeons or insurance companies may have their own requirements. For bottom surgeries, WPATH guidelines recommend 12 months of hormone therapy (if medically appropriate for the individual) prior to surgery. There are exceptions to this guideline based on individual circumstances, which we can discuss during your evaluation.
-                    </p>
-                  </AccordionContent>
-                </AccordionItem>
-                
-                <AccordionItem value="item-4">
-                  <AccordionTrigger className="text-left">Will my insurance cover the evaluation?</AccordionTrigger>
-                  <AccordionContent>
-                    <p className="text-gray-600">
-                      Many insurance plans cover mental health evaluations for gender-affirming care. I accept Blue Cross Blue Shield, Blue Care Network, Aetna, Cigna, United Healthcare, Medicare, Meridian, Optum, Beacon Health Options, and McLaren Health Plan. For other insurance plans, I can provide documentation for out-of-network reimbursement. We'll discuss insurance coverage during your initial consultation.
-                    </p>
-                  </AccordionContent>
-                </AccordionItem>
-                
-                <AccordionItem value="item-5">
-                  <AccordionTrigger className="text-left">What if I have other mental health conditions?</AccordionTrigger>
-                  <AccordionContent>
-                    <p className="text-gray-600">
-                      Having mental health conditions does not automatically disqualify you from receiving gender-affirming surgery. The evaluation focuses on ensuring that any mental health conditions are reasonably well-managed so they won't interfere with your ability to consent to and recover from surgery. If needed, we can work on stabilizing mental health concerns as part of the process, which may extend the timeline but still lead to surgery approval.
-                    </p>
-                  </AccordionContent>
-                </AccordionItem>
-                
-                <AccordionItem value="item-6">
-                  <AccordionTrigger className="text-left">Do I need to be on hormones for a specific period?</AccordionTrigger>
-                  <AccordionContent>
-                    <p className="text-gray-600">
-                      For top surgery, hormone therapy is typically not required. For bottom surgeries (genital surgeries), WPATH guidelines recommend 12 months of hormone therapy if medically appropriate for you. However, if hormone therapy is contraindicated for medical reasons or not aligned with your gender goals, exceptions can be made. Each surgeon and insurance provider may have different requirements, which we'll review during your evaluation.
-                    </p>
-                  </AccordionContent>
-                </AccordionItem>
-                
-                <AccordionItem value="item-7">
-                  <AccordionTrigger className="text-left">What information will be in my letter?</AccordionTrigger>
-                  <AccordionContent>
-                    <p className="text-gray-600">
-                      Your surgery support letter will typically include: confirmation of your gender identity and any gender dysphoria diagnosis, your history of gender identity development, your understanding of the surgery and its risks/benefits, assessment of your capacity to consent, confirmation that any mental health conditions are reasonably well-managed, and a statement of support for your desired procedure. You'll have an opportunity to review the letter before it's sent to your surgeon.
-                    </p>
-                  </AccordionContent>
-                </AccordionItem>
-                
-                <AccordionItem value="item-8">
-                  <AccordionTrigger className="text-left">What if I need a second letter for bottom surgery?</AccordionTrigger>
-                  <AccordionContent>
-                    <p className="text-gray-600">
-                      For bottom surgeries that require two letters, I can provide one letter and help coordinate with another qualified mental health professional for the second letter. I maintain a network of transgender-affirming providers who can provide the second evaluation. This coordination helps streamline the process while still meeting the requirements of WPATH standards and your surgeon's protocols.
-                    </p>
-                  </AccordionContent>
-                </AccordionItem>
-              </Accordion>
-            </ClientOnly>
+            <Accordion type="single" collapsible className="w-full">
+              <AccordionItem value="item-1">
+                <AccordionTrigger className="text-left">How long does the evaluation process take?</AccordionTrigger>
+                <AccordionContent>
+                  <p className="text-gray-600">
+                    The timeline varies based on the type of surgery and your individual circumstances. For top surgery letters, the process can often be completed in 1-2 sessions over 2-3 weeks. For bottom surgery letters, which typically require more extensive evaluation, the process may take 3-4 sessions over 4-6 weeks. I strive to be efficient while still providing thorough, ethical evaluations.
+                  </p>
+                </AccordionContent>
+              </AccordionItem>
+              
+              <AccordionItem value="item-2">
+                <AccordionTrigger className="text-left">What if I don't have a surgeon yet?</AccordionTrigger>
+                <AccordionContent>
+                  <p className="text-gray-600">
+                    You don't need to have a surgeon selected before starting the evaluation process. I can provide a general letter that meets WPATH standards, which can later be updated with specific surgeon information when you choose one. I can also provide referrals to transgender-affirming surgeons in Michigan and surrounding areas if needed.
+                  </p>
+                </AccordionContent>
+              </AccordionItem>
+              
+              <AccordionItem value="item-3">
+                <AccordionTrigger className="text-left">Is hormone therapy required before surgery?</AccordionTrigger>
+                <AccordionContent>
+                  <p className="text-gray-600">
+                    This depends on the type of surgery. For top surgery, hormone therapy is generally not required, though some surgeons or insurance companies may have their own requirements. For bottom surgeries, WPATH guidelines recommend 12 months of hormone therapy (if medically appropriate for the individual) prior to surgery. There are exceptions to this guideline based on individual circumstances, which we can discuss during your evaluation.
+                  </p>
+                </AccordionContent>
+              </AccordionItem>
+              
+              <AccordionItem value="item-4">
+                <AccordionTrigger className="text-left">Will my insurance cover the evaluation?</AccordionTrigger>
+                <AccordionContent>
+                  <p className="text-gray-600">
+                    Many insurance plans cover mental health evaluations for gender-affirming care. I accept Blue Cross Blue Shield, Blue Care Network, Aetna, Cigna, United Healthcare, Medicare, Meridian, Optum, Beacon Health Options, and McLaren Health Plan. For other insurance plans, I can provide documentation for out-of-network reimbursement. We'll discuss insurance coverage during your initial consultation.
+                  </p>
+                </AccordionContent>
+              </AccordionItem>
+              
+              <AccordionItem value="item-5">
+                <AccordionTrigger className="text-left">What if I have other mental health conditions?</AccordionTrigger>
+                <AccordionContent>
+                  <p className="text-gray-600">
+                    Having mental health conditions does not automatically disqualify you from receiving gender-affirming surgery. The evaluation focuses on ensuring that any mental health conditions are reasonably well-managed so they won't interfere with your ability to consent to and recover from surgery. If needed, we can work on stabilizing mental health concerns as part of the process, which may extend the timeline but still lead to surgery approval.
+                  </p>
+                </AccordionContent>
+              </AccordionItem>
+              
+              <AccordionItem value="item-6">
+                <AccordionTrigger className="text-left">Do I need to be on hormones for a specific period?</AccordionTrigger>
+                <AccordionContent>
+                  <p className="text-gray-600">
+                    For top surgery, hormone therapy is typically not required. For bottom surgeries (genital surgeries), WPATH guidelines recommend 12 months of hormone therapy if medically appropriate for you. However, if hormone therapy is contraindicated for medical reasons or not aligned with your gender goals, exceptions can be made. Each surgeon and insurance provider may have different requirements, which we'll review during your evaluation.
+                  </p>
+                </AccordionContent>
+              </AccordionItem>
+              
+              <AccordionItem value="item-7">
+                <AccordionTrigger className="text-left">What information will be in my letter?</AccordionTrigger>
+                <AccordionContent>
+                  <p className="text-gray-600">
+                    Your surgery support letter will typically include: confirmation of your gender identity and any gender dysphoria diagnosis, your history of gender identity development, your understanding of the surgery and its risks/benefits, assessment of your capacity to consent, confirmation that any mental health conditions are reasonably well-managed, and a statement of support for your desired procedure. You'll have an opportunity to review the letter before it's sent to your surgeon.
+                  </p>
+                </AccordionContent>
+              </AccordionItem>
+              
+              <AccordionItem value="item-8">
+                <AccordionTrigger className="text-left">What if I need a second letter for bottom surgery?</AccordionTrigger>
+                <AccordionContent>
+                  <p className="text-gray-600">
+                    For bottom surgeries that require two letters, I can provide one letter and help coordinate with another qualified mental health professional for the second letter. I maintain a network of transgender-affirming providers who can provide the second evaluation. This coordination helps streamline the process while still meeting the requirements of WPATH standards and your surgeon's protocols.
+                  </p>
+                </AccordionContent>
+              </AccordionItem>
+            </Accordion>
           </div>
         </div>
       </section>
