@@ -21,6 +21,13 @@ interface LocalBusinessData {
   openingHours: string;
   image?: string;
   sameAs?: string[];
+  areaServed?: string[];
+  serviceArea?: {
+    type: string;
+    name: string;
+  }[];
+  paymentAccepted?: string[];
+  insuranceAccepted?: string[];
 }
 
 interface WebPageData {
@@ -29,6 +36,9 @@ interface WebPageData {
   url: string;
   lastReviewed?: string;
   reviewedBy?: string;
+  speakable?: {
+    cssSelector: string;
+  };
 }
 
 interface TherapistData {
@@ -43,6 +53,17 @@ interface TherapistData {
   };
   credentials?: string[];
   sameAs?: string[];
+  areaServed?: string[];
+  knowsAbout?: string[];
+  hasOccupation?: {
+    name: string;
+    occupationLocation?: {
+      address: {
+        addressLocality: string;
+        addressRegion: string;
+      };
+    };
+  };
 }
 
 interface FAQData {
@@ -60,8 +81,16 @@ interface ServiceData {
     url: string;
   };
   serviceType: string;
-  areaServed?: string;
+  areaServed?: string | {
+    type: string;
+    name: string;
+  }[];
   audience?: string;
+  availableChannel?: {
+    type: string;
+    name: string;
+    url: string;
+  };
 }
 
 interface ArticleData {
@@ -79,6 +108,8 @@ interface ArticleData {
     logo?: string;
   };
   url: string;
+  keywords?: string[];
+  articleSection?: string;
 }
 
 type SchemaData = 
@@ -114,7 +145,7 @@ export default function SchemaMarkup({ type, data }: SchemaMarkupProps) {
 
       schemaData = {
         ...schemaData,
-        "@type": "MedicalBusiness",
+        "@type": "MentalHealthService",
         "@id": `${businessData.url}#organization`,
         name: businessData.name,
         description: businessData.description,
@@ -135,8 +166,52 @@ export default function SchemaMarkup({ type, data }: SchemaMarkupProps) {
           longitude: businessData.geo.longitude
         },
         openingHoursSpecification: openingHoursSpec,
-        image: businessData.image,
+        image: businessData.image || "/ahycc-transparent-logo-mar6gb1g.png",
         sameAs: businessData.sameAs,
+        areaServed: businessData.areaServed || [
+          "Grand Blanc, MI", 
+          "Genesee County, MI", 
+          "Flint, MI", 
+          "Burton, MI", 
+          "Fenton, MI", 
+          "Davison, MI",
+          "Goodrich, MI",
+          "Holly, MI"
+        ],
+        serviceArea: businessData.serviceArea || [
+          {
+            "@type": "GeoCircle",
+            "geoMidpoint": {
+              "@type": "GeoCoordinates",
+              "latitude": "42.927563",
+              "longitude": "-83.628977"
+            },
+            "geoRadius": "30000"
+          },
+          {
+            "@type": "Place",
+            "name": "Genesee County, Michigan"
+          }
+        ],
+        paymentAccepted: businessData.paymentAccepted || [
+          "Cash", 
+          "Credit Card", 
+          "Debit Card", 
+          "Health Savings Account", 
+          "Insurance"
+        ],
+        insuranceAccepted: businessData.insuranceAccepted || [
+          "Blue Cross Blue Shield", 
+          "Blue Care Network", 
+          "Aetna", 
+          "Cigna", 
+          "United Healthcare", 
+          "Medicare", 
+          "Meridian", 
+          "Optum", 
+          "Beacon Health Options", 
+          "McLaren Health Plan"
+        ],
         additionalType: "http://schema.org/MentalHealthService"
       };
       break;
@@ -146,6 +221,7 @@ export default function SchemaMarkup({ type, data }: SchemaMarkupProps) {
       schemaData = {
         ...schemaData,
         "@type": "WebPage",
+        "@id": `${pageData.url}#webpage`,
         name: pageData.title,
         description: pageData.description,
         url: pageData.url,
@@ -153,7 +229,22 @@ export default function SchemaMarkup({ type, data }: SchemaMarkupProps) {
         reviewedBy: pageData.reviewedBy ? {
           "@type": "Person",
           name: pageData.reviewedBy
-        } : undefined
+        } : undefined,
+        speakable: pageData.speakable || {
+          "@type": "SpeakableSpecification",
+          cssSelector: ["h1", "h2", ".speakable"]
+        },
+        isPartOf: {
+          "@id": "https://ahycc.com/#website"
+        },
+        about: {
+          "@type": "Thing",
+          name: "Mental Health Therapy in Grand Blanc, Michigan"
+        },
+        primaryImageOfPage: {
+          "@type": "ImageObject",
+          url: "https://ahycc.com/ahycc-transparent-logo-mar6gb1g.png"
+        }
       };
       break;
 
@@ -162,6 +253,7 @@ export default function SchemaMarkup({ type, data }: SchemaMarkupProps) {
       schemaData = {
         ...schemaData,
         "@type": "Person",
+        "@id": `${therapistData.url}#person`,
         name: therapistData.name,
         description: therapistData.description,
         url: therapistData.url,
@@ -176,7 +268,32 @@ export default function SchemaMarkup({ type, data }: SchemaMarkupProps) {
           "@type": "EducationalOccupationalCredential",
           name: credential
         })),
-        sameAs: therapistData.sameAs
+        sameAs: therapistData.sameAs,
+        areaServed: therapistData.areaServed || [
+          "Grand Blanc, Michigan", 
+          "Genesee County, Michigan", 
+          "Michigan"
+        ],
+        knowsAbout: therapistData.knowsAbout || [
+          "Depression", 
+          "Anxiety", 
+          "LGBTQ+ Issues", 
+          "Trauma", 
+          "Cognitive Behavioral Therapy", 
+          "Mental Health"
+        ],
+        hasOccupation: therapistData.hasOccupation || {
+          "@type": "Occupation",
+          name: "Licensed Master Social Worker",
+          occupationLocation: {
+            "@type": "Place",
+            address: {
+              "@type": "PostalAddress",
+              addressLocality: "Grand Blanc",
+              addressRegion: "MI"
+            }
+          }
+        }
       };
       break;
 
@@ -209,8 +326,26 @@ export default function SchemaMarkup({ type, data }: SchemaMarkupProps) {
           url: serviceData.provider.url
         },
         serviceType: serviceData.serviceType,
-        areaServed: serviceData.areaServed,
-        audience: serviceData.audience
+        areaServed: serviceData.areaServed || [
+          {
+            "@type": "City",
+            name: "Grand Blanc"
+          },
+          {
+            "@type": "County",
+            name: "Genesee County"
+          },
+          {
+            "@type": "State",
+            name: "Michigan"
+          }
+        ],
+        audience: serviceData.audience,
+        availableChannel: serviceData.availableChannel || {
+          "@type": "ServiceChannel",
+          name: "Online Appointment Booking",
+          url: "https://ahealthieryoucounselingcenter.clientsecure.me"
+        }
       };
       break;
 
@@ -240,7 +375,16 @@ export default function SchemaMarkup({ type, data }: SchemaMarkupProps) {
         mainEntityOfPage: {
           "@type": "WebPage",
           "@id": articleData.url
-        }
+        },
+        keywords: articleData.keywords || [
+          "mental health", 
+          "therapy", 
+          "Grand Blanc", 
+          "Michigan", 
+          "depression", 
+          "anxiety"
+        ],
+        articleSection: articleData.articleSection || "Mental Health Resources"
       };
       break;
   }
