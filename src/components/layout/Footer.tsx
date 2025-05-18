@@ -27,7 +27,7 @@ export default function Footer() {
               <a 
                 href="#" 
                 onClick={(e) => e.preventDefault()}
-                className="bg-white p-1 rounded-full"
+                className="bg-blue-600 p-1 rounded-full"
               >
                 <Image 
                   src="/psychologytoday-matwj84l.webp" 
