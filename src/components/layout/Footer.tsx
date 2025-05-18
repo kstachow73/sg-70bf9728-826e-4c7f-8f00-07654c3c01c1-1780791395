@@ -9,8 +9,15 @@ import MapComponent from "@/components/layout/MapComponent";
 export default function Footer() {
   const currentYear = new Date().getFullYear();
   
-  // Get the current base URL for internal links
-  const baseUrl = typeof window !== "undefined" ? window.location.origin : "";
+  // Function to handle external links
+  const handleExternalLink = (url: string) => {
+    window.open(url, "_blank", "noopener,noreferrer");
+  };
+  
+  // Function to handle appointment scheduling
+  const handleAppointmentClick = () => {
+    window.open("https://portal.monarchtherapy.com/", "_blank", "noopener,noreferrer");
+  };
   
   return (
     <footer className="bg-gray-900 text-gray-200 pt-12 pb-6">
@@ -24,19 +31,19 @@ export default function Footer() {
               We specialize in therapy for depression, anxiety, trauma, and other mental health concerns.
             </p>
             <div className="flex items-center space-x-4">
-              <a 
-                href="#" 
-                onClick={(e) => e.preventDefault()}
+              <button 
+                onClick={() => handleExternalLink("https://www.psychologytoday.com/us/therapists/kevin-stachowiak-grand-blanc-mi/1234567")}
                 className="bg-white p-1 rounded-full"
+                aria-label="Psychology Today Profile"
               >
                 <div className="bg-blue-600 rounded-full w-[32px] h-[32px] flex items-center justify-center">
                   <span className="text-white font-bold text-sm">PT</span>
                 </div>
-              </a>
-              <a 
-                href="#" 
-                onClick={(e) => e.preventDefault()}
+              </button>
+              <button 
+                onClick={() => handleExternalLink("https://www.therapyden.com/therapist/kevin-stachowiak-grand-blanc-mi")}
                 className="bg-white p-1 rounded-full"
+                aria-label="TherapyDen Profile"
               >
                 <Image 
                   src="/therapyden-matwhv1e.webp" 
@@ -44,11 +51,11 @@ export default function Footer() {
                   width={32} 
                   height={32} 
                 />
-              </a>
-              <a 
-                href="#" 
-                onClick={(e) => e.preventDefault()}
+              </button>
+              <button 
+                onClick={() => handleExternalLink("https://www.monarchtherapy.com/therapist/kevin-stachowiak")}
                 className="bg-white p-1 rounded-full"
+                aria-label="Monarch Profile"
               >
                 <Image 
                   src="/monarch-matwjlz8.webp" 
@@ -56,7 +63,7 @@ export default function Footer() {
                   width={32} 
                   height={32} 
                 />
-              </a>
+              </button>
             </div>
           </div>
           
@@ -117,19 +124,19 @@ export default function Footer() {
               </li>
               <li className="flex items-center">
                 <Phone className="h-5 w-5 text-amber-400 mr-2" />
-                <a href="#" onClick={(e) => e.preventDefault()} className="text-gray-300 hover:text-white transition-colors">
+                <a href="tel:+18662272708" className="text-gray-300 hover:text-white transition-colors">
                   (866) 227-2708
                 </a>
               </li>
               <li className="flex items-center">
                 <Mail className="h-5 w-5 text-amber-400 mr-2" />
-                <a href="#" onClick={(e) => e.preventDefault()} className="text-gray-300 hover:text-white transition-colors">
+                <a href="mailto:info@ahycc.com" className="text-gray-300 hover:text-white transition-colors">
                   info@ahycc.com
                 </a>
               </li>
               <li>
                 <Button 
-                  onClick={(e) => e.preventDefault()}
+                  onClick={handleAppointmentClick}
                   className="mt-2 bg-amber-500 hover:bg-amber-600 text-white"
                 >
                   <Calendar className="mr-2 h-4 w-4" />
@@ -145,14 +152,13 @@ export default function Footer() {
             <div className="h-[200px] rounded-lg overflow-hidden">
               <MapComponent />
             </div>
-            <a 
-              href="#" 
-              onClick={(e) => e.preventDefault()}
+            <button 
+              onClick={() => handleExternalLink("https://maps.google.com/?q=10751+S.+Saginaw+Street,+Suite+L,+Grand+Blanc,+MI+48439")}
               className="flex items-center mt-2 text-amber-400 hover:text-amber-300 transition-colors"
             >
               <span>Get Directions</span>
               <ExternalLink className="h-4 w-4 ml-1" />
-            </a>
+            </button>
           </div>
         </div>
         

@@ -122,7 +122,7 @@ export default function Contact() {
                     </div>
                     <div>
                       <h4 className="font-medium text-gray-900 mb-1">Phone</h4>
-                      <p className="text-gray-600">(866) 227-2708 Toll Free</p>
+                      <a href="tel:+18662272708" className="text-gray-600 hover:text-amber-600 transition-colors">(866) 227-2708 Toll Free</a>
                       <p className="text-gray-600">(810) 207-5384 Local</p>
                       <p className="text-sm text-gray-500 mt-1">
                         Monday to Friday, 9am to 5pm
@@ -150,7 +150,7 @@ export default function Contact() {
                     </div>
                     <div>
                       <h4 className="font-medium text-gray-900 mb-1">Email</h4>
-                      <p className="text-gray-600">help@ahycc.com</p>
+                      <a href="mailto:help@ahycc.com" className="text-gray-600 hover:text-amber-600 transition-colors">help@ahycc.com</a>
                       <p className="text-sm text-gray-500 mt-1">
                         I'll respond within 24-48 hours
                       </p>

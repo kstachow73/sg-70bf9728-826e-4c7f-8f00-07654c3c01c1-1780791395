@@ -4,6 +4,10 @@ import Link from "next/link";
 import Image from "next/image";
 
 export default function Hero() {
+  const handleScheduleClick = () => {
+    window.open("https://portal.monarchtherapy.com/", "_blank", "noopener,noreferrer");
+  };
+
   return (
     <section className="relative overflow-hidden bg-gradient-to-b from-amber-50 to-white">
       {/* Background Pattern */}
@@ -44,7 +48,7 @@ export default function Hero() {
                 <Button 
                   size="lg" 
                   className="bg-amber-600 hover:bg-amber-700 text-white h-12 px-6 text-lg"
-                  onClick={() => window.open("https://ahealthieryoucounselingcenter.clientsecure.me", "_blank")}
+                  onClick={handleScheduleClick}
                   aria-label="Schedule an appointment"
                 >
                   Schedule Appointment

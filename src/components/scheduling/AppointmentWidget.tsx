@@ -5,11 +5,9 @@ import { Button } from "@/components/ui/button";
 import { Calendar } from "lucide-react";
 
 export default function AppointmentWidget() {
-  const handleAppointmentClick = (e: React.MouseEvent) => {
-    e.preventDefault();
-    
-    // Prevent opening external URL in demo environment
-    // In a real production environment, this would open the scheduling system
+  const handleAppointmentClick = () => {
+    // Open the scheduling portal in a new tab
+    window.open("https://portal.monarchtherapy.com/", "_blank", "noopener,noreferrer");
     
     // Track event if we're in the browser
     if (typeof window !== "undefined") {
