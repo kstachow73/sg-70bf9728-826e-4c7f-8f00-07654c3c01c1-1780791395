@@ -78,7 +78,7 @@ class ActionProvider {
 
   handleInsurance() {
     const message = this.createChatBotMessage(
-      "Kevin accepts many major insurance plans. For specific information about your coverage, please contact our office with your insurance details at (866) 227-2708 or email help@ahycc.com. Self-pay options and superbills for out-of-network reimbursement are also available.",
+      "Kevin accepts many major insurance plans including Blue Cross Blue Shield, Blue Care Network, Aetna, Cigna, United Healthcare, Medicare, and more. For specific information about your coverage, please contact our office with your insurance details at (866) 227-2708 or email help@ahycc.com. Self-pay options and superbills for out-of-network reimbursement are also available.",
       {
         delay: 500,
       }
@@ -167,6 +167,45 @@ class ActionProvider {
       "Your privacy is important to us. All therapy sessions and clinical information are protected under HIPAA privacy laws. This chatbot is designed to provide general information only and does not collect or store personal health information.",
       {
         widget: "privacyNotice",
+        delay: 500,
+      }
+    );
+
+    this.addMessageToState(message);
+  }
+
+  handleFAQs() {
+    const message = this.createChatBotMessage(
+      "Here are answers to some frequently asked questions about our services:",
+      {
+        widget: "commonFAQs",
+        delay: 500,
+      }
+    );
+
+    this.addMessageToState(message);
+  }
+
+  handleFollowUp() {
+    // Simulate retrieving user info from localStorage or CRM
+    let userName = "there";
+    if (typeof window !== "undefined") {
+      try {
+        const storedContact = localStorage.getItem("chatbot_contact");
+        if (storedContact) {
+          const contactInfo = JSON.parse(storedContact);
+          if (contactInfo.name) {
+            userName = contactInfo.name.split(" ")[0];
+          }
+        }
+      } catch (error) {
+        console.error("Error retrieving contact info:", error);
+      }
+    }
+
+    const message = this.createChatBotMessage(
+      `Thanks for chatting with us, ${userName}! Would you like me to have Kevin or someone from our team follow up with you directly about your questions?`,
+      {
         delay: 500,
       }
     );

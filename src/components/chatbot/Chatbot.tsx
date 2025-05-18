@@ -8,11 +8,22 @@ import config from "./config";
 import MessageParser from "./MessageParser";
 import ActionProvider from "./ActionProvider";
 import { Button } from "@/components/ui/button";
-import { MessageCircle, X, Shield } from "lucide-react";
+import { MessageCircle, X, Shield, User, Mail, Phone } from "lucide-react";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { trackEvent } from "@/lib/analytics";
 
 const ChatbotComponent = () => {
   const [showBot, setShowBot] = useState(false);
   const [consentGiven, setConsentGiven] = useState(false);
+  const [showContactForm, setShowContactForm] = useState(true);
+  const [contactInfo, setContactInfo] = useState({
+    name: "",
+    email: "",
+    phone: "",
+    message: ""
+  });
+  const [formSubmitted, setFormSubmitted] = useState(false);
 
   const toggleBot = () => {
     setShowBot(!showBot);
@@ -20,6 +31,42 @@ const ChatbotComponent = () => {
 
   const handleConsentGiven = () => {
     setConsentGiven(true);
+  };
+
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    const { name, value } = e.target;
+    setContactInfo(prev => ({
+      ...prev,
+      [name]: value
+    }));
+  };
+
+  const handleContactFormSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    
+    // Store contact info in localStorage for demo purposes
+    // In a real implementation, this would be sent to a CRM system
+    if (typeof window !== "undefined") {
+      localStorage.setItem("chatbot_contact", JSON.stringify(contactInfo));
+      
+      // Track event
+      trackEvent("Chatbot Contact Form Submitted", {
+        category: "Engagement",
+        action: "Chatbot Form Submit"
+      });
+      
+      // In a real implementation, you would send an automated text/email with FAQs
+      // For demo purposes, we'll just show a notification
+      console.log("Contact form submitted:", contactInfo);
+      
+      // Show notification to admin (simulated)
+      setTimeout(() => {
+        console.log("Admin notification: New chat inquiry received");
+      }, 1000);
+    }
+    
+    setFormSubmitted(true);
+    setShowContactForm(false);
   };
 
   return (
@@ -71,6 +118,88 @@ const ChatbotComponent = () => {
                 </Button>
               </div>
             </div>
+          ) : showContactForm ? (
+            <div className="bg-white p-4">
+              <h3 className="font-semibold text-gray-800 mb-2">Let's Get Started</h3>
+              <p className="text-sm text-gray-600 mb-4">
+                Please provide your contact information so we can better assist you. This helps us follow up if needed.
+              </p>
+              
+              <form onSubmit={handleContactFormSubmit} className="space-y-3">
+                <div>
+                  <label htmlFor="name" className="text-sm font-medium text-gray-700 flex items-center">
+                    <User size={14} className="mr-1" /> Name
+                  </label>
+                  <Input
+                    id="name"
+                    name="name"
+                    value={contactInfo.name}
+                    onChange={handleInputChange}
+                    placeholder="Your name"
+                    className="mt-1 border-amber-200"
+                    required
+                  />
+                </div>
+                
+                <div>
+                  <label htmlFor="email" className="text-sm font-medium text-gray-700 flex items-center">
+                    <Mail size={14} className="mr-1" /> Email
+                  </label>
+                  <Input
+                    id="email"
+                    name="email"
+                    type="email"
+                    value={contactInfo.email}
+                    onChange={handleInputChange}
+                    placeholder="Your email"
+                    className="mt-1 border-amber-200"
+                    required
+                  />
+                </div>
+                
+                <div>
+                  <label htmlFor="phone" className="text-sm font-medium text-gray-700 flex items-center">
+                    <Phone size={14} className="mr-1" /> Phone (optional)
+                  </label>
+                  <Input
+                    id="phone"
+                    name="phone"
+                    value={contactInfo.phone}
+                    onChange={handleInputChange}
+                    placeholder="Your phone number"
+                    className="mt-1 border-amber-200"
+                  />
+                </div>
+                
+                <div>
+                  <label htmlFor="message" className="text-sm font-medium text-gray-700">
+                    How can we help you?
+                  </label>
+                  <Textarea
+                    id="message"
+                    name="message"
+                    value={contactInfo.message}
+                    onChange={handleInputChange}
+                    placeholder="Briefly describe what you're looking for"
+                    className="mt-1 border-amber-200"
+                    rows={3}
+                  />
+                </div>
+                
+                <div className="pt-2">
+                  <Button 
+                    type="submit"
+                    className="w-full bg-amber-600 hover:bg-amber-700 text-white"
+                  >
+                    Start Chat
+                  </Button>
+                </div>
+                
+                <p className="text-xs text-gray-500 text-center mt-2">
+                  Your information is kept private and will only be used to assist you better.
+                </p>
+              </form>
+            </div>
           ) : (
             <>
               <Chatbot
@@ -83,6 +212,12 @@ const ChatbotComponent = () => {
               <div className="bg-gray-100 p-3 text-xs text-gray-600">
                 <p className="mb-1 font-semibold">HIPAA Privacy Notice:</p>
                 <p>This is an automated assistant for general information only. Do not share personal health information. For urgent matters, please call our office at (866) 227-2708.</p>
+                {formSubmitted && (
+                  <div className="mt-2 pt-2 border-t border-gray-200">
+                    <p className="font-semibold text-amber-700">Thank you, {contactInfo.name}!</p>
+                    <p>We've received your information and will follow up if needed. You can also reach us directly at (866) 227-2708.</p>
+                  </div>
+                )}
               </div>
             </>
           )}

@@ -61,6 +61,16 @@ class MessageParser {
       return this.actionProvider.handlePrivacyQuestion();
     }
     
+    // Check for FAQ requests
+    if (this.containsFAQTerms(lowerCaseMessage)) {
+      return this.actionProvider.handleFAQs();
+    }
+    
+    // Check for follow-up requests
+    if (this.containsFollowUpTerms(lowerCaseMessage)) {
+      return this.actionProvider.handleFollowUp();
+    }
+    
     // Default response for unrecognized messages
     return this.actionProvider.handleDefault();
   }
@@ -146,6 +156,23 @@ class MessageParser {
       "data", "record", "confidentiality", "protected", "share", "disclosure"
     ];
     return privacyTerms.some(term => message.includes(term));
+  }
+  
+  containsFAQTerms(message) {
+    const faqTerms = [
+      "faq", "frequently asked", "common questions", "questions", "faqs", 
+      "more info", "tell me more", "learn more"
+    ];
+    return faqTerms.some(term => message.includes(term));
+  }
+  
+  containsFollowUpTerms(message) {
+    const followUpTerms = [
+      "follow up", "call me", "contact me", "reach out", "get back to me", 
+      "talk to someone", "speak to someone", "real person", "human", "therapist",
+      "talk to kevin", "speak with kevin", "talk to a therapist", "speak to a therapist"
+    ];
+    return followUpTerms.some(term => message.includes(term));
   }
 }
 
