@@ -85,10 +85,10 @@ export default function Header() {
               Insurance & Fees
             </Link>
             <Link
-              href="/video-creator"
+              href="/headshot-editor"
               className="px-3 py-2 text-gray-700 hover:text-amber-600 transition-colors"
             >
-              Video Creator
+              Headshot Editor
             </Link>
             <Link
               href="/faq"
@@ -171,11 +171,11 @@ export default function Header() {
                 Insurance & Fees
               </Link>
               <Link
-                href="/video-creator"
+                href="/headshot-editor"
                 className="px-3 py-2 text-gray-700 hover:text-amber-600 transition-colors"
                 onClick={closeMenu}
               >
-                Video Creator
+                Headshot Editor
               </Link>
               <Link
                 href="/faq"
