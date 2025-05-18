@@ -27,9 +27,11 @@ export default function Footer() {
               <a 
                 href="#" 
                 onClick={(e) => e.preventDefault()}
-                className="bg-blue-600 p-1 rounded-full w-[34px] h-[34px] flex items-center justify-center"
+                className="bg-white p-1 rounded-full"
               >
-                <span className="text-white font-bold text-sm">PT</span>
+                <div className="bg-blue-600 rounded-full w-[32px] h-[32px] flex items-center justify-center">
+                  <span className="text-white font-bold text-sm">PT</span>
+                </div>
               </a>
               <a 
                 href="#" 
