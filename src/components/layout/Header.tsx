@@ -2,201 +2,133 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import { Menu, X } from "lucide-react";
-import { useIsMobile } from "@/hooks/use-mobile";
+import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
+import { Menu } from "lucide-react";
 import AppointmentWidget from "@/components/scheduling/AppointmentWidget";
-import Logo from "@/components/layout/Logo";
+import { useMobile } from "@/hooks/use-mobile";
 
 export default function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const isMobile = useIsMobile();
-
+  const isMobile = useMobile();
+  
+  // Handle scroll event to change header appearance
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 10);
+      if (window.scrollY > 10) {
+        setIsScrolled(true);
+      } else {
+        setIsScrolled(false);
+      }
     };
-
+    
+    // Add scroll event listener
     window.addEventListener("scroll", handleScroll);
+    
+    // Check initial scroll position
+    handleScroll();
+    
+    // Clean up event listener
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
-
-  const toggleMenu = () => {
-    setIsMenuOpen(!isMenuOpen);
-  };
-
-  const closeMenu = () => {
-    setIsMenuOpen(false);
-  };
-
+  
   return (
-    <header
-      className={`sticky top-0 z-50 w-full transition-all duration-300 ${
-        isScrolled
-          ? "bg-white shadow-md py-2"
-          : "bg-white/95 backdrop-blur-sm py-4"
+    <header 
+      className={`sticky top-0 z-40 w-full transition-all duration-200 ${
+        isScrolled 
+          ? "bg-white/95 backdrop-blur-sm shadow-sm py-2" 
+          : "bg-white py-4"
       }`}
     >
       <div className="container mx-auto px-4 md:px-6 lg:px-8 max-w-[2000px]">
         <div className="flex items-center justify-between">
-          {/* Logo */}
-          <Link href="/" className="flex items-center" onClick={closeMenu}>
-            <div className={`transition-all duration-300 ${isScrolled ? "scale-90" : "scale-100"}`}>
-              <Logo />
-            </div>
-          </Link>
-
+          {/* Mobile Menu */}
+          <div className="lg:hidden">
+            <Sheet>
+              <SheetTrigger asChild>
+                <Button variant="ghost" size="icon" className="mr-2">
+                  <Menu className="h-6 w-6" />
+                  <span className="sr-only">Toggle menu</span>
+                </Button>
+              </SheetTrigger>
+              <SheetContent side="left" className="w-[300px] sm:w-[400px]">
+                <nav className="flex flex-col gap-4 mt-8">
+                  <Link href="/" className="text-lg font-medium px-2 py-2 rounded-md hover:bg-gray-100">
+                    Home
+                  </Link>
+                  <Link href="/about" className="text-lg font-medium px-2 py-2 rounded-md hover:bg-gray-100">
+                    About
+                  </Link>
+                  <Link href="/services" className="text-lg font-medium px-2 py-2 rounded-md hover:bg-gray-100">
+                    Services
+                  </Link>
+                  <Link href="/insurance-fees" className="text-lg font-medium px-2 py-2 rounded-md hover:bg-gray-100">
+                    Insurance & Fees
+                  </Link>
+                  <Link href="/resources" className="text-lg font-medium px-2 py-2 rounded-md hover:bg-gray-100">
+                    Resources
+                  </Link>
+                  <Link href="/blog" className="text-lg font-medium px-2 py-2 rounded-md hover:bg-gray-100">
+                    Blog
+                  </Link>
+                  <Link href="/faq" className="text-lg font-medium px-2 py-2 rounded-md hover:bg-gray-100">
+                    FAQ
+                  </Link>
+                  <Link href="/contact" className="text-lg font-medium px-2 py-2 rounded-md hover:bg-gray-100">
+                    Contact
+                  </Link>
+                  <div className="mt-4">
+                    <AppointmentWidget />
+                  </div>
+                </nav>
+              </SheetContent>
+            </Sheet>
+          </div>
+          
+          {/* Site Title/Logo */}
+          <div className={`transition-all duration-200 ${isScrolled ? "scale-90" : "scale-100"}`}>
+            <Link href="/" className="flex items-center">
+              <span className="text-xl md:text-2xl font-bold text-gray-900">
+                A Healthier You
+              </span>
+              <span className="ml-2 text-lg md:text-xl text-gray-600">
+                Counseling Center
+              </span>
+            </Link>
+          </div>
+          
           {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center space-x-1 lg:space-x-2">
-            <Link
-              href="/"
-              className="px-3 py-2 text-gray-700 hover:text-amber-600 transition-colors"
-            >
+          <nav className="hidden lg:flex items-center space-x-1">
+            <Link href="/" className="px-3 py-2 text-gray-700 hover:text-amber-600 rounded-md text-sm font-medium">
               Home
             </Link>
-            <Link
-              href="/services"
-              className="px-3 py-2 text-gray-700 hover:text-amber-600 transition-colors"
-            >
-              Services
-            </Link>
-            <Link
-              href="/about"
-              className="px-3 py-2 text-gray-700 hover:text-amber-600 transition-colors"
-            >
+            <Link href="/about" className="px-3 py-2 text-gray-700 hover:text-amber-600 rounded-md text-sm font-medium">
               About
             </Link>
-            <Link
-              href="/therapy-approaches"
-              className="px-3 py-2 text-gray-700 hover:text-amber-600 transition-colors"
-            >
-              Therapy Approaches
+            <Link href="/services" className="px-3 py-2 text-gray-700 hover:text-amber-600 rounded-md text-sm font-medium">
+              Services
             </Link>
-            <Link
-              href="/resources"
-              className="px-3 py-2 text-gray-700 hover:text-amber-600 transition-colors"
-            >
-              Resources
-            </Link>
-            <Link
-              href="/insurance-fees"
-              className="px-3 py-2 text-gray-700 hover:text-amber-600 transition-colors"
-            >
+            <Link href="/insurance-fees" className="px-3 py-2 text-gray-700 hover:text-amber-600 rounded-md text-sm font-medium">
               Insurance & Fees
             </Link>
-            <Link
-              href="/headshot-editor"
-              className="px-3 py-2 text-gray-700 hover:text-amber-600 transition-colors"
-            >
-              Headshot Editor
+            <Link href="/resources" className="px-3 py-2 text-gray-700 hover:text-amber-600 rounded-md text-sm font-medium">
+              Resources
             </Link>
-            <Link
-              href="/faq"
-              className="px-3 py-2 text-gray-700 hover:text-amber-600 transition-colors"
-            >
+            <Link href="/blog" className="px-3 py-2 text-gray-700 hover:text-amber-600 rounded-md text-sm font-medium">
+              Blog
+            </Link>
+            <Link href="/faq" className="px-3 py-2 text-gray-700 hover:text-amber-600 rounded-md text-sm font-medium">
               FAQ
             </Link>
-            <Link
-              href="/#contact"
-              className="px-3 py-2 text-gray-700 hover:text-amber-600 transition-colors"
-            >
+            <Link href="/contact" className="px-3 py-2 text-gray-700 hover:text-amber-600 rounded-md text-sm font-medium">
               Contact
             </Link>
-            <div className="ml-2">
-              <AppointmentWidget />
-            </div>
           </nav>
-
-          {/* Mobile Menu Button */}
-          <div className="md:hidden flex items-center">
-            <Button
-              variant="ghost"
-              size="icon"
-              onClick={toggleMenu}
-              aria-label={isMenuOpen ? "Close menu" : "Open menu"}
-            >
-              {isMenuOpen ? (
-                <X className="h-6 w-6" />
-              ) : (
-                <Menu className="h-6 w-6" />
-              )}
-            </Button>
+          
+          {/* CTA Button - Hidden on mobile, shown in sheet */}
+          <div className="hidden lg:block">
+            <AppointmentWidget />
           </div>
         </div>
-
-        {/* Mobile Navigation */}
-        {isMenuOpen && isMobile && (
-          <nav className="md:hidden pt-4 pb-6">
-            <div className="flex flex-col space-y-3">
-              <Link
-                href="/"
-                className="px-3 py-2 text-gray-700 hover:text-amber-600 transition-colors"
-                onClick={closeMenu}
-              >
-                Home
-              </Link>
-              <Link
-                href="/services"
-                className="px-3 py-2 text-gray-700 hover:text-amber-600 transition-colors"
-                onClick={closeMenu}
-              >
-                Services
-              </Link>
-              <Link
-                href="/about"
-                className="px-3 py-2 text-gray-700 hover:text-amber-600 transition-colors"
-                onClick={closeMenu}
-              >
-                About
-              </Link>
-              <Link
-                href="/therapy-approaches"
-                className="px-3 py-2 text-gray-700 hover:text-amber-600 transition-colors"
-                onClick={closeMenu}
-              >
-                Therapy Approaches
-              </Link>
-              <Link
-                href="/resources"
-                className="px-3 py-2 text-gray-700 hover:text-amber-600 transition-colors"
-                onClick={closeMenu}
-              >
-                Resources
-              </Link>
-              <Link
-                href="/insurance-fees"
-                className="px-3 py-2 text-gray-700 hover:text-amber-600 transition-colors"
-                onClick={closeMenu}
-              >
-                Insurance & Fees
-              </Link>
-              <Link
-                href="/headshot-editor"
-                className="px-3 py-2 text-gray-700 hover:text-amber-600 transition-colors"
-                onClick={closeMenu}
-              >
-                Headshot Editor
-              </Link>
-              <Link
-                href="/faq"
-                className="px-3 py-2 text-gray-700 hover:text-amber-600 transition-colors"
-                onClick={closeMenu}
-              >
-                FAQ
-              </Link>
-              <Link
-                href="/#contact"
-                className="px-3 py-2 text-gray-700 hover:text-amber-600 transition-colors"
-                onClick={closeMenu}
-              >
-                Contact
-              </Link>
-              <div className="pt-2">
-                <AppointmentWidget />
-              </div>
-            </div>
-          </nav>
-        )}
       </div>
     </header>
   );

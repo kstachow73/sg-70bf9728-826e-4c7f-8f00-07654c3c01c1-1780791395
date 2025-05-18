@@ -7,13 +7,6 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Calendar, Clock, Phone, Video } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
-import ClientOnly from "@/components/ClientOnly";
-
-// Dynamically import analytics to prevent SSR issues
-const loadAnalytics = async () => {
-  const analytics = await import("@/lib/analytics").then(mod => mod.default);
-  return analytics;
-};
 
 interface AppointmentType {
   id: string;
@@ -55,7 +48,7 @@ export default function EnhancedAppointmentWidget() {
   const [appointmentType, setAppointmentType] = useState<string>("");
   const { toast } = useToast();
 
-  const handleAppointmentRequest = useCallback(async () => {
+  const handleAppointmentRequest = useCallback(() => {
     if (!appointmentType) {
       toast({
         title: "Please Select Session Type",
@@ -65,83 +58,85 @@ export default function EnhancedAppointmentWidget() {
       return;
     }
 
-    // Track the appointment request
-    const analytics = await loadAnalytics();
-    analytics.trackEvent("Appointment Request", {
-      category: "Scheduling",
-      action: "Appointment Request",
-      label: appointmentType,
-    });
+    // Track event if we're in the browser
+    if (typeof window !== "undefined") {
+      // Import analytics dynamically to avoid SSR issues
+      import("@/lib/analytics").then(({ trackEvent }) => {
+        trackEvent("Appointment Request", {
+          category: "Scheduling",
+          action: "Appointment Request",
+          label: appointmentType,
+        });
+      });
+    }
 
     // Open scheduling portal
     window.open("https://portal.monarchtherapy.com/", "_blank");
   }, [appointmentType, toast]);
 
   return (
-    <ClientOnly>
-      <Card className="w-full max-w-2xl mx-auto">
-        <CardHeader>
-          <CardTitle>Schedule Your Session</CardTitle>
-          <CardDescription>
-            Choose your preferred session type and schedule a time that works for you.
-          </CardDescription>
-        </CardHeader>
-        
-        <CardContent>
-          <div className="space-y-4">
-            <div className="space-y-2">
-              <label className="text-sm font-medium">Session Type</label>
-              <Select value={appointmentType} onValueChange={setAppointmentType}>
-                <SelectTrigger>
-                  <SelectValue placeholder="Select session type" />
-                </SelectTrigger>
-                <SelectContent>
-                  {appointmentTypes.map((type) => (
-                    <SelectItem key={type.id} value={type.id}>
-                      <div className="flex items-center gap-2">
-                        {type.icon}
-                        <div>
-                          <p className="font-medium">{type.title}</p>
-                          <p className="text-xs text-gray-500">
-                            {type.duration} • {type.price}
-                          </p>
-                        </div>
+    <Card className="w-full max-w-2xl mx-auto">
+      <CardHeader>
+        <CardTitle>Schedule Your Session</CardTitle>
+        <CardDescription>
+          Choose your preferred session type and schedule a time that works for you.
+        </CardDescription>
+      </CardHeader>
+      
+      <CardContent>
+        <div className="space-y-4">
+          <div className="space-y-2">
+            <label className="text-sm font-medium">Session Type</label>
+            <Select value={appointmentType} onValueChange={setAppointmentType}>
+              <SelectTrigger>
+                <SelectValue placeholder="Select session type" />
+              </SelectTrigger>
+              <SelectContent>
+                {appointmentTypes.map((type) => (
+                  <SelectItem key={type.id} value={type.id}>
+                    <div className="flex items-center gap-2">
+                      {type.icon}
+                      <div>
+                        <p className="font-medium">{type.title}</p>
+                        <p className="text-xs text-gray-500">
+                          {type.duration} • {type.price}
+                        </p>
                       </div>
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-            </div>
+                    </div>
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
 
-            {appointmentType && (
-              <div className="bg-amber-50 p-4 rounded-lg">
-                <div className="flex items-start gap-3">
-                  <Clock className="h-5 w-5 text-amber-600 mt-1" />
-                  <div>
-                    <h4 className="font-medium text-amber-900">
-                      What to Expect
-                    </h4>
-                    <p className="text-sm text-amber-800 mt-1">
-                      {appointmentTypes.find(type => type.id === appointmentType)?.description}
-                    </p>
-                  </div>
+          {appointmentType && (
+            <div className="bg-amber-50 p-4 rounded-lg">
+              <div className="flex items-start gap-3">
+                <Clock className="h-5 w-5 text-amber-600 mt-1" />
+                <div>
+                  <h4 className="font-medium text-amber-900">
+                    What to Expect
+                  </h4>
+                  <p className="text-sm text-amber-800 mt-1">
+                    {appointmentTypes.find(type => type.id === appointmentType)?.description}
+                  </p>
                 </div>
               </div>
-            )}
-          </div>
-        </CardContent>
-        
-        <CardFooter>
-          <Button 
-            onClick={handleAppointmentRequest}
-            className="w-full bg-amber-500 hover:bg-amber-600 text-white"
-            disabled={!appointmentType}
-          >
-            <Calendar className="mr-2 h-4 w-4" />
-            Schedule Now
-          </Button>
-        </CardFooter>
-      </Card>
-    </ClientOnly>
+            </div>
+          )}
+        </div>
+      </CardContent>
+      
+      <CardFooter>
+        <Button 
+          onClick={handleAppointmentRequest}
+          className="w-full bg-amber-500 hover:bg-amber-600 text-white"
+          disabled={!appointmentType}
+        >
+          <Calendar className="mr-2 h-4 w-4" />
+          Schedule Now
+        </Button>
+      </CardFooter>
+    </Card>
   );
 }

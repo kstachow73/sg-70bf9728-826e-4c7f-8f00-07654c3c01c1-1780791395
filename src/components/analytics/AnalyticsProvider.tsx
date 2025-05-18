@@ -3,34 +3,33 @@
 
 import { useEffect } from "react";
 import { useRouter } from "next/router";
-import dynamic from "next/dynamic";
 
-// Create a wrapper component for analytics
-function AnalyticsWrapper() {
+export default function AnalyticsProvider() {
   const router = useRouter();
 
   useEffect(() => {
+    // Only run in browser environment
     if (typeof window === "undefined") return;
 
-    // Initialize analytics
+    // Import analytics module dynamically
     const initAnalytics = async () => {
-      const analytics = await import("@/lib/analytics").then(mod => mod.default);
-      analytics.initialize();
-      analytics.trackPageView(window.location.pathname);
+      const { initializeAnalytics, trackPageView } = await import("@/lib/analytics");
+      
+      // Initialize analytics
+      initializeAnalytics();
+      
+      // Track initial page view
+      trackPageView(window.location.pathname);
     };
 
     initAnalytics();
 
     // Track page views on route changes
-    const handleRouteChange = (url: string) => {
+    const handleRouteChange = async (url: string) => {
       if (typeof window === "undefined") return;
       
-      const loadAnalytics = async () => {
-        const analytics = await import("@/lib/analytics").then(mod => mod.default);
-        analytics.trackPageView(url);
-      };
-      
-      loadAnalytics();
+      const { trackPageView } = await import("@/lib/analytics");
+      trackPageView(url);
     };
 
     router.events.on("routeChangeComplete", handleRouteChange);
@@ -42,10 +41,3 @@ function AnalyticsWrapper() {
 
   return null;
 }
-
-// Use dynamic import for the wrapper component
-const AnalyticsProvider = dynamic(() => Promise.resolve(AnalyticsWrapper), {
-  ssr: false,
-});
-
-export default AnalyticsProvider;

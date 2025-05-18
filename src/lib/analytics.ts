@@ -1,142 +1,89 @@
 
-// This file is imported dynamically to prevent SSR issues
+/**
+ * Simple analytics implementation that avoids SSR issues
+ */
 
-// Define types for analytics services
-interface AnalyticsService {
-  initialize: () => void;
-  trackPageView: (url: string) => void;
-  trackEvent: (name: string, params?: Record<string, any>) => void;
+// Simple event tracking function that works client-side only
+export function trackEvent(eventName: string, eventProperties?: Record<string, any>): void {
+  // Only run in browser environment
+  if (typeof window === "undefined") return;
+  
+  // Log event to console in development
+  if (process.env.NODE_ENV === "development") {
+    console.log(`[Analytics] Event: ${eventName}`, eventProperties);
+  }
+  
+  // Send to Google Analytics if available
+  if (window.gtag) {
+    try {
+      window.gtag("event", eventName, eventProperties);
+    } catch (error) {
+      console.error("Google Analytics error:", error);
+    }
+  }
 }
 
-// Google Analytics
-const initializeGA = (): void => {
-  if (typeof window === "undefined" || (window as any).gtag) return;
+// Simple page view tracking
+export function trackPageView(url: string): void {
+  // Only run in browser environment
+  if (typeof window === "undefined") return;
   
-  const GA_TRACKING_ID = process.env.NEXT_PUBLIC_GA_TRACKING_ID;
-  if (!GA_TRACKING_ID) return;
-
-  // Add Google Analytics script
-  const script1 = document.createElement("script");
-  script1.async = true;
-  script1.src = `https://www.googletagmanager.com/gtag/js?id=${GA_TRACKING_ID}`;
-  document.head.appendChild(script1);
-
-  // Initialize gtag
-  const script2 = document.createElement("script");
-  script2.innerHTML = `
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', '${GA_TRACKING_ID}', { 'send_page_view': false });
-  `;
-  document.head.appendChild(script2);
-};
-
-// Facebook Pixel
-const initializeFBPixel = (): void => {
-  if (typeof window === "undefined" || (window as any).fbq) return;
+  // Log page view to console in development
+  if (process.env.NODE_ENV === "development") {
+    console.log(`[Analytics] Page View: ${url}`);
+  }
   
-  const FB_PIXEL_ID = process.env.NEXT_PUBLIC_FB_PIXEL_ID;
-  if (!FB_PIXEL_ID) return;
-
-  // Add Facebook Pixel script
-  (window as any).fbq = function() {
-    (window as any)._fbq.push(arguments);
-  };
-  (window as any)._fbq = (window as any)._fbq || [];
-  (window as any).fbq("init", FB_PIXEL_ID);
-
-  const script = document.createElement("script");
-  script.async = true;
-  script.src = "https://connect.facebook.net/en_US/fbevents.js";
-  document.head.appendChild(script);
-};
-
-// Google Analytics implementation
-const googleAnalytics: AnalyticsService = {
-  initialize: initializeGA,
-  
-  trackPageView: (url: string): void => {
-    if (typeof window === "undefined" || !(window as any).gtag) return;
-    
+  // Send to Google Analytics if available
+  if (window.gtag) {
     try {
-      (window as any).gtag("config", process.env.NEXT_PUBLIC_GA_TRACKING_ID, {
-        page_path: url,
+      window.gtag("config", process.env.NEXT_PUBLIC_GA_TRACKING_ID || "", {
+        page_path: url
       });
     } catch (error) {
-      console.error("Google Analytics tracking error:", error);
+      console.error("Google Analytics error:", error);
     }
-  },
-  
-  trackEvent: (name: string, params?: Record<string, any>): void => {
-    if (typeof window === "undefined" || !(window as any).gtag) return;
-    
-    try {
-      (window as any).gtag("event", name, params);
-    } catch (error) {
-      console.error("Google Analytics event error:", error);
-    }
-  },
-};
-
-// Facebook Pixel implementation
-const facebookPixel: AnalyticsService = {
-  initialize: initializeFBPixel,
-  
-  trackPageView: (url: string): void => {
-    if (typeof window === "undefined" || !(window as any).fbq) return;
-    
-    try {
-      (window as any).fbq("track", "PageView");
-    } catch (error) {
-      console.error("Facebook Pixel tracking error:", error);
-    }
-  },
-  
-  trackEvent: (name: string, params?: Record<string, any>): void => {
-    if (typeof window === "undefined" || !(window as any).fbq) return;
-    
-    try {
-      (window as any).fbq("track", name, params);
-    } catch (error) {
-      console.error("Facebook Pixel event error:", error);
-    }
-  },
-};
-
-// Combined analytics service
-export class Analytics {
-  private services: AnalyticsService[] = [googleAnalytics, facebookPixel];
-  private initialized = false;
-
-  initialize(): void {
-    if (this.initialized || typeof window === "undefined") return;
-    
-    this.services.forEach(service => service.initialize());
-    this.initialized = true;
-  }
-
-  trackPageView(url: string): void {
-    if (typeof window === "undefined") return;
-    
-    if (!this.initialized) {
-      this.initialize();
-    }
-    
-    this.services.forEach(service => service.trackPageView(url));
-  }
-
-  trackEvent(name: string, params?: Record<string, any>): void {
-    if (typeof window === "undefined") return;
-    
-    if (!this.initialized) {
-      this.initialize();
-    }
-    
-    this.services.forEach(service => service.trackEvent(name, params));
   }
 }
 
-// Export a singleton instance
-const analytics = new Analytics();
+// Add Google Analytics script to the page
+export function initializeAnalytics(): void {
+  // Only run in browser environment
+  if (typeof window === "undefined") return;
+  
+  // Skip if already initialized
+  if (window.gtag) return;
+  
+  const GA_ID = process.env.NEXT_PUBLIC_GA_TRACKING_ID;
+  if (!GA_ID) return;
+  
+  // Add the Google Analytics script
+  const script = document.createElement("script");
+  script.async = true;
+  script.src = `https://www.googletagmanager.com/gtag/js?id=${GA_ID}`;
+  document.head.appendChild(script);
+  
+  // Initialize gtag
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function() {
+    window.dataLayer.push(arguments);
+  };
+  window.gtag("js", new Date());
+  window.gtag("config", GA_ID, { send_page_view: false });
+}
+
+// Export a default object for compatibility with existing code
+const analytics = {
+  trackEvent,
+  trackPageView,
+  initialize: initializeAnalytics
+};
+
 export default analytics;
+
+// Add type definitions for global window object
+declare global {
+  interface Window {
+    dataLayer: any[];
+    gtag: (...args: any[]) => void;
+  }
+}
