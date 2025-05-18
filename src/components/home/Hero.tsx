@@ -6,10 +6,21 @@ import Link from "next/link";
 import { ArrowRight, MapPin } from "lucide-react";
 import ClientOnly from "@/components/ClientOnly";
 import Image from "next/image";
+import { useState, useEffect } from "react";
 
 export default function Hero() {
+  // Use state for client-side functionality
+  const [mounted, setMounted] = useState(false);
+  
+  // Only run client-side code after mounting
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+  
   const handleScheduleClick = () => {
-    window.open("https://portal.monarchtherapy.com/", "_blank", "noopener,noreferrer");
+    if (typeof window !== "undefined") {
+      window.open("https://portal.monarchtherapy.com/", "_blank", "noopener,noreferrer");
+    }
   };
 
   return (
