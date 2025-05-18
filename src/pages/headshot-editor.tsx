@@ -1,7 +1,6 @@
 
 import { useState, useEffect } from "react";
 import Layout from "@/components/layout/Layout";
-import PhotoEditor from "@/components/image/PhotoEditor";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -9,6 +8,12 @@ import { Upload, Image as ImageIcon, User, FileImage } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import MetaTags from "@/components/seo/MetaTags";
 import Image from "next/image";
+import dynamic from "next/dynamic";
+
+// Import PhotoEditor component with dynamic import to prevent hydration errors
+const PhotoEditor = dynamic(() => import("@/components/image/PhotoEditor"), {
+  ssr: false,
+});
 
 export default function HeadshotEditor() {
   const [originalImage, setOriginalImage] = useState<string | null>(null);
@@ -276,11 +281,13 @@ export default function HeadshotEditor() {
             
             <TabsContent value="edit" className="mt-6">
               {processedImage && originalImage && (
-                <PhotoEditor 
-                  originalImage={originalImage}
-                  processedImage={processedImage}
-                  onSave={handleSaveHeadshot}
-                />
+                <div className="client-only">
+                  <PhotoEditor 
+                    originalImage={originalImage}
+                    processedImage={processedImage}
+                    onSave={handleSaveHeadshot}
+                  />
+                </div>
               )}
             </TabsContent>
           </Tabs>
