@@ -8,28 +8,28 @@ export default function ResourcesPreview() {
   const resources = [
     {
       id: "michigan-resources",
-      icon: <MapPin className="h-10 w-10 text-primary" />,
+      icon: <MapPin className="h-10 w-10 text-amber-600" />,
       title: "Michigan Mental Health Resources",
       description: "Access local support networks, Michigan-specific insurance information, and regional mental health services in Grand Blanc and surrounding areas.",
       link: "/resources/michigan"
     },
     {
       id: "seasonal-depression",
-      icon: <Brain className="h-10 w-10 text-primary" />,
+      icon: <Brain className="h-10 w-10 text-amber-600" />,
       title: "Seasonal Affective Disorder in Michigan",
       description: "Learn about coping strategies for Michigan's long winters and how to manage seasonal depression with evidence-based approaches.",
       link: "/resources/seasonal-depression"
     },
     {
       id: "anxiety-workbook",
-      icon: <Download className="h-10 w-10 text-primary" />,
+      icon: <Download className="h-10 w-10 text-amber-600" />,
       title: "Anxiety Management Toolkit",
       description: "Download our comprehensive workbook with practical exercises, journaling prompts, and mindfulness techniques for managing anxiety.",
       link: "/resources/anxiety-toolkit"
     },
     {
       id: "community-support",
-      icon: <HeartPulse className="h-10 w-10 text-primary" />,
+      icon: <HeartPulse className="h-10 w-10 text-amber-600" />,
       title: "Grand Blanc Community Support",
       description: "Discover local support groups, community resources, and partnerships with Grand Blanc schools and organizations.",
       link: "/resources/community"
@@ -68,7 +68,7 @@ export default function ResourcesPreview() {
         {/* Educational Resources - Fixed alignment with flexbox */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
           {educationalResources.map((resource, index) => (
-            <Card key={index} className="border-primary/20 hover:shadow-md transition-shadow duration-300 flex flex-col h-full">
+            <Card key={index} className="border-amber-200 hover:shadow-md transition-shadow duration-300 flex flex-col h-full">
               <CardContent className="p-6 flex flex-col h-full">
                 <h3 className="text-xl font-bold text-gray-900 mb-3">{resource.title}</h3>
                 <p className="text-gray-600 mb-6 flex-grow">{resource.description}</p>
@@ -76,7 +76,7 @@ export default function ResourcesPreview() {
                   <Button 
                     asChild 
                     variant="outline" 
-                    className="w-full border-primary/30 text-primary hover:bg-primary/5 h-10"
+                    className="w-full border-amber-400 text-amber-700 hover:bg-amber-50 h-10"
                   >
                     <Link href={resource.link}>
                       Learn More
@@ -91,9 +91,9 @@ export default function ResourcesPreview() {
         {/* Regional Resources */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-10">
           {resources.map((resource) => (
-            <Card key={resource.id} className="border-primary/20 hover:shadow-md transition-shadow duration-300 flex flex-col h-full">
+            <Card key={resource.id} className="border-amber-200 hover:shadow-md transition-shadow duration-300 flex flex-col h-full">
               <CardContent className="p-6 flex flex-col h-full">
-                <div className="bg-primary/5 p-3 rounded-full w-16 h-16 flex items-center justify-center mb-4">
+                <div className="bg-amber-50 p-3 rounded-full w-16 h-16 flex items-center justify-center mb-4">
                   {resource.icon}
                 </div>
                 <h3 className="text-xl font-bold text-gray-900 mb-3">{resource.title}</h3>
@@ -102,7 +102,7 @@ export default function ResourcesPreview() {
                   <Button 
                     asChild 
                     variant="outline" 
-                    className="w-full border-primary/30 text-primary hover:bg-primary/5 h-10"
+                    className="w-full border-amber-400 text-amber-700 hover:bg-amber-50 h-10"
                   >
                     <Link href={resource.link}>
                       Access Resource
@@ -114,17 +114,17 @@ export default function ResourcesPreview() {
           ))}
         </div>
 
-        <div className="bg-primary/5 p-8 rounded-lg border border-primary/10 max-w-4xl mx-auto">
+        <div className="bg-amber-50 p-8 rounded-lg border border-amber-200 max-w-4xl mx-auto">
           <div className="flex flex-col md:flex-row items-center gap-6">
             <div className="bg-white p-4 rounded-full">
-              <BookOpen className="h-12 w-12 text-primary" />
+              <BookOpen className="h-12 w-12 text-amber-600" />
             </div>
             <div className="flex-grow text-center md:text-left">
               <h3 className="text-2xl font-bold text-gray-900 mb-2">Comprehensive Resource Library</h3>
               <p className="text-gray-600 mb-4">
                 Our extensive library includes Michigan-specific resources, self-help workbooks, and evidence-based guides organized by condition, life stage, and treatment approach.
               </p>
-              <Button asChild size="lg" className="bg-primary hover:bg-primary/90 h-12 px-8 text-base font-medium">
+              <Button asChild size="lg" className="bg-amber-600 hover:bg-amber-700 text-white h-12 px-8 text-base font-medium">
                 <Link href="/resources">
                   Explore Full Resource Library
                 </Link>

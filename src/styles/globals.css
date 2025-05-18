@@ -5,48 +5,48 @@
 
 @layer base {
   :root {
-    --background: 150 30% 98%;
-    --foreground: 170 15% 15%;
+    --background: 36 30% 98%;
+    --foreground: 36 15% 15%;
     --card: 0 0% 100%;
-    --card-foreground: 170 15% 15%;
+    --card-foreground: 36 15% 15%;
     --popover: 0 0% 100%;
-    --popover-foreground: 170 15% 15%;
-    --primary: 160 50% 40%;
+    --popover-foreground: 36 15% 15%;
+    --primary: 36 84% 58%;
     --primary-foreground: 0 0% 100%;
-    --secondary: 150 20% 96%;
-    --secondary-foreground: 170 15% 15%;
-    --muted: 150 20% 96%;
-    --muted-foreground: 170 10% 45%;
-    --accent: 150 20% 96%;
-    --accent-foreground: 170 15% 15%;
+    --secondary: 36 20% 96%;
+    --secondary-foreground: 36 15% 15%;
+    --muted: 36 20% 96%;
+    --muted-foreground: 36 10% 45%;
+    --accent: 36 20% 96%;
+    --accent-foreground: 36 15% 15%;
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 98%;
-    --border: 150 20% 90%;
-    --input: 150 20% 90%;
-    --ring: 160 50% 40%;
+    --border: 36 20% 90%;
+    --input: 36 20% 90%;
+    --ring: 36 84% 58%;
     --radius: 0.5rem;
   }
 
   .dark {
-    --background: 170 25% 10%;
-    --foreground: 150 10% 98%;
-    --card: 170 25% 10%;
-    --card-foreground: 150 10% 98%;
-    --popover: 170 25% 10%;
-    --popover-foreground: 150 10% 98%;
-    --primary: 160 50% 40%;
+    --background: 36 25% 10%;
+    --foreground: 36 10% 98%;
+    --card: 36 25% 10%;
+    --card-foreground: 36 10% 98%;
+    --popover: 36 25% 10%;
+    --popover-foreground: 36 10% 98%;
+    --primary: 36 84% 58%;
     --primary-foreground: 0 0% 100%;
-    --secondary: 170 20% 15%;
-    --secondary-foreground: 150 10% 98%;
-    --muted: 170 20% 15%;
-    --muted-foreground: 150 10% 70%;
-    --accent: 170 20% 15%;
-    --accent-foreground: 150 10% 98%;
+    --secondary: 36 20% 15%;
+    --secondary-foreground: 36 10% 98%;
+    --muted: 36 20% 15%;
+    --muted-foreground: 36 10% 70%;
+    --accent: 36 20% 15%;
+    --accent-foreground: 36 10% 98%;
     --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 150 10% 98%;
-    --border: 170 20% 15%;
-    --input: 170 20% 15%;
-    --ring: 160 50% 40%;
+    --destructive-foreground: 36 10% 98%;
+    --border: 36 20% 15%;
+    --input: 36 20% 15%;
+    --ring: 36 84% 58%;
   }
 }
 
@@ -96,20 +96,20 @@
 
 /* Standardized button styles */
 .btn-primary {
-  @apply bg-primary hover:bg-primary/90 text-white h-12 px-6 text-base font-medium shadow-md transition-all duration-300;
+  @apply bg-amber-600 hover:bg-amber-700 text-white h-12 px-6 text-base font-medium shadow-md transition-all duration-300;
 }
 
 .btn-secondary {
-  @apply border-primary/30 text-primary hover:bg-primary/5 h-12 px-6 text-base font-medium;
+  @apply border-amber-400 text-amber-700 hover:bg-amber-50 h-12 px-6 text-base font-medium;
 }
 
 .btn-outline {
-  @apply bg-white border-primary/30 text-primary hover:bg-primary/5 h-12 px-6 text-base font-medium;
+  @apply bg-white border-amber-400 text-amber-700 hover:bg-amber-50 h-12 px-6 text-base font-medium;
 }
 
 /* Standardized card styles */
 .card-standard {
-  @apply border-primary/20 hover:shadow-md transition-shadow duration-300 flex flex-col;
+  @apply border-amber-200 hover:shadow-md transition-shadow duration-300 flex flex-col;
 }
 
 .card-content-standard {
