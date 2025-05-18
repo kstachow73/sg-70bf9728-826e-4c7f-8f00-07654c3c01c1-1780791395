@@ -5,88 +5,49 @@
 
 @layer base {
   :root {
-    /* Mindful Greens Color Palette */
-    --background: 60 5% 97%;
-    --foreground: 160 30% 15%;
+    --background: 0 0% 100%;
+    --foreground: 20 14.3% 4.1%;
     --card: 0 0% 100%;
-    --card-foreground: 160 30% 15%;
+    --card-foreground: 20 14.3% 4.1%;
     --popover: 0 0% 100%;
-    --popover-foreground: 160 30% 15%;
-    --primary: 150 20% 53%;
-    --primary-foreground: 0 0% 100%;
-    --secondary: 210 15% 69%;
-    --secondary-foreground: 160 30% 15%;
-    --muted: 150 10% 96%;
-    --muted-foreground: 160 15% 40%;
-    --accent: 40 50% 60%;
-    --accent-foreground: 160 30% 15%;
+    --popover-foreground: 20 14.3% 4.1%;
+    --primary: 38 92% 50%;
+    --primary-foreground: 26 83.3% 14.1%;
+    --secondary: 38 100% 97%;
+    --secondary-foreground: 24 9.8% 10%;
+    --muted: 60 4.8% 95.9%;
+    --muted-foreground: 25 5.3% 44.7%;
+    --accent: 38 100% 97%;
+    --accent-foreground: 24 9.8% 10%;
     --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 0 0% 100%;
-    --border: 150 15% 90%;
-    --input: 150 15% 90%;
-    --ring: 150 20% 53%;
-    --radius: 0.5rem;
+    --destructive-foreground: 60 9.1% 97.8%;
+    --border: 38 12% 90%;
+    --input: 38 12% 90%;
+    --ring: 35 91% 65%;
+    --radius: 0.75rem;
   }
 
   .dark {
-    --background: 160 30% 10%;
-    --foreground: 0 0% 95%;
-    --card: 160 30% 12%;
-    --card-foreground: 0 0% 95%;
-    --popover: 160 30% 12%;
-    --popover-foreground: 0 0% 95%;
-    --primary: 150 20% 53%;
-    --primary-foreground: 0 0% 100%;
-    --secondary: 210 15% 69%;
-    --secondary-foreground: 160 30% 15%;
-    --muted: 160 20% 20%;
-    --muted-foreground: 160 10% 70%;
-    --accent: 40 50% 60%;
-    --accent-foreground: 0 0% 100%;
+    --background: 20 14.3% 4.1%;
+    --foreground: 60 9.1% 97.8%;
+    --card: 20 14.3% 4.1%;
+    --card-foreground: 60 9.1% 97.8%;
+    --popover: 20 14.3% 4.1%;
+    --popover-foreground: 60 9.1% 97.8%;
+    --primary: 38 92% 50%;
+    --primary-foreground: 26 83.3% 14.1%;
+    --secondary: 12 6.5% 15.1%;
+    --secondary-foreground: 60 9.1% 97.8%;
+    --muted: 12 6.5% 15.1%;
+    --muted-foreground: 24 5.3% 64.7%;
+    --accent: 12 6.5% 15.1%;
+    --accent-foreground: 60 9.1% 97.8%;
     --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 0 0% 95%;
-    --border: 160 20% 20%;
-    --input: 160 20% 20%;
-    --ring: 150 20% 53%;
+    --destructive-foreground: 60 9.1% 97.8%;
+    --border: 12 6.5% 15.1%;
+    --input: 12 6.5% 15.1%;
+    --ring: 35 91% 65%;
   }
-}
-
-/* Accessibility Styles */
-html[data-font-size="large"] {
-  font-size: 18px;
-}
-
-html[data-font-size="x-large"] {
-  font-size: 20px;
-}
-
-html[data-contrast="high"] {
-  filter: contrast(1.2);
-}
-
-html[data-reduced-motion="true"] * {
-  transition-duration: 0.001ms !important;
-  animation-duration: 0.001ms !important;
-  animation-iteration-count: 1 !important;
-  scroll-behavior: auto !important;
-}
-
-/* Mobile Optimizations */
-.touch-device button,
-.touch-device a {
-  min-height: 44px;
-  min-width: 44px;
-}
-
-.touch-device input,
-.touch-device select,
-.touch-device textarea {
-  font-size: 16px; /* Prevents iOS zoom on focus */
-}
-
-/* Performance Optimizations */
-img {
-  content-visibility: auto;
 }
 
 @layer base {
@@ -95,94 +56,167 @@ img {
   }
   body {
     @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display tracking-tight;
+  }
+  p, li, a, span, div {
+    @apply font-body;
   }
 }
 
-/* Direct color overrides for Mindful Greens */
-.bg-amber-50 {
-  background-color: hsl(150, 10%, 96%);
+/* Typography System */
+@layer components {
+  .heading-1 {
+    @apply text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-gray-900;
+  }
+  .heading-2 {
+    @apply text-3xl md:text-4xl font-bold text-gray-900;
+  }
+  .heading-3 {
+    @apply text-2xl md:text-3xl font-bold text-gray-900;
+  }
+  .heading-4 {
+    @apply text-xl font-bold text-gray-900;
+  }
+  .subtitle-large {
+    @apply text-xl md:text-2xl text-amber-700 font-semibold;
+  }
+  .subtitle-medium {
+    @apply text-lg md:text-xl text-gray-600;
+  }
+  .body-large {
+    @apply text-lg text-gray-700 leading-relaxed;
+  }
+  .body-medium {
+    @apply text-base text-gray-700 leading-relaxed;
+  }
+  .body-small {
+    @apply text-sm text-gray-600;
+  }
+  .caption {
+    @apply text-xs text-gray-500;
+  }
 }
 
-.bg-amber-100 {
-  background-color: hsl(150, 15%, 90%);
+/* Button System */
+@layer components {
+  .btn-primary {
+    @apply bg-amber-600 hover:bg-amber-700 text-white font-medium rounded-md shadow-sm transition-all duration-200;
+  }
+  .btn-secondary {
+    @apply bg-white border border-amber-300 text-amber-700 hover:bg-amber-50 font-medium rounded-md transition-colors;
+  }
+  .btn-tertiary {
+    @apply bg-transparent text-amber-700 hover:text-amber-800 font-medium underline-offset-4 hover:underline transition-colors;
+  }
+  .btn-lg {
+    @apply h-12 px-6 text-base;
+  }
+  .btn-md {
+    @apply h-10 px-5 text-sm;
+  }
+  .btn-sm {
+    @apply h-8 px-4 text-xs;
+  }
 }
 
-.bg-amber-200 {
-  background-color: hsl(150, 15%, 85%);
+/* Card System */
+@layer components {
+  .card-primary {
+    @apply bg-white border border-amber-200 rounded-lg shadow-sm overflow-hidden;
+  }
+  .card-secondary {
+    @apply bg-amber-50 border border-amber-100 rounded-lg overflow-hidden;
+  }
+  .card-interactive {
+    @apply bg-white border border-amber-200 rounded-lg shadow-sm overflow-hidden hover:shadow-md transition-shadow;
+  }
 }
 
-.bg-amber-300 {
-  background-color: hsl(150, 15%, 80%);
+/* Section Spacing */
+@layer components {
+  .section-padding {
+    @apply py-16;
+  }
+  .section-spacing {
+    @apply space-y-12;
+  }
+  .container-padding {
+    @apply px-4 md:px-6 lg:px-8;
+  }
 }
 
-.bg-amber-400 {
-  background-color: hsl(150, 20%, 70%);
+/* Animation Utilities */
+@layer utilities {
+  .transition-standard {
+    @apply transition-all duration-300 ease-in-out;
+  }
+  .hover-lift {
+    @apply hover:-translate-y-1 hover:shadow-md transition-all duration-300;
+  }
+  .hover-scale {
+    @apply hover:scale-105 transition-transform duration-300;
+  }
 }
 
-.bg-amber-500 {
-  background-color: hsl(150, 20%, 60%);
+/* Aspect Ratio Fixes */
+.aspect-w-16 {
+  position: relative;
+  padding-bottom: 56.25%;
 }
 
-.bg-amber-600 {
-  background-color: hsl(150, 20%, 53%);
+.aspect-w-16 > * {
+  position: absolute;
+  height: 100%;
+  width: 100%;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
 }
 
-.bg-amber-700 {
-  background-color: hsl(150, 25%, 45%);
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
 }
 
-.text-amber-400 {
-  color: hsl(150, 20%, 70%);
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 4px;
 }
 
-.text-amber-500 {
-  color: hsl(150, 20%, 60%);
+::-webkit-scrollbar-thumb {
+  background: #d97706;
+  border-radius: 4px;
 }
 
-.text-amber-600 {
-  color: hsl(150, 20%, 53%);
+::-webkit-scrollbar-thumb:hover {
+  background: #b45309;
 }
 
-.text-amber-700 {
-  color: hsl(150, 25%, 45%);
+/* Focus Styles for Accessibility */
+:focus-visible {
+  outline: 2px solid #d97706;
+  outline-offset: 2px;
 }
 
-.border-amber-100 {
-  border-color: hsl(150, 15%, 90%);
-}
-
-.border-amber-200 {
-  border-color: hsl(150, 15%, 85%);
-}
-
-.border-amber-300 {
-  border-color: hsl(150, 15%, 80%);
-}
-
-.hover\:bg-amber-50:hover {
-  background-color: hsl(150, 10%, 96%);
-}
-
-.hover\:bg-amber-100:hover {
-  background-color: hsl(150, 15%, 90%);
-}
-
-.hover\:text-amber-400:hover {
-  color: hsl(150, 20%, 70%);
-}
-
-.hover\:text-amber-600:hover {
-  color: hsl(150, 20%, 53%);
-}
-
-.hover\:text-amber-700:hover {
-  color: hsl(150, 25%, 45%);
-}
-
-.from-amber-500 {
-  --tw-gradient-from: hsl(150, 20%, 60%);
-}
-
-.to-amber-600 {
-  --tw-gradient-to: hsl(150, 20%, 53%);
+/* Print Styles */
+@media print {
+  .no-print {
+    display: none;
+  }
+  
+  body {
+    font-size: 12pt;
+    color: #000;
+    background-color: #fff;
+  }
+  
+  a {
+    text-decoration: underline;
+    color: #000;
+  }
 }
