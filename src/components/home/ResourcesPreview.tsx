@@ -36,9 +36,28 @@ export default function ResourcesPreview() {
     }
   ];
 
+  // Educational resources that need alignment fixed
+  const educationalResources = [
+    {
+      title: "Understanding Anxiety: Causes and Management",
+      description: "Learn about the root causes of anxiety and effective strategies to manage symptoms.",
+      link: "/resources/anxiety-management"
+    },
+    {
+      title: "Self-Care Strategies for Mental Wellness",
+      description: "Practical self-care approaches to maintain and improve your mental health.",
+      link: "/resources/self-care"
+    },
+    {
+      title: "Depression Recovery Roadmap",
+      description: "A step-by-step guide to understanding and recovering from depression.",
+      link: "/resources/depression-recovery"
+    }
+  ];
+
   return (
     <section id="resources" className="py-16 bg-white">
-      <div className="container mx-auto px-4 md:px-6 lg:px-8 max-w-[2000px]">
+      <div className="container mx-auto px-4 md:px-6 lg:px-8 max-w-[1400px]">
         <div className="text-center mb-12">
           <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Mental Health Resources</h2>
           <p className="text-xl text-gray-600 max-w-3xl mx-auto">
@@ -46,6 +65,28 @@ export default function ResourcesPreview() {
           </p>
         </div>
 
+        {/* Educational Resources - Fixed alignment */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+          {educationalResources.map((resource, index) => (
+            <Card key={index} className="border-amber-200 hover:shadow-md transition-shadow duration-300 h-full flex flex-col">
+              <CardContent className="p-6 flex flex-col h-full">
+                <h3 className="text-xl font-bold text-gray-900 mb-3">{resource.title}</h3>
+                <p className="text-gray-600 mb-6 flex-grow">{resource.description}</p>
+                <Button 
+                  asChild 
+                  variant="outline" 
+                  className="mt-auto w-full border-amber-300 text-amber-700 hover:bg-amber-50 h-10"
+                >
+                  <Link href={resource.link}>
+                    Learn More
+                  </Link>
+                </Button>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+
+        {/* Regional Resources */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-10">
           {resources.map((resource) => (
             <Card key={resource.id} className="border-amber-200 hover:shadow-md transition-shadow duration-300 h-full">
@@ -55,7 +96,11 @@ export default function ResourcesPreview() {
                 </div>
                 <h3 className="text-xl font-bold text-gray-900 mb-3">{resource.title}</h3>
                 <p className="text-gray-600 mb-6 flex-grow">{resource.description}</p>
-                <Button asChild variant="outline" className="mt-auto w-full border-amber-300 text-amber-700 hover:bg-amber-50">
+                <Button 
+                  asChild 
+                  variant="outline" 
+                  className="mt-auto w-full border-amber-300 text-amber-700 hover:bg-amber-50 h-10"
+                >
                   <Link href={resource.link}>
                     Access Resource
                   </Link>
@@ -75,7 +120,7 @@ export default function ResourcesPreview() {
               <p className="text-gray-600 mb-4">
                 Our extensive library includes Michigan-specific resources, self-help workbooks, and evidence-based guides organized by condition, life stage, and treatment approach.
               </p>
-              <Button asChild size="lg" className="bg-amber-600 hover:bg-amber-700">
+              <Button asChild size="lg" className="bg-amber-600 hover:bg-amber-700 h-12">
                 <Link href="/resources">
                   Explore Full Resource Library
                 </Link>
