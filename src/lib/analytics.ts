@@ -1,175 +1,142 @@
 
-// Define types for Facebook Pixel tracking
-interface FbqFunction {
-  (...args: any[]): void;
-  callMethod?: (...args: any[]) => void;
-  queue?: any[][];
-  push?: FbqFunction;
-  loaded?: boolean;
-  version?: string;
+// This file is imported dynamically to prevent SSR issues
+
+// Define types for analytics services
+interface AnalyticsService {
+  initialize: () => void;
+  trackPageView: (url: string) => void;
+  trackEvent: (name: string, params?: Record<string, any>) => void;
 }
 
-declare global {
-  interface Window {
-    dataLayer: any[];
-    gtag: (...args: any[]) => void;
-    fbq: FbqFunction;
-    _fbq?: FbqFunction;
-  }
-}
-
-export interface AnalyticsEvent {
-  category: string;
-  action: string;
-  label?: string;
-  value?: number;
-  nonInteraction?: boolean;
-}
-
-export interface PageView {
-  path: string;
-  title: string;
-  referrer?: string;
-}
-
-class Analytics {
-  private initialized = false;
-  private gaId = "";
-  private fbPixelId = "";
+// Google Analytics
+const initializeGA = (): void => {
+  if (typeof window === "undefined" || (window as any).gtag) return;
   
-  init(gaId: string = "", fbPixelId: string = "") {
-    if (typeof window === "undefined") return;
+  const GA_TRACKING_ID = process.env.NEXT_PUBLIC_GA_TRACKING_ID;
+  if (!GA_TRACKING_ID) return;
+
+  // Add Google Analytics script
+  const script1 = document.createElement("script");
+  script1.async = true;
+  script1.src = `https://www.googletagmanager.com/gtag/js?id=${GA_TRACKING_ID}`;
+  document.head.appendChild(script1);
+
+  // Initialize gtag
+  const script2 = document.createElement("script");
+  script2.innerHTML = `
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', '${GA_TRACKING_ID}', { 'send_page_view': false });
+  `;
+  document.head.appendChild(script2);
+};
+
+// Facebook Pixel
+const initializeFBPixel = (): void => {
+  if (typeof window === "undefined" || (window as any).fbq) return;
+  
+  const FB_PIXEL_ID = process.env.NEXT_PUBLIC_FB_PIXEL_ID;
+  if (!FB_PIXEL_ID) return;
+
+  // Add Facebook Pixel script
+  (window as any).fbq = function() {
+    (window as any)._fbq.push(arguments);
+  };
+  (window as any)._fbq = (window as any)._fbq || [];
+  (window as any).fbq("init", FB_PIXEL_ID);
+
+  const script = document.createElement("script");
+  script.async = true;
+  script.src = "https://connect.facebook.net/en_US/fbevents.js";
+  document.head.appendChild(script);
+};
+
+// Google Analytics implementation
+const googleAnalytics: AnalyticsService = {
+  initialize: initializeGA,
+  
+  trackPageView: (url: string): void => {
+    if (typeof window === "undefined" || !(window as any).gtag) return;
     
-    this.gaId = gaId;
-    this.fbPixelId = fbPixelId;
-    
-    if (gaId) {
-      this.initGoogleAnalytics(gaId);
+    try {
+      (window as any).gtag("config", process.env.NEXT_PUBLIC_GA_TRACKING_ID, {
+        page_path: url,
+      });
+    } catch (error) {
+      console.error("Google Analytics tracking error:", error);
     }
+  },
+  
+  trackEvent: (name: string, params?: Record<string, any>): void => {
+    if (typeof window === "undefined" || !(window as any).gtag) return;
     
-    if (fbPixelId) {
-      this.initFacebookPixel(fbPixelId);
+    try {
+      (window as any).gtag("event", name, params);
+    } catch (error) {
+      console.error("Google Analytics event error:", error);
     }
+  },
+};
+
+// Facebook Pixel implementation
+const facebookPixel: AnalyticsService = {
+  initialize: initializeFBPixel,
+  
+  trackPageView: (url: string): void => {
+    if (typeof window === "undefined" || !(window as any).fbq) return;
     
+    try {
+      (window as any).fbq("track", "PageView");
+    } catch (error) {
+      console.error("Facebook Pixel tracking error:", error);
+    }
+  },
+  
+  trackEvent: (name: string, params?: Record<string, any>): void => {
+    if (typeof window === "undefined" || !(window as any).fbq) return;
+    
+    try {
+      (window as any).fbq("track", name, params);
+    } catch (error) {
+      console.error("Facebook Pixel event error:", error);
+    }
+  },
+};
+
+// Combined analytics service
+export class Analytics {
+  private services: AnalyticsService[] = [googleAnalytics, facebookPixel];
+  private initialized = false;
+
+  initialize(): void {
+    if (this.initialized || typeof window === "undefined") return;
+    
+    this.services.forEach(service => service.initialize());
     this.initialized = true;
   }
-  
-  private initGoogleAnalytics(gaId: string) {
-    const script = document.createElement("script");
-    script.async = true;
-    script.src = `https://www.googletagmanager.com/gtag/js?id=${gaId}`;
-    document.head.appendChild(script);
-    
-    window.dataLayer = window.dataLayer || [];
-    window.gtag = function gtag(...args: any[]) {
-      window.dataLayer.push(args);
-    };
-    window.gtag("js", new Date());
-    window.gtag("config", gaId, {
-      send_page_view: false, 
-    });
-  }
-  
-  private initFacebookPixel(fbPixelId: string) {
+
+  trackPageView(url: string): void {
     if (typeof window === "undefined") return;
+    
+    if (!this.initialized) {
+      this.initialize();
+    }
+    
+    this.services.forEach(service => service.trackPageView(url));
+  }
 
-    let n: FbqFunction;
-    if (window.fbq) { 
-      n = window.fbq;
-    } else {
-      n = window.fbq = function(...args: any[]) {
-        if (n.callMethod) {
-          n.callMethod.apply(n, args);
-        } else {
-          n.queue = n.queue || [];
-          n.queue.push(args);
-        }
-      };
-    }
-
-    if (!(window as any)._fbq) (window as any)._fbq = n;
-    n.push = n;
-    n.loaded = true; 
-    n.version = "2.0";
-    n.queue = n.queue || []; 
-
-    const script = document.createElement("script");
-    script.async = true;
-    script.src = "https://connect.facebook.net/en_US/fbevents.js";
-    document.head.appendChild(script);
+  trackEvent(name: string, params?: Record<string, any>): void {
+    if (typeof window === "undefined") return;
     
-    window.fbq("init", fbPixelId);
-  }
-  
-  pageView({ path, title, referrer }: PageView) {
-    if (!this.initialized || typeof window === "undefined") return;
-    
-    if (this.gaId && window.gtag) {
-      window.gtag("event", "page_view", {
-        page_path: path,
-        page_title: title,
-        page_location: window.location.href,
-        referrer: referrer || document.referrer,
-      });
+    if (!this.initialized) {
+      this.initialize();
     }
     
-    if (this.fbPixelId && window.fbq) {
-      window.fbq("track", "PageView");
-    }
-  }
-  
-  event({ category, action, label, value, nonInteraction = false }: AnalyticsEvent) {
-    if (!this.initialized || typeof window === "undefined") return;
-    
-    if (this.gaId && window.gtag) {
-      window.gtag("event", action, {
-        event_category: category,
-        event_label: label,
-        value: value,
-        non_interaction: nonInteraction,
-      });
-    }
-    
-    if (this.fbPixelId && window.fbq) {
-      if (category === "Conversion" || category === "Lead") {
-        window.fbq("track", action, {
-          content_name: label,
-          value: value,
-          currency: "USD",
-        });
-      } else {
-        // For other events, you might want a generic track or a specific mapping
-        // For now, let's assume only specific categories are tracked with fbq.
-        // Or, you could do: window.fbq("trackCustom", action, { category, label, value });
-      }
-    }
-  }
-  
-  timing(category: string, variable: string, value: number, label?: string) {
-    if (!this.initialized || typeof window === "undefined") return;
-    
-    if (this.gaId && window.gtag) {
-      window.gtag("event", "timing_complete", {
-        name: variable,
-        value: value,
-        event_category: category,
-        event_label: label,
-      });
-    }
-  }
-  
-  exception(description: string, fatal: boolean = false) {
-    if (!this.initialized || typeof window === "undefined") return;
-    
-    if (this.gaId && window.gtag) {
-      window.gtag("event", "exception", {
-        description: description,
-        fatal: fatal,
-      });
-    }
+    this.services.forEach(service => service.trackEvent(name, params));
   }
 }
 
-// Create and export a single instance
+// Export a singleton instance
 const analytics = new Analytics();
 export default analytics;
