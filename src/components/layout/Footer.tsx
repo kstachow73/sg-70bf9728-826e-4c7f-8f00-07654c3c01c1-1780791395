@@ -1,8 +1,8 @@
 
 import Link from "next/link";
 import Logo from "./Logo";
-import { Facebook, Linkedin, Instagram, Twitter, Youtube } from "lucide-react";
-import MapComponent from "./MapComponent";
+import { Facebook, Linkedin, Instagram, MapPin } from "lucide-react";
+import ClientOnly from "@/components/ClientOnly";
 import Image from "next/image";
 
 const quickLinks = [
@@ -27,8 +27,6 @@ const socialLinks = [
   { href: "https://www.facebook.com/AHealthierYouCC/", icon: Facebook, label: "Facebook" },
   { href: "https://www.linkedin.com/company/ahealthieryoucc", icon: Linkedin, label: "LinkedIn" },
   { href: "https://www.instagram.com/ahealthieryoucc/", icon: Instagram, label: "Instagram" },
-  // { href: "#", icon: Twitter, label: "Twitter" },
-  // { href: "#", icon: Youtube, label: "YouTube" },
 ];
 
 const profileLinks = [
@@ -52,6 +50,8 @@ const profileLinks = [
   },
 ];
 
+// Static copyright year to prevent hydration mismatch
+const CURRENT_YEAR = "2025";
 
 export default function Footer() {
   return (
@@ -89,7 +89,7 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Contact Info & Map Section */}
+          {/* Contact Info Section */}
           <div>
             <h3 className="text-lg font-semibold text-gray-800 mb-4">Contact Us</h3>
             <address className="not-italic text-sm space-y-2">
@@ -105,8 +105,16 @@ export default function Footer() {
                 Email: <a href="mailto:info@ahycc.com" className="hover:text-amber-600 hover:underline">info@ahycc.com</a>
               </p>
             </address>
-            <div className="mt-4 h-40 rounded-lg overflow-hidden shadow-md">
-              <MapComponent />
+            <div className="mt-4">
+              <a 
+                href="https://maps.google.com/?q=10751+S.+Saginaw+Street,+Suite+L,+Grand+Blanc,+MI+48439" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                className="inline-flex items-center text-amber-600 hover:text-amber-700"
+              >
+                <MapPin className="h-5 w-5 mr-1" />
+                <span>View on Google Maps</span>
+              </a>
             </div>
           </div>
           
@@ -123,7 +131,15 @@ export default function Footer() {
                   aria-label={`Visit our ${profile.label} profile`}
                   className="flex items-center justify-center h-10 w-10 rounded-full bg-white hover:bg-gray-100 transition-colors shadow-sm"
                 >
-                  <Image src={profile.logoSrc} alt={profile.alt} width={24} height={24} className="object-contain"/>
+                  <ClientOnly>
+                    <Image 
+                      src={profile.logoSrc} 
+                      alt={profile.alt} 
+                      width={24} 
+                      height={24} 
+                      className="object-contain"
+                    />
+                  </ClientOnly>
                 </a>
               ))}
             </div>
@@ -152,7 +168,7 @@ export default function Footer() {
         {/* Bottom Bar */}
         <div className="text-center text-xs">
           <p>
-            &copy; {new Date().getFullYear()} A Healthier You Counseling Center, PLLC. All rights reserved.
+            &copy; {CURRENT_YEAR} A Healthier You Counseling Center, PLLC. All rights reserved.
           </p>
           <p className="mt-1">
             Website designed and developed by Softgen.
