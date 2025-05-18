@@ -1,10 +1,8 @@
 
 import Link from "next/link";
 import Logo from "./Logo";
-import { Facebook, Linkedin, Instagram, Twitter, Youtube } from "lucide-react";
-import MapComponent from "./MapComponent";
+import { Facebook, Linkedin, Instagram, MapPin } from "lucide-react";
 import Image from "next/image";
-import ClientOnly from "@/components/ClientOnly";
 
 const quickLinks = [
   { href: "/", label: "Home" },
@@ -28,8 +26,6 @@ const socialLinks = [
   { href: "https://www.facebook.com/AHealthierYouCC/", icon: Facebook, label: "Facebook" },
   { href: "https://www.linkedin.com/company/ahealthieryoucc", icon: Linkedin, label: "LinkedIn" },
   { href: "https://www.instagram.com/ahealthieryoucc/", icon: Instagram, label: "Instagram" },
-  // { href: "#", icon: Twitter, label: "Twitter" },
-  // { href: "#", icon: Youtube, label: "YouTube" },
 ];
 
 const profileLinks = [
@@ -90,7 +86,7 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Contact Info & Map Section */}
+          {/* Contact Info Section */}
           <div>
             <h3 className="text-lg font-semibold text-gray-800 mb-4">Contact Us</h3>
             <address className="not-italic text-sm space-y-2">
@@ -106,14 +102,16 @@ export default function Footer() {
                 Email: <a href="mailto:info@ahycc.com" className="hover:text-amber-600 hover:underline">info@ahycc.com</a>
               </p>
             </address>
-            <div className="mt-4 h-40 rounded-lg overflow-hidden shadow-md">
-              <ClientOnly fallback={
-                <div className="w-full h-full bg-gray-100 flex items-center justify-center">
-                  <p className="text-gray-500 text-sm">Map loading...</p>
-                </div>
-              }>
-                <MapComponent />
-              </ClientOnly>
+            <div className="mt-4">
+              <a 
+                href="https://maps.google.com/?q=10751+S.+Saginaw+Street,+Suite+L,+Grand+Blanc,+MI+48439" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                className="inline-flex items-center text-amber-600 hover:text-amber-700"
+              >
+                <MapPin className="h-5 w-5 mr-1" />
+                <span>View on Google Maps</span>
+              </a>
             </div>
           </div>
           
