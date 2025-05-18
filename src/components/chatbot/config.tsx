@@ -7,6 +7,8 @@ import CrisisResources from "./widgets/CrisisResources";
 import PrivacyNotice from "./widgets/PrivacyNotice";
 import HIPAADisclaimer from "./widgets/HIPAADisclaimer";
 import CommonFAQs from "./widgets/CommonFAQs";
+import QuickReplyOptions from "./widgets/QuickReplyOptions";
+import InsuranceVerification from "./widgets/InsuranceVerification";
 
 // Define components separately to ensure clean parsing
 const BotAvatarComponent = (props: any) => <BotAvatar {...props} />;
@@ -16,17 +18,23 @@ const CrisisResourcesWidget = (props: any) => <CrisisResources {...props} />;
 const PrivacyNoticeWidget = (props: any) => <PrivacyNotice {...props} />;
 const HIPAADisclaimerWidget = (props: any) => <HIPAADisclaimer {...props} />;
 const CommonFAQsWidget = (props: any) => <CommonFAQs {...props} />;
+const QuickReplyOptionsWidget = (props: any) => <QuickReplyOptions {...props} />;
+const InsuranceVerificationWidget = (props: any) => <InsuranceVerification {...props} />;
 
 const config = {
   initialMessages: [
     createClientMessage(
       "Welcome to A Healthier You Counseling Center's virtual assistant. I can help with general information about our services, scheduling, and resources. How may I assist you today?",
-      {}
-    ),
-    createClientMessage(
-      "Here are some common questions I can answer for you:",
       {
-        widget: "commonFAQs",
+        widget: "quickReplyOptions",
+        payload: {
+          options: [
+            { text: "Schedule an appointment", value: "schedule" },
+            { text: "Learn about services", value: "services" },
+            { text: "Insurance questions", value: "insurance" },
+            { text: "Office location", value: "location" }
+          ]
+        }
       }
     ),
     createClientMessage(
@@ -85,6 +93,18 @@ const config = {
       mapStateToProps: ["messages"],
       props: {},
     },
+    {
+      widgetName: "quickReplyOptions",
+      widgetFunc: QuickReplyOptionsWidget,
+      mapStateToProps: ["messages"],
+      props: {},
+    },
+    {
+      widgetName: "insuranceVerification",
+      widgetFunc: InsuranceVerificationWidget,
+      mapStateToProps: ["messages"],
+      props: {},
+    },
   ],
   state: {
     userInfo: {
@@ -92,6 +112,10 @@ const config = {
       name: "",
       email: "",
       phone: "",
+      insuranceProvider: "",
+      appointmentType: "",
+      concernLevel: "",
+      concernDuration: ""
     },
     faqs: [
       {
@@ -121,7 +145,45 @@ const config = {
       {
         question: "What should I expect at my first appointment?",
         answer: "Your first session will involve discussing your concerns, goals, and background to develop a personalized treatment plan."
+      },
+      {
+        question: "Do you provide letters for gender-affirming care?",
+        answer: "Yes, we provide comprehensive evaluations and support letters for gender-affirming procedures following WPATH Standards of Care."
+      },
+      {
+        question: "What is your cancellation policy?",
+        answer: "We require 24 hours notice for cancellations to avoid a late cancellation fee."
       }
+    ],
+    insuranceProviders: [
+      "Blue Cross Blue Shield",
+      "Blue Care Network",
+      "Aetna",
+      "Cigna",
+      "United Healthcare",
+      "Medicare",
+      "Meridian",
+      "Optum",
+      "Beacon Health Options",
+      "McLaren Health Plan"
+    ],
+    appointmentTypes: [
+      { id: "individual", name: "Individual Therapy", description: "One-on-one sessions focused on your personal goals" },
+      { id: "telehealth", name: "Telehealth Session", description: "Virtual therapy from the comfort of your home" },
+      { id: "transgender", name: "Gender-Affirming Care", description: "Supportive therapy for gender identity exploration" },
+      { id: "depression", name: "Depression & Anxiety", description: "Specialized treatment for mood and anxiety disorders" },
+      { id: "consultation", name: "Initial Consultation", description: "First-time meeting to discuss your needs" }
+    ],
+    concernLevels: [
+      { id: "mild", name: "Mild", description: "Noticeable but manageable" },
+      { id: "moderate", name: "Moderate", description: "Affecting daily life somewhat" },
+      { id: "severe", name: "Significant", description: "Substantially impacting daily functioning" }
+    ],
+    concernDurations: [
+      { id: "recent", name: "Recent", description: "Less than 1 month" },
+      { id: "short", name: "Short-term", description: "1-3 months" },
+      { id: "medium", name: "Medium-term", description: "3-12 months" },
+      { id: "long", name: "Long-term", description: "More than 1 year" }
     ]
   },
 };

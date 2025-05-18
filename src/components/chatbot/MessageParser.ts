@@ -11,6 +11,12 @@ class MessageParser {
   parse(message) {
     const lowerCaseMessage = message.toLowerCase();
     
+    // Check for quick reply options first
+    if (lowerCaseMessage.startsWith("/")) {
+      const command = lowerCaseMessage.substring(1);
+      return this.handleCommand(command);
+    }
+    
     // Check for crisis keywords - highest priority
     if (this.containsCrisisTerms(lowerCaseMessage)) {
       return this.actionProvider.handleCrisis();
@@ -71,8 +77,74 @@ class MessageParser {
       return this.actionProvider.handleFollowUp();
     }
     
+    // Check for specific service information requests
+    if (this.containsDepressionAnxietyTerms(lowerCaseMessage)) {
+      return this.actionProvider.handleServiceInfo("depression_info");
+    }
+    
+    if (this.containsTransgenderTerms(lowerCaseMessage)) {
+      return this.actionProvider.handleServiceInfo("transgender_info");
+    }
+    
     // Default response for unrecognized messages
     return this.actionProvider.handleDefault();
+  }
+  
+  handleCommand(command) {
+    // Handle quick reply commands
+    switch(command) {
+      case "schedule":
+        return this.actionProvider.handleScheduling();
+      case "services":
+        return this.actionProvider.handleServices();
+      case "insurance":
+        return this.actionProvider.handleInsurance();
+      case "location":
+        return this.actionProvider.handleLocation();
+      case "depression_info":
+        return this.actionProvider.handleServiceInfo("depression_info");
+      case "individual_info":
+        return this.actionProvider.handleServiceInfo("individual_info");
+      case "transgender_info":
+        return this.actionProvider.handleServiceInfo("transgender_info");
+      case "telehealth_info":
+        return this.actionProvider.handleServiceInfo("telehealth_info");
+      case "directions":
+        return this.actionProvider.handleDirections();
+      case "parking":
+        return this.actionProvider.handleParking();
+      case "telehealth_schedule":
+        return this.actionProvider.handleAppointmentTypeSelected("telehealth");
+      case "telehealth_tech":
+        return this.actionProvider.handleTelehealthTech();
+      case "telehealth_insurance":
+        return this.actionProvider.handleTelehealthInsurance();
+      case "individual":
+      case "telehealth":
+      case "transgender":
+      case "depression":
+      case "consultation":
+        return this.actionProvider.handleAppointmentTypeSelected(command);
+      case "recent":
+      case "short":
+      case "medium":
+      case "long":
+        return this.actionProvider.handleConcernDuration(command);
+      case "mild":
+      case "moderate":
+      case "severe":
+        return this.actionProvider.handleConcernSeverity(command);
+      case "request_followup":
+        return this.actionProvider.handleRequestFollowup();
+      case "no_followup":
+        return this.actionProvider.handleFollowUp();
+      case "email_followup":
+      case "phone_followup":
+      case "text_followup":
+        return this.actionProvider.handleFollowupMethod(command);
+      default:
+        return this.actionProvider.handleDefault();
+    }
   }
   
   containsGreeting(message) {
@@ -173,6 +245,22 @@ class MessageParser {
       "talk to kevin", "speak with kevin", "talk to a therapist", "speak to a therapist"
     ];
     return followUpTerms.some(term => message.includes(term));
+  }
+  
+  containsDepressionAnxietyTerms(message) {
+    const depressionAnxietyTerms = [
+      "depression", "anxiety", "sad", "worried", "panic", "mood", 
+      "feeling down", "nervous", "stress", "overwhelmed"
+    ];
+    return depressionAnxietyTerms.some(term => message.includes(term));
+  }
+  
+  containsTransgenderTerms(message) {
+    const transgenderTerms = [
+      "transgender", "trans", "gender", "transition", "affirming", 
+      "lgbtq", "non-binary", "gender identity", "gender-affirming", "letter"
+    ];
+    return transgenderTerms.some(term => message.includes(term));
   }
 }
 
