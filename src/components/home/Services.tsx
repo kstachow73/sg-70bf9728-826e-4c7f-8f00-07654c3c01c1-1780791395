@@ -10,35 +10,35 @@ export default function Services() {
       id: "depression-anxiety",
       icon: <Brain className="h-12 w-12 text-amber-600" />,
       title: "Depression & Anxiety",
-      description: "Evidence-based therapy for managing symptoms of depression and anxiety. Learn practical coping strategies and techniques to reclaim your life.",
+      description: "If you're feeling overwhelmed, stuck, or constantly on edge, I can help you develop practical coping strategies and rediscover joy and calm in your daily life.",
       link: "/services#depression-anxiety"
     },
     {
       id: "individual",
       icon: <Sparkles className="h-12 w-12 text-amber-600" />,
       title: "Individual Therapy",
-      description: "Personalized one-on-one therapy sessions tailored to your unique needs, goals, and identity. A safe, affirming space for all clients.",
+      description: "Together, we'll explore your unique experiences and challenges in a supportive environment, helping you gain insights and develop skills to create meaningful change.",
       link: "/services#individual"
     },
     {
       id: "family",
       icon: <Users className="h-12 w-12 text-amber-600" />,
       title: "Family Therapy",
-      description: "Strengthen family relationships, improve communication, and resolve conflicts with professional guidance and support.",
+      description: "Build stronger connections, improve communication, and resolve conflicts with professional guidance that helps your family thrive through challenges together.",
       link: "/services#family"
     },
     {
       id: "telehealth",
       icon: <Clock className="h-12 w-12 text-amber-600" />,
       title: "Telehealth Services",
-      description: "Convenient, secure online therapy sessions from the comfort of your home. Same quality care, greater flexibility.",
+      description: "Access the same quality care from the comfort of your home with secure, HIPAA-compliant video sessions that fit your busy schedule and lifestyle.",
       link: "/services#telehealth"
     },
     {
       id: "specialized",
       icon: <Heart className="h-12 w-12 text-amber-600" />,
       title: "Specialized Services",
-      description: "Additional expertise in trauma-informed therapy, grief counseling, gender-affirming care, and navigating life transitions.",
+      description: "Receive tailored support for trauma, grief, gender-affirming care, and life transitions in a safe, affirming space that honors your unique journey.",
       link: "/services#specialized"
     }
   ];
@@ -47,9 +47,9 @@ export default function Services() {
     <section id="services" className="py-16 bg-amber-50">
       <div className="container mx-auto px-4 md:px-6 lg:px-8 max-w-[2000px]">
         <div className="text-center mb-12">
-          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Services Offered</h2>
+          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">How I Can Help You</h2>
           <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-            Specialized therapy services to support your mental health and well-being. Each approach is tailored to your unique needs and goals.
+            I offer evidence-based therapy approaches tailored to your unique needs and goals, helping you overcome challenges and build a more fulfilling life.
           </p>
         </div>
 
@@ -75,7 +75,7 @@ export default function Services() {
         <div className="mt-12 text-center">
           <Button asChild size="lg" className="bg-amber-600 hover:bg-amber-700">
             <Link href="/services">
-              View All Services
+              Explore All Services
             </Link>
           </Button>
         </div>
