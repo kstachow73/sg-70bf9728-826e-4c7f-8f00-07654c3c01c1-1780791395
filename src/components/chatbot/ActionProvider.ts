@@ -153,7 +153,7 @@ class ActionProvider {
 
   handleAboutTherapist() {
     const message = this.createChatBotMessage(
-      "Kevin B. Stachowiak is a Licensed Master Social Worker (LMSW) with specialized training in mental health treatment. He brings extensive experience to his practice at A Healthier You Counseling Center in Grand Blanc, Michigan. His approach combines evidence-based techniques with compassionate, client-centered care, treating the whole person by addressing both symptoms and underlying causes of mental health challenges.",
+      "Kevin B. Stachowiak, MSW, LMSW is a Licensed Masters Social Worker with specialized training in mental health treatment. He brings extensive experience to his practice at A Healthier You Counseling Center in Grand Blanc, Michigan. His approach combines evidence-based techniques with compassionate, client-centered care, treating the whole person by addressing both symptoms and underlying causes of mental health challenges.",
       {
         delay: 500,
       }

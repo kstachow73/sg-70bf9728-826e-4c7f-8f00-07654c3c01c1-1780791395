@@ -23,7 +23,7 @@ export default function Hero() {
                 <div className="w-24 h-24 md:w-32 md:h-32 rounded-full overflow-hidden border-4 border-amber-100 shadow-lg mr-4 relative">
                   <Image
                     src="/portrait-bottom-right-maspdqw7.png"
-                    alt="Kevin Stachowiak, LMSW"
+                    alt="Kevin B. Stachowiak, MSW, LMSW"
                     fill
                     className="object-cover"
                     sizes="(max-width: 768px) 96px, 128px"
@@ -31,8 +31,8 @@ export default function Hero() {
                   />
                 </div>
                 <div>
-                  <h2 className="text-xl md:text-2xl font-semibold text-gray-900">Kevin Stachowiak, LMSW</h2>
-                  <p className="text-gray-600">Licensed Master Social Worker</p>
+                  <h2 className="text-xl md:text-2xl font-semibold text-gray-900">Kevin B. Stachowiak, MSW, LMSW</h2>
+                  <p className="text-gray-600">Licensed Masters Social Worker</p>
                 </div>
               </div>
               

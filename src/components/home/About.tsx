@@ -40,15 +40,15 @@ export default function About() {
                 <div className="w-20 h-20 rounded-full overflow-hidden mr-4">
                   <Image 
                     src="/portrait-bottom-right-maspdqw7.png"
-                    alt="Kevin Stachowiak, LMSW"
+                    alt="Kevin B. Stachowiak, MSW, LMSW"
                     width={80}
                     height={80}
                     className="object-cover"
                   />
                 </div>
                 <div>
-                  <h3 className="text-xl font-bold text-gray-900">Kevin Stachowiak, LMSW</h3>
-                  <p className="text-gray-600">Licensed Master Social Worker</p>
+                  <h3 className="text-xl font-bold text-gray-900">Kevin B. Stachowiak, MSW, LMSW</h3>
+                  <p className="text-gray-600">Licensed Masters Social Worker</p>
                 </div>
               </div>
               
