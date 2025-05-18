@@ -5,9 +5,19 @@ export default function Document() {
   return (
     <Html lang="en">
       <Head />
-      <body className="antialiased">
+      <body>
         <Main />
         <NextScript />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+              (function() {
+                // This script runs before hydration to prevent hydration mismatches
+                window.__NEXT_HYDRATION_GUARD__ = true;
+              })();
+            `,
+          }}
+        />
       </body>
     </Html>
   );

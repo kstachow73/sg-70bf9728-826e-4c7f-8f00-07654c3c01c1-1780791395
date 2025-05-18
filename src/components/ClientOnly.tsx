@@ -14,14 +14,14 @@ interface ClientOnlyProps {
  * only runs on the client.
  */
 export default function ClientOnly({ children, fallback = null }: ClientOnlyProps) {
-  const [isMounted, setIsMounted] = useState(false);
+  const [hasMounted, setHasMounted] = useState(false);
 
   useEffect(() => {
-    setIsMounted(true);
+    setHasMounted(true);
   }, []);
 
-  if (!isMounted) {
-    return fallback;
+  if (!hasMounted) {
+    return <>{fallback}</>;
   }
 
   return <>{children}</>;
