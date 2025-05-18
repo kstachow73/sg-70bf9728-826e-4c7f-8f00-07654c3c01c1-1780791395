@@ -4,6 +4,7 @@ import { Toaster } from "@/components/ui/toaster";
 import "@/styles/globals.css";
 import "@/styles/mindful-greens.css";
 import dynamic from "next/dynamic";
+import { useEffect, useState } from "react";
 
 // Dynamically import analytics to prevent SSR issues
 const DynamicAnalytics = dynamic(() => import("@/components/analytics/AnalyticsProvider"), {
@@ -11,11 +12,19 @@ const DynamicAnalytics = dynamic(() => import("@/components/analytics/AnalyticsP
 });
 
 export default function App({ Component, pageProps }: AppProps) {
+  // Use state to track if we're in the browser
+  const [isBrowser, setIsBrowser] = useState(false);
+
+  // Set isBrowser to true once the component mounts
+  useEffect(() => {
+    setIsBrowser(true);
+  }, []);
+
   return (
     <>
       <Component {...pageProps} />
       <Toaster />
-      <DynamicAnalytics />
+      {isBrowser && <DynamicAnalytics />}
     </>
   );
 }
