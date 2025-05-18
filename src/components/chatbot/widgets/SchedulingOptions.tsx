@@ -1,80 +1,101 @@
 
 import React from "react";
 import { Button } from "@/components/ui/button";
-import { Calendar, Clock, Video } from "lucide-react";
+import { Calendar, Video, Phone, Mail } from "lucide-react";
+import Link from "next/link";
 
 interface SchedulingOptionsProps {
-  setState: Function;
+  setState: (state: any) => void;
   actionProvider: any;
 }
 
-const SchedulingOptions: React.FC<SchedulingOptionsProps> = ({ setState, actionProvider }) => {
-  const handleSchedulingOptionClick = (option: string) => {
-    // Add the user's selection to the message list
+const SchedulingOptions: React.FC<SchedulingOptionsProps> = ({ 
+  setState, 
+  actionProvider 
+}) => {
+  const handleOptionClick = (option: string) => {
+    // Add user message to the chat
+    const userMessage = {
+      message: `I'd like to ${option} an appointment`,
+      type: "user",
+      id: Math.random(),
+    };
+
     setState((prev: any) => ({
       ...prev,
-      messages: [
-        ...prev.messages,
-        {
-          type: "user",
-          message: `I'd like to ${option}`,
-        },
-      ],
+      messages: [...prev.messages, userMessage],
     }));
 
-    // Open the appropriate scheduling link or provide more information
-    if (option === "schedule online") {
-      window.open("https://portal.monarchtherapy.com/", "_blank", "noopener,noreferrer");
-      
-      // Send a follow-up message
-      setTimeout(() => {
-        const message = actionProvider.createChatBotMessage(
-          "I've opened our online scheduling portal for you. If you have any questions about the process, feel free to ask!",
-          { delay: 500 }
-        );
-        actionProvider.addMessageToState(message);
-      }, 1000);
-    } else {
-      // For other options, provide more information
-      const message = actionProvider.createChatBotMessage(
-        option === "call to schedule" 
-          ? "You can call our office at (866) 227-2708 during business hours to schedule an appointment. Our team will be happy to help you find a suitable time."
-          : "You can email help@ahycc.com with your preferred days/times, and our team will get back to you within 24-48 hours to confirm your appointment.",
-        { delay: 500 }
-      );
-      actionProvider.addMessageToState(message);
-    }
+    // Handle the option
+    setTimeout(() => {
+      if (option === "schedule online") {
+        actionProvider.handleScheduleNow();
+      } else {
+        actionProvider.handleContactInfo();
+      }
+    }, 300);
   };
 
   return (
-    <div className="scheduling-options-widget">
-      <div className="flex flex-col gap-2 mt-2 mb-4">
-        <Button
-          variant="outline"
-          className="flex items-center justify-start gap-2 border-amber-200 hover:bg-amber-50 hover:text-amber-700"
-          onClick={() => handleSchedulingOptionClick("schedule online")}
-        >
-          <Calendar className="h-4 w-4" />
-          <span>Schedule online (fastest option)</span>
-        </Button>
-        
-        <Button
-          variant="outline"
-          className="flex items-center justify-start gap-2 border-amber-200 hover:bg-amber-50 hover:text-amber-700"
-          onClick={() => handleSchedulingOptionClick("call to schedule")}
-        >
-          <Clock className="h-4 w-4" />
-          <span>Call to schedule: (866) 227-2708</span>
-        </Button>
-        
-        <Button
-          variant="outline"
-          className="flex items-center justify-start gap-2 border-amber-200 hover:bg-amber-50 hover:text-amber-700"
-          onClick={() => handleSchedulingOptionClick("email to schedule")}
-        >
-          <Video className="h-4 w-4" />
-          <span>Email to schedule: help@ahycc.com</span>
-        </Button>
+    <div className="scheduling-options mt-2 mb-4">
+      <div className="grid grid-cols-1 gap-3">
+        <div className="bg-amber-50 p-4 rounded-lg border border-amber-100">
+          <div className="flex items-center mb-2">
+            <Calendar className="h-5 w-5 text-amber-600 mr-2" />
+            <h4 className="font-medium text-gray-900">Online Scheduling</h4>
+          </div>
+          <p className="text-sm text-gray-600 mb-3">
+            Schedule directly through our secure client portal. Choose your preferred date and time.
+          </p>
+          <Button 
+            asChild
+            className="w-full bg-amber-600 hover:bg-amber-700 text-white"
+          >
+            <Link 
+              href="https://ahealthieryoucounselingcenter.clientsecure.me" 
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => handleOptionClick("schedule online")}
+            >
+              Schedule Online
+            </Link>
+          </Button>
+        </div>
+
+        <div className="bg-amber-50 p-4 rounded-lg border border-amber-100">
+          <div className="flex items-center mb-2">
+            <Phone className="h-5 w-5 text-amber-600 mr-2" />
+            <h4 className="font-medium text-gray-900">Call Our Office</h4>
+          </div>
+          <p className="text-sm text-gray-600 mb-3">
+            Speak directly with our staff to schedule your appointment.
+          </p>
+          <Button 
+            asChild
+            variant="outline"
+            className="w-full border-amber-300 text-amber-700 hover:bg-amber-50"
+          >
+            <a href="tel:+18662272708">
+              Call (866) 227-2708
+            </a>
+          </Button>
+        </div>
+
+        <div className="bg-amber-50 p-4 rounded-lg border border-amber-100">
+          <div className="flex items-center mb-2">
+            <Mail className="h-5 w-5 text-amber-600 mr-2" />
+            <h4 className="font-medium text-gray-900">Request Contact</h4>
+          </div>
+          <p className="text-sm text-gray-600 mb-3">
+            Provide your information and we'll reach out to schedule your appointment.
+          </p>
+          <Button 
+            className="w-full border-amber-300 bg-white text-amber-700 hover:bg-amber-50"
+            onClick={() => handleOptionClick("request")}
+          >
+            Request Contact
+          </Button>
+        </div>
       </div>
     </div>
   );

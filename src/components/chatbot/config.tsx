@@ -9,6 +9,7 @@ import HIPAADisclaimer from "./widgets/HIPAADisclaimer";
 import CommonFAQs from "./widgets/CommonFAQs";
 import QuickReplyOptions from "./widgets/QuickReplyOptions";
 import InsuranceVerification from "./widgets/InsuranceVerification";
+import ContactForm from "./widgets/ContactForm";
 
 // Define components separately to ensure clean parsing
 const BotAvatarComponent = (props: any) => <BotAvatar {...props} />;
@@ -20,6 +21,7 @@ const HIPAADisclaimerWidget = (props: any) => <HIPAADisclaimer {...props} />;
 const CommonFAQsWidget = (props: any) => <CommonFAQs {...props} />;
 const QuickReplyOptionsWidget = (props: any) => <QuickReplyOptions {...props} />;
 const InsuranceVerificationWidget = (props: any) => <InsuranceVerification {...props} />;
+const ContactFormWidget = (props: any) => <ContactForm {...props} />;
 
 const config = {
   initialMessages: [
@@ -102,6 +104,12 @@ const config = {
     {
       widgetName: "insuranceVerification",
       widgetFunc: InsuranceVerificationWidget,
+      mapStateToProps: ["messages"],
+      props: {},
+    },
+    {
+      widgetName: "contactForm",
+      widgetFunc: ContactFormWidget,
       mapStateToProps: ["messages"],
       props: {},
     },

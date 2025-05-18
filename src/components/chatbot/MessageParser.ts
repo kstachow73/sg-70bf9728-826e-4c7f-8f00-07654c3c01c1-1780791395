@@ -77,6 +77,11 @@ class MessageParser {
       return this.actionProvider.handleFollowUp();
     }
     
+    // Check for goodbye/thank you messages
+    if (this.containsGoodbyeTerms(lowerCaseMessage)) {
+      return this.actionProvider.handleGoodbye();
+    }
+    
     // Check for specific service information requests
     if (this.containsDepressionAnxietyTerms(lowerCaseMessage)) {
       return this.actionProvider.handleServiceInfo("depression_info");
@@ -134,6 +139,10 @@ class MessageParser {
       case "moderate":
       case "severe":
         return this.actionProvider.handleConcernSeverity(command);
+      case "schedule_now":
+        return this.actionProvider.handleScheduleNow();
+      case "contact_info":
+        return this.actionProvider.handleContactInfo();
       case "request_followup":
         return this.actionProvider.handleRequestFollowup();
       case "no_followup":
@@ -142,6 +151,10 @@ class MessageParser {
       case "phone_followup":
       case "text_followup":
         return this.actionProvider.handleFollowupMethod(command);
+      case "goodbye":
+        return this.actionProvider.handleGoodbye();
+      case "more_info":
+        return this.actionProvider.handleGreeting();
       default:
         return this.actionProvider.handleDefault();
     }
@@ -245,6 +258,14 @@ class MessageParser {
       "talk to kevin", "speak with kevin", "talk to a therapist", "speak to a therapist"
     ];
     return followUpTerms.some(term => message.includes(term));
+  }
+  
+  containsGoodbyeTerms(message) {
+    const goodbyeTerms = [
+      "goodbye", "bye", "see you", "thanks", "thank you", "that's all", 
+      "that is all", "done", "finished", "no more questions"
+    ];
+    return goodbyeTerms.some(term => message.includes(term));
   }
   
   containsDepressionAnxietyTerms(message) {

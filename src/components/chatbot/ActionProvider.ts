@@ -216,17 +216,74 @@ class ActionProvider {
       }
     );
 
-    const contactMessage = this.createChatBotMessage(
-      "To help us follow up with you, could you provide your contact information?",
+    const scheduleMessage = this.createChatBotMessage(
+      "Would you like to schedule an appointment now or provide your contact information for us to reach out to you?",
       {
+        widget: "quickReplyOptions",
+        payload: {
+          options: [
+            { text: "Schedule now", value: "schedule_now" },
+            { text: "Provide contact info", value: "contact_info" }
+          ]
+        },
         delay: 1000,
       }
     );
 
     this.addMessageToState(message);
     setTimeout(() => {
-      this.addMessageToState(contactMessage);
+      this.addMessageToState(scheduleMessage);
     }, 1000);
+  }
+
+  handleScheduleNow() {
+    const message = this.createChatBotMessage(
+      "Great! You can schedule an appointment directly through our secure online portal. This will allow you to see all available times and choose what works best for you.",
+      {
+        delay: 500,
+      }
+    );
+
+    const linkMessage = this.createChatBotMessage(
+      "Click here to access our scheduling system: https://ahealthieryoucounselingcenter.clientsecure.me",
+      {
+        delay: 1000,
+      }
+    );
+
+    const followUpMessage = this.createChatBotMessage(
+      "Is there anything else I can help you with today?",
+      {
+        widget: "quickReplyOptions",
+        payload: {
+          options: [
+            { text: "Ask another question", value: "more_info" },
+            { text: "That's all, thanks", value: "goodbye" }
+          ]
+        },
+        delay: 2000,
+      }
+    );
+
+    this.addMessageToState(message);
+    setTimeout(() => {
+      this.addMessageToState(linkMessage);
+      setTimeout(() => {
+        this.addMessageToState(followUpMessage);
+      }, 1000);
+    }, 1000);
+  }
+
+  handleContactInfo() {
+    const message = this.createChatBotMessage(
+      "I'd be happy to take your contact information so we can reach out to you about scheduling an appointment. Please fill out this quick form:",
+      {
+        widget: "contactForm",
+        delay: 500,
+      }
+    );
+
+    this.addMessageToState(message);
   }
 
   handleServices() {
@@ -317,7 +374,8 @@ class ActionProvider {
         widget: "quickReplyOptions",
         payload: {
           options: [
-            { text: "Yes, schedule now", value: "schedule" },
+            { text: "Yes, schedule now", value: "schedule_now" },
+            { text: "Provide contact info", value: "contact_info" },
             { text: "Not right now", value: "more_info" }
           ]
         },
@@ -573,13 +631,13 @@ class ActionProvider {
     }
 
     const message = this.createChatBotMessage(
-      `Thanks for chatting with us, ${userName}! Would you like me to have Kevin or someone from our team follow up with you directly about your questions?`,
+      `Thanks for chatting with us, ${userName}! Your information has been received, and someone from our team will be in touch with you soon. Is there anything else I can help you with today?`,
       {
         widget: "quickReplyOptions",
         payload: {
           options: [
-            { text: "Yes, please follow up", value: "request_followup" },
-            { text: "No thanks", value: "no_followup" }
+            { text: "Ask another question", value: "more_info" },
+            { text: "That's all, thanks", value: "goodbye" }
           ]
         },
         delay: 500,
@@ -620,6 +678,17 @@ class ActionProvider {
 
     const message = this.createChatBotMessage(
       `Great! To help us reach you, could you provide your ${method.includes("email") ? "email address" : "phone number"}?`,
+      {
+        delay: 500,
+      }
+    );
+
+    this.addMessageToState(message);
+  }
+
+  handleGoodbye() {
+    const message = this.createChatBotMessage(
+      "Thank you for chatting with us today! If you have any more questions in the future, feel free to return to this chat or contact our office directly at (866) 227-2708. Have a great day!",
       {
         delay: 500,
       }
