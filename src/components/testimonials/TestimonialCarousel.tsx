@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { ChevronLeft, ChevronRight, Quote } from "lucide-react";
@@ -9,6 +9,7 @@ import { ChevronLeft, ChevronRight, Quote } from "lucide-react";
 export default function TestimonialCarousel() {
   const [activeIndex, setActiveIndex] = useState(0);
   const [autoplay, setAutoplay] = useState(true);
+  const isMounted = useRef(false);
 
   const testimonials = [
     {
@@ -44,15 +45,22 @@ export default function TestimonialCarousel() {
   ];
 
   useEffect(() => {
+    isMounted.current = true;
+    
     let interval: NodeJS.Timeout;
     
     if (autoplay) {
       interval = setInterval(() => {
-        setActiveIndex((prevIndex) => (prevIndex + 1) % testimonials.length);
+        if (isMounted.current) {
+          setActiveIndex((prevIndex) => (prevIndex + 1) % testimonials.length);
+        }
       }, 8000);
     }
     
-    return () => clearInterval(interval);
+    return () => {
+      isMounted.current = false;
+      clearInterval(interval);
+    };
   }, [autoplay, testimonials.length]);
 
   const handlePrev = () => {

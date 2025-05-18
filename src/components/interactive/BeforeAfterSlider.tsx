@@ -24,6 +24,14 @@ export default function BeforeAfterSlider({
   const [sliderPosition, setSliderPosition] = useState(50);
   const [isDragging, setIsDragging] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
+  const isMounted = useRef(false);
+
+  useEffect(() => {
+    isMounted.current = true;
+    return () => {
+      isMounted.current = false;
+    };
+  }, []);
 
   const handleMouseDown = (e: React.MouseEvent) => {
     e.preventDefault();
@@ -43,7 +51,7 @@ export default function BeforeAfterSlider({
   };
 
   const calculateSliderPosition = (clientX: number) => {
-    if (!containerRef.current) return;
+    if (!containerRef.current || !isMounted.current) return;
 
     const containerRect = containerRef.current.getBoundingClientRect();
     const containerWidth = containerRect.width;
@@ -59,17 +67,17 @@ export default function BeforeAfterSlider({
   };
 
   const handleMouseMove = (e: MouseEvent) => {
-    if (!isDragging) return;
+    if (!isDragging || !isMounted.current) return;
     calculateSliderPosition(e.clientX);
   };
 
   const handleTouchMove = (e: TouchEvent) => {
-    if (!isDragging || !e.touches[0]) return;
+    if (!isDragging || !e.touches[0] || !isMounted.current) return;
     calculateSliderPosition(e.touches[0].clientX);
   };
 
   useEffect(() => {
-    if (isDragging) {
+    if (isDragging && typeof window !== 'undefined') {
       window.addEventListener("mousemove", handleMouseMove);
       window.addEventListener("mouseup", handleMouseUp);
       window.addEventListener("touchmove", handleTouchMove);
@@ -77,10 +85,12 @@ export default function BeforeAfterSlider({
     }
 
     return () => {
-      window.removeEventListener("mousemove", handleMouseMove);
-      window.removeEventListener("mouseup", handleMouseUp);
-      window.removeEventListener("touchmove", handleTouchMove);
-      window.removeEventListener("touchend", handleTouchEnd);
+      if (typeof window !== 'undefined') {
+        window.removeEventListener("mousemove", handleMouseMove);
+        window.removeEventListener("mouseup", handleMouseUp);
+        window.removeEventListener("touchmove", handleTouchMove);
+        window.removeEventListener("touchend", handleTouchEnd);
+      }
     };
   }, [isDragging]);
 
