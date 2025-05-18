@@ -147,10 +147,32 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* Enhanced Rainbow Divider */}
+        {/* Pride Flag Rainbow Divider with Animation */}
         <div className="relative mt-12 mb-8">
-          <div className="h-2 bg-gradient-to-r from-red-400 via-yellow-400 to-blue-400 opacity-85 rounded-full shadow-sm"></div>
-          <div className="absolute top-0 left-0 w-full h-full bg-gradient-to-r from-purple-400 via-pink-400 to-red-400 opacity-0 rounded-full animate-pulse" style={{ animationDuration: '3s' }}></div>
+          <div className="h-4 rounded-full shadow-md overflow-hidden">
+            <div className="flex h-full">
+              <div className="w-1/6 bg-red-600"></div>
+              <div className="w-1/6 bg-orange-500"></div>
+              <div className="w-1/6 bg-yellow-400"></div>
+              <div className="w-1/6 bg-green-500"></div>
+              <div className="w-1/6 bg-blue-600"></div>
+              <div className="w-1/6 bg-purple-600"></div>
+            </div>
+          </div>
+          <div 
+            className="absolute top-0 left-0 w-full h-full"
+            style={{
+              background: "linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.5) 50%, rgba(255,255,255,0) 100%)",
+              animation: "rainbow-shine 3s linear infinite",
+              backgroundSize: "200% 100%"
+            }}
+          ></div>
+          <style jsx>{`
+            @keyframes rainbow-shine {
+              0% { background-position: -200% 0; }
+              100% { background-position: 200% 0; }
+            }
+          `}</style>
         </div>
 
         {/* Bottom Bar */}
