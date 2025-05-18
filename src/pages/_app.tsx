@@ -2,7 +2,7 @@
 import type { AppProps } from "next/app";
 import { Toaster } from "@/components/ui/toaster";
 import "@/styles/globals.css";
-import "@/styles/mindful-greens.css";
+import "@/styles/coastal-calm.css"; // Updated to use the new CSS file
 import dynamic from "next/dynamic";
 import { useEffect, useState } from "react";
 
