@@ -27,14 +27,11 @@ export default function Footer() {
               <a 
                 href="#" 
                 onClick={(e) => e.preventDefault()}
-                className="bg-blue-600 p-1 rounded-full"
+                className="rounded-full overflow-hidden"
               >
-                <Image 
-                  src="/psychologytoday-matwj84l.webp" 
-                  alt="Psychology Today" 
-                  width={32} 
-                  height={32} 
-                />
+                <div className="bg-blue-600 p-1 rounded-full flex items-center justify-center w-[34px] h-[34px]">
+                  <span className="text-white font-bold text-sm">PT</span>
+                </div>
               </a>
               <a 
                 href="#" 
