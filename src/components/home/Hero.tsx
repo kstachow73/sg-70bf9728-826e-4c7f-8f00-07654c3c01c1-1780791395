@@ -2,6 +2,7 @@
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import Image from "next/image";
+import { ArrowRight, MapPin } from "lucide-react";
 
 export default function Hero() {
   const handleScheduleClick = () => {
@@ -19,6 +20,10 @@ export default function Hero() {
         <div className="py-16 md:py-20 lg:py-24">
           <div className="grid md:grid-cols-2 gap-10 items-center">
             <div className="text-center md:text-left">
+              <div className="inline-flex items-center px-3 py-1 mb-6 rounded-full bg-amber-100 text-amber-800 text-sm font-medium">
+                <MapPin className="h-4 w-4 mr-1" /> Grand Blanc's Trusted Therapy Practice
+              </div>
+              
               <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-gray-900 mb-4 leading-tight">
                 Take Your First Step Toward <span className="text-amber-600">Healing and Growth</span>
               </h1>
@@ -34,7 +39,7 @@ export default function Hero() {
               <div className="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
                 <Button 
                   size="lg" 
-                  className="bg-amber-600 hover:bg-amber-700 text-white h-12 px-6 text-lg shadow-sm"
+                  className="bg-amber-600 hover:bg-amber-700 text-white h-12 px-6 text-lg shadow-md transition-all duration-300 hover:shadow-lg transform hover:-translate-y-1"
                   onClick={handleScheduleClick}
                   aria-label="Schedule an appointment"
                 >
@@ -44,13 +49,27 @@ export default function Hero() {
                 <Button 
                   variant="outline" 
                   size="lg" 
-                  className="border-amber-300 text-amber-700 hover:bg-amber-50 h-12 px-6 text-lg"
+                  className="border-amber-300 text-amber-700 hover:bg-amber-50 h-12 px-6 text-lg group"
                   asChild
                 >
                   <Link href="/services" aria-label="Learn more about our services">
                     See How I Can Help
+                    <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
                   </Link>
                 </Button>
+              </div>
+              
+              <div className="mt-8 flex items-center justify-center md:justify-start">
+                <div className="flex -space-x-2">
+                  {[1, 2, 3].map((i) => (
+                    <div key={i} className="w-8 h-8 rounded-full border-2 border-white bg-amber-100 flex items-center justify-center text-xs font-medium text-amber-800">
+                      {i}
+                    </div>
+                  ))}
+                </div>
+                <p className="ml-3 text-sm text-gray-600">
+                  <span className="font-semibold">200+ clients</span> helped in Grand Blanc
+                </p>
               </div>
             </div>
             
@@ -64,7 +83,22 @@ export default function Hero() {
                 sizes="(max-width: 768px) 100vw, 50vw"
                 loading="eager"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent"></div>
+              <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent"></div>
+              
+              {/* Floating badge */}
+              <div className="absolute bottom-4 left-4 right-4 bg-white/90 backdrop-blur-sm p-4 rounded-lg shadow-lg">
+                <div className="flex items-center">
+                  <div className="flex-shrink-0 mr-3">
+                    <div className="w-10 h-10 rounded-full bg-amber-100 flex items-center justify-center">
+                      <MapPin className="h-5 w-5 text-amber-600" />
+                    </div>
+                  </div>
+                  <div>
+                    <p className="text-sm font-medium text-gray-900">10751 S. Saginaw Street, Suite L</p>
+                    <p className="text-xs text-gray-600">Grand Blanc, MI 48439</p>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </div>

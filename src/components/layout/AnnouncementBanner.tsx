@@ -17,17 +17,20 @@ export default function AnnouncementBanner() {
               <Image 
                 src="/ahycc-transparent-logo-matz3jhl.png"
                 alt="A Healthier You Counseling Center Logo"
-                width={80}
-                height={80}
+                width={100}
+                height={100}
                 className="object-contain drop-shadow-lg"
               />
             </div>
             <div className="text-center">
-              <Link href="/" className="font-bold text-xl sm:text-2xl tracking-tight hover:text-amber-100 transition-colors">
+              <Link href="/" className="font-bold text-xl sm:text-2xl md:text-3xl tracking-tight hover:text-amber-100 transition-colors">
                 A Healthier You Counseling Center
               </Link>
-              <p className="text-sm sm:text-base font-medium text-amber-100 mt-1">
+              <p className="text-sm sm:text-base md:text-lg font-medium text-amber-100 mt-1">
                 Empowering You to Thrive, Not Just Survive
+              </p>
+              <p className="text-xs sm:text-sm text-amber-200 mt-1">
+                Grand Blanc's Premier Mental Health Practice
               </p>
             </div>
           </div>
