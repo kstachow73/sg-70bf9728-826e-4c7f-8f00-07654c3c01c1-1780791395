@@ -1,29 +1,37 @@
 
-import React from "react";
+"use client";
+
 import { Button } from "@/components/ui/button";
 import { Calendar } from "lucide-react";
-import analytics from "@/lib/analytics";
+import dynamic from "next/dynamic";
+
+// Dynamically import analytics to prevent SSR issues
+const loadAnalytics = async () => {
+  const analytics = await import("@/lib/analytics").then(mod => mod.default);
+  return analytics;
+};
 
 export default function AppointmentWidget() {
-  const handleAppointmentClick = () => {
+  const handleAppointmentClick = async () => {
     // Track appointment button click
-    analytics.event({
+    const analytics = await loadAnalytics();
+    analytics.trackEvent("Appointment Button Click", {
       category: "Conversion",
       action: "Appointment Button Click",
       label: "Header"
     });
     
-    window.open("https://ahealthieryoucounselingcenter.clientsecure.me", "_blank");
+    // Open scheduling system
+    window.open("https://portal.monarchtherapy.com/", "_blank");
   };
-  
+
   return (
     <Button 
-      className="bg-amber-600 hover:bg-amber-700 text-white h-11 min-w-[180px] flex items-center justify-center gap-2"
       onClick={handleAppointmentClick}
-      aria-label="Request an appointment"
+      className="bg-amber-500 hover:bg-amber-600 text-white h-11"
     >
-      <Calendar className="h-4 w-4" />
-      <span>Request Appointment</span>
+      <Calendar className="mr-2 h-4 w-4" />
+      Schedule Appointment
     </Button>
   );
 }
