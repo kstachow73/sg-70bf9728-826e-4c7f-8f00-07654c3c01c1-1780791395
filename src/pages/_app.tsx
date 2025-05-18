@@ -2,7 +2,7 @@
 import type { AppProps } from "next/app";
 import { Toaster } from "@/components/ui/toaster";
 import "@/styles/globals.css";
-import "@/styles/coastal-calm.css"; // Updated to use the new CSS file
+import "@/styles/light-sage.css"; // Updated to use the new light-sage CSS file
 import dynamic from "next/dynamic";
 import { useEffect, useState } from "react";
 
