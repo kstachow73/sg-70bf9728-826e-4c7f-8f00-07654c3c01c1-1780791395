@@ -23,6 +23,7 @@ const Chatbot = dynamic(() => import("@/components/chatbot/Chatbot"), { ssr: fal
 const NewsletterSignup = dynamic(() => import("@/components/newsletter/NewsletterSignup"), { ssr: false });
 const QuickAssessment = dynamic(() => import("@/components/assessments/QuickAssessment"), { ssr: false });
 const ContentPersonalizer = dynamic(() => import("@/components/personalization/ContentPersonalizer"), { ssr: false });
+const AccessibilityMenu = dynamic(() => import("@/components/accessibility/AccessibilityMenu"), { ssr: false });
 
 export default function Home() {
   // Data for schema markup

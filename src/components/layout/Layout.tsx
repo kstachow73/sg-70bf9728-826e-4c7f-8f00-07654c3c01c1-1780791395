@@ -1,9 +1,10 @@
 
-import dynamic from "next/dynamic";
+import Header from "./Header";
 import Footer from "./Footer";
+import dynamic from "next/dynamic";
 
-// Import Header normally since we'll handle client components within it
-const Header = dynamic(() => import("./Header"), { ssr: false });
+// Dynamically import components with client-side state to prevent hydration errors
+const AccessibilityMenu = dynamic(() => import("@/components/accessibility/AccessibilityMenu"), { ssr: false });
 
 interface LayoutProps {
   children: React.ReactNode;
@@ -11,10 +12,16 @@ interface LayoutProps {
 
 export default function Layout({ children }: LayoutProps) {
   return (
-    <div className="flex flex-col min-h-screen">
+    <div className="min-h-screen flex flex-col">
+      <a href="#main-content" className="skip-to-content">
+        Skip to content
+      </a>
       <Header />
-      <main className="flex-grow">{children}</main>
+      <main id="main-content" className="flex-grow">
+        {children}
+      </main>
       <Footer />
+      <AccessibilityMenu />
     </div>
   );
 }

@@ -1,218 +1,372 @@
 
-    
-import { useState, useEffect } from "react";
-import { Card, CardContent } from "@/components/ui/card";
+import React, { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { ArrowRight, Brain, Heart, Lightbulb, Users, Clock } from "lucide-react";
+import { Card, CardContent } from "@/components/ui/card";
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
+import { Label } from "@/components/ui/label";
+import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
-
-interface ContentItem {
-  id: string;
-  title: string;
-  description: string;
-  link: string;
-  category: string;
-  tags: string[];
-  priority: number;
-}
+import { Brain, Heart, Users, ArrowRight, BookOpen, FileText, Download } from "lucide-react";
 
 interface ContentPersonalizerProps {
   title?: string;
   description?: string;
-  initialCategory?: string;
-  showTabs?: boolean;
   maxItems?: number;
 }
 
-const initialContentItems: ContentItem[] = [
-  {
-    id: "1",
-    title: "Understanding Anxiety: Causes and Management",
-    description: "Learn about the root causes of anxiety and effective strategies to manage symptoms.",
-    link: "/resources#anxiety",
-    category: "anxiety",
-    tags: ["anxiety", "stress", "coping", "beginners"],
-    priority: 5,
-  },
-  {
-    id: "2",
-    title: "Depression Recovery Roadmap",
-    description: "A step-by-step guide to understanding and recovering from depression.",
-    link: "/resources#depression",
-    category: "depression",
-    tags: ["depression", "recovery", "self-care"],
-    priority: 4,
-  },
-  {
-    id: "3",
-    title: "Building Healthy Relationships",
-    description: "Explore techniques for improving communication and establishing boundaries.",
-    link: "/resources#relationships",
-    category: "relationships",
-    tags: ["relationships", "communication", "boundaries"],
-    priority: 3,
-  },
-  {
-    id: "4",
-    title: "Mindfulness Practices for Daily Life",
-    description: "Simple mindfulness exercises you can incorporate into your everyday routine.",
-    link: "/resources#mindfulness",
-    category: "mindfulness",
-    tags: ["mindfulness", "meditation", "stress-reduction", "beginners"],
-    priority: 4,
-  },
-  {
-    id: "5",
-    title: "Trauma Recovery: The Path Forward",
-    description: "Understanding trauma responses and the journey toward healing.",
-    link: "/resources#trauma",
-    category: "trauma",
-    tags: ["trauma", "recovery", "ptsd", "healing"],
-    priority: 3,
-  },
-  {
-    id: "6",
-    title: "Self-Care Strategies for Mental Wellness",
-    description: "Practical self-care approaches to maintain and improve your mental health.",
-    link: "/resources#self-care",
-    category: "self-care",
-    tags: ["self-care", "wellness", "health", "beginners"],
-    priority: 5,
-  },
-  {
-    id: "7",
-    title: "Managing Stress in Uncertain Times",
-    description: "Techniques to handle stress during periods of change and uncertainty.",
-    link: "/resources#stress",
-    category: "stress",
-    tags: ["stress", "coping", "anxiety", "change"],
-    priority: 4,
-  },
-  {
-    id: "8",
-    title: "Improving Sleep Quality",
-    description: "Evidence-based approaches to getting better sleep and improving your mental health.",
-    link: "/resources#sleep",
-    category: "sleep",
-    tags: ["sleep", "insomnia", "health", "wellness"],
-    priority: 3,
-  },
-];
+interface Resource {
+  id: string;
+  title: string;
+  description: string;
+  icon: React.ReactNode;
+  link: string;
+  tags: string[];
+}
+
+interface Question {
+  id: string;
+  text: string;
+  options: {
+    id: string;
+    text: string;
+    tags: string[];
+  }[];
+}
 
 export default function ContentPersonalizer({
-  title = "Recommended Resources",
-  description = "Content tailored to your interests",
-  initialCategory = "all",
-  showTabs = true,
-  maxItems = 3,
+  title = "Personalized Resources",
+  description = "Answer a few questions to get resources tailored to your needs",
+  maxItems = 3
 }: ContentPersonalizerProps) {
-  const [activeCategory, setActiveCategory] = useState(initialCategory);
-  const [userInterests, setUserInterests] = useState<string[]>([]);
-  const [personalizedContent, setPersonalizedContent] = useState<ContentItem[]>([]);
-  const [contentItems] = useState<ContentItem[]>(initialContentItems);
+  const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
+  const [answers, setAnswers] = useState<Record<string, string>>({});
+  const [selectedTags, setSelectedTags] = useState<string[]>([]);
+  const [personalizedResources, setPersonalizedResources] = useState<Resource[]>([]);
+  const [isCompleted, setIsCompleted] = useState(false);
+  const [isStarted, setIsStarted] = useState(false);
+  const [isMichigan, setIsMichigan] = useState(false);
 
-
-  const categories = [
-    { id: "all", name: "All Topics", icon: <Lightbulb className="h-4 w-4" /> },
-    { id: "anxiety", name: "Anxiety", icon: <Brain className="h-4 w-4" /> },
-    { id: "depression", name: "Depression", icon: <Heart className="h-4 w-4" /> },
-    { id: "relationships", name: "Relationships", icon: <Users className="h-4 w-4" /> },
-    { id: "self-care", name: "Self-Care", icon: <Clock className="h-4 w-4" /> },
+  const questions: Question[] = [
+    {
+      id: "primary_concern",
+      text: "What brings you here today?",
+      options: [
+        { id: "depression", text: "I've been feeling down or depressed", tags: ["depression", "mood"] },
+        { id: "anxiety", text: "I'm experiencing anxiety or worry", tags: ["anxiety", "stress"] },
+        { id: "identity", text: "I'm exploring my gender identity", tags: ["lgbtq", "transgender"] },
+        { id: "relationships", text: "I'm having relationship challenges", tags: ["relationships", "communication"] },
+        { id: "general", text: "I'm just looking for general information", tags: ["general", "wellness"] }
+      ]
+    },
+    {
+      id: "duration",
+      text: "How long have you been experiencing these concerns?",
+      options: [
+        { id: "recent", text: "Recently (less than a month)", tags: ["acute", "new"] },
+        { id: "short", text: "For a few months", tags: ["developing", "short-term"] },
+        { id: "long", text: "For a year or longer", tags: ["chronic", "long-term"] },
+        { id: "variable", text: "It comes and goes", tags: ["recurring", "cyclical"] }
+      ]
+    },
+    {
+      id: "goal",
+      text: "What are you hoping to achieve?",
+      options: [
+        { id: "symptoms", text: "Relief from specific symptoms", tags: ["symptom-focused", "relief"] },
+        { id: "understanding", text: "Better understanding of myself", tags: ["insight", "self-awareness"] },
+        { id: "skills", text: "Learn new coping skills", tags: ["skills", "coping"] },
+        { id: "growth", text: "Personal growth and development", tags: ["growth", "development"] }
+      ]
+    },
+    {
+      id: "location",
+      text: "Are you located in Michigan?",
+      options: [
+        { id: "michigan", text: "Yes, I'm in Michigan", tags: ["michigan", "local"] },
+        { id: "grand_blanc", text: "Yes, specifically in Grand Blanc area", tags: ["michigan", "grand-blanc", "local"] },
+        { id: "no", text: "No, I'm outside Michigan", tags: ["non-local"] }
+      ]
+    }
   ];
 
-  useEffect(() => {
-    const storedInterests = localStorage.getItem("userInterests");
-    const initialInterests = storedInterests ? JSON.parse(storedInterests) : [];
-    
-    const url = window.location.pathname;
-    let newInterests = [...initialInterests];
-    
-    if (url.includes("anxiety") || url.includes("stress")) {
-      if (!newInterests.includes("anxiety")) newInterests.push("anxiety");
+  const allResources: Resource[] = [
+    {
+      id: "depression-guide",
+      title: "Depression Recovery Guide",
+      description: "A comprehensive guide to understanding and managing depression with evidence-based strategies.",
+      icon: <Brain className="h-8 w-8 text-amber-600" />,
+      link: "/resources/depression-recovery",
+      tags: ["depression", "mood", "chronic", "symptom-focused"]
+    },
+    {
+      id: "anxiety-toolkit",
+      title: "Anxiety Management Toolkit",
+      description: "Practical tools and techniques to reduce anxiety and manage stress in daily life.",
+      icon: <Download className="h-8 w-8 text-amber-600" />,
+      link: "/resources/anxiety-toolkit",
+      tags: ["anxiety", "stress", "skills", "coping"]
+    },
+    {
+      id: "michigan-resources",
+      title: "Michigan Mental Health Resources",
+      description: "Local support options and resources specifically for Michigan residents.",
+      icon: <FileText className="h-8 w-8 text-amber-600" />,
+      link: "/resources/michigan",
+      tags: ["michigan", "local", "general"]
+    },
+    {
+      id: "grand-blanc-support",
+      title: "Grand Blanc Community Support",
+      description: "Mental health resources and support groups in the Grand Blanc and Genesee County area.",
+      icon: <Users className="h-8 w-8 text-amber-600" />,
+      link: "/resources/community",
+      tags: ["michigan", "grand-blanc", "local", "relationships"]
+    },
+    {
+      id: "transgender-resources",
+      title: "Gender-Affirming Care Guide",
+      description: "Resources and information for individuals exploring gender identity or seeking transition support.",
+      icon: <Heart className="h-8 w-8 text-amber-600" />,
+      link: "/services/transgender-care",
+      tags: ["lgbtq", "transgender", "self-awareness"]
+    },
+    {
+      id: "self-care",
+      title: "Self-Care Strategies",
+      description: "Practical approaches to maintaining and improving your mental wellness through self-care.",
+      icon: <BookOpen className="h-8 w-8 text-amber-600" />,
+      link: "/resources/self-care",
+      tags: ["wellness", "general", "growth", "development"]
+    },
+    {
+      id: "seasonal-depression",
+      title: "Seasonal Affective Disorder Guide",
+      description: "Understanding and managing seasonal mood changes, especially during Michigan winters.",
+      icon: <Brain className="h-8 w-8 text-amber-600" />,
+      link: "/resources/seasonal-depression",
+      tags: ["depression", "michigan", "cyclical", "seasonal"]
+    },
+    {
+      id: "relationship-skills",
+      title: "Healthy Relationship Skills",
+      description: "Communication techniques and relationship-building strategies for healthier connections.",
+      icon: <Users className="h-8 w-8 text-amber-600" />,
+      link: "/resources/relationships",
+      tags: ["relationships", "communication", "skills"]
     }
-    
-    if (url.includes("depression")) {
-      if (!newInterests.includes("depression")) newInterests.push("depression");
-    }
-    
-    if (url.includes("relationship") || url.includes("family")) {
-      if (!newInterests.includes("relationships")) newInterests.push("relationships");
-    }
-    
-    if (newInterests.length > initialInterests.length) {
-      localStorage.setItem("userInterests", JSON.stringify(newInterests));
-    }
-    
-    setUserInterests(newInterests);
-  }, []);
+  ];
 
-  useEffect(() => {
-    let filteredContent = [...contentItems];
-    
-    if (activeCategory !== "all") {
-      filteredContent = filteredContent.filter(item => item.category === activeCategory);
+  const handleStart = () => {
+    setIsStarted(true);
+  };
+
+  const handleAnswer = (questionId: string, optionId: string, tags: string[]) => {
+    // Save the answer
+    setAnswers(prev => ({
+      ...prev,
+      [questionId]: optionId
+    }));
+
+    // Add tags to selected tags
+    setSelectedTags(prev => [...prev, ...tags]);
+
+    // Check if Michigan-related answer was selected
+    if (tags.includes("michigan") || tags.includes("grand-blanc")) {
+      setIsMichigan(true);
     }
+
+    // Move to next question or finish
+    if (currentQuestionIndex < questions.length - 1) {
+      setCurrentQuestionIndex(prev => prev + 1);
+    } else {
+      finishQuestionnaire();
+    }
+  };
+
+  const finishQuestionnaire = () => {
+    // Calculate personalized resources based on tags
+    const tagCounts: Record<string, number> = {};
     
-    filteredContent.sort((a, b) => {
-      const aInterestScore = userInterests.filter(interest => 
-        a.tags.includes(interest)).length;
-      const bInterestScore = userInterests.filter(interest => 
-        b.tags.includes(interest)).length;
-      
-      if (aInterestScore !== bInterestScore) {
-        return bInterestScore - aInterestScore;
-      }
-      
-      return b.priority - a.priority;
+    // Count occurrences of each resource tag in selected tags
+    allResources.forEach(resource => {
+      tagCounts[resource.id] = resource.tags.filter(tag => 
+        selectedTags.includes(tag)
+      ).length;
     });
     
-    setPersonalizedContent(filteredContent.slice(0, maxItems));
-  }, [activeCategory, userInterests, maxItems, contentItems]);
+    // Sort resources by relevance (number of matching tags)
+    const sortedResources = [...allResources].sort((a, b) => {
+      // Prioritize Michigan resources for Michigan users
+      if (isMichigan) {
+        const aIsMichigan = a.tags.some(tag => tag === "michigan" || tag === "grand-blanc" || tag === "local");
+        const bIsMichigan = b.tags.some(tag => tag === "michigan" || tag === "grand-blanc" || tag === "local");
+        
+        if (aIsMichigan && !bIsMichigan) return -1;
+        if (!aIsMichigan && bIsMichigan) return 1;
+      }
+      
+      return (tagCounts[b.id] || 0) - (tagCounts[a.id] || 0);
+    });
+    
+    // Take top N resources
+    setPersonalizedResources(sortedResources.slice(0, maxItems));
+    setIsCompleted(true);
+  };
+
+  const resetQuestionnaire = () => {
+    setCurrentQuestionIndex(0);
+    setAnswers({});
+    setSelectedTags([]);
+    setPersonalizedResources([]);
+    setIsCompleted(false);
+    setIsStarted(false);
+    setIsMichigan(false);
+  };
+
+  const currentQuestion = questions[currentQuestionIndex];
+
+  // Generate personalized call-to-action message
+  const generateCTA = () => {
+    if (answers.primary_concern === "depression") {
+      return "Take the first step toward feeling better";
+    } else if (answers.primary_concern === "anxiety") {
+      return "Start your journey to a calmer mind";
+    } else if (answers.primary_concern === "identity") {
+      return "Begin your authentic journey with support";
+    } else if (answers.primary_concern === "relationships") {
+      return "Build healthier connections with expert guidance";
+    } else {
+      return "Schedule a consultation to learn more";
+    }
+  };
 
   return (
     <div className="w-full">
-      <div className="mb-6">
-        <h2 className="text-2xl font-bold">{title}</h2>
-        <p className="text-gray-600">{description}</p>
-      </div>
-      
-      {showTabs && (
-        <Tabs value={activeCategory} onValueChange={setActiveCategory} className="mb-6">
-          <TabsList className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5">
-            {categories.map(category => (
-              <TabsTrigger key={category.id} value={category.id} className="flex items-center text-xs sm:text-sm">
-                {category.icon}
-                <span className="ml-1 sm:ml-2">{category.name}</span>
-              </TabsTrigger>
+      {!isStarted ? (
+        <div className="text-center">
+          <h3 className="text-2xl font-bold text-gray-900 mb-3">{title}</h3>
+          <p className="text-gray-600 mb-6 max-w-2xl mx-auto">{description}</p>
+          <Button 
+            onClick={handleStart}
+            className="bg-amber-600 hover:bg-amber-700 text-white"
+          >
+            Start Quick Assessment
+          </Button>
+        </div>
+      ) : !isCompleted ? (
+        <div className="max-w-2xl mx-auto">
+          <div className="mb-6">
+            <div className="h-2 w-full bg-gray-200 rounded-full overflow-hidden">
+              <div 
+                className="h-full bg-amber-600 transition-all duration-300"
+                style={{ width: `${((currentQuestionIndex + 1) / questions.length) * 100}%` }}
+              ></div>
+            </div>
+            <p className="text-right text-sm text-gray-500 mt-1">
+              Question {currentQuestionIndex + 1} of {questions.length}
+            </p>
+          </div>
+          
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={currentQuestion.id}
+              initial={{ opacity: 0, x: 20 }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={{ opacity: 0, x: -20 }}
+              transition={{ duration: 0.3 }}
+            >
+              <h3 className="text-xl font-bold text-gray-900 mb-4">{currentQuestion.text}</h3>
+              
+              <RadioGroup className="space-y-3">
+                {currentQuestion.options.map(option => (
+                  <div 
+                    key={option.id}
+                    className="flex items-center space-x-2 p-3 rounded-lg border border-gray-200 hover:border-amber-300 hover:bg-amber-50 cursor-pointer transition-colors"
+                    onClick={() => handleAnswer(currentQuestion.id, option.id, option.tags)}
+                  >
+                    <RadioGroupItem 
+                      value={option.id} 
+                      id={`${currentQuestion.id}-${option.id}`} 
+                      className="text-amber-600"
+                    />
+                    <Label 
+                      htmlFor={`${currentQuestion.id}-${option.id}`}
+                      className="flex-grow cursor-pointer"
+                    >
+                      {option.text}
+                    </Label>
+                  </div>
+                ))}
+              </RadioGroup>
+            </motion.div>
+          </AnimatePresence>
+        </div>
+      ) : (
+        <div>
+          <div className="text-center mb-8">
+            <h3 className="text-2xl font-bold text-gray-900 mb-2">Your Personalized Resources</h3>
+            <p className="text-gray-600 max-w-2xl mx-auto">
+              Based on your responses, we've selected these resources that may be helpful for you.
+            </p>
+          </div>
+          
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+            {personalizedResources.map((resource, index) => (
+              <motion.div
+                key={resource.id}
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.3, delay: index * 0.1 }}
+              >
+                <Card className="h-full border-amber-200 hover:shadow-md transition-shadow duration-300">
+                  <CardContent className="p-6 flex flex-col h-full">
+                    <div className="bg-amber-50 p-3 rounded-full w-12 h-12 flex items-center justify-center mb-4">
+                      {resource.icon}
+                    </div>
+                    <h4 className="text-lg font-bold text-gray-900 mb-2">{resource.title}</h4>
+                    <p className="text-gray-600 mb-auto">{resource.description}</p>
+                    <div className="mt-4 pt-4 border-t border-amber-100">
+                      <Button 
+                        asChild 
+                        variant="outline" 
+                        className="w-full border-amber-400 text-amber-700 hover:bg-amber-50"
+                      >
+                        <Link href={resource.link}>
+                          View Resource
+                        </Link>
+                      </Button>
+                    </div>
+                  </CardContent>
+                </Card>
+              </motion.div>
             ))}
-          </TabsList>
-        </Tabs>
-      )}
-      
-      <div className="grid gap-4 md:grid-cols-3">
-        {personalizedContent.map(item => (
-          <Card key={item.id} className="overflow-hidden hover:shadow-md transition-shadow">
-            <CardContent className="p-6">
-              <h3 className="text-lg font-semibold mb-2">{item.title}</h3>
-              <p className="text-gray-600 mb-4 line-clamp-3">{item.description}</p>
-              <Button asChild variant="outline" className="w-full">
-                <Link href={item.link} className="flex items-center justify-center">
-                  <span>Learn More</span>
-                  <ArrowRight className="ml-2 h-4 w-4" />
+          </div>
+          
+          <div className="bg-amber-50 p-6 rounded-lg border border-amber-200 text-center">
+            <h4 className="text-xl font-bold text-gray-900 mb-2">Ready for personalized support?</h4>
+            <p className="text-gray-600 mb-4">
+              {generateCTA()}
+            </p>
+            <div className="flex flex-col sm:flex-row gap-3 justify-center">
+              <Button 
+                asChild
+                className="bg-amber-600 hover:bg-amber-700 text-white"
+              >
+                <Link href="https://ahealthieryoucounselingcenter.clientsecure.me">
+                  Schedule Consultation
                 </Link>
               </Button>
-            </CardContent>
-          </Card>
-        ))}
-      </div>
-      
-      {personalizedContent.length === 0 && (
-        <div className="text-center py-8">
-          <p className="text-gray-500">No content available for this category.</p>
+              <Button 
+                variant="outline" 
+                className="border-amber-400 text-amber-700 hover:bg-amber-50"
+                onClick={resetQuestionnaire}
+              >
+                Retake Assessment
+              </Button>
+            </div>
+          </div>
         </div>
       )}
     </div>
   );
 }
-  
