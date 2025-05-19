@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { CalendarDays, Clock, Eye, MessageSquare, Share2, ThumbsUp } from "lucide-react";
 import Link from "next/link";
+import BlogImage from "./BlogImage";
 
 interface BlogPostProps {
   post: {
@@ -60,6 +61,7 @@ export default function BlogPost({ post }: BlogPostProps) {
   if (isDetailed) {
     return (
       <article className="max-w-4xl mx-auto">
+        {/* Article header content */}
         <div className="mb-8">
           <div className="flex items-center space-x-2 mb-4">
             {categories.map((category) => (
@@ -96,14 +98,17 @@ export default function BlogPost({ post }: BlogPostProps) {
           </div>
         </div>
         
-        <div className="rounded-xl overflow-hidden mb-8 aspect-video">
-          <img 
-            src={featuredImage} 
-            alt={title} 
-            className="w-full h-full object-cover"
+        {/* Featured image */}
+        <div className="rounded-xl overflow-hidden mb-8 aspect-video relative">
+          <BlogImage
+            src={featuredImage}
+            alt={title}
+            priority
+            className="w-full h-full"
           />
         </div>
         
+        {/* Article content */}
         <div className="prose prose-amber max-w-none mb-8">
           {content ? (
             <div dangerouslySetInnerHTML={{ __html: content }} />
@@ -112,6 +117,7 @@ export default function BlogPost({ post }: BlogPostProps) {
           )}
         </div>
         
+        {/* Tags */}
         <div className="flex flex-wrap gap-2 mb-8">
           {tags.map((tag) => (
             <Badge key={tag} variant="outline" className="text-sm">
@@ -120,6 +126,7 @@ export default function BlogPost({ post }: BlogPostProps) {
           ))}
         </div>
         
+        {/* Article footer */}
         <div className="border-t border-b py-6 flex justify-between items-center">
           <div className="flex space-x-6">
             <Button variant="ghost" size="sm" className="flex items-center space-x-2">
@@ -142,6 +149,7 @@ export default function BlogPost({ post }: BlogPostProps) {
           </Button>
         </div>
         
+        {/* Author bio */}
         <div className="mt-8 bg-amber-50 p-6 rounded-xl">
           <div className="flex items-center space-x-4 mb-4">
             <Avatar className="h-16 w-16">
@@ -164,10 +172,10 @@ export default function BlogPost({ post }: BlogPostProps) {
   return (
     <Card className={`overflow-hidden h-full flex flex-col ${isFeatured ? 'border-amber-300 shadow-md' : ''}`}>
       <div className="aspect-video relative">
-        <img 
-          src={featuredImage} 
-          alt={title} 
-          className="w-full h-full object-cover"
+        <BlogImage
+          src={featuredImage}
+          alt={title}
+          className="w-full h-full"
         />
         {isFeatured && (
           <div className="absolute top-2 left-2">
