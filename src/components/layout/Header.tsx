@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetTrigger, SheetContent } from "@/components/ui/sheet";
-import { Menu, ChevronDown } from "lucide-react";
+import { Menu, ChevronDown, BookOpen } from "lucide-react";
 import dynamic from "next/dynamic";
 import { useState, useEffect } from "react";
 import Image from "next/image";
@@ -22,6 +22,7 @@ const navItems = [
   },
   { href: "/about", label: "About" },
   { href: "/therapy-approaches", label: "Approach" },
+  { href: "/blog", label: "Blog", highlight: true },
   { href: "/resources", label: "Resources" },
   { href: "/insurance", label: "Insurance" },
   { href: "/new-clients", label: "New Clients" },
@@ -68,9 +69,13 @@ function NavigationMenu({ isMobile }: { isMobile: boolean }) {
                   <Link
                     key={item.label}
                     href={item.href}
-                    className="font-medium text-lg hover:text-amber-600"
+                    className={`font-medium text-lg hover:text-amber-600 ${
+                      item.highlight ? "text-amber-600 flex items-center gap-2" : ""
+                    }`}
                   >
+                    {item.highlight && <BookOpen className="h-4 w-4" />}
                     {item.label}
+                    {item.highlight && <span className="text-xs bg-amber-100 text-amber-800 px-1.5 py-0.5 rounded-full">New</span>}
                   </Link>
                 )
               ))}
@@ -113,9 +118,15 @@ function NavigationMenu({ isMobile }: { isMobile: boolean }) {
                 <Link
                   key={item.label}
                   href={item.href}
-                  className="px-3 py-2 text-sm font-medium text-gray-700 hover:text-amber-600"
+                  className={`px-3 py-2 text-sm font-medium ${
+                    item.highlight 
+                      ? "text-amber-600 bg-amber-50 rounded-md flex items-center gap-1.5" 
+                      : "text-gray-700 hover:text-amber-600"
+                  }`}
                 >
+                  {item.highlight && <BookOpen className="h-4 w-4" />}
                   {item.label}
+                  {item.highlight && <span className="text-xs bg-amber-100 text-amber-800 px-1.5 py-0.5 rounded-full">New</span>}
                 </Link>
               )
             ))}

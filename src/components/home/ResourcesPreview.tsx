@@ -1,7 +1,7 @@
 
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { BookOpen, FileText, Download, MapPin, Brain, HeartPulse } from "lucide-react";
+import { BookOpen, FileText, Download, MapPin, Brain, HeartPulse, BookOpenCheck } from "lucide-react";
 import Link from "next/link";
 
 export default function ResourcesPreview() {
@@ -114,21 +114,42 @@ export default function ResourcesPreview() {
           ))}
         </div>
 
-        <div className="bg-amber-50 p-8 rounded-lg border border-amber-200 max-w-4xl mx-auto">
-          <div className="flex flex-col md:flex-row items-center gap-6">
-            <div className="bg-white p-4 rounded-full">
-              <BookOpen className="h-12 w-12 text-amber-600" />
+        <div className="flex flex-col md:flex-row gap-6 mb-10">
+          <div className="bg-amber-50 p-8 rounded-lg border border-amber-200 flex-1">
+            <div className="flex flex-col md:flex-row items-center gap-6">
+              <div className="bg-white p-4 rounded-full">
+                <BookOpen className="h-12 w-12 text-amber-600" />
+              </div>
+              <div className="flex-grow text-center md:text-left">
+                <h3 className="text-2xl font-bold text-gray-900 mb-2">Comprehensive Resource Library</h3>
+                <p className="text-gray-600 mb-4">
+                  Our extensive library includes Michigan-specific resources, self-help workbooks, and evidence-based guides organized by condition, life stage, and treatment approach.
+                </p>
+                <Button asChild size="lg" className="bg-amber-600 hover:bg-amber-700 text-white h-12 px-8 text-base font-medium">
+                  <Link href="/resources">
+                    Explore Full Resource Library
+                  </Link>
+                </Button>
+              </div>
             </div>
-            <div className="flex-grow text-center md:text-left">
-              <h3 className="text-2xl font-bold text-gray-900 mb-2">Comprehensive Resource Library</h3>
-              <p className="text-gray-600 mb-4">
-                Our extensive library includes Michigan-specific resources, self-help workbooks, and evidence-based guides organized by condition, life stage, and treatment approach.
-              </p>
-              <Button asChild size="lg" className="bg-amber-600 hover:bg-amber-700 text-white h-12 px-8 text-base font-medium">
-                <Link href="/resources">
-                  Explore Full Resource Library
-                </Link>
-              </Button>
+          </div>
+          
+          <div className="bg-amber-50 p-8 rounded-lg border border-amber-200 flex-1">
+            <div className="flex flex-col md:flex-row items-center gap-6">
+              <div className="bg-white p-4 rounded-full">
+                <BookOpenCheck className="h-12 w-12 text-amber-600" />
+              </div>
+              <div className="flex-grow text-center md:text-left">
+                <h3 className="text-2xl font-bold text-gray-900 mb-2">Mental Health Blog</h3>
+                <p className="text-gray-600 mb-4">
+                  Explore our regularly updated blog with evidence-based articles, practical mental health tips, and insights from our experienced therapists.
+                </p>
+                <Button asChild size="lg" className="bg-amber-600 hover:bg-amber-700 text-white h-12 px-8 text-base font-medium">
+                  <Link href="/blog">
+                    Read Our Latest Articles
+                  </Link>
+                </Button>
+              </div>
             </div>
           </div>
         </div>

@@ -7,6 +7,7 @@ import ClientJourney from "@/components/home/ClientJourney";
 import FAQ from "@/components/home/FAQ";
 import ResourcesPreview from "@/components/home/ResourcesPreview";
 import Contact from "@/components/home/Contact";
+import BlogPreview from "@/components/home/BlogPreview";
 import SchemaMarkup from "@/components/seo/SchemaMarkup";
 import SiteMapGenerator from "@/components/seo/SiteMapGenerator";
 import { Card, CardContent } from "@/components/ui/card";
@@ -159,6 +160,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+      
+      <BlogPreview />
       
       <FAQ />
       
