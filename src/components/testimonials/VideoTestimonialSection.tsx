@@ -1,6 +1,9 @@
 
+import dynamic from "next/dynamic";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import VideoTestimonialGrid from "./VideoTestimonialGrid";
+
+// Dynamically import the VideoTestimonialGrid component with SSR disabled
+const VideoTestimonialGrid = dynamic(() => import("./VideoTestimonialGrid"), { ssr: false });
 
 // Sample video testimonial data
 const sampleVideos = [
