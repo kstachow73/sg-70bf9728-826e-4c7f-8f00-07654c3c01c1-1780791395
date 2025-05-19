@@ -4,7 +4,7 @@
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import { ArrowRight, MapPin, Calendar, Phone } from "lucide-react";
-import ClientOnly from "@/components/ClientOnly";
+import ClientOnlyWithFallback from "@/components/ClientOnlyWithFallback";
 import Image from "next/image";
 import { useState, useEffect } from "react";
 
@@ -54,15 +54,17 @@ export default function Hero() {
               </p>
               
               <div className="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
-                <ClientOnly fallback={
-                  <Button 
-                    size="lg" 
-                    className="bg-amber-600 hover:bg-amber-700 text-white h-12 px-6 text-base font-medium shadow-md"
-                    aria-label="Schedule an appointment"
-                  >
-                    Schedule Consultation
-                  </Button>
-                }>
+                <ClientOnlyWithFallback
+                  fallback={
+                    <Button 
+                      size="lg" 
+                      className="bg-amber-600 hover:bg-amber-700 text-white h-12 px-6 text-base font-medium shadow-md"
+                      aria-label="Schedule an appointment"
+                    >
+                      Schedule Consultation
+                    </Button>
+                  }
+                >
                   <Button 
                     size="lg" 
                     className="bg-amber-600 hover:bg-amber-700 text-white h-12 px-6 text-base font-medium shadow-md transition-all duration-300 hover:shadow-lg transform hover:-translate-y-1"
@@ -72,7 +74,7 @@ export default function Hero() {
                     <Calendar className="mr-2 h-5 w-5" />
                     Schedule Consultation
                   </Button>
-                </ClientOnly>
+                </ClientOnlyWithFallback>
                 
                 <Button 
                   variant="outline" 
@@ -105,9 +107,11 @@ export default function Hero() {
             </div>
             
             <div className="relative h-[400px] md:h-[450px] lg:h-[500px] rounded-xl overflow-hidden shadow-xl">
-              <ClientOnly fallback={
-                <div className="w-full h-full bg-gray-200 animate-pulse"></div>
-              }>
+              <ClientOnlyWithFallback
+                fallback={
+                  <div className="w-full h-full bg-gray-200 animate-pulse"></div>
+                }
+              >
                 <Image 
                   src="https://images.unsplash.com/photo-1573497620053-ea5300f94f21?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" 
                   alt="Comfortable therapy office with warm lighting and professional setting"
@@ -116,7 +120,7 @@ export default function Hero() {
                   sizes="(max-width: 768px) 100vw, 50vw"
                   priority
                 />
-              </ClientOnly>
+              </ClientOnlyWithFallback>
               <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent"></div>
               
               {/* Floating badge */}
