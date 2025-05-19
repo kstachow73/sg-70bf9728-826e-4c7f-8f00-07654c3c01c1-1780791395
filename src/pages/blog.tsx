@@ -10,10 +10,10 @@ import Link from "next/link";
 import BlogPost from "@/components/blog/BlogPost";
 import BlogFilter from "@/components/blog/BlogFilter";
 import SchemaMarkup from "@/components/seo/SchemaMarkup";
+import { ArticleData } from "@/types/schema";
 
 export default function BlogPage() {
-  // Updated schema markup data with correct structure
-  const schemaData = {
+  const schemaData: ArticleData = {
     "@type": "Article",
     headline: "Mental Health Insights - A Healthier You Counseling Center Blog",
     description: "Evidence-based articles on mental health, therapy approaches, and wellness strategies from A Healthier You Counseling Center in Grand Blanc, Michigan.",
@@ -39,7 +39,6 @@ export default function BlogPage() {
     <Layout>
       <SchemaMarkup type="Article" data={schemaData} />
       
-      {/* Rest of the component remains the same */}
       <section className="py-12 bg-white">
         <div className="container mx-auto px-4 md:px-6 lg:px-8">
           <div className="max-w-4xl mx-auto">
@@ -53,7 +52,6 @@ export default function BlogPage() {
             </div>
             
             <div className="grid grid-cols-1 md:grid-cols-12 gap-8">
-              {/* Sidebar with filters */}
               <aside className="md:col-span-3">
                 <BlogFilter
                   categories={[
@@ -82,10 +80,8 @@ export default function BlogPage() {
                 />
               </aside>
               
-              {/* Main content */}
               <main className="md:col-span-9">
                 <div className="space-y-8">
-                  {/* Featured post */}
                   <BlogPost
                     post={{
                       id: "1",
@@ -109,9 +105,7 @@ export default function BlogPage() {
                     }}
                   />
                   
-                  {/* Regular posts grid */}
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    {/* Add more BlogPost components here */}
                   </div>
                 </div>
               </main>
