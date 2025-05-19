@@ -21,11 +21,18 @@ export default function BlogPage() {
     datePublished: new Date().toISOString(),
     url: "https://ahycc.com/blog",
     author: {
+      "@type": "Person",
       name: "Tamara Grigsby",
       url: "https://ahycc.com/about"
     },
-    publisher: "A Healthier You Counseling Center",
-    logo: "https://ahycc.com/logo.png"
+    publisher: {
+      "@type": "Organization",
+      name: "A Healthier You Counseling Center",
+      logo: {
+        "@type": "ImageObject",
+        url: "https://ahycc.com/logo.png"
+      }
+    }
   };
 
   return (
