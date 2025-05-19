@@ -1,149 +1,164 @@
 
-"use client";
-
-import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { BookOpen, Award, GraduationCap, Heart } from "lucide-react";
-import Link from "next/link";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { Badge } from "@/components/ui/badge";
+import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
+import { Heart, Brain, Sparkles, GraduationCap, Award } from "lucide-react";
+import ClientOnlyWithFallback from "@/components/ClientOnlyWithFallback";
 import Image from "next/image";
-import ClientOnly from "@/components/ClientOnly";
 
 export default function TherapistBio() {
-  const [activeTab] = useState("approach");
-  
   return (
-    <section className="py-16 bg-white">
-      <div className="container mx-auto px-4 md:px-6 lg:px-8 max-w-[2000px]">
-        <div className="grid md:grid-cols-2 gap-12 items-center">
-          <div className="order-2 md:order-1">
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-6">Meet Your Therapist</h2>
-            
-            <ClientOnly fallback={
+    <section className="py-20 bg-white">
+      <div className="container mx-auto px-4 md:px-6 lg:px-8 max-w-[1400px]">
+        <div className="text-center mb-12">
+          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-6">Meet Your Therapist</h2>
+          
+          <ClientOnlyWithFallback
+            fallback={
               <div className="bg-gray-50 p-6 rounded-lg min-h-[300px] flex items-center justify-center">
                 <p className="text-gray-500">Loading therapist information...</p>
               </div>
-            }>
-              <Tabs defaultValue={activeTab}>
-                <TabsList className="grid w-full grid-cols-4 mb-8">
-                  <TabsTrigger value="approach" className="text-xs md:text-sm">
-                    <Heart className="h-4 w-4 mr-1 hidden md:inline" />
-                    Approach
-                  </TabsTrigger>
-                  <TabsTrigger value="philosophy" className="text-xs md:text-sm">
-                    <BookOpen className="h-4 w-4 mr-1 hidden md:inline" />
-                    Philosophy
-                  </TabsTrigger>
-                  <TabsTrigger value="education" className="text-xs md:text-sm">
-                    <GraduationCap className="h-4 w-4 mr-1 hidden md:inline" />
-                    Education
-                  </TabsTrigger>
-                  <TabsTrigger value="credentials" className="text-xs md:text-sm">
-                    <Award className="h-4 w-4 mr-1 hidden md:inline" />
-                    Credentials
-                  </TabsTrigger>
-                </TabsList>
-                
-                <TabsContent value="approach" className="space-y-4">
-                  <p className="text-gray-700 leading-relaxed">
-                    My therapeutic approach is client-centered and integrative, drawing from evidence-based practices including Cognitive Behavioral Therapy (CBT), Acceptance and Commitment Therapy (ACT), and mindfulness techniques. I believe in meeting you where you are and tailoring our work together to address your unique needs and goals.
-                  </p>
-                  <p className="text-gray-700 leading-relaxed">
-                    I create a safe, non-judgmental space where you can explore challenges, develop insights, and build practical skills for lasting change. My approach emphasizes collaboration, compassion, and empowerment.
-                  </p>
-                </TabsContent>
-                
-                <TabsContent value="philosophy" className="space-y-4">
-                  <p className="text-gray-700 leading-relaxed">
-                    I believe that everyone has the capacity for growth and healing. My philosophy centers on the understanding that while we cannot always control what happens to us, we can develop healthier ways of responding to life's challenges.
-                  </p>
-                  <p className="text-gray-700 leading-relaxed">
-                    I view therapy as a partnership where we work together to understand patterns that may be holding you back and develop strategies that align with your values and goals. I honor the courage it takes to seek support and am committed to walking alongside you on your journey toward greater well-being.
-                  </p>
-                </TabsContent>
-                
-                <TabsContent value="education" className="space-y-4">
-                  <ul className="space-y-2 text-gray-700">
-                    <li className="flex items-start">
-                      <GraduationCap className="h-5 w-5 text-amber-600 mr-2 mt-0.5" />
-                      <span>Master of Social Work (MSW), University of Michigan</span>
-                    </li>
-                    <li className="flex items-start">
-                      <GraduationCap className="h-5 w-5 text-amber-600 mr-2 mt-0.5" />
-                      <span>Bachelor of Science in Psychology, Michigan State University</span>
-                    </li>
-                    <li className="flex items-start">
-                      <Award className="h-5 w-5 text-amber-600 mr-2 mt-0.5" />
-                      <span>Advanced Training in Cognitive Behavioral Therapy</span>
-                    </li>
-                    <li className="flex items-start">
-                      <Award className="h-5 w-5 text-amber-600 mr-2 mt-0.5" />
-                      <span>Certification in Trauma-Informed Care</span>
-                    </li>
-                  </ul>
-                </TabsContent>
-                
-                <TabsContent value="credentials" className="space-y-4">
-                  <ul className="space-y-2 text-gray-700">
-                    <li className="flex items-start">
-                      <Award className="h-5 w-5 text-amber-600 mr-2 mt-0.5" />
-                      <span>Licensed Master Social Worker (LMSW) in Michigan</span>
-                    </li>
-                    <li className="flex items-start">
-                      <Award className="h-5 w-5 text-amber-600 mr-2 mt-0.5" />
-                      <span>Member, National Association of Social Workers</span>
-                    </li>
-                    <li className="flex items-start">
-                      <Award className="h-5 w-5 text-amber-600 mr-2 mt-0.5" />
-                      <span>Certified Telehealth Provider</span>
-                    </li>
-                  </ul>
-                  <p className="text-gray-700 mt-4">
-                    I maintain all required continuing education to stay current with the latest research and therapeutic approaches in mental health care.
-                  </p>
-                </TabsContent>
-              </Tabs>
-            </ClientOnly>
-            
-            <div className="mt-8">
-              <Button asChild className="mr-4">
-                <Link href="/about">
-                  Learn More About Me
-                </Link>
-              </Button>
-              <Button asChild variant="outline">
-                <Link href="/#contact">
-                  Schedule a Consultation
-                </Link>
-              </Button>
-            </div>
-          </div>
-          
-          <div className="order-1 md:order-2 flex justify-center">
-            <div className="flex flex-col items-center">
-              {/* Circular portrait with border */}
-              <div className="w-64 h-64 rounded-full overflow-hidden border-4 border-amber-100 shadow-lg mb-6 relative">
+            }
+          >
+            <div className="flex flex-col md:flex-row items-center gap-8">
+              <div className="w-48 h-48 relative rounded-full overflow-hidden border-4 border-amber-100">
                 <Image
-                  src="/portrait-bottom-right-maspdqw7.png"
-                  alt="Kevin Stachowiak, LMSW"
+                  src="/images/tamara-grigsby.jpg"
+                  alt="Tamara Grigsby, LMSW"
                   fill
-                  sizes="(max-width: 768px) 100vw, 256px"
-                  className="object-cover object-center"
+                  className="object-cover"
+                  sizes="(max-width: 768px) 192px, 192px"
                   priority
                 />
               </div>
               
-              <div className="bg-amber-50 p-6 rounded-lg text-center max-w-md">
-                <h3 className="text-xl font-semibold mb-1">Kevin Stachowiak, MSW, LMSW</h3>
-                <p className="text-gray-600">Licensed Master Social Worker</p>
-                <p className="text-gray-600 mt-2">
-                  "My goal is to help you develop the insights and skills needed to overcome challenges and create a more fulfilling life."
+              <div className="flex-1 text-left">
+                <div className="flex flex-wrap gap-2 mb-4">
+                  <Badge className="bg-amber-100 text-amber-800">LMSW</Badge>
+                  <Badge variant="outline">Licensed Therapist</Badge>
+                  <Badge variant="outline">Gender-Affirming Care</Badge>
+                </div>
+                
+                <h3 className="text-2xl font-bold text-gray-900 mb-2">Tamara Grigsby, LMSW</h3>
+                <p className="text-gray-600 mb-4">
+                  Dedicated to providing compassionate, evidence-based therapy with over 10 years of experience helping clients navigate life's challenges and find their path to healing.
                 </p>
               </div>
             </div>
-          </div>
+          </ClientOnlyWithFallback>
         </div>
+        
+        <Tabs defaultValue="approach" className="max-w-4xl mx-auto">
+          <TabsList className="grid grid-cols-4 mb-8">
+            <TabsTrigger value="approach">Approach</TabsTrigger>
+            <TabsTrigger value="specialties">Specialties</TabsTrigger>
+            <TabsTrigger value="education">Education</TabsTrigger>
+            <TabsTrigger value="experience">Experience</TabsTrigger>
+          </TabsList>
+          
+          <TabsContent value="approach">
+            <Card>
+              <CardContent className="p-6">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <div>
+                    <h4 className="flex items-center gap-2 text-lg font-semibold mb-3">
+                      <Heart className="h-5 w-5 text-amber-600" />
+                      Compassionate Care
+                    </h4>
+                    <p className="text-gray-600">
+                      Creating a warm, non-judgmental space where you can feel safe exploring your thoughts and feelings.
+                    </p>
+                  </div>
+                  <div>
+                    <h4 className="flex items-center gap-2 text-lg font-semibold mb-3">
+                      <Brain className="h-5 w-5 text-amber-600" />
+                      Evidence-Based Methods
+                    </h4>
+                    <p className="text-gray-600">
+                      Using proven therapeutic techniques tailored to your unique needs and goals.
+                    </p>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+          </TabsContent>
+          
+          <TabsContent value="specialties">
+            <Card>
+              <CardContent className="p-6">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <div>
+                    <h4 className="flex items-center gap-2 text-lg font-semibold mb-3">
+                      <Sparkles className="h-5 w-5 text-amber-600" />
+                      Areas of Focus
+                    </h4>
+                    <ul className="space-y-2 text-gray-600">
+                      <li>• Depression & Anxiety</li>
+                      <li>• Gender-Affirming Care</li>
+                      <li>• Life Transitions</li>
+                      <li>• Trauma Recovery</li>
+                    </ul>
+                  </div>
+                  <div>
+                    <h4 className="flex items-center gap-2 text-lg font-semibold mb-3">
+                      <Award className="h-5 w-5 text-amber-600" />
+                      Additional Training
+                    </h4>
+                    <ul className="space-y-2 text-gray-600">
+                      <li>• EMDR Therapy</li>
+                      <li>• CBT Certification</li>
+                      <li>• Mindfulness-Based Approaches</li>
+                      <li>• Crisis Intervention</li>
+                    </ul>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+          </TabsContent>
+          
+          <TabsContent value="education">
+            <Card>
+              <CardContent className="p-6">
+                <div className="space-y-4">
+                  <div>
+                    <h4 className="flex items-center gap-2 text-lg font-semibold mb-3">
+                      <GraduationCap className="h-5 w-5 text-amber-600" />
+                      Educational Background
+                    </h4>
+                    <ul className="space-y-2 text-gray-600">
+                      <li>• Master of Social Work (MSW) - University of Michigan</li>
+                      <li>• Bachelor of Science in Psychology - Michigan State University</li>
+                      <li>• Licensed Master Social Worker (LMSW) - State of Michigan</li>
+                    </ul>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+          </TabsContent>
+          
+          <TabsContent value="experience">
+            <Card>
+              <CardContent className="p-6">
+                <div className="space-y-4">
+                  <div>
+                    <h4 className="flex items-center gap-2 text-lg font-semibold mb-3">
+                      <Award className="h-5 w-5 text-amber-600" />
+                      Professional Experience
+                    </h4>
+                    <ul className="space-y-2 text-gray-600">
+                      <li>• 10+ Years Clinical Experience</li>
+                      <li>• Private Practice Owner since 2018</li>
+                      <li>• Former Crisis Counselor at Community Mental Health</li>
+                      <li>• Mental Health Workshop Facilitator</li>
+                    </ul>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+          </TabsContent>
+        </Tabs>
       </div>
     </section>
   );
