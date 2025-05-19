@@ -15,8 +15,8 @@ import Link from "next/link";
 import { Shield, Award, CheckCircle } from "lucide-react";
 import ClientOnly from "@/components/ClientOnly";
 import VideoTestimonialSection from "@/components/testimonials/VideoTestimonialSection";
+import { LocalBusinessData } from "@/types/schema";
 
-// Dynamically import components with client-side state
 const Hero = dynamic(() => import("@/components/home/Hero"), { ssr: false });
 const VideoIntroduction = dynamic(() => import("@/components/home/VideoIntroduction"), { ssr: false });
 const TestimonialCarousel = dynamic(() => import("@/components/testimonials/TestimonialCarousel"), { ssr: false });
@@ -27,8 +27,8 @@ const ContentPersonalizer = dynamic(() => import("@/components/personalization/C
 const AccessibilityMenu = dynamic(() => import("@/components/accessibility/AccessibilityMenu"), { ssr: false });
 
 export default function Home() {
-  // Data for schema markup
-  const businessData = {
+  const businessData: LocalBusinessData = {
+    "@type": "LocalBusiness",
     name: "A Healthier You Counseling Center",
     description: "Mental health therapy services in Grand Blanc, Michigan specializing in depression, anxiety, and other mental health concerns.",
     url: "https://ahycc.com",
@@ -50,7 +50,6 @@ export default function Home() {
     openingHours: "Mo,Tu,We,Th,Fr 09:00-17:00"
   };
 
-  // Data for sitemap
   const siteMapData = {
     domain: "https://ahycc.com",
     routes: [
@@ -78,13 +77,9 @@ export default function Home() {
       <SchemaMarkup type="LocalBusiness" data={businessData} />
       <SiteMapGenerator {...siteMapData} />
       
-      {/* Hero Section */}
       <Hero />
-      
-      {/* Video Introduction */}
       <VideoIntroduction />
       
-      {/* Trust Badges Section */}
       <section className="py-10 bg-white border-y border-amber-100">
         <div className="container mx-auto px-4 md:px-6 lg:px-8 max-w-[1400px]">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
@@ -121,16 +116,10 @@ export default function Home() {
         </div>
       </section>
       
-      {/* Services Section */}
       <Services />
-      
-      {/* About the Practice Section */}
       <About />
-      
-      {/* Video Testimonials Section */}
       <VideoTestimonialSection />
       
-      {/* Quick Assessment Section */}
       <section className="py-20 bg-amber-50">
         <div className="container mx-auto px-4 md:px-6 lg:px-8 max-w-[1400px]">
           <div className="text-center mb-12">
@@ -148,10 +137,8 @@ export default function Home() {
         </div>
       </section>
       
-      {/* Client Journey Section */}
       <ClientJourney />
       
-      {/* Written Testimonials Section */}
       <section className="py-20 bg-white">
         <div className="container mx-auto px-4 md:px-6 lg:px-8 max-w-[1400px]">
           <div className="text-center mb-12">
@@ -173,10 +160,8 @@ export default function Home() {
         </div>
       </section>
       
-      {/* FAQ Section */}
       <FAQ />
       
-      {/* Personalized Resources Section */}
       <section className="py-20 bg-amber-50">
         <div className="container mx-auto px-4 md:px-6 lg:px-8 max-w-[1400px]">
           <div className="text-center mb-10">
@@ -210,10 +195,8 @@ export default function Home() {
         </div>
       </section>
       
-      {/* Resources Preview Section */}
       <ResourcesPreview />
       
-      {/* Newsletter Section */}
       <section className="py-20 bg-white">
         <div className="container mx-auto px-4 md:px-6 lg:px-8 max-w-[1400px]">
           <div className="max-w-3xl mx-auto bg-amber-50/50 p-8 rounded-xl shadow-sm border border-amber-100">
@@ -224,7 +207,6 @@ export default function Home() {
         </div>
       </section>
       
-      {/* Insurance Accepted Section */}
       <section className="py-20 bg-amber-50">
         <div className="container mx-auto px-4 md:px-6 lg:px-8 max-w-[1400px]">
           <div className="text-center mb-10">
@@ -259,10 +241,7 @@ export default function Home() {
         </div>
       </section>
       
-      {/* Contact Section */}
       <Contact />
-      
-      {/* Chatbot */}
       <Chatbot />
     </Layout>
   );
