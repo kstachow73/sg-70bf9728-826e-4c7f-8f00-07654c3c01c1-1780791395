@@ -6,6 +6,9 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { CalendarDays, Clock, ArrowRight, BookOpen } from "lucide-react";
 import Link from "next/link";
 import BlogImage from "@/components/blog/BlogImage";
+import { formatShortDate } from "@/utils/dateUtils";
+import ErrorBoundary from "@/components/ErrorBoundary";
+import dynamic from "next/dynamic";
 
 // Sample blog post data
 const featuredPosts = [
@@ -86,59 +89,58 @@ export default function BlogPreview() {
         
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {featuredPosts.map((post) => (
-            <Card key={post.id} className="overflow-hidden h-full flex flex-col">
-              <div className="aspect-video relative">
-                <BlogImage
-                  src={post.featuredImage}
-                  alt={post.title}
-                  className="w-full h-full"
-                />
-                <div className="absolute top-2 right-2">
-                  {post.categories.map((category) => (
-                    <Badge key={category} className="bg-white/80 text-gray-800 hover:bg-white ml-2">
-                      {category}
-                    </Badge>
-                  ))}
-                </div>
-              </div>
-              
-              <CardHeader className="pb-2">
-                <div className="flex items-center justify-between mb-2">
-                  <div className="flex items-center space-x-2">
-                    <Avatar className="h-8 w-8">
-                      <AvatarImage src={post.author.avatar} alt={post.author.name} />
-                      <AvatarFallback>{post.author.name.split(' ').map(n => n[0]).join('')}</AvatarFallback>
-                    </Avatar>
-                    <span className="text-sm font-medium">{post.author.name}</span>
+            <ErrorBoundary key={post.id} componentName="Blog Preview Card">
+              <Card className="overflow-hidden h-full flex flex-col">
+                <div className="aspect-video relative">
+                  <BlogImage
+                    src={post.featuredImage}
+                    alt={post.title}
+                    className="w-full h-full"
+                  />
+                  <div className="absolute top-2 right-2">
+                    {post.categories.map((category) => (
+                      <Badge key={category} className="bg-white/80 text-gray-800 hover:bg-white ml-2">
+                        {category}
+                      </Badge>
+                    ))}
                   </div>
-                  <div className="flex items-center text-gray-500 text-sm">
-                    <CalendarDays className="h-3 w-3 mr-1" />
-                    <span>{new Date(post.date).toLocaleDateString('en-US', {
-                      month: 'short',
-                      day: 'numeric'
-                    })}</span>
-                  </div>
-                </div>
-                <CardTitle className="text-xl line-clamp-2">{post.title}</CardTitle>
-              </CardHeader>
-              
-              <CardContent className="pb-2 flex-grow">
-                <p className="text-gray-600 line-clamp-3">{post.excerpt}</p>
-              </CardContent>
-              
-              <CardFooter className="flex justify-between pt-4 border-t mt-auto">
-                <div className="flex items-center text-sm text-gray-500">
-                  <Clock className="h-4 w-4 mr-1" />
-                  <span>{post.readTime} read</span>
                 </div>
                 
-                <Button asChild variant="ghost" size="sm">
-                  <Link href={`/blog/${post.slug}`}>
-                    Read More
-                  </Link>
-                </Button>
-              </CardFooter>
-            </Card>
+                <CardHeader className="pb-2">
+                  <div className="flex items-center justify-between mb-2">
+                    <div className="flex items-center space-x-2">
+                      <Avatar className="h-8 w-8">
+                        <AvatarImage src={post.author.avatar} alt={post.author.name} />
+                        <AvatarFallback>{post.author.name.split(' ').map(n => n[0]).join('')}</AvatarFallback>
+                      </Avatar>
+                      <span className="text-sm font-medium">{post.author.name}</span>
+                    </div>
+                    <div className="flex items-center text-gray-500 text-sm">
+                      <CalendarDays className="h-3 w-3 mr-1" />
+                      <span>{formatShortDate(post.date)}</span>
+                    </div>
+                  </div>
+                  <CardTitle className="text-xl line-clamp-2">{post.title}</CardTitle>
+                </CardHeader>
+                
+                <CardContent className="pb-2 flex-grow">
+                  <p className="text-gray-600 line-clamp-3">{post.excerpt}</p>
+                </CardContent>
+                
+                <CardFooter className="flex justify-between pt-4 border-t mt-auto">
+                  <div className="flex items-center text-sm text-gray-500">
+                    <Clock className="h-4 w-4 mr-1" />
+                    <span>{post.readTime} read</span>
+                  </div>
+                  
+                  <Button asChild variant="ghost" size="sm">
+                    <Link href={`/blog/${post.slug}`}>
+                      Read More
+                    </Link>
+                  </Button>
+                </CardFooter>
+              </Card>
+            </ErrorBoundary>
           ))}
         </div>
         

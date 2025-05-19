@@ -1,6 +1,8 @@
 
 import dynamic from "next/dynamic";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import ErrorBoundary from "@/components/ErrorBoundary";
+import ClientOnlyWithFallback from "@/components/ClientOnlyWithFallback";
 
 // Dynamically import the VideoTestimonialGrid component with SSR disabled
 const VideoTestimonialGrid = dynamic(() => import("./VideoTestimonialGrid"), { ssr: false });
@@ -62,7 +64,19 @@ export default function VideoTestimonialSection() {
           </CardHeader>
           
           <CardContent>
-            <VideoTestimonialGrid videos={sampleVideos} />
+            <ErrorBoundary componentName="Video Testimonials">
+              <ClientOnlyWithFallback 
+                skeletonHeight="h-96" 
+                skeletonClassName="rounded-lg"
+                fallback={
+                  <div className="text-center p-8 bg-amber-50 rounded-lg border border-amber-100">
+                    <p className="text-amber-800 font-medium">Loading video testimonials...</p>
+                  </div>
+                }
+              >
+                <VideoTestimonialGrid videos={sampleVideos} />
+              </ClientOnlyWithFallback>
+            </ErrorBoundary>
           </CardContent>
         </Card>
       </div>

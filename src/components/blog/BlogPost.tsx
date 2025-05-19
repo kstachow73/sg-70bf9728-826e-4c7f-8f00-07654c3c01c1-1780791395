@@ -8,6 +8,8 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { CalendarDays, Clock, Eye, MessageSquare, Share2, ThumbsUp } from "lucide-react";
 import Link from "next/link";
 import BlogImage from "./BlogImage";
+import { formatShortDate } from "@/utils/dateUtils";
+import ErrorBoundary from "@/components/ErrorBoundary";
 
 interface BlogPostProps {
   post: {
@@ -53,12 +55,8 @@ export default function BlogPost({ post }: BlogPostProps) {
     isDetailed 
   } = post;
   
-  // Format date for display
-  const formattedDate = new Date(date).toLocaleDateString('en-US', {
-    year: 'numeric',
-    month: 'long',
-    day: 'numeric'
-  });
+  // Format date consistently between server and client
+  const formattedDate = formatShortDate(date);
   
   if (isDetailed) {
     return (
@@ -101,23 +99,27 @@ export default function BlogPost({ post }: BlogPostProps) {
         </div>
         
         {/* Featured image */}
-        <div className="rounded-xl overflow-hidden mb-8 aspect-video relative">
-          <BlogImage
-            src={featuredImage}
-            alt={title}
-            priority
-            className="w-full h-full"
-          />
-        </div>
+        <ErrorBoundary componentName="Featured Image">
+          <div className="rounded-xl overflow-hidden mb-8 aspect-video relative">
+            <BlogImage
+              src={featuredImage}
+              alt={title}
+              priority
+              className="w-full h-full"
+            />
+          </div>
+        </ErrorBoundary>
         
         {/* Article content */}
-        <div className="prose prose-amber max-w-none mb-8">
-          {content ? (
-            <div dangerouslySetInnerHTML={{ __html: content }} />
-          ) : (
-            <p className="text-lg">{excerpt}</p>
-          )}
-        </div>
+        <ErrorBoundary componentName="Article Content">
+          <div className="prose prose-amber max-w-none mb-8">
+            {content ? (
+              <div dangerouslySetInnerHTML={{ __html: content }} />
+            ) : (
+              <p className="text-lg">{excerpt}</p>
+            )}
+          </div>
+        </ErrorBoundary>
         
         {/* Tags */}
         <div className="flex flex-wrap gap-2 mb-8">
@@ -173,29 +175,31 @@ export default function BlogPost({ post }: BlogPostProps) {
   
   return (
     <Card className={`overflow-hidden h-full flex flex-col ${isFeatured ? 'border-amber-300 shadow-md' : ''}`}>
-      <div className="aspect-video relative">
-        <BlogImage
-          src={featuredImage}
-          alt={title}
-          className="w-full h-full"
-        />
-        {isFeatured && (
-          <div className="absolute top-2 left-2">
-            <Badge className="bg-amber-500 text-white hover:bg-amber-600">
-              Featured
-            </Badge>
+      <ErrorBoundary componentName="Blog Card Image">
+        <div className="aspect-video relative">
+          <BlogImage
+            src={featuredImage}
+            alt={title}
+            className="w-full h-full"
+          />
+          {isFeatured && (
+            <div className="absolute top-2 left-2">
+              <Badge className="bg-amber-500 text-white hover:bg-amber-600">
+                Featured
+              </Badge>
+            </div>
+          )}
+          <div className="absolute top-2 right-2">
+            {categories.map((category) => (
+              <Badge key={category} className="bg-white/80 text-gray-800 hover:bg-white ml-2">
+                {category}
+              </Badge>
+            ))}
           </div>
-        )}
-        <div className="absolute top-2 right-2">
-          {categories.map((category) => (
-            <Badge key={category} className="bg-white/80 text-gray-800 hover:bg-white ml-2">
-              {category}
-            </Badge>
-          ))}
         </div>
-      </div>
+      </ErrorBoundary>
       
-      <CardHeader>
+      <CardHeader className="pb-2">
         <div className="flex items-center justify-between mb-2">
           <div className="flex items-center space-x-2">
             <Avatar className="h-8 w-8">
@@ -209,7 +213,7 @@ export default function BlogPost({ post }: BlogPostProps) {
             <span>{formattedDate}</span>
           </div>
         </div>
-        <CardTitle className="text-xl">{title}</CardTitle>
+        <CardTitle className="text-xl line-clamp-2">{title}</CardTitle>
         <CardDescription className="line-clamp-2">{excerpt}</CardDescription>
       </CardHeader>
       
