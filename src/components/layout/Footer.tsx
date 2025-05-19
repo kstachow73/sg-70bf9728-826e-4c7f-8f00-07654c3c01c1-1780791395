@@ -1,7 +1,7 @@
 
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import { Phone, Mail, MapPin, ExternalLink, Globe, Users, Heart } from "lucide-react";
+import { Phone, Mail, MapPin, ExternalLink } from "lucide-react";
 import Image from "next/image";
 import dynamic from "next/dynamic";
 
@@ -35,22 +35,22 @@ export default function Footer() {
     { href: "/therapy-approaches", label: "Therapy Approaches" }
   ];
 
-  // Social media profiles with icons
+  // Social media profiles with actual logo images
   const socialProfiles = [
     {
       name: "Psychology Today",
       url: "https://www.psychologytoday.com/us/therapists/kevin-stachowiak-grand-blanc-mi/959978",
-      icon: <Globe className="h-6 w-6 text-blue-600" />
+      logoSrc: "/psychologytoday-matwj84l.webp"
     },
     {
       name: "TherapyDen",
       url: "https://www.therapyden.com/therapist/kevin-stachowiak-grand-blanc-mi",
-      icon: <Users className="h-6 w-6 text-teal-600" />
+      logoSrc: "/therapyden-matwhv1e.webp"
     },
     {
       name: "Monarch",
       url: "https://meetmonarch.com/therapist/kevin-b-stachowiak-msw-lmsw-licensed-masters-social-worker-lmsw-grand-blanc-mi",
-      icon: <Heart className="h-6 w-6 text-purple-600" />
+      logoSrc: "/monarch-matwjlz8.webp"
     }
   ];
 
@@ -184,10 +184,18 @@ export default function Footer() {
                   href={profile.url} 
                   target="_blank" 
                   rel="noopener noreferrer"
-                  className="bg-white rounded-full p-3 border border-gray-200 hover:shadow-md transition-shadow flex items-center justify-center"
+                  className="bg-white rounded-full p-3 border border-gray-200 hover:shadow-md transition-shadow flex items-center justify-center w-16 h-16"
                   aria-label={`Visit ${profile.name} profile`}
                 >
-                  {profile.icon}
+                  <div className="relative w-10 h-10">
+                    <Image
+                      src={profile.logoSrc}
+                      alt={profile.name}
+                      fill
+                      className="object-contain"
+                      sizes="40px"
+                    />
+                  </div>
                 </a>
               ))}
             </div>
