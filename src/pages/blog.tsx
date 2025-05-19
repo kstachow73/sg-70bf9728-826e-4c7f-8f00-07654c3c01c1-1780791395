@@ -12,7 +12,7 @@ import BlogFilter from "@/components/blog/BlogFilter";
 import SchemaMarkup from "@/components/seo/SchemaMarkup";
 
 export default function BlogPage() {
-  // Updated schema markup data with correct author and publisher structure
+  // Updated schema markup data with correct structure
   const schemaData = {
     "@type": "Article",
     headline: "Mental Health Insights - A Healthier You Counseling Center Blog",
@@ -21,24 +21,18 @@ export default function BlogPage() {
     datePublished: new Date().toISOString(),
     url: "https://ahycc.com/blog",
     author: {
-      "@type": "Person",
       name: "Tamara Grigsby",
       url: "https://ahycc.com/about"
     },
-    publisher: {
-      "@type": "Organization",
-      name: "A Healthier You Counseling Center",
-      logo: {
-        "@type": "ImageObject",
-        url: "https://ahycc.com/logo.png"
-      }
-    }
+    publisher: "A Healthier You Counseling Center",
+    logo: "https://ahycc.com/logo.png"
   };
 
   return (
     <Layout>
       <SchemaMarkup type="Article" data={schemaData} />
       
+      {/* Rest of the component remains the same */}
       <section className="py-12 bg-white">
         <div className="container mx-auto px-4 md:px-6 lg:px-8">
           <div className="max-w-4xl mx-auto">
