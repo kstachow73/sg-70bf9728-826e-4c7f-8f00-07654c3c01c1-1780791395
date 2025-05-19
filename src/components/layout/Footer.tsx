@@ -38,7 +38,7 @@ export default function Footer() {
   return (
     <footer className="bg-gray-50 border-t border-gray-200">
       {/* Rainbow Divider - Pride Colors with Animation */}
-      <div className="relative h-1 w-full overflow-hidden">
+      <div className="relative h-0.5 w-full overflow-hidden">
         <div className="absolute inset-0 flex">
           <div className="h-full w-1/6 bg-red-500 animate-pulse-slow"></div>
           <div className="h-full w-1/6 bg-orange-500 animate-pulse-slow delay-100"></div>

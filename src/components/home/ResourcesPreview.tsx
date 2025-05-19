@@ -71,8 +71,8 @@ export default function ResourcesPreview() {
             <Card key={index} className="border-amber-200 hover:shadow-md transition-shadow duration-300 flex flex-col h-full">
               <CardContent className="p-6 flex flex-col h-full">
                 <h3 className="text-xl font-bold text-gray-900 mb-3">{resource.title}</h3>
-                <p className="text-gray-600 mb-6 flex-grow">{resource.description}</p>
-                <div className="mt-auto pt-4">
+                <p className="text-gray-600 mb-auto">{resource.description}</p>
+                <div className="mt-6 pt-4 border-t border-amber-100">
                   <Button 
                     asChild 
                     variant="outline" 
@@ -97,8 +97,8 @@ export default function ResourcesPreview() {
                   {resource.icon}
                 </div>
                 <h3 className="text-xl font-bold text-gray-900 mb-3">{resource.title}</h3>
-                <p className="text-gray-600 mb-6 flex-grow">{resource.description}</p>
-                <div className="mt-auto pt-4">
+                <p className="text-gray-600 mb-auto">{resource.description}</p>
+                <div className="mt-6 pt-4 border-t border-amber-100">
                   <Button 
                     asChild 
                     variant="outline" 
