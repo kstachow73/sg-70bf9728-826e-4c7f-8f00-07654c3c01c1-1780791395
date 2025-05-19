@@ -14,8 +14,9 @@ import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import { Shield, Award, CheckCircle } from "lucide-react";
 import ClientOnly from "@/components/ClientOnly";
+import VideoTestimonialSection from "@/components/testimonials/VideoTestimonialSection";
 
-// Dynamically import components with client-side state to prevent hydration errors
+// Dynamically import components with client-side state
 const Hero = dynamic(() => import("@/components/home/Hero"), { ssr: false });
 const VideoIntroduction = dynamic(() => import("@/components/home/VideoIntroduction"), { ssr: false });
 const TestimonialCarousel = dynamic(() => import("@/components/testimonials/TestimonialCarousel"), { ssr: false });
@@ -126,6 +127,9 @@ export default function Home() {
       {/* About the Practice Section */}
       <About />
       
+      {/* Video Testimonials Section */}
+      <VideoTestimonialSection />
+      
       {/* Quick Assessment Section */}
       <section className="py-20 bg-amber-50">
         <div className="container mx-auto px-4 md:px-6 lg:px-8 max-w-[1400px]">
@@ -147,7 +151,7 @@ export default function Home() {
       {/* Client Journey Section */}
       <ClientJourney />
       
-      {/* Testimonials Section */}
+      {/* Written Testimonials Section */}
       <section className="py-20 bg-white">
         <div className="container mx-auto px-4 md:px-6 lg:px-8 max-w-[1400px]">
           <div className="text-center mb-12">
