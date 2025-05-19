@@ -1,7 +1,7 @@
 
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import { Phone, Mail, MapPin, ExternalLink } from "lucide-react";
+import { Phone, Mail, MapPin, ExternalLink, Globe, Users, Heart } from "lucide-react";
 import Image from "next/image";
 import dynamic from "next/dynamic";
 
@@ -33,6 +33,25 @@ export default function Footer() {
     { href: "/services/depression-anxiety", label: "Depression & Anxiety" },
     { href: "/services/transgender-care", label: "Transgender Care" },
     { href: "/therapy-approaches", label: "Therapy Approaches" }
+  ];
+
+  // Social media profiles with icons
+  const socialProfiles = [
+    {
+      name: "Psychology Today",
+      url: "https://www.psychologytoday.com/us/therapists/kevin-stachowiak-grand-blanc-mi/959978",
+      icon: <Globe className="h-6 w-6 text-blue-600" />
+    },
+    {
+      name: "TherapyDen",
+      url: "https://www.therapyden.com/therapist/kevin-stachowiak-grand-blanc-mi",
+      icon: <Users className="h-6 w-6 text-teal-600" />
+    },
+    {
+      name: "Monarch",
+      url: "https://meetmonarch.com/therapist/kevin-b-stachowiak-msw-lmsw-licensed-masters-social-worker-lmsw-grand-blanc-mi",
+      icon: <Heart className="h-6 w-6 text-purple-600" />
+    }
   ];
 
   return (
@@ -159,50 +178,18 @@ export default function Footer() {
           <div>
             <h3 className="text-lg font-bold text-gray-900 mb-4">Find Me On</h3>
             <div className="flex flex-wrap gap-4 mb-6">
-              <a 
-                href="https://www.psychologytoday.com/us/therapists/kevin-stachowiak-grand-blanc-mi/959978" 
-                target="_blank" 
-                rel="noopener noreferrer"
-                className="bg-white rounded-full p-2 border border-gray-200 hover:shadow-md transition-shadow"
-              >
-                <Image 
-                  src="/images/logos/psychology-today-logo.svg" 
-                  alt="Psychology Today Profile" 
-                  width={40} 
-                  height={40}
-                  className="rounded-full bg-white"
-                />
-              </a>
-              
-              <a 
-                href="https://www.therapyden.com/therapist/kevin-stachowiak-grand-blanc-mi" 
-                target="_blank" 
-                rel="noopener noreferrer"
-                className="bg-white rounded-full p-2 border border-gray-200 hover:shadow-md transition-shadow"
-              >
-                <Image 
-                  src="/images/logos/therapyden-logo.svg" 
-                  alt="TherapyDen Profile" 
-                  width={40} 
-                  height={40}
-                  className="rounded-full bg-white"
-                />
-              </a>
-              
-              <a 
-                href="https://meetmonarch.com/therapist/kevin-b-stachowiak-msw-lmsw-licensed-masters-social-worker-lmsw-grand-blanc-mi" 
-                target="_blank" 
-                rel="noopener noreferrer"
-                className="bg-white rounded-full p-2 border border-gray-200 hover:shadow-md transition-shadow"
-              >
-                <Image 
-                  src="/images/logos/monarch-logo.svg" 
-                  alt="Monarch Profile" 
-                  width={40} 
-                  height={40}
-                  className="rounded-full bg-white"
-                />
-              </a>
+              {socialProfiles.map((profile) => (
+                <a 
+                  key={profile.name}
+                  href={profile.url} 
+                  target="_blank" 
+                  rel="noopener noreferrer"
+                  className="bg-white rounded-full p-3 border border-gray-200 hover:shadow-md transition-shadow flex items-center justify-center"
+                  aria-label={`Visit ${profile.name} profile`}
+                >
+                  {profile.icon}
+                </a>
+              ))}
             </div>
             
             <h3 className="text-lg font-bold text-gray-900 mb-4">Location</h3>
