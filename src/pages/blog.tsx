@@ -11,12 +11,8 @@ import BlogPost from "@/components/blog/BlogPost";
 import BlogFilter from "@/components/blog/BlogFilter";
 import SchemaMarkup from "@/components/seo/SchemaMarkup";
 
-// Blog data remains the same...
-
 export default function BlogPage() {
-  // State and filter logic remains the same...
-  
-  // Updated schema markup data to match ArticleData type
+  // Updated schema markup data with correct author and publisher structure
   const schemaData = {
     "@type": "Article",
     headline: "Mental Health Insights - A Healthier You Counseling Center Blog",
@@ -24,9 +20,19 @@ export default function BlogPage() {
     image: "https://ahycc.com/images/blog-header.jpg",
     datePublished: new Date().toISOString(),
     url: "https://ahycc.com/blog",
-    author: "Tamara Grigsby, LMSW",
-    publisher: "A Healthier You Counseling Center",
-    logo: "https://ahycc.com/logo.png"
+    author: {
+      "@type": "Person",
+      name: "Tamara Grigsby",
+      url: "https://ahycc.com/about"
+    },
+    publisher: {
+      "@type": "Organization",
+      name: "A Healthier You Counseling Center",
+      logo: {
+        "@type": "ImageObject",
+        url: "https://ahycc.com/logo.png"
+      }
+    }
   };
 
   return (
