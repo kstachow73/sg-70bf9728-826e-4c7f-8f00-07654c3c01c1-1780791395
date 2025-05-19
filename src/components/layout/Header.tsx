@@ -5,7 +5,6 @@ import { Sheet, SheetTrigger, SheetContent } from "@/components/ui/sheet";
 import { Menu, ChevronDown, BookOpen } from "lucide-react";
 import dynamic from "next/dynamic";
 import { useState, useEffect } from "react";
-import Image from "next/image";
 
 const AnnouncementBanner = dynamic(() => import("./AnnouncementBanner"), { ssr: false });
 
