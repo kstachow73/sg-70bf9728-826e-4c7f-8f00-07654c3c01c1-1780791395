@@ -1,24 +1,29 @@
 
-import ClientOnly from "@/components/ClientOnly";
+import { Button } from "@/components/ui/button";
+import ClientOnlyWithFallback from "@/components/ClientOnlyWithFallback";
+import Link from "next/link";
 
 export default function AppointmentWidget() {
   return (
-    <ClientOnly fallback={<div className="h-12 bg-amber-100 rounded flex items-center justify-center">Loading appointment scheduler...</div>}>
+    <ClientOnlyWithFallback
+      fallback={
+        <div className="h-12 bg-amber-100 rounded flex items-center justify-center">
+          <span className="text-amber-800">Loading appointment scheduler...</span>
+        </div>
+      }
+    >
       <div className="flex flex-col items-center">
         <a 
           href="https://monarch.health/therapist/kevin-stachowiak-grand-blanc-mi" 
-          target="_blank" 
-          rel="noopener noreferrer" 
-          className="w-full mb-4"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-block"
         >
-          <button className="w-full bg-amber-500 hover:bg-amber-600 text-white font-semibold py-3 px-6 rounded-md transition-colors">
-            Schedule on Monarch
-          </button>
+          <Button className="bg-amber-600 hover:bg-amber-700 text-white">
+            Schedule Appointment
+          </Button>
         </a>
-        <p className="text-sm text-gray-500 text-center">
-          Click to schedule your appointment through our secure online portal
-        </p>
       </div>
-    </ClientOnly>
+    </ClientOnlyWithFallback>
   );
 }
