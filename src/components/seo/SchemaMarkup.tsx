@@ -14,14 +14,17 @@ interface SchemaMarkupProps {
 export default function SchemaMarkup({ type, data }: SchemaMarkupProps) {
   const generateSchema = () => {
     try {
-      // Ensure all required properties are present based on schema type
-      if (!data["@type"]) {
-        data = { ...data, "@type": type };
+      // Create a copy of the data to avoid modifying the original
+      const schemaData = { ...data };
+      
+      // Ensure the @type property is set correctly
+      if (!schemaData["@type"]) {
+        schemaData["@type"] = type as any;
       }
       
       const baseSchema = {
         "@context": "https://schema.org",
-        ...data
+        ...schemaData
       };
 
       return JSON.stringify(baseSchema, null, 2);
