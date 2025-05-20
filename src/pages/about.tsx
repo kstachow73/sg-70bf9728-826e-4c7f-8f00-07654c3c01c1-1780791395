@@ -36,7 +36,7 @@ export default function AboutPage() {
               <div className="w-72 h-72 rounded-full overflow-hidden border-4 border-amber-100 shadow-lg mb-6 relative">
                 <Image
                   src="/portrait-bottom-right-maspdqw7.png"
-                  alt="Kevin Stachowiak, LMSW"
+                  alt="Kevin B. Stachowiak, MSW, LMSW"
                   fill
                   sizes="(max-width: 768px) 100vw, 288px"
                   className="object-cover object-center"
@@ -45,7 +45,7 @@ export default function AboutPage() {
               </div>
               
               <div className="bg-amber-50 p-6 rounded-lg text-center max-w-md">
-                <h3 className="text-xl font-semibold mb-1">Kevin Stachowiak, MSW, LMSW</h3>
+                <h3 className="text-xl font-semibold mb-1">Kevin B. Stachowiak, MSW, LMSW</h3>
                 <p className="text-gray-600">Licensed Master Social Worker</p>
               </div>
             </div>
@@ -153,7 +153,7 @@ export default function AboutPage() {
                     <div className="w-48 h-48 rounded-full overflow-hidden border-4 border-white shadow-lg relative">
                       <Image
                         src="/portrait-bottom-right-maspdqw7.png"
-                        alt="Kevin Stachowiak, LMSW"
+                        alt="Kevin B. Stachowiak, MSW, LMSW"
                         fill
                         sizes="(max-width: 768px) 100vw, 192px"
                         className="object-cover object-center"

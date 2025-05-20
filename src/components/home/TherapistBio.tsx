@@ -26,7 +26,7 @@ export default function TherapistBio() {
               <div className="w-48 h-48 relative rounded-full overflow-hidden border-4 border-sage-100">
                 <Image
                   src="/portrait-bottom-right-maspdqw7.png"
-                  alt="Kevin B. Stachowiak, LMSW"
+                  alt="Kevin B. Stachowiak, MSW, LMSW"
                   fill
                   className="object-cover"
                   sizes="(max-width: 768px) 192px, 192px"
@@ -36,6 +36,7 @@ export default function TherapistBio() {
               
               <div className="flex-1 text-left">
                 <div className="flex flex-wrap gap-2 mb-4">
+                  <Badge className="bg-sage-100 text-sage-800">MSW</Badge>
                   <Badge className="bg-sage-100 text-sage-800">LMSW</Badge>
                   <Badge variant="outline">Licensed Therapist</Badge>
                   <Badge variant="outline">Gender-Affirming Care</Badge>

@@ -166,7 +166,7 @@ export default function BlogPost({ post }: BlogPostProps) {
             </div>
           </div>
           <p className="text-gray-700">
-            Tamara Grigsby is a Licensed Master Social Worker (LMSW) specializing in depression, anxiety, and gender-affirming care. With over 10 years of experience, she provides compassionate, evidence-based therapy at A Healthier You Counseling Center in Grand Blanc, Michigan.
+            Kevin B. Stachowiak, MSW, LMSW is a Licensed Master Social Worker specializing in depression, anxiety, and gender-affirming care. With over 10 years of experience, he provides compassionate, evidence-based therapy at A Healthier You Counseling Center in Grand Blanc, Michigan.
           </p>
         </div>
       </article>

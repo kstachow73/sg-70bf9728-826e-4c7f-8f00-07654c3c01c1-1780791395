@@ -20,9 +20,9 @@ const allBlogPosts = [
     slug: "managing-seasonal-depression-michigan",
     featuredImage: "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4",
     author: {
-      name: "Tamara Grigsby",
-      avatar: "/images/tamara-grigsby.jpg",
-      role: "LMSW, Therapist"
+      name: "Kevin B. Stachowiak",
+      avatar: "/portrait-bottom-right-maspdqw7.png",
+      role: "MSW, LMSW, Therapist"
     },
     date: new Date().toISOString(),
     readTime: "6 min",
@@ -39,9 +39,9 @@ const allBlogPosts = [
     slug: "evidence-based-anxiety-techniques",
     featuredImage: "https://images.unsplash.com/photo-1499209974431-9dddcece7f88",
     author: {
-      name: "Tamara Grigsby",
-      avatar: "/images/tamara-grigsby.jpg",
-      role: "LMSW, Therapist"
+      name: "Kevin B. Stachowiak",
+      avatar: "/portrait-bottom-right-maspdqw7.png",
+      role: "MSW, LMSW, Therapist"
     },
     date: new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString(),
     readTime: "8 min",
@@ -58,9 +58,9 @@ const allBlogPosts = [
     slug: "supporting-transgender-child-guide",
     featuredImage: "https://images.unsplash.com/photo-1560807707-8cc77767d783",
     author: {
-      name: "Tamara Grigsby",
-      avatar: "/images/tamara-grigsby.jpg",
-      role: "LMSW, Therapist"
+      name: "Kevin B. Stachowiak",
+      avatar: "/portrait-bottom-right-maspdqw7.png",
+      role: "MSW, LMSW, Therapist"
     },
     date: new Date(Date.now() - 14 * 24 * 60 * 60 * 1000).toISOString(),
     readTime: "10 min",
@@ -77,9 +77,9 @@ const allBlogPosts = [
     slug: "navigating-life-transitions",
     featuredImage: "https://images.unsplash.com/photo-1454789548928-9efd52dc4031",
     author: {
-      name: "Tamara Grigsby",
-      avatar: "/images/tamara-grigsby.jpg",
-      role: "LMSW, Therapist"
+      name: "Kevin B. Stachowiak",
+      avatar: "/portrait-bottom-right-maspdqw7.png",
+      role: "MSW, LMSW, Therapist"
     },
     date: new Date(Date.now() - 21 * 24 * 60 * 60 * 1000).toISOString(),
     readTime: "7 min",
@@ -96,9 +96,9 @@ const allBlogPosts = [
     slug: "michigan-winter-mental-health-guide",
     featuredImage: "https://images.unsplash.com/photo-1483664852095-d6cc6870702d",
     author: {
-      name: "Tamara Grigsby",
-      avatar: "/images/tamara-grigsby.jpg",
-      role: "LMSW, Therapist"
+      name: "Kevin B. Stachowiak",
+      avatar: "/portrait-bottom-right-maspdqw7.png",
+      role: "MSW, LMSW, Therapist"
     },
     date: new Date(Date.now() - 3 * 24 * 60 * 60 * 1000).toISOString(),
     readTime: "9 min",
@@ -115,9 +115,9 @@ const allBlogPosts = [
     slug: "mindfulness-techniques-daily-life",
     featuredImage: "https://images.unsplash.com/photo-1506126613408-eca07ce68773",
     author: {
-      name: "Tamara Grigsby",
-      avatar: "/images/tamara-grigsby.jpg",
-      role: "LMSW, Therapist"
+      name: "Kevin B. Stachowiak",
+      avatar: "/portrait-bottom-right-maspdqw7.png",
+      role: "MSW, LMSW, Therapist"
     },
     date: new Date(Date.now() - 28 * 24 * 60 * 60 * 1000).toISOString(),
     readTime: "7 min",

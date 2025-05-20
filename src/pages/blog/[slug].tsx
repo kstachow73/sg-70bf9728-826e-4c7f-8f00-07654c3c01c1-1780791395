@@ -44,7 +44,7 @@ const blogPosts = [
     author: {
       name: "Kevin B. Stachowiak",
       avatar: "/portrait-bottom-right-maspdqw7.png",
-      role: "LMSW, Therapist"
+      role: "MSW, LMSW, Therapist"
     },
     date: new Date().toISOString(),
     readTime: "6 min",
