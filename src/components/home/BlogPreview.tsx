@@ -69,7 +69,7 @@ export default function BlogPreview() {
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-12">
           <div>
             <div className="flex items-center gap-2 mb-2">
-              <BookOpen className="h-5 w-5 text-amber-600" />
+              <BookOpen className="h-5 w-5 text-sage-600" />
               <h2 className="text-3xl md:text-4xl font-bold text-gray-900">Mental Health Insights</h2>
             </div>
             <p className="text-xl text-gray-600 max-w-2xl">
@@ -78,7 +78,7 @@ export default function BlogPreview() {
           </div>
           <Button 
             asChild 
-            className="mt-4 md:mt-0 bg-amber-600 hover:bg-amber-700 text-white"
+            className="mt-4 md:mt-0 bg-sage-600 hover:bg-sage-700 text-white"
           >
             <Link href="/blog" className="flex items-center gap-2">
               View All Articles
@@ -144,17 +144,17 @@ export default function BlogPreview() {
           ))}
         </div>
         
-        <div className="mt-12 bg-amber-50 p-8 rounded-xl border border-amber-200 max-w-4xl mx-auto">
+        <div className="mt-12 bg-sage-50 p-8 rounded-xl border border-sage-200 max-w-4xl mx-auto">
           <div className="flex flex-col md:flex-row items-center gap-6">
             <div className="bg-white p-4 rounded-full">
-              <BookOpen className="h-12 w-12 text-amber-600" />
+              <BookOpen className="h-12 w-12 text-sage-600" />
             </div>
             <div className="flex-grow text-center md:text-left">
               <h3 className="text-2xl font-bold text-gray-900 mb-2">Subscribe to Our Blog</h3>
               <p className="text-gray-600 mb-4">
                 Get the latest mental health insights, practical tips, and resources delivered directly to your inbox.
               </p>
-              <Button asChild size="lg" className="bg-amber-600 hover:bg-amber-700 text-white h-12 px-8 text-base font-medium">
+              <Button asChild size="lg" className="bg-sage-600 hover:bg-sage-700 text-white h-12 px-8 text-base font-medium">
                 <Link href="/blog">
                   Explore Our Blog
                 </Link>
