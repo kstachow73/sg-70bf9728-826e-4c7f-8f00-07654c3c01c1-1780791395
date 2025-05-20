@@ -33,7 +33,7 @@ export default function VideoTestimonialGrid({ testimonials }: VideoTestimonialG
     <div className="space-y-8">
       {concerns.length > 1 && (
         <div className="flex justify-between items-center flex-wrap gap-4">
-          <h2 className="text-2xl font-bold text-gray-900">Client Success Stories</h2>
+          <h2 className="text-2xl font-bold text-gray-900">My Client Success Stories</h2>
           <Tabs value={activeCategory} onValueChange={setActiveCategory}>
             <TabsList>
               {concerns.map((category) => (
