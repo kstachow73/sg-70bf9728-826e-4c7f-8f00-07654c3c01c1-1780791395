@@ -162,6 +162,42 @@ export interface EventData {
   image?: string;
 }
 
+export interface OrganizationData {
+  "@type": "Organization";
+  name: string;
+  description?: string;
+  url?: string;
+  logo?: {
+    "@type": "ImageObject";
+    url: string;
+  };
+  address?: {
+    "@type": "PostalAddress";
+    streetAddress: string;
+    addressLocality: string;
+    addressRegion: string;
+    postalCode: string;
+    addressCountry: string;
+  };
+  telephone?: string;
+  email?: string;
+  sameAs?: string[];
+  review?: Array<{
+    "@type": "Review";
+    author: {
+      "@type": "Person";
+      name: string;
+    };
+    reviewRating: {
+      "@type": "Rating";
+      ratingValue: number | string;
+      bestRating: string;
+    };
+    reviewBody: string;
+    datePublished: string;
+  }>;
+}
+
 export type SchemaData = 
   | ArticleData 
   | LocalBusinessData 
@@ -171,4 +207,5 @@ export type SchemaData =
   | ReviewData 
   | WebSiteData 
   | BreadcrumbListData 
-  | EventData;
+  | EventData
+  | OrganizationData;

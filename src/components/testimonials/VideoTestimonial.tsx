@@ -1,121 +1,84 @@
 
-"use client";
-
-import { useState } from "react";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
-import { Play, Pause, Volume2, VolumeX } from "lucide-react";
-import { cn } from "@/lib/utils";
+import { Play } from "lucide-react";
 import Image from "next/image";
+import { useState } from "react";
+import { Dialog, DialogContent, DialogTrigger } from "@/components/ui/dialog";
 
 interface VideoTestimonialProps {
   video: {
     id: string;
     title: string;
     description: string;
-    videoUrl: string;
     thumbnailUrl: string;
-    duration: string;
-    category: string;
-    tags: string[];
+    videoUrl: string;
+    patientName: string;
+    patientAge?: number;
+    concern: string;
   };
-  className?: string;
 }
 
-export default function VideoTestimonial({ video, className }: VideoTestimonialProps) {
+export default function VideoTestimonial({ video }: VideoTestimonialProps) {
   const [isPlaying, setIsPlaying] = useState(false);
-  const [isMuted, setIsMuted] = useState(true);
-  
-  const handlePlayPause = () => {
-    setIsPlaying(!isPlaying);
-    // Video playback logic would go here
-  };
-  
-  const handleMuteToggle = () => {
-    setIsMuted(!isMuted);
-    // Video mute logic would go here
-  };
-  
+
   return (
-    <Card className={cn("overflow-hidden", className)}>
-      <div className="relative aspect-video bg-gray-100">
-        {/* Video or thumbnail */}
-        <div className="absolute inset-0">
+    <Dialog>
+      <Card className="overflow-hidden h-full flex flex-col">
+        <div className="relative aspect-video">
+          <Image
+            src={video.thumbnailUrl}
+            alt={video.title}
+            fill
+            style={{ objectFit: "cover" }}
+            className="transition-transform duration-300 hover:scale-105"
+          />
+          <DialogTrigger asChild>
+            <Button
+              variant="default"
+              size="icon"
+              className="absolute inset-0 m-auto bg-sage-600/80 hover:bg-sage-700/90 h-14 w-14 rounded-full"
+              onClick={() => setIsPlaying(true)}
+            >
+              <Play className="h-6 w-6 text-white" />
+              <span className="sr-only">Play video</span>
+            </Button>
+          </DialogTrigger>
+        </div>
+        <CardContent className="flex flex-col flex-grow p-5">
+          <div className="mb-2">
+            <span className="inline-block px-2 py-1 text-xs font-medium rounded-full bg-sage-100 text-sage-800">
+              {video.concern}
+            </span>
+          </div>
+          <h3 className="text-lg font-semibold mb-2">{video.title}</h3>
+          <p className="text-gray-600 text-sm mb-4 flex-grow">{video.description}</p>
+          <div className="text-sm text-gray-500">
+            {video.patientName}
+            {video.patientAge && <span>, {video.patientAge}</span>}
+          </div>
+        </CardContent>
+      </Card>
+      
+      <DialogContent className="sm:max-w-3xl">
+        <div className="aspect-video w-full">
           {isPlaying ? (
-            <video
-              src={video.videoUrl}
-              poster={video.thumbnailUrl}
-              className="w-full h-full object-cover"
-              muted={isMuted}
-              autoPlay
-              playsInline
-            />
+            <iframe
+              width="100%"
+              height="100%"
+              src={`${video.videoUrl}?autoplay=1`}
+              title={video.title}
+              frameBorder="0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowFullScreen
+            ></iframe>
           ) : (
-            <div className="relative w-full h-full">
-              <Image
-                src={video.thumbnailUrl}
-                alt={video.title}
-                fill
-                className="object-cover"
-                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-              />
+            <div className="w-full h-full bg-gray-100 flex items-center justify-center">
+              <p>Video loading...</p>
             </div>
           )}
         </div>
-        
-        {/* Play/Pause overlay */}
-        <div className="absolute inset-0 flex items-center justify-center bg-black/20 transition-opacity hover:bg-black/30">
-          <Button
-            variant="ghost"
-            size="icon"
-            className="h-12 w-12 rounded-full bg-white/90 hover:bg-white text-gray-900"
-            onClick={handlePlayPause}
-          >
-            {isPlaying ? (
-              <Pause className="h-6 w-6" />
-            ) : (
-              <Play className="h-6 w-6" />
-            )}
-          </Button>
-        </div>
-        
-        {/* Video controls */}
-        <div className="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/60 to-transparent">
-          <div className="flex items-center justify-between">
-            <Badge className="bg-sage-500 text-white">
-              {video.category}
-            </Badge>
-            <Button
-              variant="ghost"
-              size="icon"
-              className="h-8 w-8 rounded-full bg-white/90 hover:bg-white text-gray-900"
-              onClick={handleMuteToggle}
-            >
-              {isMuted ? (
-                <VolumeX className="h-4 w-4" />
-              ) : (
-                <Volume2 className="h-4 w-4" />
-              )}
-            </Button>
-          </div>
-        </div>
-      </div>
-      
-      <CardHeader>
-        <CardTitle className="text-lg">{video.title}</CardTitle>
-        <CardDescription>{video.description}</CardDescription>
-      </CardHeader>
-      
-      <CardContent>
-        <div className="flex flex-wrap gap-2">
-          {video.tags.map((tag) => (
-            <Badge key={tag} variant="outline" className="text-xs">
-              #{tag}
-            </Badge>
-          ))}
-        </div>
-      </CardContent>
-    </Card>
+      </DialogContent>
+    </Dialog>
   );
 }
