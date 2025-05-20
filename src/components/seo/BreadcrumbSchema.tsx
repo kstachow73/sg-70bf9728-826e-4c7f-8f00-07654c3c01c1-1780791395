@@ -2,14 +2,20 @@
 import { BreadcrumbListData } from "@/types/schema";
 import SchemaMarkup from "./SchemaMarkup";
 
+interface BreadcrumbItem {
+  name: string;
+  path: string;
+}
+
 interface BreadcrumbSchemaProps {
-  items: Array<{
-    name: string;
-    path: string;
-  }>;
+  items: Array<BreadcrumbItem>;
   baseUrl?: string;
 }
 
+/**
+ * Component for generating BreadcrumbList schema markup
+ * Improves SEO by providing structured breadcrumb data for search engines
+ */
 export default function BreadcrumbSchema({ 
   items, 
   baseUrl = "https://ahycc.com" 

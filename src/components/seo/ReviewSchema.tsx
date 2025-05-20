@@ -2,18 +2,24 @@
 import { ReviewData } from "@/types/schema";
 import SchemaMarkup from "./SchemaMarkup";
 
+interface Review {
+  author: string;
+  rating: number;
+  reviewBody: string;
+  datePublished: string;
+}
+
 interface ReviewSchemaProps {
-  reviews: Array<{
-    author: string;
-    rating: number;
-    reviewBody: string;
-    datePublished: string;
-  }>;
+  reviews: Array<Review>;
   businessName?: string;
   businessUrl?: string;
   maxRating?: number;
 }
 
+/**
+ * Component for generating Review schema markup
+ * Creates structured data for customer reviews to enhance search results
+ */
 export default function ReviewSchema({ 
   reviews,
   businessName = "A Healthier You Counseling Center",

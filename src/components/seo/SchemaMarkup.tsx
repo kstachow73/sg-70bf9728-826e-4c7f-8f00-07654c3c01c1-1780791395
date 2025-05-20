@@ -14,12 +14,12 @@ interface SchemaMarkupProps {
 export default function SchemaMarkup({ type, data }: SchemaMarkupProps) {
   const generateSchema = () => {
     try {
-      // Create a copy of the data to avoid modifying the original
-      const schemaData = { ...data };
+      // Create a deep copy of the data to avoid modifying the original
+      const schemaData = JSON.parse(JSON.stringify(data));
       
       // Ensure the @type property is set correctly
       if (!schemaData["@type"]) {
-        schemaData["@type"] = type as any;
+        schemaData["@type"] = type;
       }
       
       const baseSchema = {
@@ -37,10 +37,13 @@ export default function SchemaMarkup({ type, data }: SchemaMarkupProps) {
   const schemaString = generateSchema();
   if (!schemaString) return null;
 
+  // Use a stable key based on the type and a hash of the data
+  const stableKey = `schema-${type}-${Object.keys(data).length}`;
+
   return (
     <Head>
       <script
-        key={`schema-${type}-${Math.random().toString(36).substring(2, 9)}`}
+        key={stableKey}
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: schemaString }}
       />

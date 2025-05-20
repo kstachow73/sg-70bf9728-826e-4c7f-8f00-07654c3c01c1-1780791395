@@ -12,7 +12,7 @@ interface ClientOnlyWithFallbackProps {
   skeletonClassName?: string;
   errorFallback?: ReactNode;
   componentName?: string;
-  onError?: () => void;
+  onError?: (error: Error) => void;
 }
 
 /**
@@ -29,11 +29,11 @@ export default function ClientOnlyWithFallback({
   componentName,
   onError
 }: ClientOnlyWithFallbackProps) {
-  const [isClient, setIsClient] = useState(false);
+  const [isMounted, setIsMounted] = useState(false);
   const [hasError, setHasError] = useState(false);
 
   useEffect(() => {
-    setIsClient(true);
+    setIsMounted(true);
   }, []);
 
   const defaultFallback = (
@@ -53,17 +53,16 @@ export default function ClientOnlyWithFallback({
     return errorFallback || defaultErrorFallback;
   }
 
-  const handleError = () => {
-    setHasError(true);
-    if (onError) onError();
-  };
-
   return (
     <ErrorBoundary 
       fallback={errorFallback || defaultErrorFallback} 
       componentName={componentName}
+      onError={(error) => {
+        setHasError(true);
+        if (onError) onError(error);
+      }}
     >
-      {isClient ? children : fallback || defaultFallback}
+      {isMounted ? children : fallback || defaultFallback}
     </ErrorBoundary>
   );
 }

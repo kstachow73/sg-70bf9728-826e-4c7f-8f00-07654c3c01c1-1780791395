@@ -10,11 +10,11 @@ import { useState, useEffect } from "react";
 
 export default function Hero() {
   // Use state for client-side functionality
-  const [mounted, setMounted] = useState(false);
+  const [isClient, setIsClient] = useState(false);
   
   // Only run client-side code after mounting
   useEffect(() => {
-    setMounted(true);
+    setIsClient(true);
   }, []);
   
   const handleScheduleClick = () => {
@@ -112,14 +112,16 @@ export default function Hero() {
                   <div className="w-full h-full bg-gray-200 animate-pulse"></div>
                 }
               >
-                <Image 
-                  src="https://images.unsplash.com/photo-1573497620053-ea5300f94f21?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" 
-                  alt="Comfortable therapy office with warm lighting and professional setting"
-                  fill
-                  className="object-cover"
-                  sizes="(max-width: 768px) 100vw, 50vw"
-                  priority
-                />
+                {isClient && (
+                  <Image 
+                    src="https://images.unsplash.com/photo-1573497620053-ea5300f94f21?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" 
+                    alt="Comfortable therapy office with warm lighting and professional setting"
+                    fill
+                    className="object-cover"
+                    sizes="(max-width: 768px) 100vw, 50vw"
+                    priority
+                  />
+                )}
               </ClientOnlyWithFallback>
               <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent"></div>
               
