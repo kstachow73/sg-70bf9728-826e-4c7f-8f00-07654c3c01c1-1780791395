@@ -21,21 +21,21 @@ export default function DepressionAnxietyTherapy() {
       />
       
       {/* Hero Section */}
-      <section className="relative py-16 md:py-24 bg-gradient-to-b from-amber-50 to-white overflow-hidden">
+      <section className="relative py-16 md:py-24 bg-gradient-to-b from-sage-50 to-white overflow-hidden">
         <div className="absolute inset-0 z-0 opacity-10">
-          <div className="absolute inset-0 bg-[radial-gradient(#f59e0b_1px,transparent_1px)] [background-size:20px_20px]"></div>
+          <div className="absolute inset-0 bg-[radial-gradient(#65a30d_1px,transparent_1px)] [background-size:20px_20px]"></div>
         </div>
         
         <div className="container mx-auto px-4 md:px-6 lg:px-8 max-w-[2000px] relative z-10">
           <div className="grid md:grid-cols-2 gap-12 items-center">
             <div>
-              <div className="inline-flex items-center px-3 py-1 mb-6 rounded-full bg-amber-100 text-amber-800 text-sm font-medium">
+              <div className="inline-flex items-center px-3 py-1 mb-6 rounded-full bg-sage-100 text-sage-800 text-sm font-medium">
                 <Brain className="h-4 w-4 mr-2" /> Specialized Mental Health Care
               </div>
               
               <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">Depression & Anxiety Therapy in Grand Blanc</h1>
               
-              <p className="text-xl text-amber-700 font-semibold mb-4">
+              <p className="text-xl text-sage-700 font-semibold mb-4">
                 Find relief from overwhelming emotions and rediscover joy in your life
               </p>
               
@@ -46,7 +46,7 @@ export default function DepressionAnxietyTherapy() {
               <div className="flex flex-col sm:flex-row gap-4">
                 <Button 
                   size="lg" 
-                  className="bg-amber-600 hover:bg-amber-700 text-white"
+                  className="bg-sage-600 hover:bg-sage-700 text-white"
                   onClick={handleScheduleClick}
                 >
                   <Calendar className="mr-2 h-5 w-5" />
@@ -56,7 +56,7 @@ export default function DepressionAnxietyTherapy() {
                 <Button 
                   variant="outline" 
                   size="lg" 
-                  className="border-amber-300 text-amber-700 hover:bg-amber-50"
+                  className="border-sage-300 text-sage-700 hover:bg-sage-50"
                   asChild
                 >
                   <Link href="#approach">
@@ -77,8 +77,8 @@ export default function DepressionAnxietyTherapy() {
                 />
               </div>
               
-              <div className="absolute -bottom-6 -right-6 w-24 h-24 bg-amber-100 rounded-full -z-10"></div>
-              <div className="absolute -top-6 -left-6 w-32 h-32 bg-amber-200 rounded-full opacity-50 -z-10"></div>
+              <div className="absolute -bottom-6 -right-6 w-24 h-24 bg-sage-100 rounded-full -z-10"></div>
+              <div className="absolute -top-6 -left-6 w-32 h-32 bg-sage-200 rounded-full opacity-50 -z-10"></div>
             </div>
           </div>
         </div>
@@ -95,10 +95,10 @@ export default function DepressionAnxietyTherapy() {
           </div>
           
           <div className="grid md:grid-cols-2 gap-8">
-            <Card className="border-amber-200">
+            <Card className="border-sage-200">
               <CardContent className="p-8">
                 <h3 className="text-2xl font-bold text-gray-900 mb-6 flex items-center">
-                  <Brain className="h-6 w-6 text-amber-600 mr-3" />
+                  <Brain className="h-6 w-6 text-sage-600 mr-3" />
                   Signs of Depression
                 </h3>
                 
@@ -114,7 +114,7 @@ export default function DepressionAnxietyTherapy() {
                     "Thoughts of death or suicide"
                   ].map((symptom, index) => (
                     <li key={index} className="flex items-start">
-                      <CheckCircle className="h-5 w-5 text-amber-600 mr-3 mt-0.5 flex-shrink-0" />
+                      <CheckCircle className="h-5 w-5 text-sage-600 mr-3 mt-0.5 flex-shrink-0" />
                       <span className="text-gray-700">{symptom}</span>
                     </li>
                   ))}
@@ -122,10 +122,10 @@ export default function DepressionAnxietyTherapy() {
               </CardContent>
             </Card>
             
-            <Card className="border-amber-200">
+            <Card className="border-sage-200">
               <CardContent className="p-8">
                 <h3 className="text-2xl font-bold text-gray-900 mb-6 flex items-center">
-                  <Brain className="h-6 w-6 text-amber-600 mr-3" />
+                  <Brain className="h-6 w-6 text-sage-600 mr-3" />
                   Signs of Anxiety
                 </h3>
                 
@@ -141,7 +141,7 @@ export default function DepressionAnxietyTherapy() {
                     "Avoidance of anxiety-provoking situations"
                   ].map((symptom, index) => (
                     <li key={index} className="flex items-start">
-                      <CheckCircle className="h-5 w-5 text-amber-600 mr-3 mt-0.5 flex-shrink-0" />
+                      <CheckCircle className="h-5 w-5 text-sage-600 mr-3 mt-0.5 flex-shrink-0" />
                       <span className="text-gray-700">{symptom}</span>
                     </li>
                   ))}
@@ -159,7 +159,7 @@ export default function DepressionAnxietyTherapy() {
       </section>
       
       {/* Approach Section */}
-      <section id="approach" className="py-16 bg-amber-50">
+      <section id="approach" className="py-16 bg-sage-50">
         <div className="container mx-auto px-4 md:px-6 lg:px-8 max-w-[2000px]">
           <div className="max-w-3xl mx-auto text-center mb-12">
             <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">My Approach to Depression & Anxiety Treatment</h2>
@@ -195,7 +195,7 @@ export default function DepressionAnxietyTherapy() {
                 description: "Consider all aspects of your well-being, including physical health, sleep, nutrition, and exercise. Develop a comprehensive plan for overall wellness."
               }
             ].map((approach, index) => (
-              <Card key={index} className="border-amber-200">
+              <Card key={index} className="border-sage-200">
                 <CardContent className="p-6">
                   <h3 className="text-xl font-bold text-gray-900 mb-3">{approach.title}</h3>
                   <p className="text-gray-600">{approach.description}</p>
@@ -204,7 +204,7 @@ export default function DepressionAnxietyTherapy() {
             ))}
           </div>
           
-          <div className="max-w-3xl mx-auto mt-12 bg-white p-8 rounded-lg border border-amber-200 shadow-sm">
+          <div className="max-w-3xl mx-auto mt-12 bg-white p-8 rounded-lg border border-sage-200 shadow-sm">
             <h3 className="text-2xl font-bold text-gray-900 mb-4 text-center">Why Choose Me for Depression & Anxiety Treatment?</h3>
             
             <ul className="space-y-4">
@@ -217,7 +217,7 @@ export default function DepressionAnxietyTherapy() {
                 "Conveniently located in Grand Blanc, Michigan"
               ].map((point, index) => (
                 <li key={index} className="flex items-start">
-                  <CheckCircle className="h-5 w-5 text-amber-600 mr-3 mt-0.5 flex-shrink-0" />
+                  <CheckCircle className="h-5 w-5 text-sage-600 mr-3 mt-0.5 flex-shrink-0" />
                   <span className="text-gray-700">{point}</span>
                 </li>
               ))}
@@ -274,7 +274,7 @@ export default function DepressionAnxietyTherapy() {
       </section>
       
       {/* Testimonials Section */}
-      <section className="py-16 bg-amber-50">
+      <section className="py-16 bg-sage-50">
         <div className="container mx-auto px-4 md:px-6 lg:px-8 max-w-[2000px]">
           <div className="max-w-3xl mx-auto text-center mb-12">
             <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Client Success Stories</h2>
@@ -296,11 +296,11 @@ export default function DepressionAnxietyTherapy() {
                 location: "Flint, MI"
               }
             ].map((testimonial, index) => (
-              <Card key={index} className="border-amber-200">
+              <Card key={index} className="border-sage-200">
                 <CardContent className="p-8">
                   <p className="text-gray-700 italic mb-6">"{testimonial.quote}"</p>
                   <div className="flex items-center">
-                    <div className="w-10 h-10 rounded-full bg-amber-100 flex items-center justify-center text-amber-800 font-bold mr-3">
+                    <div className="w-10 h-10 rounded-full bg-sage-100 flex items-center justify-center text-sage-800 font-bold mr-3">
                       {testimonial.name.charAt(0)}
                     </div>
                     <div>
@@ -324,7 +324,7 @@ export default function DepressionAnxietyTherapy() {
       {/* CTA Section */}
       <section className="py-16 bg-white">
         <div className="container mx-auto px-4 md:px-6 lg:px-8 max-w-[2000px]">
-          <div className="max-w-3xl mx-auto bg-gradient-to-r from-amber-600 to-amber-500 rounded-xl p-8 md:p-12 text-white shadow-xl">
+          <div className="max-w-3xl mx-auto bg-gradient-to-r from-sage-600 to-sage-500 rounded-xl p-8 md:p-12 text-white shadow-xl">
             <div className="text-center mb-8">
               <h2 className="text-3xl md:text-4xl font-bold mb-4">Ready to Take the First Step?</h2>
               <p className="text-xl opacity-90">
@@ -335,7 +335,7 @@ export default function DepressionAnxietyTherapy() {
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Button 
                 size="lg" 
-                className="bg-white text-amber-700 hover:bg-gray-100"
+                className="bg-white text-sage-700 hover:bg-gray-100"
                 onClick={handleScheduleClick}
               >
                 <Calendar className="mr-2 h-5 w-5" />
@@ -362,7 +362,7 @@ export default function DepressionAnxietyTherapy() {
       </section>
       
       {/* FAQ Section */}
-      <section className="py-16 bg-amber-50">
+      <section className="py-16 bg-sage-50">
         <div className="container mx-auto px-4 md:px-6 lg:px-8 max-w-[2000px]">
           <div className="max-w-3xl mx-auto text-center mb-12">
             <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Frequently Asked Questions</h2>
@@ -394,7 +394,7 @@ export default function DepressionAnxietyTherapy() {
                 answer: "We'll establish clear goals at the beginning of therapy and regularly assess your progress. Signs that therapy is working include reduced symptom severity, improved coping skills, better relationships, and progress toward your personal goals. I use evidence-based approaches and will adjust our treatment plan if needed."
               }
             ].map((faq, index) => (
-              <Card key={index} className="border-amber-200">
+              <Card key={index} className="border-sage-200">
                 <CardContent className="p-6">
                   <h3 className="text-xl font-bold text-gray-900 mb-2">{faq.question}</h3>
                   <p className="text-gray-700">{faq.answer}</p>

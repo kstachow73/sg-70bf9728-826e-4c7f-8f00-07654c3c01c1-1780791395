@@ -61,7 +61,7 @@ export default function FAQPage() {
       />
       <SchemaMarkup type="FAQPage" data={schemaData} />
       
-      <section className="py-12 md:py-16 lg:py-20 bg-gradient-to-b from-amber-50/50 to-white">
+      <section className="py-12 md:py-16 lg:py-20 bg-gradient-to-b from-sage-50/50 to-white">
         <div className="container mx-auto px-4 md:px-6 lg:px-8 max-w-[1000px]">
           <div className="text-center mb-12">
             <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 mb-4">
@@ -72,12 +72,12 @@ export default function FAQPage() {
             </p>
           </div>
           
-          <Card className="border-amber-200 shadow-sm">
+          <Card className="border-sage-200 shadow-sm">
             <CardContent className="p-6 md:p-8">
               <Accordion type="single" collapsible className="w-full">
                 {faqItems.map((item, index) => (
                   <AccordionItem key={index} value={`item-${index}`}>
-                    <AccordionTrigger className="text-left font-medium text-lg text-gray-900 hover:text-amber-600 py-4">
+                    <AccordionTrigger className="text-left font-medium text-lg text-gray-900 hover:text-sage-600 py-4">
                       {item.question}
                     </AccordionTrigger>
                     <AccordionContent className="text-gray-700 pb-4 pt-2">
@@ -96,13 +96,13 @@ export default function FAQPage() {
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <a 
                 href="tel:+18662272708"
-                className="inline-flex items-center justify-center px-6 py-3 rounded-md bg-amber-600 text-white hover:bg-amber-700 transition-colors min-h-[44px]"
+                className="inline-flex items-center justify-center px-6 py-3 rounded-md bg-sage-600 text-white hover:bg-sage-700 transition-colors min-h-[44px]"
               >
                 Call (866) 227-2708
               </a>
               <a 
                 href="mailto:help@ahycc.com"
-                className="inline-flex items-center justify-center px-6 py-3 rounded-md bg-white border border-amber-300 text-amber-700 hover:bg-amber-50 transition-colors min-h-[44px]"
+                className="inline-flex items-center justify-center px-6 py-3 rounded-md bg-white border border-sage-300 text-sage-700 hover:bg-sage-50 transition-colors min-h-[44px]"
               >
                 Email Us
               </a>
