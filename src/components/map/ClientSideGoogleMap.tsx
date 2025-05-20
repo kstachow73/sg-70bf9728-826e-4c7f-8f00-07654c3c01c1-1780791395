@@ -28,7 +28,7 @@ export default function ClientSideGoogleMap({
   className,
   height,
   zoom,
-  apiKey = process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY
+  apiKey = "AIzaSyA0o8gm1KCgzgucvn9Lr16kL4DD5fFzb8g" // Hardcoded API key as fallback
 }: ClientSideGoogleMapProps) {
   // Log the API key (without revealing the full key) to help with debugging
   console.log("Google Maps API Key available:", !!apiKey);
