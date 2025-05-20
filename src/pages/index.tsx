@@ -21,6 +21,7 @@ import PersonalizedResourcesSection from "@/components/home/PersonalizedResource
 import AssessmentSection from "@/components/home/AssessmentSection";
 import TestimonialSection from "@/components/home/TestimonialSection";
 import MobileCTA from "@/components/shared/MobileCTA";
+import ClientTestimonials from "@/components/testimonials/ClientTestimonials";
 
 // Dynamically imported components for better performance
 const Hero = dynamic(() => import("@/components/home/Hero"), { ssr: false });
@@ -168,6 +169,45 @@ export default function Home() {
     }
   ];
 
+  // Client testimonials for the new section
+  const clientTestimonials = [
+    {
+      id: "1",
+      name: "Sarah M.",
+      role: "Depression & Anxiety Client",
+      content: "Working with Kevin has been transformative. After struggling with depression for years, I finally feel like I have the tools to manage my mental health effectively. His compassionate approach and practical strategies have made all the difference.",
+      rating: 5
+    },
+    {
+      id: "2",
+      name: "Michael T.",
+      role: "LGBTQ+ Client",
+      content: "Finding a therapist who truly understands LGBTQ+ issues was so important to me. From our first session, I felt validated and supported. The affirming environment has helped me work through identity challenges and build confidence.",
+      rating: 5
+    },
+    {
+      id: "3",
+      name: "Jennifer K.",
+      role: "Anxiety Management",
+      content: "The anxiety management techniques I've learned have completely changed how I handle stress. I used to have panic attacks weekly, but now I have the skills to prevent them before they start. I'm so grateful for the personalized approach.",
+      rating: 5
+    },
+    {
+      id: "4",
+      name: "David R.",
+      role: "Telehealth Client",
+      content: "Even through telehealth sessions, I've been able to make remarkable progress. The convenience of online therapy combined with the same quality care has been exactly what I needed. Highly recommend for anyone with a busy schedule.",
+      rating: 5
+    },
+    {
+      id: "5",
+      name: "Alex W.",
+      role: "Transgender Care Client",
+      content: "Finding a therapist who specializes in transgender care made all the difference in my transition journey. The knowledge, resources, and support provided helped me navigate complex emotions and practical challenges with confidence.",
+      rating: 5
+    }
+  ];
+
   return (
     <Layout>
       <Head>
@@ -209,6 +249,7 @@ export default function Home() {
         <TrustBadges />
         <Services />
         <About />
+        <ClientTestimonials testimonials={clientTestimonials} />
         <VideoTestimonialSection testimonials={videoTestimonials} />
         <AssessmentSection />
         <ClientJourney />
