@@ -33,7 +33,7 @@ export default function NewClientsPage() {
 
   return (
     <Layout>
-      <section className="py-16 bg-gradient-to-b from-amber-50 to-white">
+      <section className="py-16 bg-gradient-to-b from-sage-50 to-white">
         <div className="container mx-auto px-4 md:px-6 lg:px-8 max-w-[2000px]">
           <div className="text-center mb-12">
             <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 mb-6">For New Clients</h1>
@@ -52,8 +52,8 @@ export default function NewClientsPage() {
               <div className="space-y-8">
                 <div className="flex">
                   <div className="mr-4">
-                    <div className="bg-amber-100 p-3 rounded-full">
-                      <FileText className="h-6 w-6 text-amber-600" />
+                    <div className="bg-sage-100 p-3 rounded-full">
+                      <FileText className="h-6 w-6 text-sage-600" />
                     </div>
                   </div>
                   <div>
@@ -66,8 +66,8 @@ export default function NewClientsPage() {
 
                 <div className="flex">
                   <div className="mr-4">
-                    <div className="bg-amber-100 p-3 rounded-full">
-                      <Clock className="h-6 w-6 text-amber-600" />
+                    <div className="bg-sage-100 p-3 rounded-full">
+                      <Clock className="h-6 w-6 text-sage-600" />
                     </div>
                   </div>
                   <div>
@@ -80,8 +80,8 @@ export default function NewClientsPage() {
 
                 <div className="flex">
                   <div className="mr-4">
-                    <div className="bg-amber-100 p-3 rounded-full">
-                      <ClipboardList className="h-6 w-6 text-amber-600" />
+                    <div className="bg-sage-100 p-3 rounded-full">
+                      <ClipboardList className="h-6 w-6 text-sage-600" />
                     </div>
                   </div>
                   <div>
@@ -94,8 +94,8 @@ export default function NewClientsPage() {
 
                 <div className="flex">
                   <div className="mr-4">
-                    <div className="bg-amber-100 p-3 rounded-full">
-                      <CheckCircle2 className="h-6 w-6 text-amber-600" />
+                    <div className="bg-sage-100 p-3 rounded-full">
+                      <CheckCircle2 className="h-6 w-6 text-sage-600" />
                     </div>
                   </div>
                   <div>
@@ -111,10 +111,10 @@ export default function NewClientsPage() {
             <div>
               <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-6">Practical Information</h2>
               
-              <Card className="border-amber-200 mb-6">
+              <Card className="border-sage-200 mb-6">
                 <CardContent className="p-6">
                   <div className="flex items-center mb-4">
-                    <MapPin className="h-6 w-6 text-amber-600 mr-3" />
+                    <MapPin className="h-6 w-6 text-sage-600 mr-3" />
                     <h3 className="text-xl font-semibold text-gray-900">Office Location</h3>
                   </div>
                   <p className="text-gray-700 mb-4">
@@ -125,7 +125,7 @@ export default function NewClientsPage() {
                   <p className="text-gray-700 mb-4">
                     The office is located in a professional building with ample parking. The suite is on the ground floor and is wheelchair accessible.
                   </p>
-                  <Button asChild variant="outline" className="w-full border-amber-300 text-amber-700 hover:bg-amber-50">
+                  <Button asChild variant="outline" className="w-full border-sage-300 text-sage-700 hover:bg-sage-50">
                     <a href="https://goo.gl/maps/YourGoogleMapsLink" target="_blank" rel="noopener noreferrer">
                       Get Directions
                     </a>
@@ -133,10 +133,10 @@ export default function NewClientsPage() {
                 </CardContent>
               </Card>
 
-              <Card className="border-amber-200 mb-6">
+              <Card className="border-sage-200 mb-6">
                 <CardContent className="p-6">
                   <div className="flex items-center mb-4">
-                    <Clock className="h-6 w-6 text-amber-600 mr-3" />
+                    <Clock className="h-6 w-6 text-sage-600 mr-3" />
                     <h3 className="text-xl font-semibold text-gray-900">Session Information</h3>
                   </div>
                   <div className="space-y-3 text-gray-700">
@@ -147,16 +147,16 @@ export default function NewClientsPage() {
                 </CardContent>
               </Card>
 
-              <Card className="border-amber-200">
+              <Card className="border-sage-200">
                 <CardContent className="p-6">
                   <div className="flex items-center mb-4">
-                    <CreditCard className="h-6 w-6 text-amber-600 mr-3" />
+                    <CreditCard className="h-6 w-6 text-sage-600 mr-3" />
                     <h3 className="text-xl font-semibold text-gray-900">Payment Information</h3>
                   </div>
                   <p className="text-gray-700 mb-4">
                     I accept most major insurance plans and offer self-pay options. Payment is due at the time of service. For detailed information about insurance coverage and fees, please visit our Insurance & Fees page.
                   </p>
-                  <Button asChild className="w-full bg-amber-600 hover:bg-amber-700 text-white">
+                  <Button asChild className="w-full bg-sage-600 hover:bg-sage-700 text-white">
                     <Link href="/insurance-fees">
                       View Insurance & Fees
                     </Link>
@@ -169,10 +169,10 @@ export default function NewClientsPage() {
           <div className="max-w-3xl mx-auto mb-16">
             <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-6 text-center">Common Questions from New Clients</h2>
             
-            <Accordion type="single" collapsible className="bg-white rounded-lg shadow-sm border border-amber-100">
+            <Accordion type="single" collapsible className="bg-white rounded-lg shadow-sm border border-sage-100">
               {faqs.map((faq, index) => (
                 <AccordionItem key={index} value={`item-${index}`}>
-                  <AccordionTrigger className="text-left font-medium text-gray-900 px-6 hover:text-amber-700 hover:no-underline">
+                  <AccordionTrigger className="text-left font-medium text-gray-900 px-6 hover:text-sage-700 hover:no-underline">
                     {faq.question}
                   </AccordionTrigger>
                   <AccordionContent className="px-6 pb-4 text-gray-600">
@@ -183,14 +183,14 @@ export default function NewClientsPage() {
             </Accordion>
           </div>
 
-          <div className="bg-amber-50 p-8 rounded-lg max-w-3xl mx-auto text-center">
+          <div className="bg-sage-50 p-8 rounded-lg max-w-3xl mx-auto text-center">
             <h3 className="text-2xl font-semibold text-gray-900 mb-4">Ready to Begin Your Journey?</h3>
             <p className="text-lg text-gray-700 mb-6">
               Taking the first step can be the hardest part. I'm here to support you every step of the way. Reach out today to schedule your initial consultation.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <AppointmentWidget />
-              <Button asChild className="bg-amber-600 hover:bg-amber-700 h-11 min-w-[180px]">
+              <Button asChild className="bg-sage-600 hover:bg-sage-700 h-11 min-w-[180px] text-white">
                 <Link href="/#contact">
                   Contact Me
                 </Link>

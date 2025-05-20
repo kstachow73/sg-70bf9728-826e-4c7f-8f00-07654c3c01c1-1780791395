@@ -65,7 +65,7 @@ export default function BlogPost({ post }: BlogPostProps) {
         <div className="mb-8">
           <div className="flex items-center space-x-2 mb-4">
             {categories.map((category) => (
-              <Badge key={category} className="bg-amber-100 text-amber-800 hover:bg-amber-200">
+              <Badge key={category} className="bg-sage-100 text-sage-800 hover:bg-sage-200">
                 {category}
               </Badge>
             ))}
@@ -112,7 +112,7 @@ export default function BlogPost({ post }: BlogPostProps) {
         
         {/* Article content */}
         <ErrorBoundary componentName="Article Content">
-          <div className="prose prose-amber max-w-none mb-8">
+          <div className="prose prose-sage max-w-none mb-8">
             {content ? (
               <div dangerouslySetInnerHTML={{ __html: content }} />
             ) : (
@@ -154,7 +154,7 @@ export default function BlogPost({ post }: BlogPostProps) {
         </div>
         
         {/* Author bio */}
-        <div className="mt-8 bg-amber-50 p-6 rounded-xl">
+        <div className="mt-8 bg-sage-50 p-6 rounded-xl">
           <div className="flex items-center space-x-4 mb-4">
             <Avatar className="h-16 w-16">
               <AvatarImage src={author.avatar} alt={author.name} />
@@ -174,7 +174,7 @@ export default function BlogPost({ post }: BlogPostProps) {
   }
   
   return (
-    <Card className={`overflow-hidden h-full flex flex-col ${isFeatured ? 'border-amber-300 shadow-md' : ''}`}>
+    <Card className={`overflow-hidden h-full flex flex-col ${isFeatured ? 'border-sage-300 shadow-md' : ''}`}>
       <ErrorBoundary componentName="Blog Card Image">
         <div className="aspect-video relative">
           <BlogImage
@@ -184,7 +184,7 @@ export default function BlogPost({ post }: BlogPostProps) {
           />
           {isFeatured && (
             <div className="absolute top-2 left-2">
-              <Badge className="bg-amber-500 text-white hover:bg-amber-600">
+              <Badge className="bg-sage-500 text-white hover:bg-sage-600">
                 Featured
               </Badge>
             </div>
