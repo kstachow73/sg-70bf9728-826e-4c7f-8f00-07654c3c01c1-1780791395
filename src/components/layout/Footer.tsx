@@ -1,3 +1,4 @@
+
 import Link from "next/link";
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
@@ -86,16 +87,6 @@ export default function Footer() {
               <li>
                 <Link href="/faq" className="text-gray-400 hover:text-amber-300 transition-colors">
                   FAQ
-                </Link>
-              </li>
-              <li>
-                <Link href="/client-documents" className="text-gray-400 hover:text-amber-300 transition-colors">
-                  Client Documents
-                </Link>
-              </li>
-              <li>
-                <Link href="/providers/referrals" className="text-gray-400 hover:text-amber-300 transition-colors">
-                  Provider Referrals
                 </Link>
               </li>
             </ul>
