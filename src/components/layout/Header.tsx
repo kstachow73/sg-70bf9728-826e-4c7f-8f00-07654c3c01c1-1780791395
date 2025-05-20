@@ -73,33 +73,34 @@ export default function Header() {
 
   return (
     <header
-      className={`sticky top-0 z-50 w-full transition-all duration-300 ${
+      className={`sticky top-0 z-50 w-full transition-all duration-200 ${
         isScrolled
-          ? "bg-white shadow-md py-2"
-          : "bg-white py-4"
+          ? "bg-white shadow-sm py-2"
+          : "bg-white py-3"
       }`}
     >
       <div className="container mx-auto px-4 md:px-6 lg:px-8 max-w-[1400px]">
         <div className="flex items-center justify-between">
-          <Link href="/" className="flex items-center">
-            <div className="relative h-12 w-12 mr-3">
-              <Image 
-                src="/ahycc-transparent-logo-mar6gb1g.png"
-                alt="A Healthier You Counseling Center Logo"
-                fill
-                className="object-contain"
-                priority
-              />
-            </div>
-            <div className="flex flex-col">
-              <span className="font-bold text-xl text-gray-900 leading-tight">A Healthier You</span>
-              <span className="text-sm text-gray-600">Counseling Center</span>
-              <span className="text-xs text-amber-600 italic mt-0.5">Empowering you to thrive, not just survive</span>
-            </div>
-          </Link>
+          <div className="flex items-center">
+            <Link href="/" className="flex items-center">
+              <div className="relative h-10 w-10 mr-3">
+                <Image 
+                  src="/ahycc-transparent-logo-mar6gb1g.png"
+                  alt="A Healthier You Counseling Center Logo"
+                  fill
+                  className="object-contain"
+                  priority
+                />
+              </div>
+              <div className="flex flex-col">
+                <span className="font-bold text-lg text-gray-900">A Healthier You</span>
+                <span className="text-xs text-gray-600">Counseling Center</span>
+              </div>
+            </Link>
+          </div>
 
           {!isMobile ? (
-            <nav className="hidden md:flex items-center space-x-1 lg:space-x-2">
+            <nav className="hidden md:flex items-center space-x-1">
               {navItems.map((item, index) => {
                 if (item.children) {
                   return (
@@ -107,7 +108,7 @@ export default function Header() {
                       <DropdownMenuTrigger asChild>
                         <Button
                           variant="ghost"
-                          className="flex items-center text-gray-700 hover:text-amber-600 hover:bg-amber-50/50 px-3 py-2 text-sm rounded-md"
+                          className="flex items-center text-gray-700 hover:text-amber-600 hover:bg-amber-50/50 px-2 py-1.5 text-sm"
                         >
                           {item.label}
                           <ChevronDown className="ml-1 h-3.5 w-3.5" />
@@ -133,7 +134,7 @@ export default function Header() {
                     key={index}
                     variant="ghost"
                     asChild
-                    className="text-gray-700 hover:text-amber-600 hover:bg-amber-50/50 px-3 py-2 text-sm rounded-md"
+                    className="text-gray-700 hover:text-amber-600 hover:bg-amber-50/50 px-2 py-1.5 text-sm"
                   >
                     <Link href={item.href}>{item.label}</Link>
                   </Button>
@@ -142,13 +143,13 @@ export default function Header() {
             </nav>
           ) : null}
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center">
             <Button
               asChild
-              className="bg-amber-500 hover:bg-amber-600 text-white hidden md:flex h-10 px-4 text-sm gap-2 rounded-md shadow-sm"
+              className="bg-amber-500 hover:bg-amber-600 text-white hidden md:flex h-9 px-4 text-sm"
             >
               <Link href="/new-clients">
-                <Calendar className="h-4 w-4" />
+                <Calendar className="h-4 w-4 mr-1.5" />
                 <span>Schedule Appointment</span>
               </Link>
             </Button>
@@ -174,7 +175,7 @@ export default function Header() {
                           className="flex items-center"
                           onClick={() => setIsOpen(false)}
                         >
-                          <div className="relative h-10 w-10 mr-2">
+                          <div className="relative h-8 w-8 mr-2">
                             <Image 
                               src="/ahycc-transparent-logo-mar6gb1g.png"
                               alt="A Healthier You Counseling Center Logo"
@@ -247,13 +248,13 @@ export default function Header() {
                     <div className="p-4 border-t">
                       <Button
                         asChild
-                        className="w-full bg-amber-500 hover:bg-amber-600 gap-2"
+                        className="w-full bg-amber-500 hover:bg-amber-600"
                       >
                         <Link
                           href="/new-clients"
                           onClick={() => setIsOpen(false)}
                         >
-                          <Calendar className="h-4 w-4" />
+                          <Calendar className="h-4 w-4 mr-1.5" />
                           <span>Schedule Appointment</span>
                         </Link>
                       </Button>
