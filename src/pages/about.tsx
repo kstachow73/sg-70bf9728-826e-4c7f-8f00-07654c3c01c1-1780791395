@@ -9,7 +9,7 @@ import Image from "next/image";
 export default function AboutPage() {
   return (
     <Layout>
-      <section className="py-16 bg-gradient-to-b from-amber-50 to-white">
+      <section className="py-16 bg-gradient-to-b from-sage-50 to-white">
         <div className="container mx-auto px-4 md:px-6 lg:px-8 max-w-[2000px]">
           <div className="text-center mb-12">
             <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 mb-6">My Therapeutic Approach</h1>
@@ -33,7 +33,7 @@ export default function AboutPage() {
             </div>
             <div className="flex flex-col items-center">
               {/* Circular portrait with border */}
-              <div className="w-72 h-72 rounded-full overflow-hidden border-4 border-amber-100 shadow-lg mb-6 relative">
+              <div className="w-72 h-72 rounded-full overflow-hidden border-4 border-sage-100 shadow-lg mb-6 relative">
                 <Image
                   src="/portrait-bottom-right-maspdqw7.png"
                   alt="Kevin B. Stachowiak, MSW, LMSW"
@@ -44,7 +44,7 @@ export default function AboutPage() {
                 />
               </div>
               
-              <div className="bg-amber-50 p-6 rounded-lg text-center max-w-md">
+              <div className="bg-sage-50 p-6 rounded-lg text-center max-w-md">
                 <h3 className="text-xl font-semibold mb-1">Kevin B. Stachowiak, MSW, LMSW</h3>
                 <p className="text-gray-600">Licensed Masters Social Worker</p>
               </div>
@@ -52,32 +52,32 @@ export default function AboutPage() {
           </div>
 
           <div className="mb-16">
-            <Card className="border-amber-200 overflow-hidden">
+            <Card className="border-sage-200 overflow-hidden">
               <CardContent className="p-8">
                 <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-6">Therapeutic Methods I Use</h2>
                 <p className="text-lg text-gray-700 mb-6">
                   I draw from several evidence-based approaches, tailoring my methods to meet your specific needs and goals. Some of the primary therapeutic approaches I integrate include:
                 </p>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  <div className="bg-amber-50 p-6 rounded-lg">
+                  <div className="bg-sage-50 p-6 rounded-lg">
                     <h3 className="text-xl font-semibold text-gray-900 mb-3">Cognitive Behavioral Therapy (CBT)</h3>
                     <p className="text-gray-700">
                       CBT helps identify and change negative thought patterns that influence emotions and behaviors. This approach is particularly effective for depression, anxiety, and stress management, providing practical tools to challenge unhelpful thoughts and develop healthier perspectives.
                     </p>
                   </div>
-                  <div className="bg-amber-50 p-6 rounded-lg">
+                  <div className="bg-sage-50 p-6 rounded-lg">
                     <h3 className="text-xl font-semibold text-gray-900 mb-3">Mindfulness-Based Approaches</h3>
                     <p className="text-gray-700">
                       Mindfulness techniques help develop awareness of thoughts, feelings, and sensations without judgment. These practices enhance emotional regulation, reduce stress, and increase self-awareness, creating space between triggers and reactions.
                     </p>
                   </div>
-                  <div className="bg-amber-50 p-6 rounded-lg">
+                  <div className="bg-sage-50 p-6 rounded-lg">
                     <h3 className="text-xl font-semibold text-gray-900 mb-3">Solution-Focused Brief Therapy</h3>
                     <p className="text-gray-700">
                       This approach focuses on solutions rather than problems, identifying what's working and building on those strengths. It's goal-oriented and emphasizes creating concrete, meaningful change in the present and future rather than analyzing the past.
                     </p>
                   </div>
-                  <div className="bg-amber-50 p-6 rounded-lg">
+                  <div className="bg-sage-50 p-6 rounded-lg">
                     <h3 className="text-xl font-semibold text-gray-900 mb-3">Motivational Interviewing</h3>
                     <p className="text-gray-700">
                       This collaborative method helps explore and resolve ambivalence about change. It's particularly helpful when you know you need to make changes but feel uncertain or conflicted about moving forward.
@@ -89,7 +89,7 @@ export default function AboutPage() {
           </div>
 
           <div className="mb-16">
-            <Card className="border-amber-200 bg-gradient-to-r from-amber-50 to-white">
+            <Card className="border-sage-200 bg-gradient-to-r from-sage-50 to-white">
               <CardContent className="p-8">
                 <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-4 text-center">My Commitment to Diversity and Inclusion</h2>
                 <p className="text-lg text-gray-700 mb-4">
@@ -108,7 +108,7 @@ export default function AboutPage() {
           <div className="mb-16">
             <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-6 text-center">What You Can Expect in Therapy</h2>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-              <Card className="border-amber-200">
+              <Card className="border-sage-200">
                 <CardContent className="p-6">
                   <h3 className="text-xl font-semibold text-gray-900 mb-4">The First Session</h3>
                   <p className="text-gray-700 mb-4">
@@ -119,7 +119,7 @@ export default function AboutPage() {
                   </p>
                 </CardContent>
               </Card>
-              <Card className="border-amber-200">
+              <Card className="border-sage-200">
                 <CardContent className="p-6">
                   <h3 className="text-xl font-semibold text-gray-900 mb-4">Ongoing Sessions</h3>
                   <p className="text-gray-700 mb-4">
@@ -130,7 +130,7 @@ export default function AboutPage() {
                   </p>
                 </CardContent>
               </Card>
-              <Card className="border-amber-200">
+              <Card className="border-sage-200">
                 <CardContent className="p-6">
                   <h3 className="text-xl font-semibold text-gray-900 mb-4">The Therapeutic Journey</h3>
                   <p className="text-gray-700 mb-4">
@@ -145,7 +145,7 @@ export default function AboutPage() {
           </div>
 
           <div className="mb-16">
-            <Card className="border-amber-200 bg-amber-50">
+            <Card className="border-sage-200 bg-sage-50">
               <CardContent className="p-8">
                 <div className="flex flex-col md:flex-row gap-8 items-center">
                   <div className="md:w-1/3 flex justify-center">
@@ -174,14 +174,14 @@ export default function AboutPage() {
             </Card>
           </div>
 
-          <div className="bg-white p-8 rounded-lg border border-amber-200 max-w-3xl mx-auto text-center">
+          <div className="bg-white p-8 rounded-lg border border-sage-200 max-w-3xl mx-auto text-center">
             <h3 className="text-2xl font-semibold text-gray-900 mb-4">Ready to Take the First Step?</h3>
             <p className="text-lg text-gray-700 mb-6">
               I'm here to support you on your journey toward healing and growth. Reaching out for help is a sign of strength, not weakness. If my approach resonates with you, I invite you to schedule a consultation so we can discuss how I might help with your specific situation.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <AppointmentWidget />
-              <Button asChild className="bg-amber-600 hover:bg-amber-700 h-11 min-w-[180px]">
+              <Button asChild className="bg-sage-600 hover:bg-sage-700 h-11 min-w-[180px] text-white">
                 <Link href="/#contact">
                   Contact Me
                 </Link>
