@@ -10,27 +10,26 @@ import Contact from "@/components/home/Contact";
 import BlogPreview from "@/components/home/BlogPreview";
 import SchemaMarkup from "@/components/seo/SchemaMarkup";
 import SiteMapGenerator from "@/components/seo/SiteMapGenerator";
-import { Card, CardContent } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import Link from "next/link";
-import { Shield, Award, CheckCircle, Phone } from "lucide-react";
-import ClientOnly from "@/components/ClientOnly";
-import VideoTestimonialSection from "@/components/testimonials/VideoTestimonialSection";
 import { LocalBusinessData, WebSiteData, TherapistProfileData } from "@/types/schema";
 import Head from "next/head";
 import ReviewSchema from "@/components/seo/ReviewSchema";
 import BreadcrumbSchema from "@/components/seo/BreadcrumbSchema";
+import TrustBadges from "@/components/home/TrustBadges";
+import InsuranceSection from "@/components/home/InsuranceSection";
+import NewsletterSection from "@/components/home/NewsletterSection";
+import PersonalizedResourcesSection from "@/components/home/PersonalizedResourcesSection";
+import AssessmentSection from "@/components/home/AssessmentSection";
+import TestimonialSection from "@/components/home/TestimonialSection";
+import MobileCTA from "@/components/shared/MobileCTA";
 
+// Dynamically imported components for better performance
 const Hero = dynamic(() => import("@/components/home/Hero"), { ssr: false });
 const VideoIntroduction = dynamic(() => import("@/components/home/VideoIntroduction"), { ssr: false });
-const TestimonialCarousel = dynamic(() => import("@/components/testimonials/TestimonialCarousel"), { ssr: false });
+const VideoTestimonialSection = dynamic(() => import("@/components/testimonials/VideoTestimonialSection"), { ssr: false });
 const Chatbot = dynamic(() => import("@/components/chatbot/Chatbot"), { ssr: false });
-const NewsletterSignup = dynamic(() => import("@/components/newsletter/NewsletterSignup"), { ssr: false });
-const QuickAssessment = dynamic(() => import("@/components/assessments/QuickAssessment"), { ssr: false });
-const ContentPersonalizer = dynamic(() => import("@/components/personalization/ContentPersonalizer"), { ssr: false });
-const AccessibilityMenu = dynamic(() => import("@/components/accessibility/AccessibilityMenu"), { ssr: false });
 
 export default function Home() {
+  // Schema data for SEO
   const businessData: LocalBusinessData = {
     "@type": "LocalBusiness",
     name: "A Healthier You Counseling Center",
@@ -148,8 +147,18 @@ export default function Home() {
         
         {/* Preload critical resources */}
         <link rel="preload" as="image" href="https://images.unsplash.com/photo-1573497620053-ea5300f94f21?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" />
+        
+        {/* Meta tags for better SEO */}
+        <meta name="description" content="A Healthier You Counseling Center provides compassionate mental health therapy in Grand Blanc, MI. Specializing in depression, anxiety, and LGBTQ+ affirming care." />
+        <meta property="og:title" content="A Healthier You Counseling Center | Mental Health Therapy in Grand Blanc, MI" />
+        <meta property="og:description" content="Compassionate mental health therapy specializing in depression, anxiety, and LGBTQ+ affirming care in Grand Blanc, Michigan." />
+        <meta property="og:image" content="https://images.unsplash.com/photo-1573497620053-ea5300f94f21?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" />
+        <meta property="og:url" content="https://ahycc.com" />
+        <meta property="og:type" content="website" />
+        <meta name="twitter:card" content="summary_large_image" />
       </Head>
       
+      {/* Schema markup for SEO */}
       <SchemaMarkup type="LocalBusiness" data={businessData} />
       <SchemaMarkup type="WebSite" data={websiteData} />
       <SchemaMarkup type="Person" data={therapistData} />
@@ -157,186 +166,34 @@ export default function Home() {
       <BreadcrumbSchema items={breadcrumbItems} />
       <SiteMapGenerator {...siteMapData} />
       
-      <Hero />
-      <VideoIntroduction />
+      {/* Skip to content link for accessibility */}
+      <a href="#main-content" className="skip-to-content">Skip to content</a>
       
-      <section className="py-10 bg-white border-y border-sage-100">
-        <div className="container mx-auto px-4 md:px-6 lg:px-8 max-w-[1400px]">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {[
-              {
-                icon: <Shield className="h-6 w-6 text-sage-600" aria-hidden="true" />,
-                title: "HIPAA Compliant",
-                description: "Your privacy is protected"
-              },
-              {
-                icon: <Award className="h-6 w-6 text-sage-600" aria-hidden="true" />,
-                title: "Licensed Professional",
-                description: "LMSW with specialized training"
-              },
-              {
-                icon: <CheckCircle className="h-6 w-6 text-sage-600" aria-hidden="true" />,
-                title: "Insurance Accepted",
-                description: "Most major plans covered"
-              }
-            ].map((badge, index) => (
-              <div key={index} className="flex items-center justify-center">
-                <div className="flex items-center space-x-4">
-                  <div className="bg-sage-100 p-3 rounded-full flex items-center justify-center w-12 h-12">
-                    {badge.icon}
-                  </div>
-                  <div>
-                    <h3 className="font-semibold text-gray-900 text-lg">{badge.title}</h3>
-                    <p className="text-gray-600">{badge.description}</p>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      {/* Main content sections */}
+      <main id="main-content">
+        <Hero />
+        <VideoIntroduction />
+        <TrustBadges />
+        <Services />
+        <About />
+        <VideoTestimonialSection />
+        <AssessmentSection />
+        <ClientJourney />
+        <TestimonialSection />
+        <BlogPreview />
+        <FAQ />
+        <PersonalizedResourcesSection />
+        <ResourcesPreview />
+        <NewsletterSection />
+        <InsuranceSection />
+        <Contact />
+      </main>
       
-      <Services />
-      <About />
-      <VideoTestimonialSection />
-      
-      <section className="py-20 bg-sage-50">
-        <div className="container mx-auto px-4 md:px-6 lg:px-8 max-w-[1400px]">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">How Are You Feeling Today?</h2>
-            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-              Take this quick assessment to check in with your mental health and see if you might benefit from additional support.
-            </p>
-          </div>
-          
-          <div className="max-w-3xl mx-auto bg-white p-8 rounded-xl shadow-sm border border-sage-100">
-            <ClientOnly>
-              <QuickAssessment />
-            </ClientOnly>
-          </div>
-        </div>
-      </section>
-      
-      <ClientJourney />
-      
-      <section className="py-20 bg-white">
-        <div className="container mx-auto px-4 md:px-6 lg:px-8 max-w-[1400px]">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Client Stories</h2>
-            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-              Hear from individuals who have experienced positive change through our work together at A Healthier You Counseling Center.
-            </p>
-          </div>
-          
-          <div className="max-w-4xl mx-auto bg-sage-50/50 p-8 rounded-xl">
-            <TestimonialCarousel />
-          </div>
-          
-          <div className="mt-8 text-center">
-            <p className="text-gray-500 text-sm">
-              Testimonials are from real clients with permission. Names have been changed to protect privacy.
-            </p>
-          </div>
-        </div>
-      </section>
-      
-      <BlogPreview />
-      
-      <FAQ />
-      
-      <section className="py-20 bg-sage-50">
-        <div className="container mx-auto px-4 md:px-6 lg:px-8 max-w-[1400px]">
-          <div className="text-center mb-10">
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Resources Tailored For You</h2>
-            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-              Content based on your interests and needs to support your mental health journey.
-            </p>
-          </div>
-          
-          <div className="bg-white p-8 rounded-xl shadow-sm border border-sage-100">
-            <ClientOnly>
-              <ContentPersonalizer 
-                title=""
-                description=""
-                maxItems={3}
-              />
-            </ClientOnly>
-          </div>
-          
-          <div className="mt-10 text-center">
-            <Button 
-              asChild 
-              variant="outline" 
-              className="bg-white border-sage-300 text-sage-700 hover:bg-sage-50 h-12 px-8 text-base font-medium"
-            >
-              <Link href="/resources">
-                View All Resources
-              </Link>
-            </Button>
-          </div>
-        </div>
-      </section>
-      
-      <ResourcesPreview />
-      
-      <section className="py-20 bg-white">
-        <div className="container mx-auto px-4 md:px-6 lg:px-8 max-w-[1400px]">
-          <div className="max-w-3xl mx-auto bg-sage-50/50 p-8 rounded-xl shadow-sm border border-sage-100">
-            <ClientOnly>
-              <NewsletterSignup />
-            </ClientOnly>
-          </div>
-        </div>
-      </section>
-      
-      <section className="py-20 bg-sage-50">
-        <div className="container mx-auto px-4 md:px-6 lg:px-8 max-w-[1400px]">
-          <div className="text-center mb-10">
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Insurance Plans Accepted</h2>
-            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-              We work with most major insurance providers to make therapy accessible.
-            </p>
-          </div>
-          
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 max-w-4xl mx-auto">
-            {["Blue Cross Blue Shield", "Blue Care Network", "Aetna", "Cigna", "United Healthcare", 
-              "Medicare", "Meridian", "Optum", "Beacon Health Options", "McLaren Health Plan"].map((insurance, index) => (
-              <Card key={index} className="border-sage-200 bg-white h-24 flex items-center justify-center">
-                <CardContent className="p-4 flex items-center justify-center h-full w-full">
-                  <span className="font-medium text-gray-800 text-center">{insurance}</span>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
-          
-          <div className="text-center mt-10">
-            <Button 
-              asChild 
-              variant="outline" 
-              className="bg-white border-sage-300 text-sage-700 hover:bg-sage-50 h-12 px-8 text-base font-medium"
-            >
-              <Link href="/insurance-fees">
-                View Insurance & Fees Details
-              </Link>
-            </Button>
-          </div>
-        </div>
-      </section>
-      
-      <Contact />
+      {/* Chatbot for user interaction */}
       <Chatbot />
       
       {/* Mobile sticky CTA */}
-      <div className="md:hidden fixed bottom-4 right-4 z-30">
-        <Button 
-          asChild 
-          className="bg-sage-600 hover:bg-sage-700 text-white shadow-lg rounded-full h-14 w-14 flex items-center justify-center"
-        >
-          <a href="tel:+18662272708" aria-label="Call us">
-            <Phone className="h-6 w-6" />
-          </a>
-        </Button>
-      </div>
+      <MobileCTA />
     </Layout>
   );
 }

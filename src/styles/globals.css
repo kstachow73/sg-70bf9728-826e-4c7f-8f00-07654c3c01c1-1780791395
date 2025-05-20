@@ -59,30 +59,98 @@
     font-feature-settings: "rlig" 1, "calt" 1;
   }
   
-  /* Improved focus styles for accessibility */
-  :focus-visible {
-    outline: 2px solid hsl(var(--primary));
-    outline-offset: 2px;
-  }
-  
-  /* Improved link underlines */
-  a:not(.no-underline) {
-    text-decoration-thickness: 1px;
-    text-underline-offset: 0.2em;
-  }
-  
-  /* Improved heading styles */
   h1, h2, h3, h4, h5, h6 {
     scroll-margin-top: 100px;
   }
   
-  /* Improved image rendering */
   img {
     image-rendering: auto;
   }
 }
 
-/* Animation for rainbow divider */
+/* Accessibility Improvements */
+@layer utilities {
+  .focus-visible:focus-visible {
+    @apply outline-none ring-2 ring-primary ring-offset-2;
+  }
+  
+  .skip-to-content {
+    @apply sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-white focus:text-primary focus:shadow-md focus:rounded;
+  }
+  
+  .a11y-link {
+    @apply text-decoration-thickness-1 underline-offset-2;
+  }
+  
+  .a11y-touch-target {
+    @apply min-h-[44px] min-w-[44px];
+  }
+}
+
+/* Component Styles */
+@layer components {
+  /* Button Variants */
+  .btn-primary {
+    @apply bg-sage-600 hover:bg-sage-700 text-white h-12 px-6 text-base font-medium shadow-md transition-all duration-300;
+  }
+  
+  .btn-secondary {
+    @apply border-sage-400 text-sage-700 hover:bg-sage-50 h-12 px-6 text-base font-medium;
+  }
+  
+  .btn-outline {
+    @apply bg-white border-sage-400 text-sage-700 hover:bg-sage-50 h-12 px-6 text-base font-medium;
+  }
+  
+  /* Card Styles */
+  .card-standard {
+    @apply border-sage-200 hover:shadow-md transition-shadow duration-300 flex flex-col;
+  }
+  
+  .card-content-standard {
+    @apply p-6 flex flex-col h-full;
+  }
+  
+  /* Layout Styles */
+  .section-padding {
+    @apply py-16 md:py-20;
+  }
+  
+  .container-standard {
+    @apply container mx-auto px-4 md:px-6 lg:px-8 max-w-[1400px];
+  }
+  
+  /* Typography Styles */
+  .heading-1 {
+    @apply text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-gray-900 leading-tight;
+  }
+  
+  .heading-2 {
+    @apply text-3xl md:text-4xl font-bold text-gray-900;
+  }
+  
+  .heading-3 {
+    @apply text-2xl font-bold text-gray-900;
+  }
+  
+  .heading-4 {
+    @apply text-xl font-bold text-gray-900;
+  }
+  
+  .text-standard {
+    @apply text-base text-gray-700;
+  }
+  
+  .text-large {
+    @apply text-lg text-gray-700;
+  }
+  
+  .text-small {
+    @apply text-sm text-gray-600;
+  }
+}
+
+/* Animations */
 @keyframes pulse-slow {
   0%, 100% {
     opacity: 0.7;
@@ -96,123 +164,13 @@
   animation: pulse-slow 3s ease-in-out infinite;
 }
 
-.delay-100 {
-  animation-delay: 0.5s;
-}
+.delay-100 { animation-delay: 0.5s; }
+.delay-200 { animation-delay: 1s; }
+.delay-300 { animation-delay: 1.5s; }
+.delay-400 { animation-delay: 2s; }
+.delay-500 { animation-delay: 2.5s; }
 
-.delay-200 {
-  animation-delay: 1s;
-}
-
-.delay-300 {
-  animation-delay: 1.5s;
-}
-
-.delay-400 {
-  animation-delay: 2s;
-}
-
-.delay-500 {
-  animation-delay: 2.5s;
-}
-
-/* Standardized button styles */
-.btn-primary {
-  @apply bg-sage-600 hover:bg-sage-700 text-white h-12 px-6 text-base font-medium shadow-md transition-all duration-300;
-}
-
-.btn-secondary {
-  @apply border-sage-400 text-sage-700 hover:bg-sage-50 h-12 px-6 text-base font-medium;
-}
-
-.btn-outline {
-  @apply bg-white border-sage-400 text-sage-700 hover:bg-sage-50 h-12 px-6 text-base font-medium;
-}
-
-/* Standardized card styles */
-.card-standard {
-  @apply border-sage-200 hover:shadow-md transition-shadow duration-300 flex flex-col;
-}
-
-.card-content-standard {
-  @apply p-6 flex flex-col h-full;
-}
-
-/* Standardized section styles */
-.section-padding {
-  @apply py-16 md:py-20;
-}
-
-.container-standard {
-  @apply container mx-auto px-4 md:px-6 lg:px-8 max-w-[1400px];
-}
-
-/* Standardized heading styles */
-.heading-1 {
-  @apply text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-gray-900 leading-tight;
-}
-
-.heading-2 {
-  @apply text-3xl md:text-4xl font-bold text-gray-900;
-}
-
-.heading-3 {
-  @apply text-2xl font-bold text-gray-900;
-}
-
-.heading-4 {
-  @apply text-xl font-bold text-gray-900;
-}
-
-/* Standardized text styles */
-.text-standard {
-  @apply text-base text-gray-700;
-}
-
-.text-large {
-  @apply text-lg text-gray-700;
-}
-
-.text-small {
-  @apply text-sm text-gray-600;
-}
-
-/* Accessibility improvements */
-.focus-visible:focus-visible {
-  @apply outline-none ring-2 ring-primary ring-offset-2;
-}
-
-/* Skip to content link for accessibility */
-.skip-to-content {
-  @apply sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-white focus:text-primary focus:shadow-md focus:rounded;
-}
-
-/* Improved touch targets for mobile */
-@media (max-width: 640px) {
-  button, 
-  [role="button"],
-  a {
-    @apply min-h-[44px] min-w-[44px];
-  }
-  
-  input,
-  select,
-  textarea {
-    @apply min-h-[44px];
-  }
-}
-
-/* Lazy loading animation */
-.lazy-load-image-background.opacity {
-  opacity: 0;
-  transition: opacity 0.3s;
-}
-
-.lazy-load-image-background.opacity.lazy-load-image-loaded {
-  opacity: 1;
-}
-
-/* Print styles */
+/* Print Styles */
 @media print {
   .no-print {
     display: none !important;
