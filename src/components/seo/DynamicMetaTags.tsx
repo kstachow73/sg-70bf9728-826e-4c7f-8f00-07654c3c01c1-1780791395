@@ -1,93 +1,90 @@
 
+import React from "react";
 import Head from "next/head";
-import { useRouter } from "next/router";
-import { seoConfig } from "@/config/siteConfig";
+import { siteConfig } from "@/config/siteConfig";
 
 interface MetaTagsProps {
   title?: string;
   description?: string;
   keywords?: string[];
   ogImage?: string;
-  ogType?: "website" | "article" | "profile" | "book";
-  twitterCard?: "summary" | "summary_large_image" | "app" | "player";
+  ogType?: string;
   canonicalUrl?: string;
   noIndex?: boolean;
+  structuredData?: Record<string, any>;
   children?: React.ReactNode;
 }
 
-/**
- * Dynamic meta tags component that generates SEO-friendly meta tags based on page content
- * Automatically handles title templates, default descriptions, and canonical URLs
- */
 export default function DynamicMetaTags({
   title,
   description,
   keywords,
   ogImage,
   ogType = "website",
-  twitterCard = "summary_large_image",
   canonicalUrl,
   noIndex = false,
+  structuredData,
   children
 }: MetaTagsProps) {
-  const router = useRouter();
+  // Use provided values or fall back to defaults from site config
+  const metaTitle = title 
+    ? `${title} | ${siteConfig.siteName}`
+    : siteConfig.defaultTitle;
   
-  // Generate page title with template
-  const pageTitle = title 
-    ? seoConfig.titleTemplate.replace("%s", title)
-    : seoConfig.defaultTitle;
+  const metaDescription = description || siteConfig.defaultDescription;
+  const metaKeywords = keywords || siteConfig.defaultKeywords;
   
-  // Use provided description or default
-  const metaDescription = description || seoConfig.defaultDescription;
-  
-  // Combine provided keywords with default keywords
-  const metaKeywords = keywords 
-    ? [...keywords, ...seoConfig.defaultKeywords].join(", ")
-    : seoConfig.defaultKeywords.join(", ");
-  
-  // Generate canonical URL
-  const canonical = canonicalUrl || `${seoConfig.url}${router.asPath}`;
+  // Construct canonical URL
+  const fullCanonicalUrl = canonicalUrl 
+    ? `${siteConfig.siteUrl}${canonicalUrl}` 
+    : siteConfig.siteUrl;
   
   // Use provided OG image or default
-  const openGraphImage = ogImage || seoConfig.ogImage;
-  
+  const ogImageUrl = ogImage || `${siteConfig.siteUrl}/og-image.jpg`;
+
   return (
     <Head>
       {/* Basic Meta Tags */}
-      <title>{pageTitle}</title>
+      <title>{metaTitle}</title>
       <meta name="description" content={metaDescription} />
-      <meta name="keywords" content={metaKeywords} />
+      <meta name="keywords" content={metaKeywords.join(", ")} />
       
-      {/* Canonical URL */}
-      <link rel="canonical" href={canonical} />
+      {/* Canonical Link */}
+      <link rel="canonical" href={fullCanonicalUrl} />
       
       {/* Open Graph / Facebook */}
       <meta property="og:type" content={ogType} />
-      <meta property="og:url" content={canonical} />
-      <meta property="og:title" content={pageTitle} />
+      <meta property="og:url" content={fullCanonicalUrl} />
+      <meta property="og:title" content={metaTitle} />
       <meta property="og:description" content={metaDescription} />
-      <meta property="og:image" content={openGraphImage} />
-      <meta property="og:site_name" content={seoConfig.name} />
-      <meta property="og:locale" content="en_US" />
+      <meta property="og:image" content={ogImageUrl} />
+      <meta property="og:site_name" content={siteConfig.siteName} />
       
       {/* Twitter */}
-      <meta name="twitter:card" content={twitterCard} />
-      <meta name="twitter:url" content={canonical} />
-      <meta name="twitter:title" content={pageTitle} />
+      <meta name="twitter:card" content="summary_large_image" />
+      <meta name="twitter:url" content={fullCanonicalUrl} />
+      <meta name="twitter:title" content={metaTitle} />
       <meta name="twitter:description" content={metaDescription} />
-      <meta name="twitter:image" content={openGraphImage} />
+      <meta name="twitter:image" content={ogImageUrl} />
       
       {/* Robots */}
       {noIndex ? (
         <meta name="robots" content="noindex, nofollow" />
       ) : (
-        <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+        <meta name="robots" content="index, follow" />
       )}
       
-      {/* Additional meta tags */}
-      <meta name="viewport" content="width=device-width, initial-scale=1" />
+      {/* Structured Data */}
+      {structuredData && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(structuredData)
+          }}
+        />
+      )}
       
-      {/* Allow additional custom meta tags */}
+      {/* Additional Meta Tags */}
       {children}
     </Head>
   );

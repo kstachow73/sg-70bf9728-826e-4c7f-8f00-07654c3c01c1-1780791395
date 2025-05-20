@@ -1,328 +1,265 @@
 
-import { useState } from "react";
+import React, { useState, useRef } from "react";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Loader2, Download, Mail, Copy, Check, FileText, FilePdf } from "lucide-react";
-import { Message } from "@/types/chatbot";
-import { toast } from "@/components/ui/use-toast";
-import { announce } from "@/lib/accessibility";
+import { Checkbox } from "@/components/ui/checkbox";
+import { Textarea } from "@/components/ui/textarea";
+import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
+import { Download, Mail, Copy, FileText, Printer } from "lucide-react";
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
+import { toast } from "@/hooks/use-toast";
 
 interface ChatExportProps {
-  messages: Message[];
-  onClose: () => void;
+  messages: any[];
+  actionProvider: any;
 }
 
-export default function ChatExport({ messages, onClose }: ChatExportProps) {
-  const [activeTab, setActiveTab] = useState("download");
+export default function ChatExport({ messages, actionProvider }: ChatExportProps) {
   const [email, setEmail] = useState("");
-  const [isEmailValid, setIsEmailValid] = useState(true);
-  const [emailErrorMessage, setEmailErrorMessage] = useState("");
-  const [isLoading, setIsLoading] = useState(false);
-  const [isCopied, setIsCopied] = useState(false);
-  
-  // Format chat messages for export
-  const formatChatForText = () => {
-    return messages.map(msg => {
-      const sender = msg.type === 'bot' ? 'Therapist Assistant' : 'You';
-      return `${sender}: ${msg.message}`;
-    }).join('\n\n');
-  };
-  
-  // Format chat messages for HTML (used in PDF and email)
-  const formatChatForHTML = () => {
-    return messages.map(msg => {
-      const sender = msg.type === 'bot' ? 'Therapist Assistant' : 'You';
-      const className = msg.type === 'bot' ? 'bot-message' : 'user-message';
-      return `<div class="${className}">
-        <strong>${sender}:</strong>
-        <p>${msg.message}</p>
-      </div>`;
-    }).join('');
-  };
-  
-  // Download chat as text file
-  const downloadAsText = () => {
-    setIsLoading(true);
-    
-    try {
-      const content = formatChatForText();
-      const blob = new Blob([content], { type: 'text/plain' });
-      const url = URL.createObjectURL(blob);
-      
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `chat-transcript-${new Date().toISOString().split('T')[0]}.txt`;
-      document.body.appendChild(a);
-      a.click();
-      
-      // Clean up
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-      
-      toast({
-        title: "Download successful",
-        description: "Your chat transcript has been downloaded as a text file.",
-      });
-      
-      announce("Chat transcript downloaded successfully", "polite");
-    } catch (error) {
-      toast({
-        title: "Download failed",
-        description: "There was an error downloading your chat transcript. Please try again.",
-        variant: "destructive"
-      });
-      
-      announce("Chat transcript download failed", "assertive");
-    } finally {
-      setIsLoading(false);
+  const [includePersonalInfo, setIncludePersonalInfo] = useState(false);
+  const [notes, setNotes] = useState("");
+  const [exportFormat, setExportFormat] = useState<"text" | "pdf" | "email">("text");
+  const [showSuccess, setShowSuccess] = useState(false);
+  const chatTextRef = useRef<HTMLDivElement>(null);
+
+  const formatChatForExport = () => {
+    const filteredMessages = messages.filter(msg => {
+      // Filter out system messages or widget messages if needed
+      return msg.type !== "system" && !msg.widget;
+    });
+
+    let chatText = "Chat Transcript with A Healthier You Counseling Center\n";
+    chatText += `Date: ${new Date().toLocaleDateString()}\n\n`;
+
+    if (includePersonalInfo) {
+      chatText += "Personal Notes:\n";
+      chatText += notes ? notes + "\n\n" : "None\n\n";
     }
+
+    chatText += "Conversation:\n";
+    filteredMessages.forEach(msg => {
+      const sender = msg.type === "bot" ? "Therapist Bot" : "You";
+      chatText += `${sender}: ${msg.message}\n`;
+    });
+
+    return chatText;
   };
-  
-  // Download chat as PDF
-  const downloadAsPDF = () => {
-    setIsLoading(true);
-    
-    // In a real implementation, we would use a library like jsPDF
-    // For this demo, we'll simulate the PDF generation with a delay
-    setTimeout(() => {
-      try {
-        // Simulate PDF generation
-        const content = formatChatForText();
-        const blob = new Blob([content], { type: 'application/pdf' });
-        const url = URL.createObjectURL(blob);
-        
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = `chat-transcript-${new Date().toISOString().split('T')[0]}.pdf`;
-        document.body.appendChild(a);
-        a.click();
-        
-        // Clean up
-        document.body.removeChild(a);
-        URL.revokeObjectURL(url);
-        
+
+  const handleCopyToClipboard = () => {
+    const chatText = formatChatForExport();
+    navigator.clipboard.writeText(chatText).then(
+      () => {
         toast({
-          title: "Download successful",
-          description: "Your chat transcript has been downloaded as a PDF file.",
+          title: "Copied to clipboard",
+          description: "Chat transcript has been copied to your clipboard.",
+          duration: 3000,
         });
-        
-        announce("Chat transcript downloaded as PDF successfully", "polite");
-      } catch (error) {
+      },
+      (err) => {
+        console.error("Could not copy text: ", err);
         toast({
-          title: "Download failed",
-          description: "There was an error downloading your chat transcript. Please try again.",
-          variant: "destructive"
+          title: "Copy failed",
+          description: "Failed to copy to clipboard. Please try again.",
+          variant: "destructive",
+          duration: 3000,
         });
-        
-        announce("Chat transcript download failed", "assertive");
-      } finally {
-        setIsLoading(false);
       }
-    }, 1500);
+    );
   };
-  
-  // Copy chat to clipboard
-  const copyToClipboard = () => {
-    setIsLoading(true);
-    
-    try {
-      const content = formatChatForText();
-      navigator.clipboard.writeText(content);
-      
-      setIsCopied(true);
-      setTimeout(() => setIsCopied(false), 2000);
-      
-      toast({
-        title: "Copied to clipboard",
-        description: "Chat transcript has been copied to your clipboard.",
-      });
-      
-      announce("Chat transcript copied to clipboard", "polite");
-    } catch (error) {
-      toast({
-        title: "Copy failed",
-        description: "There was an error copying the chat transcript. Please try again.",
-        variant: "destructive"
-      });
-      
-      announce("Failed to copy chat transcript to clipboard", "assertive");
-    } finally {
-      setIsLoading(false);
+
+  const handlePrint = () => {
+    const chatText = formatChatForExport();
+    const printWindow = window.open("", "_blank");
+    if (printWindow) {
+      printWindow.document.write(`
+        <html>
+          <head>
+            <title>Chat Transcript</title>
+            <style>
+              body { font-family: Arial, sans-serif; line-height: 1.6; padding: 20px; }
+              h1 { color: #4b5563; }
+              pre { white-space: pre-wrap; }
+            </style>
+          </head>
+          <body>
+            <h1>Chat Transcript</h1>
+            <pre>${chatText}</pre>
+          </body>
+        </html>
+      `);
+      printWindow.document.close();
+      printWindow.focus();
+      printWindow.print();
+      printWindow.close();
     }
   };
-  
-  // Email chat transcript
-  const emailTranscript = () => {
-    // Validate email
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!email) {
-      setIsEmailValid(false);
-      setEmailErrorMessage("Email address is required");
-      return;
-    } else if (!emailRegex.test(email)) {
-      setIsEmailValid(false);
-      setEmailErrorMessage("Please enter a valid email address");
-      return;
-    }
-    
-    setIsEmailValid(true);
-    setEmailErrorMessage("");
-    setIsLoading(true);
-    
-    // In a real implementation, this would call an API endpoint
-    // For this demo, we'll simulate the email sending with a delay
+
+  const handleDownload = () => {
+    const chatText = formatChatForExport();
+    const blob = new Blob([chatText], { type: "text/plain" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `chat-transcript-${new Date().toLocaleDateString().replace(/\//g, "-")}.txt`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  };
+
+  const handleEmailExport = (e: React.FormEvent) => {
+    e.preventDefault();
+    // In a real implementation, this would send the chat to the server
+    // For demo purposes, we'll just show a success message
+    setShowSuccess(true);
     setTimeout(() => {
-      try {
-        // Simulate email sending success
-        toast({
-          title: "Email sent",
-          description: `Chat transcript has been sent to ${email}.`,
-        });
-        
-        announce(`Chat transcript sent to ${email}`, "polite");
-        setEmail("");
-      } catch (error) {
-        toast({
-          title: "Email failed",
-          description: "There was an error sending the email. Please try again.",
-          variant: "destructive"
-        });
-        
-        announce("Failed to send chat transcript by email", "assertive");
-      } finally {
-        setIsLoading(false);
-      }
+      setShowSuccess(false);
+      actionProvider.handleDefault({
+        message: "I've sent a copy of our conversation to your email. Is there anything else I can help you with today?"
+      });
     }, 2000);
-  };
-  
-  // Handle email input change
-  const handleEmailChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setEmail(e.target.value);
-    
-    // Reset validation on change
-    if (!isEmailValid) {
-      setIsEmailValid(true);
-      setEmailErrorMessage("");
-    }
   };
 
   return (
-    <Card className="w-full max-w-md mx-auto">
-      <CardHeader>
-        <CardTitle>Export Chat Conversation</CardTitle>
+    <Card className="w-full border-sage-200">
+      <CardHeader className="bg-sage-50 border-b border-sage-100">
+        <CardTitle className="text-xl text-gray-800">Save or Share Conversation</CardTitle>
         <CardDescription>
-          Download or email your chat conversation for your records.
+          Export this chat for your records or to share with your therapist
         </CardDescription>
       </CardHeader>
       
-      <CardContent>
-        <Tabs defaultValue="download" value={activeTab} onValueChange={setActiveTab}>
-          <TabsList className="grid w-full grid-cols-2">
-            <TabsTrigger value="download">Download</TabsTrigger>
-            <TabsTrigger value="email">Email</TabsTrigger>
-          </TabsList>
-          
-          <TabsContent value="download" className="space-y-4 mt-4">
-            <div className="space-y-4">
-              <div className="flex flex-col space-y-2">
+      <CardContent className="p-4 space-y-4">
+        {showSuccess ? (
+          <Alert className="bg-green-50 border-green-200">
+            <AlertTitle className="text-green-800">Email Sent Successfully</AlertTitle>
+            <AlertDescription className="text-green-700">
+              A copy of this conversation has been sent to your email address.
+            </AlertDescription>
+          </Alert>
+        ) : (
+          <>
+            <div className="space-y-2">
+              <Label htmlFor="export-format">Choose export format:</Label>
+              <div className="flex flex-wrap gap-2">
                 <Button 
-                  onClick={downloadAsText} 
-                  disabled={isLoading}
-                  className="flex items-center justify-center"
+                  type="button" 
+                  variant={exportFormat === "text" ? "default" : "outline"}
+                  className={exportFormat === "text" ? "bg-sage-600" : "border-sage-300"}
+                  onClick={() => setExportFormat("text")}
                 >
-                  {isLoading && activeTab === "download" ? (
-                    <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                  ) : (
-                    <FileText className="mr-2 h-4 w-4" />
-                  )}
-                  Download as Text File
+                  <Copy className="h-4 w-4 mr-2" />
+                  Copy Text
                 </Button>
-              </div>
-              
-              <div className="flex flex-col space-y-2">
                 <Button 
-                  onClick={downloadAsPDF} 
-                  disabled={isLoading}
-                  className="flex items-center justify-center"
+                  type="button" 
+                  variant={exportFormat === "pdf" ? "default" : "outline"}
+                  className={exportFormat === "pdf" ? "bg-sage-600" : "border-sage-300"}
+                  onClick={() => setExportFormat("pdf")}
                 >
-                  {isLoading && activeTab === "download" ? (
-                    <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                  ) : (
-                    <FilePdf className="mr-2 h-4 w-4" />
-                  )}
-                  Download as PDF
+                  <Download className="h-4 w-4 mr-2" />
+                  Download
                 </Button>
-              </div>
-              
-              <div className="flex flex-col space-y-2">
                 <Button 
-                  onClick={copyToClipboard} 
-                  disabled={isLoading || isCopied}
+                  type="button" 
+                  variant={exportFormat === "email" ? "default" : "outline"}
+                  className={exportFormat === "email" ? "bg-sage-600" : "border-sage-300"}
+                  onClick={() => setExportFormat("email")}
+                >
+                  <Mail className="h-4 w-4 mr-2" />
+                  Email
+                </Button>
+                <Button 
+                  type="button" 
                   variant="outline"
-                  className="flex items-center justify-center"
+                  className="border-sage-300"
+                  onClick={handlePrint}
                 >
-                  {isLoading ? (
-                    <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                  ) : isCopied ? (
-                    <Check className="mr-2 h-4 w-4 text-green-500" />
-                  ) : (
-                    <Copy className="mr-2 h-4 w-4" />
-                  )}
-                  {isCopied ? "Copied!" : "Copy to Clipboard"}
+                  <Printer className="h-4 w-4 mr-2" />
+                  Print
                 </Button>
               </div>
             </div>
-          </TabsContent>
-          
-          <TabsContent value="email" className="space-y-4 mt-4">
-            <div className="space-y-4">
+            
+            {exportFormat === "email" && (
               <div className="space-y-2">
-                <Label htmlFor="email">Email Address</Label>
-                <Input
-                  id="email"
-                  type="email"
-                  placeholder="your@email.com"
+                <Label htmlFor="email">Email address</Label>
+                <Input 
+                  id="email" 
+                  type="email" 
+                  placeholder="your@email.com" 
                   value={email}
-                  onChange={handleEmailChange}
-                  className={!isEmailValid ? "border-red-500" : ""}
-                  aria-invalid={!isEmailValid}
-                  aria-describedby={!isEmailValid ? "email-error" : undefined}
+                  onChange={(e) => setEmail(e.target.value)}
+                  required
                 />
-                {!isEmailValid && (
-                  <p id="email-error" className="text-sm text-red-500">
-                    {emailErrorMessage}
-                  </p>
-                )}
               </div>
-              
-              <Button 
-                onClick={emailTranscript} 
-                disabled={isLoading}
-                className="w-full flex items-center justify-center"
-              >
-                {isLoading && activeTab === "email" ? (
-                  <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                ) : (
-                  <Mail className="mr-2 h-4 w-4" />
-                )}
-                Send Email
-              </Button>
+            )}
+            
+            <div className="flex items-center space-x-2">
+              <Checkbox 
+                id="include-personal-info" 
+                checked={includePersonalInfo}
+                onCheckedChange={(checked) => setIncludePersonalInfo(checked === true)}
+              />
+              <Label htmlFor="include-personal-info">Include personal notes</Label>
             </div>
-          </TabsContent>
-        </Tabs>
+            
+            {includePersonalInfo && (
+              <div className="space-y-2">
+                <Label htmlFor="notes">Personal notes</Label>
+                <Textarea 
+                  id="notes" 
+                  placeholder="Add any personal notes or context about this conversation..."
+                  value={notes}
+                  onChange={(e) => setNotes(e.target.value)}
+                  className="min-h-[100px]"
+                />
+              </div>
+            )}
+            
+            <div className="bg-sage-50 p-3 rounded-md border border-sage-100">
+              <p className="text-sm text-gray-600">
+                <FileText className="h-4 w-4 inline-block mr-1" />
+                This export includes {messages.length} messages from your conversation.
+              </p>
+            </div>
+          </>
+        )}
       </CardContent>
       
-      <CardFooter className="flex justify-between">
-        <Button variant="outline" onClick={onClose}>
-          Close
-        </Button>
-        <p className="text-xs text-gray-500">
-          Privacy note: Your data is not stored on our servers.
-        </p>
+      <CardFooter className="bg-gray-50 border-t border-gray-100 p-4">
+        {exportFormat === "text" ? (
+          <Button 
+            onClick={handleCopyToClipboard} 
+            className="w-full bg-sage-600 hover:bg-sage-700"
+          >
+            <Copy className="h-4 w-4 mr-2" />
+            Copy to Clipboard
+          </Button>
+        ) : exportFormat === "pdf" ? (
+          <Button 
+            onClick={handleDownload} 
+            className="w-full bg-sage-600 hover:bg-sage-700"
+          >
+            <Download className="h-4 w-4 mr-2" />
+            Download Transcript
+          </Button>
+        ) : (
+          <Button 
+            onClick={handleEmailExport} 
+            className="w-full bg-sage-600 hover:bg-sage-700"
+            disabled={!email}
+          >
+            <Mail className="h-4 w-4 mr-2" />
+            Send to Email
+          </Button>
+        )}
       </CardFooter>
+      
+      <div ref={chatTextRef} className="hidden">
+        {formatChatForExport()}
+      </div>
     </Card>
   );
 }
