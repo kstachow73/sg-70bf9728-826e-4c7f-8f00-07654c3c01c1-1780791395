@@ -24,28 +24,28 @@ export default function Hero() {
   };
 
   return (
-    <section className="relative overflow-hidden bg-gradient-to-b from-amber-50 to-white">
+    <section className="relative overflow-hidden bg-gradient-to-b from-emerald-50 to-white">
       {/* Background Pattern */}
       <div className="absolute inset-0 z-0 opacity-10">
-        <div className="absolute inset-0 bg-[radial-gradient(#f59e0b_1px,transparent_1px)] [background-size:20px_20px]"></div>
+        <div className="absolute inset-0 bg-[radial-gradient(#10b981_1px,transparent_1px)] [background-size:20px_20px]"></div>
       </div>
 
       <div className="container mx-auto px-4 md:px-6 lg:px-8 max-w-[1400px] relative z-10">
         <div className="py-12 md:py-16 lg:py-20">
           <div className="grid md:grid-cols-2 gap-10 items-center">
             <div className="text-center md:text-left">
-              <div className="inline-flex items-center px-3 py-1 mb-6 rounded-full bg-amber-100 text-amber-700 text-sm font-medium">
+              <div className="inline-flex items-center px-3 py-1 mb-6 rounded-full bg-emerald-100 text-emerald-700 text-sm font-medium">
                 <MapPin className="h-4 w-4 mr-1" /> Grand Blanc's Trusted Therapy Practice
               </div>
               
               <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-gray-900 mb-4 leading-tight">
-                Take Your First Step Toward <span className="text-amber-600 relative">
+                Take Your First Step Toward <span className="text-emerald-600 relative">
                   Healing and Growth
-                  <span className="absolute bottom-0 left-0 w-full h-1 bg-amber-200 opacity-70"></span>
+                  <span className="absolute bottom-0 left-0 w-full h-1 bg-emerald-200 opacity-70"></span>
                 </span>
               </h1>
               
-              <p className="text-xl md:text-2xl text-amber-700 font-semibold mb-6">
+              <p className="text-xl md:text-2xl text-emerald-700 font-semibold mb-6">
                 Empowering You to Thrive, Not Just Survive
               </p>
               
@@ -58,7 +58,7 @@ export default function Hero() {
                   fallback={
                     <Button 
                       size="lg" 
-                      className="bg-amber-600 hover:bg-amber-700 text-white h-12 px-6 text-base font-medium shadow-md"
+                      className="bg-emerald-600 hover:bg-emerald-700 text-white h-12 px-6 text-base font-medium shadow-md"
                       aria-label="Schedule an appointment"
                     >
                       Schedule Consultation
@@ -67,7 +67,7 @@ export default function Hero() {
                 >
                   <Button 
                     size="lg" 
-                    className="bg-amber-600 hover:bg-amber-700 text-white h-12 px-6 text-base font-medium shadow-md transition-all duration-300 hover:shadow-lg transform hover:-translate-y-1"
+                    className="bg-emerald-600 hover:bg-emerald-700 text-white h-12 px-6 text-base font-medium shadow-md transition-all duration-300 hover:shadow-lg transform hover:-translate-y-1"
                     onClick={handleScheduleClick}
                     aria-label="Schedule an appointment"
                   >
@@ -79,7 +79,7 @@ export default function Hero() {
                 <Button 
                   variant="outline" 
                   size="lg" 
-                  className="border-amber-400 text-amber-700 hover:bg-amber-50 h-12 px-6 text-base font-medium group"
+                  className="border-emerald-400 text-emerald-700 hover:bg-emerald-50 h-12 px-6 text-base font-medium group"
                   asChild
                 >
                   <Link href="/services" aria-label="Learn more about our services">
@@ -92,15 +92,15 @@ export default function Hero() {
               <div className="mt-8 flex flex-col sm:flex-row items-center gap-4 justify-center md:justify-start">
                 <a 
                   href="tel:+18662272708"
-                  className="flex items-center px-4 py-2 rounded-full bg-white shadow-sm border border-amber-200 text-amber-700 hover:bg-amber-50 transition-colors"
+                  className="flex items-center px-4 py-2 rounded-full bg-white shadow-sm border border-emerald-200 text-emerald-700 hover:bg-emerald-50 transition-colors"
                 >
                   <Phone className="h-4 w-4 mr-2" />
                   <span className="font-medium">(866) 227-2708</span>
                 </a>
                 
-                <div className="flex items-center px-4 py-2 rounded-full bg-white shadow-sm border border-amber-200">
+                <div className="flex items-center px-4 py-2 rounded-full bg-white shadow-sm border border-emerald-200">
                   <span className="text-sm text-gray-600">
-                    <span className="font-medium text-amber-700">LGBTQ+</span> Affirming Care
+                    <span className="font-medium text-emerald-700">LGBTQ+</span> Affirming Care
                   </span>
                 </div>
               </div>
@@ -124,11 +124,11 @@ export default function Hero() {
               <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent"></div>
               
               {/* Floating badge */}
-              <div className="absolute bottom-4 left-4 right-4 bg-white/95 backdrop-blur-sm p-4 rounded-lg shadow-lg border border-amber-200">
+              <div className="absolute bottom-4 left-4 right-4 bg-white/95 backdrop-blur-sm p-4 rounded-lg shadow-lg border border-emerald-200">
                 <div className="flex items-center">
                   <div className="flex-shrink-0 mr-3">
-                    <div className="w-12 h-12 rounded-full bg-amber-100 flex items-center justify-center">
-                      <MapPin className="h-6 w-6 text-amber-600" />
+                    <div className="w-12 h-12 rounded-full bg-emerald-100 flex items-center justify-center">
+                      <MapPin className="h-6 w-6 text-emerald-600" />
                     </div>
                   </div>
                   <div>
@@ -138,7 +138,7 @@ export default function Hero() {
                       href="https://maps.google.com/?q=10751+S.+Saginaw+Street,+Suite+L,+Grand+Blanc,+MI+48439" 
                       target="_blank" 
                       rel="noopener noreferrer"
-                      className="text-xs text-amber-600 hover:underline mt-1 inline-block"
+                      className="text-xs text-emerald-600 hover:underline mt-1 inline-block"
                     >
                       Get Directions →
                     </a>
@@ -148,9 +148,9 @@ export default function Hero() {
               
               {/* Decorative corner accent */}
               <div className="absolute top-0 right-0 w-24 h-24">
-                <div className="absolute top-0 right-0 w-full h-full bg-amber-500 opacity-70"
+                <div className="absolute top-0 right-0 w-full h-full bg-emerald-500 opacity-70"
                      style={{ clipPath: "polygon(100% 0, 0 0, 100% 100%)" }}></div>
-                <div className="absolute top-0 right-0 w-full h-full bg-amber-600 opacity-70"
+                <div className="absolute top-0 right-0 w-full h-full bg-emerald-600 opacity-70"
                      style={{ clipPath: "polygon(100% 0, 30% 0, 100% 70%)" }}></div>
               </div>
             </div>
@@ -160,8 +160,8 @@ export default function Hero() {
 
       {/* Decorative Elements */}
       <div className="absolute bottom-0 left-0 w-full h-16 bg-white" style={{ clipPath: "polygon(0 100%, 100% 100%, 100% 0)" }}></div>
-      <div className="absolute -bottom-12 right-0 w-48 h-48 bg-amber-100 rounded-full opacity-20 blur-3xl"></div>
-      <div className="absolute -top-12 left-0 w-64 h-64 bg-amber-200 rounded-full opacity-10 blur-3xl"></div>
+      <div className="absolute -bottom-12 right-0 w-48 h-48 bg-emerald-100 rounded-full opacity-20 blur-3xl"></div>
+      <div className="absolute -top-12 left-0 w-64 h-64 bg-emerald-200 rounded-full opacity-10 blur-3xl"></div>
     </section>
   );
 }
