@@ -58,8 +58,9 @@ export default function Footer() {
     }
   ];
 
-  // Google Maps iframe URL with API key
-  const googleMapsIframeUrl = `https://www.google.com/maps/embed/v1/place?key=${process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY}&q=${encodedAddress}&zoom=15`;
+  // Direct Google Maps iframe URL with API key
+  const googleMapsApiKey = "AIzaSyA0o8gm1KCgzgucvn9Lr16kL4DD5fFzb8g";
+  const googleMapsIframeUrl = `https://www.google.com/maps/embed/v1/place?key=${googleMapsApiKey}&q=${encodedAddress}&zoom=15`;
 
   return (
     <footer className="bg-gray-50 border-t border-gray-200">
