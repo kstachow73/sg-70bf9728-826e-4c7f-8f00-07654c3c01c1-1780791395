@@ -1,4 +1,3 @@
-
 import { MapPin, Phone, Mail } from "lucide-react";
 import Link from "next/link";
 
@@ -22,11 +21,11 @@ export default function StaticLocationMap({ address, className = "h-48" }: Stati
       >
         <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-b from-sage-50 to-white">
           <div className="text-center p-6 max-w-xs">
-            <div className="bg-sage-100 p-3 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4">
+            <div className="bg-sage-100 p-3 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4 shadow-sm">
               <MapPin className="h-8 w-8 text-sage-600" />
             </div>
             <h3 className="font-bold text-gray-900 text-lg mb-2">A Healthier You Counseling Center</h3>
-            <p className="text-gray-600 mb-3">{address}</p>
+            <p className="text-gray-700 mb-3 text-sm">{address}</p>
             
             <div className="flex items-center justify-center text-sm text-gray-600 mb-2">
               <Phone className="h-4 w-4 mr-1.5 text-sage-500" />
@@ -38,8 +37,8 @@ export default function StaticLocationMap({ address, className = "h-48" }: Stati
               <span>help@ahycc.com</span>
             </div>
             
-            <div className="inline-flex items-center px-3 py-1.5 rounded-full bg-sage-100 text-sage-700 text-xs font-medium hover:bg-sage-200 transition-colors">
-              Get Directions <span className="ml-1">→</span>
+            <div className="inline-flex items-center px-4 py-2 rounded-md bg-sage-600 text-white text-sm font-medium hover:bg-sage-700 transition-colors shadow-sm">
+              View on Google Maps
             </div>
           </div>
         </div>
