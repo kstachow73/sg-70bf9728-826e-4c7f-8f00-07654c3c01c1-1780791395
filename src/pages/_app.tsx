@@ -1,8 +1,7 @@
 
 import type { AppProps } from "next/app";
 import { Toaster } from "@/components/ui/toaster";
-import "@/styles/globals.css";
-import "@/styles/light-sage.css";
+import "@/styles/unified-theme.css";
 import dynamic from "next/dynamic";
 import { useEffect, useState } from "react";
 import ErrorBoundary from "@/components/ErrorBoundary";
