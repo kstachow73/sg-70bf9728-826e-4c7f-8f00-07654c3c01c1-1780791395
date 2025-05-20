@@ -108,8 +108,8 @@ export default function CouplesTherapyPage() {
                     environment to work through challenges together.
                   </p>
                   <p>
-                    At A Healthier You Counseling Center, our approach to couples therapy is collaborative, 
-                    respectful, and focused on practical solutions. We work with couples at all stages of 
+                    At A Healthier You Counseling Center, my approach to couples therapy is collaborative, 
+                    respectful, and focused on practical solutions. I work with couples at all stages of 
                     their relationship, from those considering marriage to those navigating separation or divorce.
                   </p>
                 </div>
@@ -148,10 +148,10 @@ export default function CouplesTherapyPage() {
             
             <TabsContent value="approach" className="pt-6">
               <div className="space-y-6">
-                <h2 className="text-2xl font-semibold mb-4">Our Therapeutic Approach</h2>
+                <h2 className="text-2xl font-semibold mb-4">My Therapeutic Approach</h2>
                 <p className="mb-6">
-                  Our approach to couples therapy draws from evidence-based methods that have been shown to 
-                  effectively improve relationship satisfaction and communication. We tailor our approach 
+                  My approach to couples therapy draws from evidence-based methods that have been shown to 
+                  effectively improve relationship satisfaction and communication. I tailor my approach 
                   to meet the unique needs of each couple.
                 </p>
                 
@@ -350,7 +350,7 @@ export default function CouplesTherapyPage() {
                     <h3 className="font-medium mb-2">How long does couples therapy typically last?</h3>
                     <p className="text-gray-600">
                       The duration varies depending on your specific needs and goals. Some couples attend 
-                      for 8-12 sessions, while others benefit from longer-term therapy. We'll discuss 
+                      for 8-12 sessions, while others benefit from longer-term therapy. I'll discuss 
                       expectations during your initial consultation and regularly review progress.
                     </p>
                   </div>
@@ -358,8 +358,8 @@ export default function CouplesTherapyPage() {
                   <div className="border-b pb-4">
                     <h3 className="font-medium mb-2">What if my partner is reluctant to attend therapy?</h3>
                     <p className="text-gray-600">
-                      This is common. We can discuss strategies for inviting your partner to participate. 
-                      Sometimes starting with individual therapy can be helpful. We also offer resources 
+                      This is common. I can discuss strategies for inviting your partner to participate. 
+                      Sometimes starting with individual therapy can be helpful. I also offer resources 
                       and information that might address your partner's concerns about the process.
                     </p>
                   </div>
@@ -376,8 +376,8 @@ export default function CouplesTherapyPage() {
                   <div className="border-b pb-4">
                     <h3 className="font-medium mb-2">Do you work with non-traditional relationships?</h3>
                     <p className="text-gray-600">
-                      Yes. We provide affirming therapy for all relationship structures, including LGBTQ+ 
-                      couples, polyamorous relationships, and other non-traditional arrangements. Our 
+                      Yes. I provide affirming therapy for all relationship structures, including LGBTQ+ 
+                      couples, polyamorous relationships, and other non-traditional arrangements. My 
                       approach is respectful of your unique relationship structure and goals.
                     </p>
                   </div>
@@ -386,7 +386,7 @@ export default function CouplesTherapyPage() {
                     <h3 className="font-medium mb-2">What if we're considering separation or divorce?</h3>
                     <p className="text-gray-600">
                       Therapy can be valuable whether you're working to save your relationship or navigate 
-                      a conscious uncoupling. We can help you gain clarity about your decision and communicate 
+                      a conscious uncoupling. I can help you gain clarity about your decision and communicate 
                       effectively through the process, especially when children are involved.
                     </p>
                   </div>
@@ -394,9 +394,9 @@ export default function CouplesTherapyPage() {
                   <div>
                     <h3 className="font-medium mb-2">Is couples therapy covered by insurance?</h3>
                     <p className="text-gray-600">
-                      Coverage varies by insurance plan. We can help you understand your benefits and provide 
+                      Coverage varies by insurance plan. I can help you understand your benefits and provide 
                       necessary documentation. Some couples choose to use out-of-network benefits or pay 
-                      directly for services. We offer a sliding scale fee structure to make therapy accessible.
+                      directly for services. I offer a sliding scale fee structure to make therapy accessible.
                     </p>
                   </div>
                 </div>
@@ -422,7 +422,7 @@ export default function CouplesTherapyPage() {
               </Button>
               <Button variant="outline" size="lg" asChild>
                 <Link href="/contact">
-                  Contact Us
+                  Contact Me
                 </Link>
               </Button>
             </div>
