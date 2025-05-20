@@ -4,7 +4,7 @@ import Head from "next/head";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Heart, Users, MessageCircle, CheckCircle, ArrowRight } from "lucide-react";
+import { Heart, Users, MessageCircle, CheckCircle2, ArrowRight } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
 import BreadcrumbSchema from "@/components/seo/BreadcrumbSchema";
@@ -36,7 +36,8 @@ export default function CouplesTherapyPage() {
     },
     description: "Professional couples therapy services to improve communication, resolve conflicts, and strengthen relationships.",
     audience: "Couples experiencing relationship difficulties",
-    serviceType: "Couples Counseling"
+    serviceType: "Couples Counseling",
+    areaServed: "Grand Blanc, Michigan and surrounding areas"
   };
 
   return (
@@ -117,27 +118,27 @@ export default function CouplesTherapyPage() {
                   <h3 className="text-xl font-medium mb-3">When to Consider Couples Therapy</h3>
                   <ul className="space-y-2">
                     <li className="flex items-start">
-                      <CheckCircle className="h-5 w-5 text-sage-500 mr-2 mt-0.5 flex-shrink-0" />
+                      <CheckCircle2 className="h-5 w-5 text-sage-500 mr-2 mt-0.5 flex-shrink-0" />
                       <span>Communication has become negative, critical, or has broken down</span>
                     </li>
                     <li className="flex items-start">
-                      <CheckCircle className="h-5 w-5 text-sage-500 mr-2 mt-0.5 flex-shrink-0" />
+                      <CheckCircle2 className="h-5 w-5 text-sage-500 mr-2 mt-0.5 flex-shrink-0" />
                       <span>You're experiencing the same conflicts repeatedly without resolution</span>
                     </li>
                     <li className="flex items-start">
-                      <CheckCircle className="h-5 w-5 text-sage-500 mr-2 mt-0.5 flex-shrink-0" />
+                      <CheckCircle2 className="h-5 w-5 text-sage-500 mr-2 mt-0.5 flex-shrink-0" />
                       <span>Trust has been damaged due to infidelity or other breaches</span>
                     </li>
                     <li className="flex items-start">
-                      <CheckCircle className="h-5 w-5 text-sage-500 mr-2 mt-0.5 flex-shrink-0" />
+                      <CheckCircle2 className="h-5 w-5 text-sage-500 mr-2 mt-0.5 flex-shrink-0" />
                       <span>Intimacy or connection has diminished</span>
                     </li>
                     <li className="flex items-start">
-                      <CheckCircle className="h-5 w-5 text-sage-500 mr-2 mt-0.5 flex-shrink-0" />
+                      <CheckCircle2 className="h-5 w-5 text-sage-500 mr-2 mt-0.5 flex-shrink-0" />
                       <span>Major life transitions are causing relationship strain</span>
                     </li>
                     <li className="flex items-start">
-                      <CheckCircle className="h-5 w-5 text-sage-500 mr-2 mt-0.5 flex-shrink-0" />
+                      <CheckCircle2 className="h-5 w-5 text-sage-500 mr-2 mt-0.5 flex-shrink-0" />
                       <span>You want to strengthen an already good relationship</span>
                     </li>
                   </ul>
