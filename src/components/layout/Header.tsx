@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetTrigger, SheetContent } from "@/components/ui/sheet";
-import { Menu, ChevronDown, BookOpen } from "lucide-react";
+import { Menu, ChevronDown, BookOpen, User } from "lucide-react";
 import dynamic from "next/dynamic";
 import { useState, useEffect } from "react";
 
@@ -23,8 +23,9 @@ const navItems = [
   { href: "/therapy-approaches", label: "Approach" },
   { href: "/blog", label: "Blog", highlight: true },
   { href: "/resources", label: "Resources" },
-  { href: "/insurance-fees", label: "Insurance" }, // Fixed link to match actual page
+  { href: "/insurance-fees", label: "Insurance" },
   { href: "/new-clients", label: "New Clients" },
+  { href: "/patient-portal", label: "Patient Portal", icon: User },
   { href: "/faq", label: "FAQ" },
   { href: "/contact", label: "Contact" }
 ];
@@ -74,10 +75,11 @@ function NavigationMenu({ isMobile }: { isMobile: boolean }) {
                     key={item.label}
                     href={item.href}
                     className={`font-medium text-lg hover:text-sage-600 py-2 min-h-[44px] ${
-                      item.highlight ? "text-sage-600 flex items-center gap-2" : ""
+                      item.highlight ? "text-sage-600 flex items-center gap-2" : "flex items-center gap-2"
                     }`}
                   >
                     {item.highlight && <BookOpen className="h-4 w-4" />}
+                    {item.icon && <item.icon className="h-4 w-4" />}
                     {item.label}
                     {item.highlight && <span className="text-xs bg-sage-100 text-sage-800 px-1.5 py-0.5 rounded-full">New</span>}
                   </Link>
@@ -128,10 +130,13 @@ function NavigationMenu({ isMobile }: { isMobile: boolean }) {
                   className={`px-3 py-2 text-sm font-medium min-h-[44px] flex items-center ${
                     item.highlight 
                       ? "text-sage-600 bg-sage-50 rounded-md flex items-center gap-1.5" 
+                      : item.icon
+                      ? "text-gray-700 hover:text-sage-600 flex items-center gap-1.5"
                       : "text-gray-700 hover:text-sage-600"
                   }`}
                 >
                   {item.highlight && <BookOpen className="h-4 w-4" />}
+                  {item.icon && <item.icon className="h-4 w-4" />}
                   {item.label}
                   {item.highlight && <span className="text-xs bg-sage-100 text-sage-800 px-1.5 py-0.5 rounded-full">New</span>}
                 </Link>
