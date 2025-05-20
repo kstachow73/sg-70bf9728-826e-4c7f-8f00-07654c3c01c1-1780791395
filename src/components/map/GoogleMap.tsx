@@ -27,7 +27,7 @@ export default function GoogleMap({
   className = "h-48", 
   height = "100%", 
   zoom = 15,
-  apiKey = process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY || "",
+  apiKey,
   showNearbyLandmarks = true
 }: GoogleMapProps) {
   const [isLoaded, setIsLoaded] = useState(false);
@@ -38,9 +38,13 @@ export default function GoogleMap({
   const googleMapsUrl = `https://maps.google.com/?q=${encodedAddress}`;
   const directionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${encodedAddress}`;
 
-  // Log API key status for debugging (without revealing the key)
+  // Log API key status for debugging (without revealing the full key)
   useEffect(() => {
     console.log("Google Maps API Key status:", apiKey ? "Available" : "Missing");
+    if (!apiKey) {
+      console.error("Google Maps API key is missing or undefined");
+      setMapError(true);
+    }
   }, [apiKey]);
 
   // Custom map style that complements the sage green theme - moved to useMemo to avoid dependency issues
@@ -444,6 +448,7 @@ export default function GoogleMap({
     if (window.google && window.google.maps) {
       console.log("Google Maps API already loaded");
       initializeMap();
+      setIsLoaded(true);
       return;
     }
 
@@ -485,7 +490,7 @@ export default function GoogleMap({
       console.error("Error setting up Google Maps:", error);
       setMapError(true);
     }
-  }, [initializeMap, apiKey]);
+  }, [apiKey, initializeMap]);
 
   useEffect(() => {
     if (isLoaded) {
