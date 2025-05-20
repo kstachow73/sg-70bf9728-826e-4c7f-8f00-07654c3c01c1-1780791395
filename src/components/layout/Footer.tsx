@@ -1,7 +1,7 @@
 
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import { Phone, Mail, MapPin, ExternalLink } from "lucide-react";
+import { Phone, Mail, MapPin, ExternalLink, User } from "lucide-react";
 import Image from "next/image";
 import dynamic from "next/dynamic";
 
@@ -17,6 +17,7 @@ export default function Footer() {
     { href: "/resources", label: "Resources" },
     { href: "/insurance-fees", label: "Insurance & Fees" },
     { href: "/new-clients", label: "New Clients" },
+    { href: "/patient-portal", label: "Patient Portal" },
     { href: "/faq", label: "FAQ" },
     { href: "/contact", label: "Contact" }
   ];
@@ -116,14 +117,26 @@ export default function Footer() {
               </div>
             </div>
             
-            <Button 
-              asChild 
-              className="w-full bg-sage-600 hover:bg-sage-700 text-white h-12 mt-4"
-            >
-              <Link href="https://ahealthieryoucounselingcenter.clientsecure.me">
-                Schedule Appointment
-              </Link>
-            </Button>
+            <div className="space-y-3">
+              <Button 
+                asChild 
+                className="w-full bg-sage-600 hover:bg-sage-700 text-white h-12"
+              >
+                <Link href="https://ahealthieryoucounselingcenter.clientsecure.me">
+                  Schedule Appointment
+                </Link>
+              </Button>
+              
+              <Button 
+                asChild 
+                variant="outline"
+                className="w-full border-sage-600 text-sage-700 hover:bg-sage-50 h-12 flex items-center justify-center"
+              >
+                <Link href="/patient-portal" className="flex items-center">
+                  <User className="h-4 w-4 mr-2" /> Access Patient Portal
+                </Link>
+              </Button>
+            </div>
           </div>
           
           {/* Column 2: Quick Links */}
