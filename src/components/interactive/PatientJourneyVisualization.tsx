@@ -3,7 +3,7 @@ import React, { useState } from "react";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { ChevronRight, ChevronLeft, Phone, Calendar, FileText, MessageCircle, Award } from "lucide-react";
+import { ChevronRight, ChevronLeft, Phone, Calendar, FileText, MessageCircle, Award, ChevronUp, ChevronDown } from "lucide-react";
 
 interface JourneyStep {
   id: string;
@@ -194,6 +194,8 @@ export default function PatientJourneyVisualization() {
                 variant="outline"
                 onClick={toggleDetails}
                 className="w-full border-sage-200 text-sage-700 hover:bg-sage-50 justify-between"
+                aria-expanded={showDetails}
+                aria-controls="journey-details"
               >
                 <span>{showDetails ? "Hide Details" : "Show Details"}</span>
                 <span className="ml-2">
@@ -207,6 +209,7 @@ export default function PatientJourneyVisualization() {
 
               {showDetails && (
                 <motion.div
+                  id="journey-details"
                   initial={{ height: 0, opacity: 0 }}
                   animate={{ height: "auto", opacity: 1 }}
                   exit={{ height: 0, opacity: 0 }}
@@ -234,6 +237,7 @@ export default function PatientJourneyVisualization() {
               size="sm"
               onClick={prevStep}
               className="flex items-center space-x-1"
+              aria-label="Go to previous step"
             >
               <ChevronLeft className="h-4 w-4" />
               <span>Previous</span>
@@ -246,6 +250,7 @@ export default function PatientJourneyVisualization() {
               size="sm"
               onClick={nextStep}
               className="flex items-center space-x-1"
+              aria-label="Go to next step"
             >
               <span>Next</span>
               <ChevronRight className="h-4 w-4" />
@@ -254,43 +259,5 @@ export default function PatientJourneyVisualization() {
         </motion.div>
       </div>
     </div>
-  );
-}
-
-function ChevronDown(props: React.SVGProps<SVGSVGElement>) {
-  return (
-    <svg
-      {...props}
-      xmlns="http://www.w3.org/2000/svg"
-      width="24"
-      height="24"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <path d="m6 9 6 6 6-6" />
-    </svg>
-  );
-}
-
-function ChevronUp(props: React.SVGProps<SVGSVGElement>) {
-  return (
-    <svg
-      {...props}
-      xmlns="http://www.w3.org/2000/svg"
-      width="24"
-      height="24"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <path d="m18 15-6-6-6 6" />
-    </svg>
   );
 }
