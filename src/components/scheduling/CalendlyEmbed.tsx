@@ -1,6 +1,25 @@
-import { useEffect, useRef } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Button } from "@/components/ui/button";
 import ClientOnly from "@/components/ClientOnly";
+
+// Add Calendly type definition
+declare global {
+  interface Window {
+    Calendly?: {
+      initInlineWidget: (options: {
+        url: string;
+        parentElement: HTMLElement;
+        prefill?: any;
+        utm?: any;
+        hideEventTypeDetails?: boolean;
+        hideGdprBanner?: boolean;
+        backgroundColor?: string;
+        textColor?: string;
+        primaryColor?: string;
+      }) => void;
+    };
+  }
+}
 
 interface CalendlyEmbedProps {
   url: string;
@@ -73,7 +92,10 @@ export default function CalendlyEmbed({
     };
 
     return () => {
-      document.body.removeChild(script);
+      // Only remove the script if it exists in the document
+      if (script.parentNode) {
+        script.parentNode.removeChild(script);
+      }
     };
   }, [
     url, 
