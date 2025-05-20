@@ -1,29 +1,30 @@
 
-import "@/styles/globals.css";
 import type { AppProps } from "next/app";
-import { useEffect, useState } from "react";
+import { Toaster } from "@/components/ui/toaster";
+import "@/styles/globals.css";
+import "@/styles/light-sage.css"; // Updated to use the new light-sage CSS file
 import dynamic from "next/dynamic";
+import { useEffect, useState } from "react";
 
-// Dynamically import analytics to prevent hydration errors
-const AnalyticsProvider = dynamic(
-  () => import("@/components/analytics/AnalyticsProvider"),
-  { ssr: false }
-);
+// Dynamically import analytics to prevent SSR issues
+const DynamicAnalytics = dynamic(() => import("@/components/analytics/AnalyticsProvider"), {
+  ssr: false,
+});
 
 export default function App({ Component, pageProps }: AppProps) {
-  // Hydration safety: Only render once on the client
-  const [isHydrated, setIsHydrated] = useState(false);
+  // Use state to track if we're in the browser
+  const [isBrowser, setIsBrowser] = useState(false);
 
+  // Set isBrowser to true once the component mounts
   useEffect(() => {
-    // This effect runs only on the client after hydration
-    setIsHydrated(true);
+    setIsBrowser(true);
   }, []);
 
   return (
     <>
-      {/* Only render analytics after hydration */}
-      {isHydrated && <AnalyticsProvider />}
       <Component {...pageProps} />
+      <Toaster />
+      {isBrowser && <DynamicAnalytics />}
     </>
   );
 }
