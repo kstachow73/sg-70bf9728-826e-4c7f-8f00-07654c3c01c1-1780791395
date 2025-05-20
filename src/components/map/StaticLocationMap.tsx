@@ -1,5 +1,5 @@
 
-import { MapPin } from "lucide-react";
+import { MapPin, Phone, Mail } from "lucide-react";
 import Link from "next/link";
 
 interface StaticLocationMapProps {
@@ -13,20 +13,34 @@ export default function StaticLocationMap({ address, className = "h-48" }: Stati
   const googleMapsUrl = `https://maps.google.com/?q=${encodedAddress}`;
   
   return (
-    <div className={`bg-white rounded-lg overflow-hidden shadow-sm border border-gray-200 ${className}`}>
+    <div className={`bg-white rounded-lg overflow-hidden shadow-md border border-sage-200 hover:shadow-lg transition-shadow duration-300 ${className}`}>
       <Link 
         href={googleMapsUrl}
         target="_blank" 
         rel="noopener noreferrer"
         className="block h-full w-full relative"
       >
-        <div className="absolute inset-0 flex items-center justify-center bg-gray-100">
-          <div className="text-center p-4">
-            <MapPin className="h-8 w-8 text-sage-600 mx-auto mb-2" />
-            <p className="font-medium text-gray-900">A Healthier You Counseling Center</p>
-            <p className="text-sm text-gray-600">10751 S. Saginaw St, Suite L</p>
-            <p className="text-sm text-gray-600">Grand Blanc, MI 48439</p>
-            <p className="text-xs text-sage-600 mt-2">Click to view on Google Maps</p>
+        <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-b from-sage-50 to-white">
+          <div className="text-center p-6 max-w-xs">
+            <div className="bg-sage-100 p-3 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4">
+              <MapPin className="h-8 w-8 text-sage-600" />
+            </div>
+            <h3 className="font-bold text-gray-900 text-lg mb-2">A Healthier You Counseling Center</h3>
+            <p className="text-gray-600 mb-3">{address}</p>
+            
+            <div className="flex items-center justify-center text-sm text-gray-600 mb-2">
+              <Phone className="h-4 w-4 mr-1.5 text-sage-500" />
+              <span>(866) 227-2708</span>
+            </div>
+            
+            <div className="flex items-center justify-center text-sm text-gray-600 mb-4">
+              <Mail className="h-4 w-4 mr-1.5 text-sage-500" />
+              <span>help@ahycc.com</span>
+            </div>
+            
+            <div className="inline-flex items-center px-3 py-1.5 rounded-full bg-sage-100 text-sage-700 text-xs font-medium hover:bg-sage-200 transition-colors">
+              Get Directions <span className="ml-1">→</span>
+            </div>
           </div>
         </div>
       </Link>
