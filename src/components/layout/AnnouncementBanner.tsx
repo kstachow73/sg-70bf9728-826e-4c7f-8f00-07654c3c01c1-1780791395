@@ -10,7 +10,7 @@ const AnnouncementBannerComponent = () => {
   if (!isVisible) return null;
 
   return (
-    <div className="relative bg-gradient-to-r from-amber-50 via-amber-100 to-amber-50 py-6">
+    <div className="relative bg-gradient-to-r from-sage-50 via-sage-100 to-sage-50 py-6">
       <div className="container mx-auto px-4 md:px-6 lg:px-8">
         <div className="flex flex-col md:flex-row items-center justify-between">
           <div className="flex items-center mb-4 md:mb-0">
@@ -29,7 +29,7 @@ const AnnouncementBannerComponent = () => {
               <h1 className="text-2xl md:text-3xl lg:text-4xl font-bold text-gray-900">
                 A Healthier You Counseling Center
               </h1>
-              <p className="text-lg md:text-xl text-amber-700 mt-1">
+              <p className="text-lg md:text-xl text-sage-700 mt-1">
                 Empowering you to thrive, not just survive
               </p>
             </div>
@@ -37,7 +37,7 @@ const AnnouncementBannerComponent = () => {
           
           <div className="flex items-center">
             <div className="flex items-center space-x-4">
-              <div className="w-16 h-16 rounded-full overflow-hidden border-2 border-amber-200">
+              <div className="w-16 h-16 rounded-full overflow-hidden border-2 border-sage-200">
                 <Image 
                   src="/portrait-bottom-right-maspdqw7.png"
                   alt="Kevin B. Stachowiak, MSW, LMSW"
@@ -60,7 +60,7 @@ const AnnouncementBannerComponent = () => {
                   <span className="mx-2">•</span>
                   <a 
                     href="tel:+18662272708" 
-                    className="text-sm font-medium text-amber-600 hover:text-amber-700"
+                    className="text-sm font-medium text-sage-600 hover:text-sage-700"
                   >
                     (866) 227-2708
                   </a>
