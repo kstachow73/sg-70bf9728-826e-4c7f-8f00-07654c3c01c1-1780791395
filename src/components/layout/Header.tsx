@@ -58,12 +58,7 @@ export default function Header() {
         { label: "All Resources", href: "/resources" },
         { label: "Michigan Resources", href: "/resources/michigan" },
         { label: "Mental Health Assessments", href: "/mental-health-assessments" },
-        { label: "Client Documents", href: "/client-documents" },
       ],
-    },
-    {
-      label: "For Providers",
-      href: "/providers/referrals",
     },
     { label: "Insurance & Fees", href: "/insurance-fees" },
     { label: "Blog", href: "/blog" },
