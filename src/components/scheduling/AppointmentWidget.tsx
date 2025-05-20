@@ -7,8 +7,8 @@ export default function AppointmentWidget() {
   return (
     <ClientOnlyWithFallback
       fallback={
-        <div className="h-12 bg-amber-100 rounded flex items-center justify-center">
-          <span className="text-amber-800">Loading appointment scheduler...</span>
+        <div className="h-12 bg-sage-100 rounded flex items-center justify-center">
+          <span className="text-sage-800">Loading appointment scheduler...</span>
         </div>
       }
     >
@@ -19,7 +19,7 @@ export default function AppointmentWidget() {
           rel="noopener noreferrer"
           className="inline-block"
         >
-          <Button className="bg-amber-600 hover:bg-amber-700 text-white">
+          <Button className="bg-sage-600 hover:bg-sage-700 text-white">
             Schedule Appointment
           </Button>
         </a>
