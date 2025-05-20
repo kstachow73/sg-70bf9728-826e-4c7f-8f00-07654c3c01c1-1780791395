@@ -1,6 +1,7 @@
 
 import dynamic from "next/dynamic";
 import StaticLocationMap from "./StaticLocationMap";
+import { useEffect, useState } from "react";
 
 // Dynamically import the GoogleMap component with SSR disabled
 const GoogleMapClient = dynamic(() => import("./GoogleMap"), {
@@ -28,10 +29,33 @@ export default function ClientSideGoogleMap({
   className,
   height,
   zoom,
-  apiKey = "AIzaSyA0o8gm1KCgzgucvn9Lr16kL4DD5fFzb8g" // Hardcoded API key as fallback
+  apiKey
 }: ClientSideGoogleMapProps) {
-  // Log the API key (without revealing the full key) to help with debugging
-  console.log("Google Maps API Key available:", !!apiKey);
+  const [googleMapsApiKey, setGoogleMapsApiKey] = useState<string | undefined>(apiKey);
+  
+  // Try to get API key from environment if not provided as prop
+  useEffect(() => {
+    if (!apiKey) {
+      // Use environment variable as fallback
+      const envApiKey = process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY;
+      if (envApiKey) {
+        setGoogleMapsApiKey(envApiKey);
+        console.log("Using Google Maps API Key from environment");
+      } else {
+        // Hardcoded fallback as last resort
+        setGoogleMapsApiKey("AIzaSyA0o8gm1KCgzgucvn9Lr16kL4DD5fFzb8g");
+        console.log("Using fallback Google Maps API Key");
+      }
+    }
+  }, [apiKey]);
+  
+  // Log the API key status (without revealing the full key) to help with debugging
+  useEffect(() => {
+    console.log("Google Maps API Key available:", !!googleMapsApiKey);
+    if (!googleMapsApiKey) {
+      console.warn("No Google Maps API key available - map may not display correctly");
+    }
+  }, [googleMapsApiKey]);
   
   return (
     <GoogleMapClient 
@@ -39,7 +63,7 @@ export default function ClientSideGoogleMap({
       className={className} 
       height={height} 
       zoom={zoom} 
-      apiKey={apiKey}
+      apiKey={googleMapsApiKey}
       showNearbyLandmarks={true}
     />
   );
