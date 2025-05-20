@@ -58,10 +58,6 @@ export default function Footer() {
     }
   ];
 
-  // Direct Google Maps iframe URL with API key
-  const googleMapsApiKey = "AIzaSyA0o8gm1KCgzgucvn9Lr16kL4DD5fFzb8g";
-  const googleMapsIframeUrl = `https://www.google.com/maps/embed/v1/place?key=${googleMapsApiKey}&q=${encodedAddress}&zoom=15`;
-
   return (
     <footer className="bg-gray-50 border-t border-gray-200">
       {/* Rainbow Divider - Pride Colors with Animation */}
@@ -221,18 +217,28 @@ export default function Footer() {
             </div>
             
             <h3 className="text-lg font-bold text-gray-900 mb-4">Location</h3>
-            {/* Direct Google Maps iframe embed for reliable display */}
-            <div className="h-48 rounded-lg overflow-hidden shadow-sm border border-gray-200">
-              <iframe
-                title="Office Location"
-                width="100%"
-                height="100%"
-                style={{ border: 0 }}
-                loading="lazy"
-                allowFullScreen
-                referrerPolicy="no-referrer-when-downgrade"
-                src={googleMapsIframeUrl}
-              ></iframe>
+            {/* Simple location card instead of Google Maps iframe */}
+            <div className="h-48 rounded-lg overflow-hidden shadow-sm border border-gray-200 bg-white">
+              <a 
+                href={`https://maps.google.com/?q=${encodedAddress}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="block h-full w-full relative"
+              >
+                <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-b from-sage-50 to-white">
+                  <div className="text-center p-6 max-w-xs">
+                    <div className="bg-sage-100 p-3 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4 shadow-sm">
+                      <MapPin className="h-8 w-8 text-sage-600" />
+                    </div>
+                    <h3 className="font-bold text-gray-900 text-lg mb-2">A Healthier You Counseling Center</h3>
+                    <p className="text-gray-700 mb-3 text-sm">{officeAddress}</p>
+                    
+                    <div className="inline-flex items-center px-4 py-2 rounded-md bg-sage-600 text-white text-sm font-medium hover:bg-sage-700 transition-colors shadow-sm">
+                      View on Google Maps
+                    </div>
+                  </div>
+                </div>
+              </a>
             </div>
           </div>
         </div>
