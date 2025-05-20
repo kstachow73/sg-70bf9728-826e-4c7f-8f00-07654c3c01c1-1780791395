@@ -248,7 +248,7 @@ export default function PhotoIntegrationPage() {
                         </p>
                         <Button 
                           onClick={() => fileInputRef.current?.click()}
-                          className="bg-amber-600 hover:bg-amber-700"
+                          className="bg-sage-600 hover:bg-sage-700"
                         >
                           Select Image
                         </Button>
@@ -271,7 +271,7 @@ export default function PhotoIntegrationPage() {
                         </p>
                         <Button 
                           onClick={handleCameraCapture}
-                          className="bg-amber-600 hover:bg-amber-700"
+                          className="bg-sage-600 hover:bg-sage-700"
                         >
                           Open Camera
                         </Button>
@@ -298,7 +298,7 @@ export default function PhotoIntegrationPage() {
                         <div className="relative aspect-square overflow-hidden rounded-lg border border-gray-200 bg-gray-50">
                           {isProcessing ? (
                             <div className="absolute inset-0 flex items-center justify-center">
-                              <RefreshCw className="h-8 w-8 text-amber-600 animate-spin" />
+                              <RefreshCw className="h-8 w-8 text-sage-600 animate-spin" />
                             </div>
                           ) : processedImage ? (
                             <Image
@@ -443,7 +443,7 @@ export default function PhotoIntegrationPage() {
                     <Button
                       onClick={handleDownload}
                       disabled={!processedImage}
-                      className="bg-amber-600 hover:bg-amber-700"
+                      className="bg-sage-600 hover:bg-sage-700"
                     >
                       <Download className="h-4 w-4 mr-2" />
                       Download
@@ -466,33 +466,33 @@ export default function PhotoIntegrationPage() {
                       <h3 className="text-lg font-semibold mb-4">Tips for a Great Therapy Profile Photo</h3>
                       <ul className="space-y-2 text-gray-700">
                         <li className="flex items-start">
-                          <span className="text-amber-600 font-bold mr-2">•</span>
+                          <span className="text-sage-600 font-bold mr-2">•</span>
                           Use natural lighting when possible
                         </li>
                         <li className="flex items-start">
-                          <span className="text-amber-600 font-bold mr-2">•</span>
+                          <span className="text-sage-600 font-bold mr-2">•</span>
                           Choose a simple, non-distracting background
                         </li>
                         <li className="flex items-start">
-                          <span className="text-amber-600 font-bold mr-2">•</span>
+                          <span className="text-sage-600 font-bold mr-2">•</span>
                           Wear professional attire that reflects your practice style
                         </li>
                         <li className="flex items-start">
-                          <span className="text-amber-600 font-bold mr-2">•</span>
+                          <span className="text-sage-600 font-bold mr-2">•</span>
                           Express warmth and approachability with a genuine smile
                         </li>
                         <li className="flex items-start">
-                          <span className="text-amber-600 font-bold mr-2">•</span>
+                          <span className="text-sage-600 font-bold mr-2">•</span>
                           Ensure your face is clearly visible and well-lit
                         </li>
                         <li className="flex items-start">
-                          <span className="text-amber-600 font-bold mr-2">•</span>
+                          <span className="text-sage-600 font-bold mr-2">•</span>
                           Avoid overly casual or distracting elements
                         </li>
                       </ul>
                     </div>
                     
-                    <div className="bg-amber-50 p-6 rounded-lg">
+                    <div className="bg-sage-50 p-6 rounded-lg">
                       <div className="flex items-center mb-4">
                         <div className="w-16 h-16 rounded-full overflow-hidden mr-4 flex-shrink-0">
                           <Image
@@ -513,7 +513,7 @@ export default function PhotoIntegrationPage() {
                         As a Licensed Masters Social Worker (LMSW), I bring a compassionate and evidence-based approach to therapy. My practice focuses on creating a safe, non-judgmental space where you can explore challenges and develop practical skills for lasting change.
                       </p>
                       
-                      <div className="bg-white p-4 rounded-lg border border-amber-100">
+                      <div className="bg-white p-4 rounded-lg border border-sage-100">
                         <h4 className="font-semibold text-gray-900 mb-2">Example Profile</h4>
                         <div className="flex items-center">
                           <div className="w-12 h-12 rounded-full overflow-hidden mr-3 flex-shrink-0">
