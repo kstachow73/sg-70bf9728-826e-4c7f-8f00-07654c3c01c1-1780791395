@@ -1,3 +1,4 @@
+
 import type { Config } from "tailwindcss";
 
 const config: Config = {
@@ -43,6 +44,18 @@ const config: Config = {
   			border: 'hsl(var(--border))',
   			input: 'hsl(var(--input))',
   			ring: 'hsl(var(--ring))',
+        sage: {
+          50: '#f8faf8',
+          100: '#edf1ed',
+          200: '#dce5dc',
+          300: '#c7d6c7',
+          400: '#a9bfa9',
+          500: '#8ba58b',
+          600: '#6d8a6d',
+          700: '#5a715a',
+          800: '#465946',
+          900: '#384438',
+        },
   			chart: {
   				'1': 'hsl(var(--chart-1))',
   				'2': 'hsl(var(--chart-2))',
