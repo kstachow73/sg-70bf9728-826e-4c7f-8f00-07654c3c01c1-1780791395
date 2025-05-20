@@ -1,36 +1,27 @@
 
-import { ReactNode } from "react";
-import Head from "next/head";
+import Header from "./Header";
+import Footer from "./Footer";
 import dynamic from "next/dynamic";
-import AnnouncementBanner from "@/components/layout/AnnouncementBanner";
-import Header from "@/components/layout/Header";
-import Footer from "@/components/layout/Footer";
+
+// Dynamically import components with client-side state to prevent hydration errors
+const AccessibilityMenu = dynamic(() => import("@/components/accessibility/AccessibilityMenu"), { ssr: false });
 
 interface LayoutProps {
-  children: ReactNode;
-  title?: string;
-  description?: string;
+  children: React.ReactNode;
 }
 
-export default function Layout({ 
-  children,
-  title = "A Healthier You Counseling Center | Mental Health Services in Grand Blanc, MI",
-  description = "Professional mental health therapy services in Grand Blanc, Michigan. Specializing in depression, anxiety, and LGBTQ+ affirming care."
-}: LayoutProps) {
+export default function Layout({ children }: LayoutProps) {
   return (
-    <>
-      <Head>
-        <title>{title}</title>
-        <meta name="description" content={description} />
-        <meta name="viewport" content="width=device-width, initial-scale=1" />
-      </Head>
-      
-      <div className="flex flex-col min-h-screen">
-        <AnnouncementBanner />
-        <Header />
-        <main className="flex-grow">{children}</main>
-        <Footer />
-      </div>
-    </>
+    <div className="min-h-screen flex flex-col">
+      <a href="#main-content" className="skip-to-content">
+        Skip to content
+      </a>
+      <Header />
+      <main id="main-content" className="flex-grow">
+        {children}
+      </main>
+      <Footer />
+      <AccessibilityMenu />
+    </div>
   );
 }

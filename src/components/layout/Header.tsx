@@ -1,259 +1,181 @@
 
-import { useState, useEffect } from "react";
 import Link from "next/link";
-import Image from "next/image";
 import { Button } from "@/components/ui/button";
-import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
-import { Menu, X, ChevronDown, Calendar } from "lucide-react";
-import { useIsMobile } from "@/hooks/use-mobile";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
+import { Sheet, SheetTrigger, SheetContent } from "@/components/ui/sheet";
+import { Menu, ChevronDown, BookOpen } from "lucide-react";
+import dynamic from "next/dynamic";
+import { useState, useEffect } from "react";
+
+const AnnouncementBanner = dynamic(() => import("./AnnouncementBanner"), { ssr: false });
+
+const navItems = [
+  { href: "/", label: "Home" },
+  { 
+    href: "/services", 
+    label: "Services",
+    dropdown: [
+      { href: "/services/depression-anxiety", label: "Depression & Anxiety" },
+      { href: "/services/transgender-care", label: "Transgender Care" },
+      { href: "/telehealth", label: "Telehealth" }
+    ]
+  },
+  { href: "/about", label: "About" },
+  { href: "/therapy-approaches", label: "Approach" },
+  { href: "/blog", label: "Blog", highlight: true },
+  { href: "/resources", label: "Resources" },
+  { href: "/insurance", label: "Insurance" },
+  { href: "/new-clients", label: "New Clients" },
+  { href: "/faq", label: "FAQ" },
+  { href: "/contact", label: "Contact" }
+];
+
+function NavigationMenu({ isMobile }: { isMobile: boolean }) {
+  return (
+    <>
+      {isMobile ? (
+        <Sheet>
+          <SheetTrigger asChild>
+            <Button variant="outline" size="icon" className="lg:hidden">
+              <Menu className="h-5 w-5" />
+              <span className="sr-only">Toggle navigation menu</span>
+            </Button>
+          </SheetTrigger>
+          <SheetContent side="right" className="w-[300px] sm:w-[400px]">
+            <nav className="grid gap-4 py-4">
+              {navItems.map((item) => (
+                item.dropdown ? (
+                  <div key={item.label} className="space-y-3">
+                    <Link
+                      href={item.href}
+                      className="flex items-center justify-between font-medium text-lg"
+                    >
+                      {item.label}
+                      <ChevronDown className="h-4 w-4 opacity-70" />
+                    </Link>
+                    <div className="ml-4 grid gap-2 border-l-2 border-amber-200 pl-4">
+                      {item.dropdown.map((subItem) => (
+                        <Link
+                          key={subItem.label}
+                          href={subItem.href}
+                          className="text-base text-muted-foreground hover:text-amber-600"
+                        >
+                          {subItem.label}
+                        </Link>
+                      ))}
+                    </div>
+                  </div>
+                ) : (
+                  <Link
+                    key={item.label}
+                    href={item.href}
+                    className={`font-medium text-lg hover:text-amber-600 ${
+                      item.highlight ? "text-amber-600 flex items-center gap-2" : ""
+                    }`}
+                  >
+                    {item.highlight && <BookOpen className="h-4 w-4" />}
+                    {item.label}
+                    {item.highlight && <span className="text-xs bg-amber-100 text-amber-800 px-1.5 py-0.5 rounded-full">New</span>}
+                  </Link>
+                )
+              ))}
+              <Button asChild className="mt-4 bg-amber-600 hover:bg-amber-700 text-white">
+                <Link href="https://ahealthieryoucounselingcenter.clientsecure.me">
+                  Schedule Appointment
+                </Link>
+              </Button>
+            </nav>
+          </SheetContent>
+        </Sheet>
+      ) : (
+        <div className="flex items-center space-x-4">
+          <nav className="flex items-center space-x-1">
+            {navItems.map((item) => (
+              item.dropdown ? (
+                <div key={item.label} className="relative group">
+                  <Link
+                    href={item.href}
+                    className="flex items-center px-3 py-2 text-sm font-medium text-gray-700 hover:text-amber-600"
+                  >
+                    {item.label}
+                    <ChevronDown className="ml-1 h-4 w-4 opacity-70" />
+                  </Link>
+                  <div className="absolute left-0 mt-1 w-48 rounded-md shadow-lg bg-white ring-1 ring-black ring-opacity-5 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 ease-in-out z-50">
+                    <div className="py-1">
+                      {item.dropdown.map((subItem) => (
+                        <Link
+                          key={subItem.label}
+                          href={subItem.href}
+                          className="block px-4 py-2 text-sm text-gray-700 hover:bg-amber-50 hover:text-amber-600"
+                        >
+                          {subItem.label}
+                        </Link>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              ) : (
+                <Link
+                  key={item.label}
+                  href={item.href}
+                  className={`px-3 py-2 text-sm font-medium ${
+                    item.highlight 
+                      ? "text-amber-600 bg-amber-50 rounded-md flex items-center gap-1.5" 
+                      : "text-gray-700 hover:text-amber-600"
+                  }`}
+                >
+                  {item.highlight && <BookOpen className="h-4 w-4" />}
+                  {item.label}
+                  {item.highlight && <span className="text-xs bg-amber-100 text-amber-800 px-1.5 py-0.5 rounded-full">New</span>}
+                </Link>
+              )
+            ))}
+          </nav>
+          <Button asChild className="bg-amber-600 hover:bg-amber-700 text-white">
+            <Link href="https://ahealthieryoucounselingcenter.clientsecure.me">
+              Schedule Appointment
+            </Link>
+          </Button>
+        </div>
+      )}
+    </>
+  );
+}
 
 export default function Header() {
-  const [isScrolled, setIsScrolled] = useState(false);
-  const isMobile = useIsMobile();
-  const [isOpen, setIsOpen] = useState(false);
-
+  const [isMobile, setIsMobile] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  
   useEffect(() => {
-    const handleScroll = () => {
-      if (window.scrollY > 10) {
-        setIsScrolled(true);
-      } else {
-        setIsScrolled(false);
-      }
+    if (typeof window === "undefined") return;
+    
+    const checkScreenSize = () => {
+      setIsMobile(window.innerWidth < 1024);
     };
-
+    
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 10);
+    };
+    
+    checkScreenSize();
+    window.addEventListener("resize", checkScreenSize);
     window.addEventListener("scroll", handleScroll);
+    
     return () => {
+      window.removeEventListener("resize", checkScreenSize);
       window.removeEventListener("scroll", handleScroll);
     };
   }, []);
 
-  const navItems = [
-    {
-      label: "About",
-      href: "/about",
-      children: [
-        { label: "Our Practice", href: "/about" },
-        { label: "Therapy Approaches", href: "/therapy-approaches" },
-      ],
-    },
-    {
-      label: "Services",
-      href: "/services",
-      children: [
-        { label: "All Services", href: "/services" },
-        { label: "Depression & Anxiety", href: "/services/depression-anxiety" },
-        { label: "Transgender Care", href: "/services/transgender-care" },
-      ],
-    },
-    {
-      label: "Resources",
-      href: "/resources",
-      children: [
-        { label: "All Resources", href: "/resources" },
-        { label: "Michigan Resources", href: "/resources/michigan" },
-        { label: "Mental Health Assessments", href: "/mental-health-assessments" },
-      ],
-    },
-    { label: "Insurance & Fees", href: "/insurance-fees" },
-    { label: "Blog", href: "/blog" },
-    { label: "FAQ", href: "/faq" },
-    { label: "Contact", href: "/contact" },
-  ];
-
   return (
-    <header
-      className={`sticky top-0 z-50 w-full transition-all duration-200 ${
-        isScrolled
-          ? "bg-white shadow-sm py-2"
-          : "bg-white py-3"
-      }`}
-    >
-      <div className="container mx-auto px-4 md:px-6 lg:px-8 max-w-[1400px]">
-        <div className="flex items-center justify-between">
-          <Link href="/" className="flex items-center shrink-0">
-            <div className="relative h-10 w-10 mr-3">
-              <Image 
-                src="/ahycc-transparent-logo-mar6gb1g.png"
-                alt="A Healthier You Counseling Center Logo"
-                fill
-                className="object-contain"
-                priority
-              />
-            </div>
-            <span className="font-bold text-base md:text-lg text-gray-900 whitespace-nowrap">A Healthier You Counseling Center</span>
-          </Link>
-
-          {!isMobile ? (
-            <nav className="hidden md:flex items-center space-x-1">
-              {navItems.map((item, index) => {
-                if (item.children) {
-                  return (
-                    <DropdownMenu key={index}>
-                      <DropdownMenuTrigger asChild>
-                        <Button
-                          variant="ghost"
-                          className="flex items-center text-gray-700 hover:text-amber-600 hover:bg-amber-50/50 px-2 py-1.5 text-sm"
-                        >
-                          {item.label}
-                          <ChevronDown className="ml-1 h-3.5 w-3.5" />
-                        </Button>
-                      </DropdownMenuTrigger>
-                      <DropdownMenuContent align="end" className="w-48">
-                        {item.children.map((child, childIndex) => (
-                          <DropdownMenuItem key={childIndex} asChild>
-                            <Link
-                              href={child.href}
-                              className="cursor-pointer w-full"
-                            >
-                              {child.label}
-                            </Link>
-                          </DropdownMenuItem>
-                        ))}
-                      </DropdownMenuContent>
-                    </DropdownMenu>
-                  );
-                }
-                return (
-                  <Button
-                    key={index}
-                    variant="ghost"
-                    asChild
-                    className="text-gray-700 hover:text-amber-600 hover:bg-amber-50/50 px-2 py-1.5 text-sm"
-                  >
-                    <Link href={item.href}>{item.label}</Link>
-                  </Button>
-                );
-              })}
-            </nav>
-          ) : null}
-
-          <div className="flex items-center shrink-0">
-            <Button
-              asChild
-              className="bg-amber-500 hover:bg-amber-600 text-white hidden md:flex h-9 px-4 text-sm"
-            >
-              <Link href="/new-clients">
-                <Calendar className="h-4 w-4 mr-1.5" />
-                <span>Schedule Appointment</span>
-              </Link>
-            </Button>
-
-            {isMobile && (
-              <Sheet open={isOpen} onOpenChange={setIsOpen}>
-                <SheetTrigger asChild>
-                  <Button
-                    variant="ghost"
-                    size="icon"
-                    className="md:hidden"
-                    aria-label="Menu"
-                  >
-                    <Menu className="h-6 w-6" />
-                  </Button>
-                </SheetTrigger>
-                <SheetContent side="right" className="w-[85%] sm:w-[385px] p-0">
-                  <div className="flex flex-col h-full">
-                    <div className="p-4 border-b">
-                      <div className="flex items-center justify-between">
-                        <Link
-                          href="/"
-                          className="flex items-center"
-                          onClick={() => setIsOpen(false)}
-                        >
-                          <div className="relative h-8 w-8 mr-2">
-                            <Image 
-                              src="/ahycc-transparent-logo-mar6gb1g.png"
-                              alt="A Healthier You Counseling Center Logo"
-                              fill
-                              className="object-contain"
-                            />
-                          </div>
-                          <div className="text-sm font-bold text-gray-900">
-                            A Healthier You Counseling Center
-                          </div>
-                        </Link>
-                        <Button
-                          variant="ghost"
-                          size="icon"
-                          onClick={() => setIsOpen(false)}
-                          aria-label="Close menu"
-                        >
-                          <X className="h-5 w-5" />
-                        </Button>
-                      </div>
-                    </div>
-
-                    <div className="flex-1 overflow-auto py-4">
-                      <nav className="flex flex-col space-y-1">
-                        {navItems.map((item, index) => {
-                          if (item.children) {
-                            return (
-                              <div key={index} className="flex flex-col">
-                                <Link
-                                  href={item.href}
-                                  className="flex items-center justify-between px-4 py-3 text-gray-700 hover:bg-amber-50"
-                                  onClick={() => setIsOpen(false)}
-                                >
-                                  <span className="font-medium">{item.label}</span>
-                                </Link>
-                                <div className="ml-4 border-l border-gray-200 pl-4 space-y-1">
-                                  {item.children.map((child, childIndex) => (
-                                    <Link
-                                      key={childIndex}
-                                      href={child.href}
-                                      className="block px-4 py-2 text-gray-600 hover:text-amber-600 hover:bg-amber-50/50"
-                                      onClick={() => setIsOpen(false)}
-                                    >
-                                      {child.label}
-                                    </Link>
-                                  ))}
-                                </div>
-                              </div>
-                            );
-                          }
-                          return (
-                            <Link
-                              key={index}
-                              href={item.href}
-                              className="px-4 py-3 text-gray-700 hover:bg-amber-50 font-medium"
-                              onClick={() => setIsOpen(false)}
-                            >
-                              {item.label}
-                            </Link>
-                          );
-                        })}
-                      </nav>
-                    </div>
-
-                    <div className="p-4 border-t">
-                      <Button
-                        asChild
-                        className="w-full bg-amber-500 hover:bg-amber-600"
-                      >
-                        <Link
-                          href="/new-clients"
-                          onClick={() => setIsOpen(false)}
-                        >
-                          <Calendar className="h-4 w-4 mr-1.5" />
-                          <span>Schedule Appointment</span>
-                        </Link>
-                      </Button>
-                      <div className="mt-4 text-center text-sm text-gray-500">
-                        <p>Call us: (866) 227-2708</p>
-                      </div>
-                    </div>
-                  </div>
-                </SheetContent>
-              </Sheet>
-            )}
+    <>
+      <AnnouncementBanner />
+      <header className={`sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 ${scrolled ? "shadow-sm" : ""}`}>
+        <div className="container mx-auto px-4 md:px-6 lg:px-8">
+          <div className="flex h-16 items-center justify-end">
+            <NavigationMenu isMobile={isMobile} />
           </div>
         </div>
-      </div>
-    </header>
+      </header>
+    </>
   );
 }

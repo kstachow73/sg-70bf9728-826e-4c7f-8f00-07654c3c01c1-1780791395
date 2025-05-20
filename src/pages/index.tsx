@@ -8,12 +8,15 @@ import FAQ from "@/components/home/FAQ";
 import ResourcesPreview from "@/components/home/ResourcesPreview";
 import Contact from "@/components/home/Contact";
 import BlogPreview from "@/components/home/BlogPreview";
+import SchemaMarkup from "@/components/seo/SchemaMarkup";
+import SiteMapGenerator from "@/components/seo/SiteMapGenerator";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import { Shield, Award, CheckCircle } from "lucide-react";
 import ClientOnly from "@/components/ClientOnly";
 import VideoTestimonialSection from "@/components/testimonials/VideoTestimonialSection";
+import { LocalBusinessData } from "@/types/schema";
 
 const Hero = dynamic(() => import("@/components/home/Hero"), { ssr: false });
 const VideoIntroduction = dynamic(() => import("@/components/home/VideoIntroduction"), { ssr: false });
@@ -25,8 +28,56 @@ const ContentPersonalizer = dynamic(() => import("@/components/personalization/C
 const AccessibilityMenu = dynamic(() => import("@/components/accessibility/AccessibilityMenu"), { ssr: false });
 
 export default function Home() {
+  const businessData: LocalBusinessData = {
+    "@type": "LocalBusiness",
+    name: "A Healthier You Counseling Center",
+    description: "Mental health therapy services in Grand Blanc, Michigan specializing in depression, anxiety, and other mental health concerns.",
+    url: "https://ahycc.com",
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: "10751 S. Saginaw Street, Suite L",
+      addressLocality: "Grand Blanc",
+      addressRegion: "MI",
+      postalCode: "48439",
+      addressCountry: "US"
+    },
+    geo: {
+      "@type": "GeoCoordinates",
+      latitude: "42.927563",
+      longitude: "-83.628977"
+    },
+    telephone: "+18662272708",
+    priceRange: "$$",
+    openingHours: "Mo,Tu,We,Th,Fr 09:00-17:00"
+  };
+
+  const siteMapData = {
+    domain: "https://ahycc.com",
+    routes: [
+      "/",
+      "/about",
+      "/services",
+      "/services/depression-anxiety",
+      "/services/transgender-care",
+      "/therapy-approaches",
+      "/resources",
+      "/resources/michigan",
+      "/blog",
+      "/insurance-fees",
+      "/new-clients",
+      "/faq",
+      "/mental-health-assessments",
+      "/contact",
+      "/privacy-policy",
+      "/terms-of-service"
+    ]
+  };
+
   return (
     <Layout>
+      <SchemaMarkup type="LocalBusiness" data={businessData} />
+      <SiteMapGenerator {...siteMapData} />
+      
       <Hero />
       <VideoIntroduction />
       

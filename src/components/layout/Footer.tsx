@@ -1,215 +1,261 @@
 
 import Link from "next/link";
-import Image from "next/image";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Separator } from "@/components/ui/separator";
-import { Mail, Phone, MapPin, Facebook, Instagram, Twitter, ExternalLink } from "lucide-react";
-import Logo from "@/components/layout/Logo";
+import { Phone, Mail, MapPin, ExternalLink } from "lucide-react";
+import Image from "next/image";
+import dynamic from "next/dynamic";
+
+const Logo = dynamic(() => import("./Logo"), { ssr: false });
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
   
+  const quickLinks = [
+    { href: "/about", label: "About" },
+    { href: "/services", label: "Services" },
+    { href: "/therapy-approaches", label: "Approach" },
+    { href: "/resources", label: "Resources" },
+    { href: "/insurance-fees", label: "Insurance & Fees" },
+    { href: "/new-clients", label: "New Clients" },
+    { href: "/faq", label: "FAQ" },
+    { href: "/contact", label: "Contact" }
+  ];
+  
+  const resources = [
+    { href: "/resources/michigan", label: "Michigan Resources" },
+    { href: "/resources/anxiety-toolkit", label: "Anxiety Toolkit" },
+    { href: "/resources/depression-recovery", label: "Depression Recovery" },
+    { href: "/resources/self-care", label: "Self-Care Strategies" },
+    { href: "/mental-health-assessments", label: "Mental Health Assessments" }
+  ];
+  
+  const services = [
+    { href: "/services/depression-anxiety", label: "Depression & Anxiety" },
+    { href: "/services/transgender-care", label: "Transgender Care" },
+    { href: "/therapy-approaches", label: "Therapy Approaches" }
+  ];
+
+  // Social media profiles with actual logo images
+  const socialProfiles = [
+    {
+      name: "Psychology Today",
+      url: "https://www.psychologytoday.com/us/therapists/kevin-stachowiak-grand-blanc-mi/959978",
+      logoSrc: "/psychologytoday-matwj84l.webp"
+    },
+    {
+      name: "TherapyDen",
+      url: "https://www.therapyden.com/therapist/kevin-stachowiak-grand-blanc-mi",
+      logoSrc: "/therapyden-matwhv1e.webp"
+    },
+    {
+      name: "Monarch",
+      url: "https://meetmonarch.com/therapist/kevin-b-stachowiak-msw-lmsw-licensed-masters-social-worker-lmsw-grand-blanc-mi",
+      logoSrc: "/monarch-matwjlz8.webp"
+    }
+  ];
+
   return (
-    <footer className="bg-gray-900 text-gray-200">
-      <div className="container mx-auto px-4 md:px-6 lg:px-8 max-w-[1400px] pt-16 pb-8">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
-          <div className="space-y-4">
-            <Link href="/" className="flex items-center">
-              <Logo width={50} height={50} className="mr-2" />
-              <div className="flex flex-col">
-                <span className="font-bold text-xl text-white">A Healthier You</span>
-                <span className="text-sm text-gray-300">Counseling Center</span>
+    <footer className="bg-gray-50 border-t border-gray-200">
+      {/* Rainbow Divider - Pride Colors with Animation */}
+      <div className="relative h-0.5 w-full overflow-hidden">
+        <div className="absolute inset-0 flex">
+          <div className="h-full w-1/6 bg-red-500 animate-pulse-slow"></div>
+          <div className="h-full w-1/6 bg-orange-500 animate-pulse-slow delay-100"></div>
+          <div className="h-full w-1/6 bg-yellow-500 animate-pulse-slow delay-200"></div>
+          <div className="h-full w-1/6 bg-green-500 animate-pulse-slow delay-300"></div>
+          <div className="h-full w-1/6 bg-blue-500 animate-pulse-slow delay-400"></div>
+          <div className="h-full w-1/6 bg-purple-500 animate-pulse-slow delay-500"></div>
+        </div>
+      </div>
+      
+      {/* Main Footer Content */}
+      <div className="container mx-auto px-4 md:px-6 lg:px-8 max-w-[1400px] py-12">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
+          {/* Column 1: Logo and Contact */}
+          <div className="space-y-6">
+            <Logo width={60} height={60} withText={true} textSize="lg" />
+            
+            <div className="space-y-3 mt-6">
+              <div className="flex items-start space-x-3">
+                <MapPin className="h-5 w-5 text-amber-600 mt-0.5 flex-shrink-0" />
+                <div>
+                  <p className="text-gray-700">10751 S. Saginaw Street, Suite L</p>
+                  <p className="text-gray-700">Grand Blanc, MI 48439</p>
+                  <a 
+                    href="https://maps.google.com/?q=10751+S.+Saginaw+Street,+Suite+L,+Grand+Blanc,+MI+48439" 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    className="text-amber-600 hover:underline text-sm inline-flex items-center mt-1"
+                  >
+                    Get Directions
+                    <ExternalLink className="h-3 w-3 ml-1" />
+                  </a>
+                </div>
               </div>
-            </Link>
-            <p className="text-gray-400">
-              Empowering you to thrive, not just survive. Professional mental health services in Grand Blanc, Michigan.
-            </p>
-            <div className="flex items-center space-x-4">
-              <a 
-                href="https://www.facebook.com/" 
-                target="_blank" 
-                rel="noopener noreferrer"
-                className="bg-white p-2 rounded-full hover:bg-gray-200 transition-colors"
-                aria-label="Facebook"
-              >
-                <Facebook className="h-5 w-5 text-gray-900" />
-              </a>
-              <a 
-                href="https://www.instagram.com/" 
-                target="_blank" 
-                rel="noopener noreferrer"
-                className="bg-white p-2 rounded-full hover:bg-gray-200 transition-colors"
-                aria-label="Instagram"
-              >
-                <Instagram className="h-5 w-5 text-gray-900" />
-              </a>
-              <a 
-                href="https://twitter.com/" 
-                target="_blank" 
-                rel="noopener noreferrer"
-                className="bg-white p-2 rounded-full hover:bg-gray-200 transition-colors"
-                aria-label="Twitter"
-              >
-                <Twitter className="h-5 w-5 text-gray-900" />
-              </a>
+              
+              <div className="flex items-center space-x-3">
+                <Phone className="h-5 w-5 text-amber-600 flex-shrink-0" />
+                <div>
+                  <a href="tel:+18662272708" className="text-gray-700 hover:text-amber-600">
+                    (866) 227-2708 Toll Free
+                  </a>
+                  <p className="text-sm text-gray-500">
+                    (810) 207-5384 Local
+                  </p>
+                  <p className="text-sm text-gray-500">
+                    (866) 228-0042 Fax
+                  </p>
+                </div>
+              </div>
+              
+              <div className="flex items-center space-x-3">
+                <Mail className="h-5 w-5 text-amber-600 flex-shrink-0" />
+                <a href="mailto:help@ahycc.com" className="text-gray-700 hover:text-amber-600">
+                  help@ahycc.com
+                </a>
+              </div>
             </div>
+            
+            <Button 
+              asChild 
+              className="w-full bg-amber-600 hover:bg-amber-700 text-white h-12 mt-4"
+            >
+              <Link href="https://ahealthieryoucounselingcenter.clientsecure.me">
+                Schedule Appointment
+              </Link>
+            </Button>
           </div>
           
+          {/* Column 2: Quick Links */}
           <div>
-            <h3 className="font-bold text-lg mb-4 text-white">Quick Links</h3>
+            <h3 className="text-lg font-bold text-gray-900 mb-4">Quick Links</h3>
             <ul className="space-y-2">
-              <li>
-                <Link href="/about" className="text-gray-400 hover:text-amber-300 transition-colors">
-                  About Us
-                </Link>
-              </li>
-              <li>
-                <Link href="/services" className="text-gray-400 hover:text-amber-300 transition-colors">
-                  Services
-                </Link>
-              </li>
-              <li>
-                <Link href="/resources" className="text-gray-400 hover:text-amber-300 transition-colors">
-                  Resources
-                </Link>
-              </li>
-              <li>
-                <Link href="/insurance-fees" className="text-gray-400 hover:text-amber-300 transition-colors">
-                  Insurance & Fees
-                </Link>
-              </li>
-              <li>
-                <Link href="/blog" className="text-gray-400 hover:text-amber-300 transition-colors">
-                  Blog
-                </Link>
-              </li>
-              <li>
-                <Link href="/faq" className="text-gray-400 hover:text-amber-300 transition-colors">
-                  FAQ
-                </Link>
-              </li>
+              {quickLinks.map((link) => (
+                <li key={link.href}>
+                  <Link 
+                    href={link.href}
+                    className="text-gray-600 hover:text-amber-600 transition-colors"
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
           
+          {/* Column 3: Services */}
           <div>
-            <h3 className="font-bold text-lg mb-4 text-white">Contact Us</h3>
-            <ul className="space-y-3">
-              <li className="flex items-start">
-                <MapPin className="h-5 w-5 text-amber-400 mr-2 mt-0.5 flex-shrink-0" />
-                <span className="text-gray-400">
-                  10751 S. Saginaw Street, Suite L<br />
-                  Grand Blanc, MI 48439
-                </span>
-              </li>
-              <li className="flex items-center">
-                <Phone className="h-5 w-5 text-amber-400 mr-2 flex-shrink-0" />
-                <a href="tel:+18662272708" className="text-gray-400 hover:text-amber-300 transition-colors">
-                  (866) 227-2708
-                </a>
-              </li>
-              <li className="flex items-center">
-                <Mail className="h-5 w-5 text-amber-400 mr-2 flex-shrink-0" />
-                <a href="mailto:info@ahycc.com" className="text-gray-400 hover:text-amber-300 transition-colors">
-                  info@ahycc.com
-                </a>
-              </li>
+            <h3 className="text-lg font-bold text-gray-900 mb-4">Our Services</h3>
+            <ul className="space-y-2">
+              {services.map((service) => (
+                <li key={service.href}>
+                  <Link 
+                    href={service.href}
+                    className="text-gray-600 hover:text-amber-600 transition-colors"
+                  >
+                    {service.label}
+                  </Link>
+                </li>
+              ))}
             </ul>
             
-            <div className="mt-6">
-              <h4 className="font-medium text-white mb-2">Office Hours</h4>
-              <p className="text-gray-400">Monday - Friday: 9am - 5pm</p>
-              <p className="text-gray-400">Saturday - Sunday: Closed</p>
-              <p className="text-gray-400 mt-2 text-sm">Evening appointments available upon request</p>
-            </div>
+            <h3 className="text-lg font-bold text-gray-900 mt-6 mb-4">Resources</h3>
+            <ul className="space-y-2">
+              {resources.map((resource) => (
+                <li key={resource.href}>
+                  <Link 
+                    href={resource.href}
+                    className="text-gray-600 hover:text-amber-600 transition-colors"
+                  >
+                    {resource.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </div>
           
+          {/* Column 4: Profiles & Location */}
           <div>
-            <h3 className="font-bold text-lg mb-4 text-white">Newsletter</h3>
-            <p className="text-gray-400 mb-4">
-              Subscribe to receive mental health tips, resources, and updates.
-            </p>
-            <div className="space-y-3">
-              <Input 
-                type="email" 
-                placeholder="Your email address" 
-                className="bg-gray-800 border-gray-700 text-gray-200 placeholder:text-gray-500 focus:border-amber-400"
-              />
-              <Button className="w-full bg-amber-500 hover:bg-amber-600 text-white">
-                Subscribe
-              </Button>
+            <h3 className="text-lg font-bold text-gray-900 mb-4">Find Me On</h3>
+            <div className="flex flex-wrap gap-4 mb-6">
+              {socialProfiles.map((profile) => (
+                <a 
+                  key={profile.name}
+                  href={profile.url} 
+                  target="_blank" 
+                  rel="noopener noreferrer"
+                  className="bg-white rounded-full p-3 border border-gray-200 hover:shadow-md transition-shadow flex items-center justify-center w-16 h-16"
+                  aria-label={`Visit ${profile.name} profile`}
+                >
+                  <div className="relative w-10 h-10">
+                    <Image
+                      src={profile.logoSrc}
+                      alt={profile.name}
+                      fill
+                      className="object-contain"
+                      sizes="40px"
+                    />
+                  </div>
+                </a>
+              ))}
             </div>
             
-            <div className="mt-8">
-              <h4 className="font-medium text-white mb-3">Professional Profiles</h4>
-              <div className="flex items-center space-x-4">
-                <a 
-                  href="https://www.psychologytoday.com/" 
-                  target="_blank" 
-                  rel="noopener noreferrer"
-                  className="bg-white p-1.5 rounded hover:opacity-90 transition-opacity"
-                  aria-label="Psychology Today Profile"
-                >
-                  <Image 
-                    src="/psychologytoday-matwj84l.webp" 
-                    alt="Psychology Today" 
-                    width={30} 
-                    height={30}
-                  />
-                </a>
-                <a 
-                  href="https://www.therapyden.com/" 
-                  target="_blank" 
-                  rel="noopener noreferrer"
-                  className="bg-white p-1.5 rounded hover:opacity-90 transition-opacity"
-                  aria-label="TherapyDen Profile"
-                >
-                  <Image 
-                    src="/therapyden-matwhv1e.webp" 
-                    alt="TherapyDen" 
-                    width={30} 
-                    height={30}
-                  />
-                </a>
-                <a 
-                  href="https://www.monarchnotes.com/" 
-                  target="_blank" 
-                  rel="noopener noreferrer"
-                  className="bg-white p-1.5 rounded hover:opacity-90 transition-opacity"
-                  aria-label="Monarch Profile"
-                >
-                  <Image 
-                    src="/monarch-matwjlz8.webp" 
-                    alt="Monarch" 
-                    width={30} 
-                    height={30}
-                  />
-                </a>
-              </div>
+            <h3 className="text-lg font-bold text-gray-900 mb-4">Location</h3>
+            <div className="bg-white rounded-lg overflow-hidden shadow-sm border border-gray-200 h-48">
+              <a 
+                href="https://maps.google.com/?q=10751+S.+Saginaw+Street,+Suite+L,+Grand+Blanc,+MI+48439" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                className="block h-full w-full relative"
+              >
+                <div className="absolute inset-0 flex items-center justify-center bg-gray-100">
+                  <div className="text-center p-4">
+                    <MapPin className="h-8 w-8 text-amber-600 mx-auto mb-2" />
+                    <p className="font-medium text-gray-900">A Healthier You Counseling Center</p>
+                    <p className="text-sm text-gray-600">10751 S. Saginaw St, Suite L</p>
+                    <p className="text-sm text-gray-600">Grand Blanc, MI 48439</p>
+                    <p className="text-xs text-amber-600 mt-2">Click to view on Google Maps</p>
+                  </div>
+                </div>
+              </a>
             </div>
           </div>
         </div>
-        
-        <div className="relative py-4 my-8">
-          <div className="absolute left-0 right-0 h-1 overflow-hidden">
-            <div className="animate-rainbow-slide absolute h-full w-[200%] bg-gradient-to-r from-red-500 via-yellow-500 via-green-500 via-blue-500 via-indigo-500 via-purple-500 to-red-500"></div>
-          </div>
-        </div>
-        
-        <div className="flex flex-col md:flex-row justify-between items-center text-sm text-gray-400">
-          <div className="mb-4 md:mb-0">
-            <p>&copy; {currentYear} A Healthier You Counseling Center. All rights reserved.</p>
-          </div>
-          <div className="flex space-x-6">
-            <Link href="/privacy-policy" className="hover:text-amber-300 transition-colors">
-              Privacy Policy
-            </Link>
-            <Link href="/terms-of-service" className="hover:text-amber-300 transition-colors">
-              Terms of Service
-            </Link>
-            <Link href="/sitemap.xml" className="hover:text-amber-300 transition-colors">
-              Sitemap
-            </Link>
+      </div>
+      
+      {/* Bottom Footer */}
+      <div className="bg-gray-100 py-6 border-t border-gray-200">
+        <div className="container mx-auto px-4 md:px-6 lg:px-8 max-w-[1400px]">
+          <div className="flex flex-col md:flex-row justify-between items-center">
+            <div className="text-center md:text-left mb-4 md:mb-0">
+              <p className="text-sm text-gray-600">
+                &copy; {currentYear} A Healthier You Counseling Center. All rights reserved.
+              </p>
+              <p className="text-xs text-gray-500 mt-1">
+                Kevin B. Stachowiak, MSW, LMSW | Licensed Masters Social Worker
+              </p>
+            </div>
+            
+            <div className="flex space-x-4">
+              <Link 
+                href="/privacy-policy"
+                className="text-sm text-gray-600 hover:text-amber-600 transition-colors"
+              >
+                Privacy Policy
+              </Link>
+              <Link 
+                href="/terms-of-service"
+                className="text-sm text-gray-600 hover:text-amber-600 transition-colors"
+              >
+                Terms of Service
+              </Link>
+              <Link 
+                href="/sitemap.xml"
+                className="text-sm text-gray-600 hover:text-amber-600 transition-colors"
+              >
+                Sitemap
+              </Link>
+            </div>
           </div>
         </div>
       </div>

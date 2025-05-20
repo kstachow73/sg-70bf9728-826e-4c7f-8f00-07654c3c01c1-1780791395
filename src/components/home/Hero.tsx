@@ -1,113 +1,167 @@
 
+"use client";
+
 import { Button } from "@/components/ui/button";
-import { Calendar, ArrowRight } from "lucide-react";
-import Image from "next/image";
 import Link from "next/link";
-import ClientOnly from "@/components/ClientOnly";
+import { ArrowRight, MapPin, Calendar, Phone } from "lucide-react";
+import ClientOnlyWithFallback from "@/components/ClientOnlyWithFallback";
+import Image from "next/image";
+import { useState, useEffect } from "react";
 
 export default function Hero() {
+  // Use state for client-side functionality
+  const [mounted, setMounted] = useState(false);
+  
+  // Only run client-side code after mounting
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+  
+  const handleScheduleClick = () => {
+    if (typeof window !== "undefined") {
+      window.open("https://ahealthieryoucounselingcenter.clientsecure.me", "_blank", "noopener,noreferrer");
+    }
+  };
+
   return (
-    <ClientOnly>
-      <section className="bg-gradient-to-b from-amber-50 to-white py-16 md:py-20">
-        <div className="container mx-auto px-4 md:px-6 lg:px-8 max-w-[1400px]">
-          <div className="flex flex-col lg:flex-row items-center gap-8 lg:gap-12">
-            <div className="w-full lg:w-1/2 text-center lg:text-left">
-              <div className="inline-block bg-amber-100 text-amber-800 px-3 py-1 rounded-full text-sm font-medium mb-4">
-                Licensed Mental Health Therapy in Grand Blanc, MI
+    <section className="relative overflow-hidden bg-gradient-to-b from-amber-50 to-white">
+      {/* Background Pattern */}
+      <div className="absolute inset-0 z-0 opacity-10">
+        <div className="absolute inset-0 bg-[radial-gradient(#f59e0b_1px,transparent_1px)] [background-size:20px_20px]"></div>
+      </div>
+
+      <div className="container mx-auto px-4 md:px-6 lg:px-8 max-w-[1400px] relative z-10">
+        <div className="py-12 md:py-16 lg:py-20">
+          <div className="grid md:grid-cols-2 gap-10 items-center">
+            <div className="text-center md:text-left">
+              <div className="inline-flex items-center px-3 py-1 mb-6 rounded-full bg-amber-100 text-amber-700 text-sm font-medium">
+                <MapPin className="h-4 w-4 mr-1" /> Grand Blanc's Trusted Therapy Practice
               </div>
               
-              <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 mb-4 leading-tight">
-                Begin Your Journey to <span className="text-amber-600">Mental Wellness</span>
+              <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-gray-900 mb-4 leading-tight">
+                Take Your First Step Toward <span className="text-amber-600 relative">
+                  Healing and Growth
+                  <span className="absolute bottom-0 left-0 w-full h-1 bg-amber-200 opacity-70"></span>
+                </span>
               </h1>
               
-              <p className="text-lg text-gray-600 mb-6 max-w-xl mx-auto lg:mx-0">
-                Professional, compassionate therapy services tailored to your unique needs. 
-                Specializing in depression, anxiety, and LGBTQ+ affirming care.
+              <p className="text-xl md:text-2xl text-amber-700 font-semibold mb-6">
+                Empowering You to Thrive, Not Just Survive
               </p>
               
-              <div className="flex flex-col sm:flex-row gap-3 justify-center lg:justify-start mb-8">
-                <Button asChild className="bg-amber-500 hover:bg-amber-600 text-white h-10 px-5 text-sm gap-2">
-                  <Link href="/new-clients">
-                    <Calendar className="h-4 w-4" />
-                    <span>Schedule Appointment</span>
-                  </Link>
-                </Button>
+              <p className="text-lg text-gray-700 mb-8 max-w-xl mx-auto md:mx-0 leading-relaxed">
+                Finding relief from anxiety, depression, or relationship challenges starts here. Compassionate, evidence-based therapy tailored to your unique needs in Grand Blanc, Michigan.
+              </p>
+              
+              <div className="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
+                <ClientOnlyWithFallback
+                  fallback={
+                    <Button 
+                      size="lg" 
+                      className="bg-amber-600 hover:bg-amber-700 text-white h-12 px-6 text-base font-medium shadow-md"
+                      aria-label="Schedule an appointment"
+                    >
+                      Schedule Consultation
+                    </Button>
+                  }
+                >
+                  <Button 
+                    size="lg" 
+                    className="bg-amber-600 hover:bg-amber-700 text-white h-12 px-6 text-base font-medium shadow-md transition-all duration-300 hover:shadow-lg transform hover:-translate-y-1"
+                    onClick={handleScheduleClick}
+                    aria-label="Schedule an appointment"
+                  >
+                    <Calendar className="mr-2 h-5 w-5" />
+                    Schedule Consultation
+                  </Button>
+                </ClientOnlyWithFallback>
                 
-                <Button asChild variant="outline" className="border-amber-300 text-amber-700 hover:bg-amber-50 h-10 px-5 text-sm gap-2">
-                  <Link href="/services">
-                    <span>Explore Services</span>
-                    <ArrowRight className="h-4 w-4" />
+                <Button 
+                  variant="outline" 
+                  size="lg" 
+                  className="border-amber-400 text-amber-700 hover:bg-amber-50 h-12 px-6 text-base font-medium group"
+                  asChild
+                >
+                  <Link href="/services" aria-label="Learn more about our services">
+                    See How We Can Help
+                    <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
                   </Link>
                 </Button>
               </div>
               
-              <div className="flex items-center justify-center lg:justify-start gap-3">
-                <div className="flex -space-x-2">
-                  {[1, 2, 3].map((i) => (
-                    <div key={i} className="w-8 h-8 rounded-full border-2 border-white overflow-hidden bg-amber-100">
-                      <div className="w-full h-full bg-amber-200 flex items-center justify-center text-amber-700 font-bold text-xs">
-                        {String.fromCharCode(64 + i)}
-                      </div>
-                    </div>
-                  ))}
-                </div>
-                <div className="text-sm text-gray-600">
-                  <span className="font-medium">Trusted by clients</span> • Insurance Accepted
+              <div className="mt-8 flex flex-col sm:flex-row items-center gap-4 justify-center md:justify-start">
+                <a 
+                  href="tel:+18662272708"
+                  className="flex items-center px-4 py-2 rounded-full bg-white shadow-sm border border-amber-200 text-amber-700 hover:bg-amber-50 transition-colors"
+                >
+                  <Phone className="h-4 w-4 mr-2" />
+                  <span className="font-medium">(866) 227-2708</span>
+                </a>
+                
+                <div className="flex items-center px-4 py-2 rounded-full bg-white shadow-sm border border-amber-200">
+                  <span className="text-sm text-gray-600">
+                    <span className="font-medium text-amber-700">LGBTQ+</span> Affirming Care
+                  </span>
                 </div>
               </div>
             </div>
             
-            <div className="w-full lg:w-1/2 flex justify-center lg:justify-end">
-              <div className="relative max-w-md">
-                <div className="absolute -inset-2 bg-amber-200 rounded-lg blur-xl opacity-20"></div>
-                <div className="relative bg-white rounded-lg shadow-md overflow-hidden border border-amber-100">
-                  <div className="flex flex-col md:flex-row">
-                    <div className="md:w-1/2">
-                      <div className="relative h-64 md:h-full">
-                        <Image
-                          src="/portrait-bottom-right-maspdqw7.png"
-                          alt="Kevin B. Stachowiak, MSW, LMSW"
-                          fill
-                          className="object-cover"
-                          priority
-                        />
-                      </div>
-                    </div>
-                    <div className="md:w-1/2 p-5">
-                      <h2 className="text-xl font-bold text-gray-900 mb-1">Kevin B. Stachowiak, MSW, LMSW</h2>
-                      <p className="text-sm text-gray-600 mb-3">Licensed Masters Social Worker</p>
-                      <p className="text-sm text-gray-700">
-                        "My goal is to create a safe, affirming space where you can explore challenges, 
-                        develop coping skills, and work toward positive change in your life."
-                      </p>
-                      
-                      <div className="mt-4 flex flex-wrap gap-3">
-                        <div className="flex items-center gap-2 bg-green-50 px-3 py-1.5 rounded-md">
-                          <div className="bg-green-100 rounded-full p-1">
-                            <svg className="h-3 w-3 text-green-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                            </svg>
-                          </div>
-                          <span className="text-xs font-medium text-green-800">HIPAA Compliant</span>
-                        </div>
-                        
-                        <div className="flex items-center gap-2 bg-blue-50 px-3 py-1.5 rounded-md">
-                          <div className="bg-blue-100 rounded-full p-1">
-                            <svg className="h-3 w-3 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-                            </svg>
-                          </div>
-                          <span className="text-xs font-medium text-blue-800">Insurance Accepted</span>
-                        </div>
-                      </div>
+            <div className="relative h-[400px] md:h-[450px] lg:h-[500px] rounded-xl overflow-hidden shadow-xl">
+              <ClientOnlyWithFallback
+                fallback={
+                  <div className="w-full h-full bg-gray-200 animate-pulse"></div>
+                }
+              >
+                <Image 
+                  src="https://images.unsplash.com/photo-1573497620053-ea5300f94f21?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" 
+                  alt="Comfortable therapy office with warm lighting and professional setting"
+                  fill
+                  className="object-cover"
+                  sizes="(max-width: 768px) 100vw, 50vw"
+                  priority
+                />
+              </ClientOnlyWithFallback>
+              <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent"></div>
+              
+              {/* Floating badge */}
+              <div className="absolute bottom-4 left-4 right-4 bg-white/95 backdrop-blur-sm p-4 rounded-lg shadow-lg border border-amber-200">
+                <div className="flex items-center">
+                  <div className="flex-shrink-0 mr-3">
+                    <div className="w-12 h-12 rounded-full bg-amber-100 flex items-center justify-center">
+                      <MapPin className="h-6 w-6 text-amber-600" />
                     </div>
                   </div>
+                  <div>
+                    <p className="text-sm font-medium text-gray-900">10751 S. Saginaw Street, Suite L</p>
+                    <p className="text-xs text-gray-600">Grand Blanc, MI 48439</p>
+                    <a 
+                      href="https://maps.google.com/?q=10751+S.+Saginaw+Street,+Suite+L,+Grand+Blanc,+MI+48439" 
+                      target="_blank" 
+                      rel="noopener noreferrer"
+                      className="text-xs text-amber-600 hover:underline mt-1 inline-block"
+                    >
+                      Get Directions →
+                    </a>
+                  </div>
                 </div>
+              </div>
+              
+              {/* Decorative corner accent */}
+              <div className="absolute top-0 right-0 w-24 h-24">
+                <div className="absolute top-0 right-0 w-full h-full bg-amber-500 opacity-70"
+                     style={{ clipPath: "polygon(100% 0, 0 0, 100% 100%)" }}></div>
+                <div className="absolute top-0 right-0 w-full h-full bg-amber-600 opacity-70"
+                     style={{ clipPath: "polygon(100% 0, 30% 0, 100% 70%)" }}></div>
               </div>
             </div>
           </div>
         </div>
-      </section>
-    </ClientOnly>
+      </div>
+
+      {/* Decorative Elements */}
+      <div className="absolute bottom-0 left-0 w-full h-16 bg-white" style={{ clipPath: "polygon(0 100%, 100% 100%, 100% 0)" }}></div>
+      <div className="absolute -bottom-12 right-0 w-48 h-48 bg-amber-100 rounded-full opacity-20 blur-3xl"></div>
+      <div className="absolute -top-12 left-0 w-64 h-64 bg-amber-200 rounded-full opacity-10 blur-3xl"></div>
+    </section>
   );
 }

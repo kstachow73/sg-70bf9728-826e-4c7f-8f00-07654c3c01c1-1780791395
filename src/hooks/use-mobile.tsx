@@ -1,27 +1,22 @@
+
 import { useState, useEffect } from "react";
 
-export function useIsMobile() {
+const useIsMobile = (maxWidth = 768): boolean => {
   const [isMobile, setIsMobile] = useState(false);
 
   useEffect(() => {
-    const checkIfMobile = () => {
-      setIsMobile(window.innerWidth < 768);
+    const checkScreenSize = () => {
+      setIsMobile(window.innerWidth < maxWidth);
     };
 
-    // Initial check
-    checkIfMobile();
-
-    // Add event listener
-    window.addEventListener("resize", checkIfMobile);
-
-    // Clean up
-    return () => {
-      window.removeEventListener("resize", checkIfMobile);
-    };
-  }, []);
+    if (typeof window !== "undefined") {
+      checkScreenSize(); // Initial check
+      window.addEventListener("resize", checkScreenSize);
+      return () => window.removeEventListener("resize", checkScreenSize);
+    }
+  }, [maxWidth]);
 
   return isMobile;
-}
+};
 
-// For backward compatibility
-export const useMobile = useIsMobile;
+export { useIsMobile }; // Changed to named export
