@@ -1,10 +1,11 @@
+
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { Menu, X, ChevronDown } from "lucide-react";
 import Logo from "@/components/layout/Logo";
-import { useMobile } from "@/hooks/use-mobile";
+import { useIsMobile } from "@/hooks/use-mobile";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -14,7 +15,7 @@ import {
 
 export default function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
-  const isMobile = useMobile();
+  const isMobile = useIsMobile();
   const [isOpen, setIsOpen] = useState(false);
 
   useEffect(() => {
@@ -75,7 +76,7 @@ export default function Header() {
       className={`sticky top-0 z-50 w-full transition-all duration-200 ${
         isScrolled
           ? "bg-white shadow-md py-2"
-          : "bg-white/95 backdrop-blur-sm py-4"
+          : "bg-white/95 backdrop-blur-sm py-3"
       }`}
     >
       <div className="container mx-auto px-4 md:px-6 lg:px-8 max-w-[1400px]">
@@ -83,8 +84,8 @@ export default function Header() {
           <div className="flex items-center">
             <Link href="/" className="flex items-center">
               <Logo
-                width={isScrolled ? 40 : 50}
-                height={isScrolled ? 40 : 50}
+                width={isScrolled ? 36 : 40}
+                height={isScrolled ? 36 : 40}
                 className="mr-2"
               />
               <div
@@ -94,14 +95,14 @@ export default function Header() {
               >
                 <span
                   className={`font-bold text-gray-900 transition-all duration-200 ${
-                    isScrolled ? "text-lg" : "text-xl"
+                    isScrolled ? "text-base" : "text-lg"
                   }`}
                 >
                   A Healthier You
                 </span>
                 <span
                   className={`text-gray-600 transition-all duration-200 ${
-                    isScrolled ? "text-xs" : "text-sm"
+                    isScrolled ? "text-xs" : "text-xs"
                   }`}
                 >
                   Counseling Center
@@ -111,7 +112,7 @@ export default function Header() {
           </div>
 
           {!isMobile ? (
-            <nav className="hidden md:flex items-center space-x-1 lg:space-x-2">
+            <nav className="hidden md:flex items-center space-x-1 lg:space-x-1">
               {navItems.map((item, index) => {
                 if (item.children) {
                   return (
@@ -119,10 +120,10 @@ export default function Header() {
                       <DropdownMenuTrigger asChild>
                         <Button
                           variant="ghost"
-                          className="flex items-center text-gray-700 hover:text-amber-600 hover:bg-amber-50/50 px-3 py-2 text-sm"
+                          className="flex items-center text-gray-700 hover:text-amber-600 hover:bg-amber-50/50 px-2 py-1.5 text-sm"
                         >
                           {item.label}
-                          <ChevronDown className="ml-1 h-4 w-4" />
+                          <ChevronDown className="ml-1 h-3.5 w-3.5" />
                         </Button>
                       </DropdownMenuTrigger>
                       <DropdownMenuContent align="end" className="w-48">
@@ -145,7 +146,7 @@ export default function Header() {
                     key={index}
                     variant="ghost"
                     asChild
-                    className="text-gray-700 hover:text-amber-600 hover:bg-amber-50/50 px-3 py-2 text-sm"
+                    className="text-gray-700 hover:text-amber-600 hover:bg-amber-50/50 px-2 py-1.5 text-sm"
                   >
                     <Link href={item.href}>{item.label}</Link>
                   </Button>
@@ -157,7 +158,7 @@ export default function Header() {
           <div className="flex items-center">
             <Button
               asChild
-              className="bg-amber-500 hover:bg-amber-600 text-white hidden md:flex"
+              className="bg-amber-500 hover:bg-amber-600 text-white hidden md:flex h-9 px-4 text-sm"
             >
               <Link href="/new-clients">Schedule Appointment</Link>
             </Button>
@@ -183,9 +184,9 @@ export default function Header() {
                           className="flex items-center"
                           onClick={() => setIsOpen(false)}
                         >
-                          <Logo width={40} height={40} className="mr-2" />
+                          <Logo width={36} height={36} className="mr-2" />
                           <div className="flex flex-col">
-                            <span className="font-bold text-lg text-gray-900">
+                            <span className="font-bold text-base text-gray-900">
                               A Healthier You
                             </span>
                             <span className="text-xs text-gray-600">
