@@ -39,7 +39,7 @@ export default function FAQ() {
     },
     {
       question: "How do I schedule an appointment?",
-      answer: "Scheduling is easy! You can book directly through our secure online portal at ahealthieryoucounselingcenter.clientsecure.me, call our office at (866) 227-2708, or use the contact form on this website. The online portal is available 24/7 and allows you to see all available appointment times and choose what works best for your schedule."
+      answer: "Scheduling is easy! You can book directly through my secure online portal at ahealthieryoucounselingcenter.clientsecure.me, call my office at (866) 227-2708, or use the contact form on this website. The online portal is available 24/7 and allows you to see all available appointment times and choose what works best for your schedule."
     }
   ];
 
