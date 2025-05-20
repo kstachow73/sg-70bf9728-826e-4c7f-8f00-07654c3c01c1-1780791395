@@ -159,29 +159,29 @@ export default function Home() {
       <Hero />
       <VideoIntroduction />
       
-      <section className="py-10 bg-white border-y border-amber-100">
+      <section className="py-10 bg-white border-y border-emerald-100">
         <div className="container mx-auto px-4 md:px-6 lg:px-8 max-w-[1400px]">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {[
               {
-                icon: <Shield className="h-6 w-6 text-amber-600" aria-hidden="true" />,
+                icon: <Shield className="h-6 w-6 text-emerald-600" aria-hidden="true" />,
                 title: "HIPAA Compliant",
                 description: "Your privacy is protected"
               },
               {
-                icon: <Award className="h-6 w-6 text-amber-600" aria-hidden="true" />,
+                icon: <Award className="h-6 w-6 text-emerald-600" aria-hidden="true" />,
                 title: "Licensed Professional",
                 description: "LMSW with specialized training"
               },
               {
-                icon: <CheckCircle className="h-6 w-6 text-amber-600" aria-hidden="true" />,
+                icon: <CheckCircle className="h-6 w-6 text-emerald-600" aria-hidden="true" />,
                 title: "Insurance Accepted",
                 description: "Most major plans covered"
               }
             ].map((badge, index) => (
               <div key={index} className="flex items-center justify-center">
                 <div className="flex items-center space-x-4">
-                  <div className="bg-amber-100 p-3 rounded-full flex items-center justify-center w-12 h-12">
+                  <div className="bg-emerald-100 p-3 rounded-full flex items-center justify-center w-12 h-12">
                     {badge.icon}
                   </div>
                   <div>
@@ -199,7 +199,7 @@ export default function Home() {
       <About />
       <VideoTestimonialSection />
       
-      <section className="py-20 bg-amber-50">
+      <section className="py-20 bg-emerald-50">
         <div className="container mx-auto px-4 md:px-6 lg:px-8 max-w-[1400px]">
           <div className="text-center mb-12">
             <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">How Are You Feeling Today?</h2>
@@ -208,7 +208,7 @@ export default function Home() {
             </p>
           </div>
           
-          <div className="max-w-3xl mx-auto bg-white p-8 rounded-xl shadow-sm border border-amber-100">
+          <div className="max-w-3xl mx-auto bg-white p-8 rounded-xl shadow-sm border border-emerald-100">
             <ClientOnly>
               <QuickAssessment />
             </ClientOnly>
@@ -227,7 +227,7 @@ export default function Home() {
             </p>
           </div>
           
-          <div className="max-w-4xl mx-auto bg-amber-50/50 p-8 rounded-xl">
+          <div className="max-w-4xl mx-auto bg-emerald-50/50 p-8 rounded-xl">
             <TestimonialCarousel />
           </div>
           
@@ -243,7 +243,7 @@ export default function Home() {
       
       <FAQ />
       
-      <section className="py-20 bg-amber-50">
+      <section className="py-20 bg-emerald-50">
         <div className="container mx-auto px-4 md:px-6 lg:px-8 max-w-[1400px]">
           <div className="text-center mb-10">
             <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Resources Tailored For You</h2>
@@ -252,7 +252,7 @@ export default function Home() {
             </p>
           </div>
           
-          <div className="bg-white p-8 rounded-xl shadow-sm border border-amber-100">
+          <div className="bg-white p-8 rounded-xl shadow-sm border border-emerald-100">
             <ClientOnly>
               <ContentPersonalizer 
                 title=""
@@ -266,7 +266,7 @@ export default function Home() {
             <Button 
               asChild 
               variant="outline" 
-              className="bg-white border-amber-300 text-amber-700 hover:bg-amber-50 h-12 px-8 text-base font-medium"
+              className="bg-white border-emerald-300 text-emerald-700 hover:bg-emerald-50 h-12 px-8 text-base font-medium"
             >
               <Link href="/resources">
                 View All Resources
@@ -280,7 +280,7 @@ export default function Home() {
       
       <section className="py-20 bg-white">
         <div className="container mx-auto px-4 md:px-6 lg:px-8 max-w-[1400px]">
-          <div className="max-w-3xl mx-auto bg-amber-50/50 p-8 rounded-xl shadow-sm border border-amber-100">
+          <div className="max-w-3xl mx-auto bg-emerald-50/50 p-8 rounded-xl shadow-sm border border-emerald-100">
             <ClientOnly>
               <NewsletterSignup />
             </ClientOnly>
@@ -288,7 +288,7 @@ export default function Home() {
         </div>
       </section>
       
-      <section className="py-20 bg-amber-50">
+      <section className="py-20 bg-emerald-50">
         <div className="container mx-auto px-4 md:px-6 lg:px-8 max-w-[1400px]">
           <div className="text-center mb-10">
             <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Insurance Plans Accepted</h2>
@@ -300,7 +300,7 @@ export default function Home() {
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 max-w-4xl mx-auto">
             {["Blue Cross Blue Shield", "Blue Care Network", "Aetna", "Cigna", "United Healthcare", 
               "Medicare", "Meridian", "Optum", "Beacon Health Options", "McLaren Health Plan"].map((insurance, index) => (
-              <Card key={index} className="border-amber-200 bg-white h-24 flex items-center justify-center">
+              <Card key={index} className="border-emerald-200 bg-white h-24 flex items-center justify-center">
                 <CardContent className="p-4 flex items-center justify-center h-full w-full">
                   <span className="font-medium text-gray-800 text-center">{insurance}</span>
                 </CardContent>
@@ -312,7 +312,7 @@ export default function Home() {
             <Button 
               asChild 
               variant="outline" 
-              className="bg-white border-amber-300 text-amber-700 hover:bg-amber-50 h-12 px-8 text-base font-medium"
+              className="bg-white border-emerald-300 text-emerald-700 hover:bg-emerald-50 h-12 px-8 text-base font-medium"
             >
               <Link href="/insurance-fees">
                 View Insurance & Fees Details
@@ -329,7 +329,7 @@ export default function Home() {
       <div className="md:hidden fixed bottom-4 right-4 z-30">
         <Button 
           asChild 
-          className="bg-amber-600 hover:bg-amber-700 text-white shadow-lg rounded-full h-14 w-14 flex items-center justify-center"
+          className="bg-emerald-600 hover:bg-emerald-700 text-white shadow-lg rounded-full h-14 w-14 flex items-center justify-center"
         >
           <a href="tel:+18662272708" aria-label="Call us">
             <Phone className="h-6 w-6" />
