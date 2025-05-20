@@ -5,8 +5,8 @@ import { Phone, Mail, MapPin, ExternalLink, User } from "lucide-react";
 import Image from "next/image";
 import dynamic from "next/dynamic";
 
-// Import the ClientSideGoogleMap component instead of StaticLocationMap
-import ClientSideGoogleMap from "@/components/map/ClientSideGoogleMap";
+// Import the static map directly for immediate rendering
+import StaticLocationMap from "@/components/map/StaticLocationMap";
 
 // Dynamically import Logo with SSR disabled
 const Logo = dynamic(() => import("./Logo"), { ssr: false });
@@ -219,8 +219,19 @@ export default function Footer() {
             </div>
             
             <h3 className="text-lg font-bold text-gray-900 mb-4">Location</h3>
-            {/* Use ClientSideGoogleMap instead of StaticLocationMap */}
-            <ClientSideGoogleMap address={officeAddress} />
+            {/* Use an iframe for Google Maps instead of the custom components */}
+            <div className="h-48 rounded-lg overflow-hidden shadow-sm border border-gray-200">
+              <iframe 
+                src={`https://www.google.com/maps/embed/v1/place?key=AIzaSyBFw0Qbyq9zTFTd-tUY6dZWTgaQzuU17R8&q=${encodeURIComponent(officeAddress)}`}
+                width="100%" 
+                height="100%" 
+                style={{ border: 0 }} 
+                allowFullScreen 
+                loading="lazy" 
+                referrerPolicy="no-referrer-when-downgrade"
+                title="A Healthier You Counseling Center location"
+              ></iframe>
+            </div>
           </div>
         </div>
       </div>
