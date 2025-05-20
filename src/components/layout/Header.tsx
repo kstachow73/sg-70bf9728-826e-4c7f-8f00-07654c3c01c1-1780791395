@@ -57,12 +57,12 @@ function NavigationMenu({ isMobile }: { isMobile: boolean }) {
                       {item.label}
                       <ChevronDown className="h-4 w-4 opacity-70" />
                     </Link>
-                    <div className="ml-4 grid gap-2 border-l-2 border-emerald-200 pl-4">
+                    <div className="ml-4 grid gap-2 border-l-2 border-amber-200 pl-4">
                       {item.dropdown.map((subItem) => (
                         <Link
                           key={subItem.label}
                           href={subItem.href}
-                          className="text-base text-muted-foreground hover:text-emerald-600 py-2 min-h-[44px]"
+                          className="text-base text-muted-foreground hover:text-amber-600 py-2 min-h-[44px]"
                         >
                           {subItem.label}
                         </Link>
@@ -73,19 +73,19 @@ function NavigationMenu({ isMobile }: { isMobile: boolean }) {
                   <Link
                     key={item.label}
                     href={item.href}
-                    className={`font-medium text-lg hover:text-emerald-600 py-2 min-h-[44px] ${
-                      item.highlight ? "text-emerald-600 flex items-center gap-2" : ""
+                    className={`font-medium text-lg hover:text-amber-600 py-2 min-h-[44px] ${
+                      item.highlight ? "text-amber-600 flex items-center gap-2" : ""
                     }`}
                   >
                     {item.highlight && <BookOpen className="h-4 w-4" />}
                     {item.label}
-                    {item.highlight && <span className="text-xs bg-emerald-100 text-emerald-800 px-1.5 py-0.5 rounded-full">New</span>}
+                    {item.highlight && <span className="text-xs bg-amber-100 text-amber-800 px-1.5 py-0.5 rounded-full">New</span>}
                   </Link>
                 )
               ))}
               <Button 
                 asChild 
-                className="mt-4 bg-emerald-600 hover:bg-emerald-700 text-white min-h-[44px]"
+                className="mt-4 bg-amber-600 hover:bg-amber-700 text-white min-h-[44px]"
               >
                 <Link href="https://ahealthieryoucounselingcenter.clientsecure.me">
                   Schedule Appointment
@@ -102,7 +102,7 @@ function NavigationMenu({ isMobile }: { isMobile: boolean }) {
                 <div key={item.label} className="relative group">
                   <Link
                     href={item.href}
-                    className="flex items-center px-3 py-2 text-sm font-medium text-gray-700 hover:text-emerald-600 min-h-[44px]"
+                    className="flex items-center px-3 py-2 text-sm font-medium text-gray-700 hover:text-amber-600 min-h-[44px]"
                   >
                     {item.label}
                     <ChevronDown className="ml-1 h-4 w-4 opacity-70" />
@@ -113,7 +113,7 @@ function NavigationMenu({ isMobile }: { isMobile: boolean }) {
                         <Link
                           key={subItem.label}
                           href={subItem.href}
-                          className="block px-4 py-2 text-sm text-gray-700 hover:bg-emerald-50 hover:text-emerald-600 min-h-[44px]"
+                          className="block px-4 py-2 text-sm text-gray-700 hover:bg-amber-50 hover:text-amber-600 min-h-[44px]"
                         >
                           {subItem.label}
                         </Link>
@@ -127,20 +127,20 @@ function NavigationMenu({ isMobile }: { isMobile: boolean }) {
                   href={item.href}
                   className={`px-3 py-2 text-sm font-medium min-h-[44px] flex items-center ${
                     item.highlight 
-                      ? "text-emerald-600 bg-emerald-50 rounded-md flex items-center gap-1.5" 
-                      : "text-gray-700 hover:text-emerald-600"
+                      ? "text-amber-600 bg-amber-50 rounded-md flex items-center gap-1.5" 
+                      : "text-gray-700 hover:text-amber-600"
                   }`}
                 >
                   {item.highlight && <BookOpen className="h-4 w-4" />}
                   {item.label}
-                  {item.highlight && <span className="text-xs bg-emerald-100 text-emerald-800 px-1.5 py-0.5 rounded-full">New</span>}
+                  {item.highlight && <span className="text-xs bg-amber-100 text-amber-800 px-1.5 py-0.5 rounded-full">New</span>}
                 </Link>
               )
             ))}
           </nav>
           <Button 
             asChild 
-            className="bg-emerald-600 hover:bg-emerald-700 text-white min-h-[44px]"
+            className="bg-amber-600 hover:bg-amber-700 text-white min-h-[44px]"
           >
             <Link href="https://ahealthieryoucounselingcenter.clientsecure.me">
               Schedule Appointment
