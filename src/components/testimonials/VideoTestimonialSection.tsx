@@ -69,8 +69,8 @@ export default function VideoTestimonialSection() {
                 skeletonHeight="h-96" 
                 skeletonClassName="rounded-lg"
                 fallback={
-                  <div className="text-center p-8 bg-amber-50 rounded-lg border border-amber-100">
-                    <p className="text-amber-800 font-medium">Loading video testimonials...</p>
+                  <div className="text-center p-8 bg-sage-50 rounded-lg border border-sage-100">
+                    <p className="text-sage-800 font-medium">Loading video testimonials...</p>
                   </div>
                 }
               >
