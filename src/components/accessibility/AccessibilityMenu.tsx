@@ -127,9 +127,9 @@ export default function AccessibilityMenu({ initialOpen = false }: Accessibility
         left: 0;
         right: 0;
         height: 30px;
-        background-color: rgba(222, 106, 38, 0.1);
-        border-top: 1px solid rgba(222, 106, 38, 0.3);
-        border-bottom: 1px solid rgba(222, 106, 38, 0.3);
+        background-color: rgba(125, 145, 116, 0.1);
+        border-top: 1px solid rgba(125, 145, 116, 0.3);
+        border-bottom: 1px solid rgba(125, 145, 116, 0.3);
         pointer-events: none;
         z-index: 9999;
         display: none;
