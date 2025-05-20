@@ -16,7 +16,7 @@ export default function TherapyApproachesPage() {
         description="Learn about evidence-based therapy approaches including CBT, mindfulness, and solution-focused therapy. Discover what qualities to look for in a therapist and common therapy goals."
       />
       
-      <section className="py-16 bg-gradient-to-b from-amber-50 to-white">
+      <section className="py-16 bg-gradient-to-b from-sage-50 to-white">
         <div className="container mx-auto px-4 md:px-6 lg:px-8 max-w-[2000px]">
           <div className="text-center mb-12">
             <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 mb-6">Therapy Approaches & Methods</h1>
@@ -42,15 +42,15 @@ export default function TherapyApproachesPage() {
               </div>
               
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
-                <Card className="border-amber-200">
+                <Card className="border-sage-200">
                   <CardContent className="p-6">
                     <div className="flex items-start mb-4">
-                      <div className="bg-amber-100 p-2 rounded-full mr-4">
-                        <Brain className="h-6 w-6 text-amber-600" />
+                      <div className="bg-sage-100 p-2 rounded-full mr-4">
+                        <Brain className="h-6 w-6 text-sage-600" />
                       </div>
                       <div>
                         <h3 className="text-xl font-semibold text-gray-900">Cognitive Behavioral Therapy (CBT)</h3>
-                        <p className="text-sm text-amber-600 font-medium">Most widely used evidence-based approach</p>
+                        <p className="text-sm text-sage-600 font-medium">Most widely used evidence-based approach</p>
                       </div>
                     </div>
                     <p className="text-gray-700 mb-4">
@@ -62,15 +62,15 @@ export default function TherapyApproachesPage() {
                   </CardContent>
                 </Card>
                 
-                <Card className="border-amber-200">
+                <Card className="border-sage-200">
                   <CardContent className="p-6">
                     <div className="flex items-start mb-4">
-                      <div className="bg-amber-100 p-2 rounded-full mr-4">
-                        <Heart className="h-6 w-6 text-amber-600" />
+                      <div className="bg-sage-100 p-2 rounded-full mr-4">
+                        <Heart className="h-6 w-6 text-sage-600" />
                       </div>
                       <div>
                         <h3 className="text-xl font-semibold text-gray-900">Dialectical Behavior Therapy (DBT)</h3>
-                        <p className="text-sm text-amber-600 font-medium">Excellent for emotional regulation</p>
+                        <p className="text-sm text-sage-600 font-medium">Excellent for emotional regulation</p>
                       </div>
                     </div>
                     <p className="text-gray-700 mb-4">
@@ -82,15 +82,15 @@ export default function TherapyApproachesPage() {
                   </CardContent>
                 </Card>
                 
-                <Card className="border-amber-200">
+                <Card className="border-sage-200">
                   <CardContent className="p-6">
                     <div className="flex items-start mb-4">
-                      <div className="bg-amber-100 p-2 rounded-full mr-4">
-                        <Sparkles className="h-6 w-6 text-amber-600" />
+                      <div className="bg-sage-100 p-2 rounded-full mr-4">
+                        <Sparkles className="h-6 w-6 text-sage-600" />
                       </div>
                       <div>
                         <h3 className="text-xl font-semibold text-gray-900">Eye Movement Desensitization and Reprocessing (EMDR)</h3>
-                        <p className="text-sm text-amber-600 font-medium">Highly effective for trauma</p>
+                        <p className="text-sm text-sage-600 font-medium">Highly effective for trauma</p>
                       </div>
                     </div>
                     <p className="text-gray-700 mb-4">
@@ -102,15 +102,15 @@ export default function TherapyApproachesPage() {
                   </CardContent>
                 </Card>
                 
-                <Card className="border-amber-200">
+                <Card className="border-sage-200">
                   <CardContent className="p-6">
                     <div className="flex items-start mb-4">
-                      <div className="bg-amber-100 p-2 rounded-full mr-4">
-                        <Brain className="h-6 w-6 text-amber-600" />
+                      <div className="bg-sage-100 p-2 rounded-full mr-4">
+                        <Brain className="h-6 w-6 text-sage-600" />
                       </div>
                       <div>
                         <h3 className="text-xl font-semibold text-gray-900">Internal Family Systems (IFS)</h3>
-                        <p className="text-sm text-amber-600 font-medium">Growing in popularity for complex issues</p>
+                        <p className="text-sm text-sage-600 font-medium">Growing in popularity for complex issues</p>
                       </div>
                     </div>
                     <p className="text-gray-700 mb-4">
@@ -124,7 +124,7 @@ export default function TherapyApproachesPage() {
               </div>
               
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
-                <Card className="border-amber-200">
+                <Card className="border-sage-200">
                   <CardContent className="p-6">
                     <h3 className="text-lg font-semibold text-gray-900 mb-3">Acceptance and Commitment Therapy (ACT)</h3>
                     <p className="text-gray-700">
@@ -133,7 +133,7 @@ export default function TherapyApproachesPage() {
                   </CardContent>
                 </Card>
                 
-                <Card className="border-amber-200">
+                <Card className="border-sage-200">
                   <CardContent className="p-6">
                     <h3 className="text-lg font-semibold text-gray-900 mb-3">Mindfulness-Based Approaches</h3>
                     <p className="text-gray-700">
@@ -142,7 +142,7 @@ export default function TherapyApproachesPage() {
                   </CardContent>
                 </Card>
                 
-                <Card className="border-amber-200">
+                <Card className="border-sage-200">
                   <CardContent className="p-6">
                     <h3 className="text-lg font-semibold text-gray-900 mb-3">Solution-Focused Brief Therapy</h3>
                     <p className="text-gray-700">
@@ -152,9 +152,9 @@ export default function TherapyApproachesPage() {
                 </Card>
               </div>
               
-              <div className="bg-amber-50 p-6 rounded-lg mb-8">
+              <div className="bg-sage-50 p-6 rounded-lg mb-8">
                 <div className="flex items-start">
-                  <AlertCircle className="h-6 w-6 text-amber-600 mr-4 mt-1 flex-shrink-0" />
+                  <AlertCircle className="h-6 w-6 text-sage-600 mr-4 mt-1 flex-shrink-0" />
                   <div>
                     <h3 className="text-xl font-semibold text-gray-900 mb-3">A Note About Specialized Approaches</h3>
                     <p className="text-gray-700 mb-4">
@@ -167,7 +167,7 @@ export default function TherapyApproachesPage() {
                 </div>
               </div>
               
-              <div className="bg-white p-6 rounded-lg border border-amber-200">
+              <div className="bg-white p-6 rounded-lg border border-sage-200">
                 <h3 className="text-xl font-semibold text-gray-900 mb-3">My Integrative Approach</h3>
                 <p className="text-gray-700 mb-4">
                   At A Healthier You Counseling Center, I draw from several evidence-based approaches, tailoring my methods to meet your specific needs and goals. My primary focus is on CBT, mindfulness-based approaches, and solution-focused therapy, with additional training in trauma-informed care.
@@ -176,7 +176,7 @@ export default function TherapyApproachesPage() {
                   I believe that no single approach works for everyone, which is why I customize treatment plans based on your unique situation, preferences, and goals. We'll work together to find the most effective strategies for your healing journey.
                 </p>
                 <div className="mt-6 flex flex-col sm:flex-row gap-4 justify-center">
-                  <Button asChild className="bg-amber-600 hover:bg-amber-700">
+                  <Button asChild className="bg-sage-600 hover:bg-sage-700">
                     <Link href="/about">
                       Learn More About My Approach
                     </Link>
@@ -195,10 +195,10 @@ export default function TherapyApproachesPage() {
               </div>
               
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
-                <Card className="border-amber-200">
+                <Card className="border-sage-200">
                   <CardContent className="p-6">
                     <div className="flex items-start">
-                      <CheckCircle className="h-6 w-6 text-amber-600 mr-4 mt-1 flex-shrink-0" />
+                      <CheckCircle className="h-6 w-6 text-sage-600 mr-4 mt-1 flex-shrink-0" />
                       <div>
                         <h3 className="text-xl font-semibold text-gray-900 mb-2">Empathy and Active Listening</h3>
                         <p className="text-gray-700">
@@ -209,10 +209,10 @@ export default function TherapyApproachesPage() {
                   </CardContent>
                 </Card>
                 
-                <Card className="border-amber-200">
+                <Card className="border-sage-200">
                   <CardContent className="p-6">
                     <div className="flex items-start">
-                      <CheckCircle className="h-6 w-6 text-amber-600 mr-4 mt-1 flex-shrink-0" />
+                      <CheckCircle className="h-6 w-6 text-sage-600 mr-4 mt-1 flex-shrink-0" />
                       <div>
                         <h3 className="text-xl font-semibold text-gray-900 mb-2">Trustworthiness and Confidentiality</h3>
                         <p className="text-gray-700">
@@ -223,10 +223,10 @@ export default function TherapyApproachesPage() {
                   </CardContent>
                 </Card>
                 
-                <Card className="border-amber-200">
+                <Card className="border-sage-200">
                   <CardContent className="p-6">
                     <div className="flex items-start">
-                      <CheckCircle className="h-6 w-6 text-amber-600 mr-4 mt-1 flex-shrink-0" />
+                      <CheckCircle className="h-6 w-6 text-sage-600 mr-4 mt-1 flex-shrink-0" />
                       <div>
                         <h3 className="text-xl font-semibold text-gray-900 mb-2">Cultural Competence and Humility</h3>
                         <p className="text-gray-700">
@@ -237,10 +237,10 @@ export default function TherapyApproachesPage() {
                   </CardContent>
                 </Card>
                 
-                <Card className="border-amber-200">
+                <Card className="border-sage-200">
                   <CardContent className="p-6">
                     <div className="flex items-start">
-                      <CheckCircle className="h-6 w-6 text-amber-600 mr-4 mt-1 flex-shrink-0" />
+                      <CheckCircle className="h-6 w-6 text-sage-600 mr-4 mt-1 flex-shrink-0" />
                       <div>
                         <h3 className="text-xl font-semibold text-gray-900 mb-2">Genuineness and Authenticity</h3>
                         <p className="text-gray-700">
@@ -253,10 +253,10 @@ export default function TherapyApproachesPage() {
               </div>
               
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
-                <Card className="border-amber-200">
+                <Card className="border-sage-200">
                   <CardContent className="p-6">
                     <div className="flex items-start">
-                      <CheckCircle className="h-6 w-6 text-amber-600 mr-4 mt-1 flex-shrink-0" />
+                      <CheckCircle className="h-6 w-6 text-sage-600 mr-4 mt-1 flex-shrink-0" />
                       <div>
                         <h3 className="text-lg font-semibold text-gray-900 mb-2">Clear Communication</h3>
                         <p className="text-gray-700">
@@ -267,10 +267,10 @@ export default function TherapyApproachesPage() {
                   </CardContent>
                 </Card>
                 
-                <Card className="border-amber-200">
+                <Card className="border-sage-200">
                   <CardContent className="p-6">
                     <div className="flex items-start">
-                      <CheckCircle className="h-6 w-6 text-amber-600 mr-4 mt-1 flex-shrink-0" />
+                      <CheckCircle className="h-6 w-6 text-sage-600 mr-4 mt-1 flex-shrink-0" />
                       <div>
                         <h3 className="text-lg font-semibold text-gray-900 mb-2">Collaborative Goal Setting</h3>
                         <p className="text-gray-700">
@@ -281,10 +281,10 @@ export default function TherapyApproachesPage() {
                   </CardContent>
                 </Card>
                 
-                <Card className="border-amber-200">
+                <Card className="border-sage-200">
                   <CardContent className="p-6">
                     <div className="flex items-start">
-                      <CheckCircle className="h-6 w-6 text-amber-600 mr-4 mt-1 flex-shrink-0" />
+                      <CheckCircle className="h-6 w-6 text-sage-600 mr-4 mt-1 flex-shrink-0" />
                       <div>
                         <h3 className="text-lg font-semibold text-gray-900 mb-2">Professionalism and Boundaries</h3>
                         <p className="text-gray-700">
@@ -296,14 +296,14 @@ export default function TherapyApproachesPage() {
                 </Card>
               </div>
               
-              <div className="bg-amber-50 p-6 rounded-lg">
+              <div className="bg-sage-50 p-6 rounded-lg">
                 <h3 className="text-xl font-semibold text-gray-900 mb-3">My Commitment to You</h3>
                 <p className="text-gray-700 mb-4">
                   At A Healthier You Counseling Center, I strive to embody these qualities in every session. My approach is built on empathy, trust, cultural awareness, and clear communication. I believe in working collaboratively with you to set meaningful goals and create a safe, supportive space for your healing journey.
                 </p>
                 <div className="mt-6 flex flex-col sm:flex-row gap-4 justify-center">
                   <AppointmentWidget />
-                  <Button asChild variant="outline" className="border-amber-300 text-amber-700 hover:bg-amber-50">
+                  <Button asChild variant="outline" className="border-sage-300 text-sage-700 hover:bg-sage-50">
                     <Link href="/#testimonials">
                       Read Client Testimonials
                     </Link>
@@ -323,51 +323,51 @@ export default function TherapyApproachesPage() {
               
               <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
                 <div>
-                  <div className="bg-amber-50 p-6 rounded-lg mb-6">
+                  <div className="bg-sage-50 p-6 rounded-lg mb-6">
                     <h3 className="text-xl font-semibold text-gray-900 mb-3">Anxiety and Depression Management</h3>
                     <p className="text-gray-700 mb-4">
                       Many clients seek therapy to develop effective strategies for managing symptoms of anxiety and depression. This often includes:
                     </p>
                     <ul className="space-y-2">
                       <li className="flex items-start">
-                        <ArrowRight className="h-5 w-5 text-amber-600 mr-2 mt-0.5 flex-shrink-0" />
+                        <ArrowRight className="h-5 w-5 text-sage-600 mr-2 mt-0.5 flex-shrink-0" />
                         <span>Learning to identify and challenge negative thought patterns</span>
                       </li>
                       <li className="flex items-start">
-                        <ArrowRight className="h-5 w-5 text-amber-600 mr-2 mt-0.5 flex-shrink-0" />
+                        <ArrowRight className="h-5 w-5 text-sage-600 mr-2 mt-0.5 flex-shrink-0" />
                         <span>Developing personalized coping strategies for difficult moments</span>
                       </li>
                       <li className="flex items-start">
-                        <ArrowRight className="h-5 w-5 text-amber-600 mr-2 mt-0.5 flex-shrink-0" />
+                        <ArrowRight className="h-5 w-5 text-sage-600 mr-2 mt-0.5 flex-shrink-0" />
                         <span>Building resilience and emotional regulation skills</span>
                       </li>
                       <li className="flex items-start">
-                        <ArrowRight className="h-5 w-5 text-amber-600 mr-2 mt-0.5 flex-shrink-0" />
+                        <ArrowRight className="h-5 w-5 text-sage-600 mr-2 mt-0.5 flex-shrink-0" />
                         <span>Creating sustainable self-care practices</span>
                       </li>
                     </ul>
                   </div>
                   
-                  <div className="bg-amber-50 p-6 rounded-lg">
+                  <div className="bg-sage-50 p-6 rounded-lg">
                     <h3 className="text-xl font-semibold text-gray-900 mb-3">Self-Exploration and Personal Growth</h3>
                     <p className="text-gray-700 mb-4">
                       Many clients use therapy as a space for deeper self-understanding and personal development:
                     </p>
                     <ul className="space-y-2">
                       <li className="flex items-start">
-                        <ArrowRight className="h-5 w-5 text-amber-600 mr-2 mt-0.5 flex-shrink-0" />
+                        <ArrowRight className="h-5 w-5 text-sage-600 mr-2 mt-0.5 flex-shrink-0" />
                         <span>Gaining insights into personal behaviors and thought patterns</span>
                       </li>
                       <li className="flex items-start">
-                        <ArrowRight className="h-5 w-5 text-amber-600 mr-2 mt-0.5 flex-shrink-0" />
+                        <ArrowRight className="h-5 w-5 text-sage-600 mr-2 mt-0.5 flex-shrink-0" />
                         <span>Exploring values and life purpose</span>
                       </li>
                       <li className="flex items-start">
-                        <ArrowRight className="h-5 w-5 text-amber-600 mr-2 mt-0.5 flex-shrink-0" />
+                        <ArrowRight className="h-5 w-5 text-sage-600 mr-2 mt-0.5 flex-shrink-0" />
                         <span>Building self-esteem and confidence</span>
                       </li>
                       <li className="flex items-start">
-                        <ArrowRight className="h-5 w-5 text-amber-600 mr-2 mt-0.5 flex-shrink-0" />
+                        <ArrowRight className="h-5 w-5 text-sage-600 mr-2 mt-0.5 flex-shrink-0" />
                         <span>Developing greater self-compassion</span>
                       </li>
                     </ul>
@@ -375,51 +375,51 @@ export default function TherapyApproachesPage() {
                 </div>
                 
                 <div>
-                  <div className="bg-amber-50 p-6 rounded-lg mb-6">
+                  <div className="bg-sage-50 p-6 rounded-lg mb-6">
                     <h3 className="text-xl font-semibold text-gray-900 mb-3">Relationship Issues</h3>
                     <p className="text-gray-700 mb-4">
                       Improving relationships is another common goal in therapy, focusing on:
                     </p>
                     <ul className="space-y-2">
                       <li className="flex items-start">
-                        <ArrowRight className="h-5 w-5 text-amber-600 mr-2 mt-0.5 flex-shrink-0" />
+                        <ArrowRight className="h-5 w-5 text-sage-600 mr-2 mt-0.5 flex-shrink-0" />
                         <span>Enhancing communication skills</span>
                       </li>
                       <li className="flex items-start">
-                        <ArrowRight className="h-5 w-5 text-amber-600 mr-2 mt-0.5 flex-shrink-0" />
+                        <ArrowRight className="h-5 w-5 text-sage-600 mr-2 mt-0.5 flex-shrink-0" />
                         <span>Setting healthy boundaries</span>
                       </li>
                       <li className="flex items-start">
-                        <ArrowRight className="h-5 w-5 text-amber-600 mr-2 mt-0.5 flex-shrink-0" />
+                        <ArrowRight className="h-5 w-5 text-sage-600 mr-2 mt-0.5 flex-shrink-0" />
                         <span>Resolving ongoing conflicts</span>
                       </li>
                       <li className="flex items-start">
-                        <ArrowRight className="h-5 w-5 text-amber-600 mr-2 mt-0.5 flex-shrink-0" />
+                        <ArrowRight className="h-5 w-5 text-sage-600 mr-2 mt-0.5 flex-shrink-0" />
                         <span>Understanding relationship patterns</span>
                       </li>
                     </ul>
                   </div>
                   
-                  <div className="bg-amber-50 p-6 rounded-lg">
+                  <div className="bg-sage-50 p-6 rounded-lg">
                     <h3 className="text-xl font-semibold text-gray-900 mb-3">Life Transitions and Trauma Recovery</h3>
                     <p className="text-gray-700 mb-4">
                       Many clients seek support during major life changes or after difficult experiences:
                     </p>
                     <ul className="space-y-2">
                       <li className="flex items-start">
-                        <ArrowRight className="h-5 w-5 text-amber-600 mr-2 mt-0.5 flex-shrink-0" />
+                        <ArrowRight className="h-5 w-5 text-sage-600 mr-2 mt-0.5 flex-shrink-0" />
                         <span>Navigating changes such as career shifts, moves, or relationship changes</span>
                       </li>
                       <li className="flex items-start">
-                        <ArrowRight className="h-5 w-5 text-amber-600 mr-2 mt-0.5 flex-shrink-0" />
+                        <ArrowRight className="h-5 w-5 text-sage-600 mr-2 mt-0.5 flex-shrink-0" />
                         <span>Processing grief and loss</span>
                       </li>
                       <li className="flex items-start">
-                        <ArrowRight className="h-5 w-5 text-amber-600 mr-2 mt-0.5 flex-shrink-0" />
+                        <ArrowRight className="h-5 w-5 text-sage-600 mr-2 mt-0.5 flex-shrink-0" />
                         <span>Healing from traumatic experiences in a safe environment</span>
                       </li>
                       <li className="flex items-start">
-                        <ArrowRight className="h-5 w-5 text-amber-600 mr-2 mt-0.5 flex-shrink-0" />
+                        <ArrowRight className="h-5 w-5 text-sage-600 mr-2 mt-0.5 flex-shrink-0" />
                         <span>Developing post-traumatic growth and resilience</span>
                       </li>
                     </ul>
@@ -427,7 +427,7 @@ export default function TherapyApproachesPage() {
                 </div>
               </div>
               
-              <div className="bg-white p-6 rounded-lg border border-amber-200">
+              <div className="bg-white p-6 rounded-lg border border-sage-200">
                 <h3 className="text-xl font-semibold text-gray-900 mb-3">Your Unique Therapy Goals</h3>
                 <p className="text-gray-700 mb-4">
                   While these common goals provide a framework, your therapy journey will be unique to you. At A Healthier You Counseling Center, we'll work together to identify your specific goals and create a personalized plan to help you achieve them.
@@ -437,7 +437,7 @@ export default function TherapyApproachesPage() {
                 </p>
                 <div className="mt-6 flex flex-col sm:flex-row gap-4 justify-center">
                   <AppointmentWidget />
-                  <Button asChild variant="outline" className="border-amber-300 text-amber-700 hover:bg-amber-50">
+                  <Button asChild variant="outline" className="border-sage-300 text-sage-700 hover:bg-sage-50">
                     <Link href="/#contact">
                       Contact Me to Discuss Your Goals
                     </Link>
@@ -448,14 +448,14 @@ export default function TherapyApproachesPage() {
           </Tabs>
           
           {/* CTA Section */}
-          <div className="bg-amber-50 p-8 rounded-lg max-w-3xl mx-auto text-center">
+          <div className="bg-sage-50 p-8 rounded-lg max-w-3xl mx-auto text-center">
             <h3 className="text-2xl font-semibold text-gray-900 mb-4">Ready to Start Your Healing Journey?</h3>
             <p className="text-gray-600 mb-6">
               Finding the right therapeutic approach and therapist is an important step toward better mental health. I'm here to answer your questions and help you determine if my approach aligns with your needs and goals.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <AppointmentWidget />
-              <Button asChild className="bg-amber-600 hover:bg-amber-700 h-11 min-w-[180px]">
+              <Button asChild className="bg-sage-600 hover:bg-sage-700 h-11 min-w-[180px]">
                 <Link href="/#contact">
                   Contact Me
                 </Link>
