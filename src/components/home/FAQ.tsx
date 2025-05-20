@@ -44,7 +44,7 @@ export default function FAQ() {
   ];
 
   return (
-    <section className="py-16 bg-amber-50">
+    <section className="py-16 bg-sage-50">
       <div className="container mx-auto px-4 md:px-6 lg:px-8 max-w-[2000px]">
         <div className="text-center mb-12">
           <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Frequently Asked Questions</h2>
@@ -54,10 +54,10 @@ export default function FAQ() {
         </div>
 
         <div className="max-w-3xl mx-auto">
-          <Accordion type="single" collapsible className="bg-white rounded-lg shadow-sm border border-amber-100">
+          <Accordion type="single" collapsible className="bg-white rounded-lg shadow-sm border border-sage-100">
             {faqs.map((faq, index) => (
               <AccordionItem key={index} value={`item-${index}`}>
-                <AccordionTrigger className="text-left font-medium text-gray-900 px-6 hover:text-amber-700 hover:no-underline">
+                <AccordionTrigger className="text-left font-medium text-gray-900 px-6 hover:text-sage-700 hover:no-underline">
                   {faq.question}
                 </AccordionTrigger>
                 <AccordionContent className="px-6 pb-4 text-gray-600">
@@ -73,7 +73,7 @@ export default function FAQ() {
             Have another question that's not answered here?
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button asChild className="bg-amber-600 hover:bg-amber-700 text-white font-medium py-3 px-6 rounded-lg transition-colors h-11 min-w-[180px]">
+            <Button asChild className="bg-sage-600 hover:bg-sage-700 text-white font-medium py-3 px-6 rounded-lg transition-colors h-11 min-w-[180px]">
               <a href="#contact" className="text-white no-underline">
                 Ask Me Directly
               </a>
