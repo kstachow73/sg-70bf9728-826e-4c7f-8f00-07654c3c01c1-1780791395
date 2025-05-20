@@ -110,14 +110,14 @@ export default function EnhancedAppointmentWidget() {
           </div>
 
           {appointmentType && (
-            <div className="bg-amber-50 p-4 rounded-lg">
+            <div className="bg-sage-50 p-4 rounded-lg">
               <div className="flex items-start gap-3">
-                <Clock className="h-5 w-5 text-amber-600 mt-1" />
+                <Clock className="h-5 w-5 text-sage-600 mt-1" />
                 <div>
-                  <h4 className="font-medium text-amber-900">
+                  <h4 className="font-medium text-sage-900">
                     What to Expect
                   </h4>
-                  <p className="text-sm text-amber-800 mt-1">
+                  <p className="text-sm text-sage-800 mt-1">
                     {appointmentTypes.find(type => type.id === appointmentType)?.description}
                   </p>
                 </div>
@@ -130,7 +130,7 @@ export default function EnhancedAppointmentWidget() {
       <CardFooter>
         <Button 
           onClick={handleAppointmentRequest}
-          className="w-full bg-amber-500 hover:bg-amber-600 text-white"
+          className="w-full bg-sage-500 hover:bg-sage-600 text-white"
           disabled={!appointmentType}
         >
           <Calendar className="mr-2 h-4 w-4" />

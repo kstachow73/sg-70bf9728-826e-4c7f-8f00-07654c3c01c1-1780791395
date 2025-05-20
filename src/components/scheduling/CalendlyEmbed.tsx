@@ -55,7 +55,7 @@ export default function CalendlyEmbed({
   utm,
   hideEventTypeDetails = false,
   hideGdprBanner = false,
-  primaryColor = "#F59E0B",
+  primaryColor = "#65A30D",
   textColor = "#4B5563",
   backgroundColor = "#FFFFFF",
   className = "",
@@ -117,7 +117,7 @@ export default function CalendlyEmbed({
         {!showEmbed ? (
           <Button 
             variant={buttonVariant}
-            className={`${buttonClassName} ${buttonVariant === "default" ? "bg-amber-500 hover:bg-amber-600" : ""} min-h-[44px] min-w-[44px]`}
+            className={`${buttonClassName} ${buttonVariant === "default" ? "bg-sage-500 hover:bg-sage-600" : ""} min-h-[44px] min-w-[44px]`}
             onClick={() => setShowEmbed(true)}
             aria-label={`Open ${buttonText} calendar`}
           >
