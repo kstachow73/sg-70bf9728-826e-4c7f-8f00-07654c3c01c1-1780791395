@@ -4,6 +4,41 @@
  */
 
 /**
+ * Announces a message to screen readers
+ * 
+ * @param message - Message to announce
+ * @param politeness - ARIA live region politeness setting
+ */
+export function announce(message: string, politeness: "polite" | "assertive" = "polite"): void {
+  if (typeof document === 'undefined') return;
+  
+  // Create or get the live region element
+  let liveRegion = document.getElementById(`sr-live-region-${politeness}`);
+  
+  if (!liveRegion) {
+    liveRegion = document.createElement("div");
+    liveRegion.id = `sr-live-region-${politeness}`;
+    liveRegion.setAttribute("aria-live", politeness);
+    liveRegion.setAttribute("class", "sr-only");
+    liveRegion.setAttribute("role", politeness === "assertive" ? "alert" : "status");
+    document.body.appendChild(liveRegion);
+  }
+  
+  // Clear the region first (for some screen readers)
+  liveRegion.textContent = "";
+  
+  // Set the message after a small delay
+  setTimeout(() => {
+    if (liveRegion) liveRegion.textContent = message;
+  }, 50);
+  
+  // Clear the message after 5 seconds
+  setTimeout(() => {
+    if (liveRegion) liveRegion.textContent = "";
+  }, 5000);
+}
+
+/**
  * Checks if a color has sufficient contrast against a background color
  * 
  * @param foreground - Foreground color in hex format (e.g., "#ffffff")

@@ -1,4 +1,21 @@
 
+export interface UserInfo {
+  name?: string;
+  email?: string;
+  phone?: string;
+  concern?: string;
+  concernDuration?: string;
+  concernSeverity?: string;
+  insurance?: string;
+  preferredContact?: string;
+}
+
+export interface QuickReplyOption {
+  text: string;
+  value: string;
+  action?: string;
+}
+
 export interface ActionProvider {
   createChatBotMessage: (message: string, options?: any) => any;
   setState: (state: any) => void;
@@ -45,16 +62,7 @@ export interface ChatbotMessage {
 
 export interface ChatbotState {
   messages: ChatbotMessage[];
-  userInfo: {
-    name?: string;
-    email?: string;
-    phone?: string;
-    concern?: string;
-    concernDuration?: string;
-    concernSeverity?: string;
-    insurance?: string;
-    preferredContact?: string;
-  };
+  userInfo: UserInfo;
   conversationContext: {
     lastIntent?: string;
     followUpQuestion?: string;
@@ -86,7 +94,7 @@ export interface ActionProviderProps {
 
 export interface ChatbotProps {
   config: ChatbotConfig;
-  actionProvider: typeof ActionProvider;
+  actionProvider: any;
   messageParser: any;
 }
 

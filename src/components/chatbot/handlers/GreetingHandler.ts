@@ -1,25 +1,25 @@
 
-import { ActionProviderInstance } from "../types/ActionProviderTypes";
+import { ActionProvider } from "@/types/chatbot";
 import { QuickReplyOption } from "@/types/chatbot";
 
-export function handleGreeting(this: ActionProviderInstance): void {
+export function handleGreeting(this: ActionProvider, { message }: { message?: string }) {
   const quickReplyOptions: QuickReplyOption[] = [
-    { text: "Schedule an appointment", value: "schedule" },
-    { text: "Learn about services", value: "services" },
-    { text: "Insurance questions", value: "insurance" },
-    { text: "Office location", value: "location" }
+    { text: "Schedule Appointment", value: "schedule", action: "handleScheduling" },
+    { text: "Insurance Questions", value: "insurance", action: "handleInsurance" },
+    { text: "Services Offered", value: "services", action: "handleServices" },
+    { text: "Location & Directions", value: "location", action: "handleLocation" }
   ];
 
-  const message = this.createChatBotMessage(
-    "Hello! I'm an automated assistant for A Healthier You Counseling Center. I can provide general information about our services, help with scheduling, or answer basic questions. How can I assist you today?",
+  const greetingMessage = this.createChatBotMessage(
+    message || "Hi there! I'm the virtual assistant for A Healthier You Counseling Center. How can I help you today?",
     {
-      widget: "quickReplyOptions",
+      widget: "quickReplies",
       payload: {
         options: quickReplyOptions
       },
-      delay: 500,
+      delay: 500
     }
   );
 
-  this.addMessageToState(message);
+  this.addMessageToState(greetingMessage);
 }

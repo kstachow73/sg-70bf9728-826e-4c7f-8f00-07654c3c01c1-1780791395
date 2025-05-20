@@ -135,6 +135,39 @@ export default function Home() {
     { name: "Home", path: "/" }
   ];
 
+  // Sample testimonials for VideoTestimonialSection
+  const videoTestimonials = [
+    {
+      id: "testimonial1",
+      title: "Finding Hope Again",
+      description: "After struggling with depression for years, therapy with Kevin helped me rediscover joy and purpose in my life.",
+      thumbnailUrl: "https://images.unsplash.com/photo-1573497620053-ea5300f94f21?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80",
+      videoUrl: "#",
+      patientName: "Sarah M.",
+      patientAge: 34,
+      concern: "Depression"
+    },
+    {
+      id: "testimonial2",
+      title: "Managing Anxiety",
+      description: "The coping techniques I learned have transformed how I handle stress and anxiety in my daily life.",
+      thumbnailUrl: "https://images.unsplash.com/photo-1544717305-2782549b5136?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80",
+      videoUrl: "#",
+      patientName: "David K.",
+      patientAge: 29,
+      concern: "Anxiety"
+    },
+    {
+      id: "testimonial3",
+      title: "Embracing My Identity",
+      description: "The affirming environment helped me navigate my gender journey with confidence and support.",
+      thumbnailUrl: "https://images.unsplash.com/photo-1596075780750-81249df16d19?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80",
+      videoUrl: "#",
+      patientName: "Alex T.",
+      concern: "Gender Identity"
+    }
+  ];
+
   return (
     <Layout>
       <Head>
@@ -176,7 +209,7 @@ export default function Home() {
         <TrustBadges />
         <Services />
         <About />
-        <VideoTestimonialSection />
+        <VideoTestimonialSection testimonials={videoTestimonials} />
         <AssessmentSection />
         <ClientJourney />
         <TestimonialSection />

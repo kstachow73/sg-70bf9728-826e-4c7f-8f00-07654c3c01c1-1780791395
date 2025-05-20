@@ -1,213 +1,198 @@
 
 import React, { useEffect, useState } from "react";
-import { useRouter } from "next/router";
+import { useMobileDetection, useTabletDetection, useOrientation } from "@/hooks/use-mobile";
 
 interface ResponsiveLayoutOptimizerProps {
   children: React.ReactNode;
-  breakpoints?: {
-    sm?: number;
-    md?: number;
-    lg?: number;
-    xl?: number;
-  };
+  mobileBreakpoint?: number;
+  tabletBreakpoint?: number;
+  desktopBreakpoint?: number;
+  mobileLayout?: React.ReactNode;
+  tabletLayout?: React.ReactNode;
+  desktopLayout?: React.ReactNode;
+  optimizeForTouch?: boolean;
+  optimizeForKeyboard?: boolean;
+  optimizeForScreenReader?: boolean;
+  disableAnimationsOnMobile?: boolean;
+  enablePullToRefresh?: boolean;
 }
 
+type ScreenSize = "mobile" | "tablet" | "desktop";
+
 /**
- * ResponsiveLayoutOptimizer enhances the responsive behavior of the site
- * - Handles orientation changes
- * - Optimizes viewport settings
- * - Provides responsive context to child components
- * - Improves content reflow for different screen sizes
+ * A component that optimizes layout based on device type and screen size
+ * 
+ * @param children - The default content to render
+ * @param mobileBreakpoint - The maximum width for mobile devices
+ * @param tabletBreakpoint - The maximum width for tablet devices
+ * @param desktopBreakpoint - The minimum width for desktop devices
+ * @param mobileLayout - The layout to render on mobile devices
+ * @param tabletLayout - The layout to render on tablet devices
+ * @param desktopLayout - The layout to render on desktop devices
+ * @param optimizeForTouch - Whether to optimize for touch devices
+ * @param optimizeForKeyboard - Whether to optimize for keyboard navigation
+ * @param optimizeForScreenReader - Whether to optimize for screen readers
+ * @param disableAnimationsOnMobile - Whether to disable animations on mobile devices
+ * @param enablePullToRefresh - Whether to enable pull-to-refresh on mobile devices
  */
 export default function ResponsiveLayoutOptimizer({
   children,
-  breakpoints = {
-    sm: 640,
-    md: 768,
-    lg: 1024,
-    xl: 1280,
-  },
+  mobileBreakpoint = 768,
+  tabletBreakpoint = 1024,
+  desktopBreakpoint = 1025,
+  mobileLayout,
+  tabletLayout,
+  desktopLayout,
+  optimizeForTouch = true,
+  optimizeForKeyboard = true,
+  optimizeForScreenReader = true,
+  disableAnimationsOnMobile = false,
+  enablePullToRefresh = false
 }: ResponsiveLayoutOptimizerProps) {
-  const [orientation, setOrientation] = useState<"portrait" | "landscape">("portrait");
-  const [screenSize, setScreenSize] = useState<"xs" | "sm" | "md" | "lg" | "xl">("md");
+  const isMobile = useMobileDetection();
+  const isTablet = useTabletDetection();
+  const orientation = useOrientation();
+  const [screenSize, setScreenSize] = useState<ScreenSize>("desktop");
   const [viewportHeight, setViewportHeight] = useState<number>(0);
-  const router = useRouter();
-
-  // Handle viewport and orientation changes
+  const [isClient, setIsClient] = useState(false);
+  
+  // Set client-side state
   useEffect(() => {
-    if (typeof window === "undefined") return;
-
-    // Fix viewport height issues on mobile (100vh problem)
-    const updateViewportHeight = () => {
-      const vh = window.innerHeight * 0.01;
-      document.documentElement.style.setProperty("--vh", `${vh}px`);
+    setIsClient(true);
+    
+    // Set initial viewport height
+    if (typeof window !== 'undefined') {
       setViewportHeight(window.innerHeight);
+    }
+    
+    // Determine screen size
+    if (isMobile) {
+      setScreenSize("mobile");
+    } else if (isTablet) {
+      setScreenSize("tablet");
+    } else {
+      setScreenSize("desktop");
+    }
+    
+    // Fix viewport height on mobile devices
+    const handleResize = () => {
+      if (typeof window !== 'undefined') {
+        setViewportHeight(window.innerHeight);
+      }
     };
-
-    // Update orientation state
-    const updateOrientation = () => {
-      const isPortrait = window.innerHeight > window.innerWidth;
-      setOrientation(isPortrait ? "portrait" : "landscape");
-    };
-
-    // Update screen size category
-    const updateScreenSize = () => {
-      const width = window.innerWidth;
-      if (width < breakpoints.sm!) {
-        setScreenSize("xs");
-      } else if (width < breakpoints.md!) {
-        setScreenSize("sm");
-      } else if (width < breakpoints.lg!) {
-        setScreenSize("md");
-      } else if (width < breakpoints.xl!) {
-        setScreenSize("lg");
+    
+    if (typeof window !== 'undefined') {
+      window.addEventListener("resize", handleResize);
+    }
+    
+    // Apply optimizations
+    if (disableAnimationsOnMobile && (isMobile || isTablet) && typeof document !== 'undefined') {
+      document.documentElement.classList.add("disable-animations");
+    }
+    
+    // Enable pull-to-refresh
+    if (typeof document !== 'undefined') {
+      if (enablePullToRefresh && isMobile) {
+        document.body.style.overscrollBehavior = "auto";
       } else {
-        setScreenSize("xl");
+        document.body.style.overscrollBehavior = "none";
       }
-    };
-
-    // Apply optimized viewport settings
-    const optimizeViewport = () => {
-      // Add viewport meta tag if it doesn't exist
-      if (!document.querySelector('meta[name="viewport"]')) {
-        const meta = document.createElement("meta");
-        meta.name = "viewport";
-        meta.content = "width=device-width, initial-scale=1, maximum-scale=5, viewport-fit=cover";
-        document.head.appendChild(meta);
-      }
-
-      // Update existing viewport meta tag
-      const viewportMeta = document.querySelector('meta[name="viewport"]');
-      if (viewportMeta) {
-        viewportMeta.setAttribute(
-          "content",
-          "width=device-width, initial-scale=1, maximum-scale=5, viewport-fit=cover"
-        );
-      }
-    };
-
-    // Apply CSS optimizations for responsive layout
-    const applyResponsiveOptimizations = () => {
+    }
+    
+    // Optimize for touch devices
+    if (optimizeForTouch && (isMobile || isTablet) && typeof document !== 'undefined') {
+      document.documentElement.classList.add("touch-device");
+      
+      // Increase tap target sizes
       const style = document.createElement("style");
       style.innerHTML = `
-        /* Use real viewport height */
-        .vh-fix {
-          height: calc(var(--vh, 1vh) * 100);
-        }
-        
-        /* Optimize for orientation */
-        @media (orientation: landscape) {
-          .landscape-optimize {
-            flex-direction: row !important;
-          }
-          .landscape-hide {
-            display: none !important;
-          }
-        }
-        
-        @media (orientation: portrait) {
-          .portrait-optimize {
-            flex-direction: column !important;
-          }
-          .portrait-hide {
-            display: none !important;
-          }
-        }
-        
-        /* Prevent content shift on orientation change */
-        .orientation-stable {
-          transition: none !important;
-        }
-        
-        /* Improve text readability on small screens */
-        @media (max-width: ${breakpoints.sm}px) {
-          body {
-            font-size: 16px !important;
-          }
-          h1 {
-            font-size: 1.75rem !important;
-          }
-          h2 {
-            font-size: 1.5rem !important;
-          }
-          h3 {
-            font-size: 1.25rem !important;
-          }
-        }
-        
-        /* Fix iOS input zoom */
-        @media screen and (max-width: ${breakpoints.md}px) {
-          input, select, textarea {
-            font-size: 16px !important;
-          }
-        }
-        
-        /* Safe area insets for notched devices */
-        .safe-area-inset {
-          padding-left: env(safe-area-inset-left);
-          padding-right: env(safe-area-inset-right);
-          padding-top: env(safe-area-inset-top);
-          padding-bottom: env(safe-area-inset-bottom);
-        }
-        
-        /* Bottom navigation safe area */
-        .safe-bottom {
-          padding-bottom: calc(env(safe-area-inset-bottom) + 1rem);
+        button, a, input, select, textarea {
+          min-height: 44px;
+          min-width: 44px;
         }
       `;
       document.head.appendChild(style);
-
-      return () => {
-        document.head.removeChild(style);
+    }
+    
+    // Optimize for keyboard navigation
+    if (optimizeForKeyboard && typeof document !== 'undefined') {
+      const handleFirstTab = (e: KeyboardEvent) => {
+        if (e.key === "Tab") {
+          document.body.classList.add("user-is-tabbing");
+          window.removeEventListener("keydown", handleFirstTab);
+        }
       };
-    };
-
-    // Initialize
-    optimizeViewport();
-    updateViewportHeight();
-    updateOrientation();
-    updateScreenSize();
-    const cleanup = applyResponsiveOptimizations();
-
-    // Set up event listeners
-    window.addEventListener("resize", updateViewportHeight);
-    window.addEventListener("resize", updateOrientation);
-    window.addEventListener("resize", updateScreenSize);
-    window.addEventListener("orientationchange", updateViewportHeight);
-    window.addEventListener("orientationchange", updateOrientation);
-    window.addEventListener("orientationchange", updateScreenSize);
-
-    // Expose responsive context to window for use in other components
-    (window as any).responsiveContext = {
-      orientation,
-      screenSize,
-      viewportHeight,
-      breakpoints,
-    };
-
+      
+      window.addEventListener("keydown", handleFirstTab);
+    }
+    
+    // Optimize for screen readers
+    if (optimizeForScreenReader && typeof document !== 'undefined') {
+      document.documentElement.setAttribute("role", "application");
+    }
+    
     return () => {
-      window.removeEventListener("resize", updateViewportHeight);
-      window.removeEventListener("resize", updateOrientation);
-      window.removeEventListener("resize", updateScreenSize);
-      window.removeEventListener("orientationchange", updateViewportHeight);
-      window.removeEventListener("orientationchange", updateOrientation);
-      window.removeEventListener("orientationchange", updateScreenSize);
-      cleanup();
-      delete (window as any).responsiveContext;
+      // Clean up event listeners
+      if (typeof window !== 'undefined') {
+        window.removeEventListener("resize", handleResize);
+      }
+      
+      // Reset optimizations
+      if (typeof document !== 'undefined') {
+        if (disableAnimationsOnMobile && (isMobile || isTablet)) {
+          document.documentElement.classList.remove("disable-animations");
+        }
+        
+        if (optimizeForTouch && (isMobile || isTablet)) {
+          document.documentElement.classList.remove("touch-device");
+        }
+      }
     };
-  }, [breakpoints]);
-
-  // Create context value
-  const contextValue = {
-    orientation,
-    screenSize,
-    viewportHeight,
-    breakpoints,
-  };
-
-  return (
-    <div className="responsive-layout-optimizer" data-orientation={orientation} data-screen-size={screenSize}>
-      {children}
-    </div>
-  );
+  }, [
+    isMobile, 
+    isTablet, 
+    disableAnimationsOnMobile, 
+    enablePullToRefresh, 
+    optimizeForTouch, 
+    optimizeForKeyboard, 
+    optimizeForScreenReader
+  ]);
+  
+  // Render appropriate layout based on screen size
+  if (!isClient) {
+    return <>{children}</>;
+  }
+  
+  if (screenSize === "mobile" && mobileLayout) {
+    return <>{mobileLayout}</>;
+  }
+  
+  if (screenSize === "tablet" && tabletLayout) {
+    return <>{tabletLayout}</>;
+  }
+  
+  if (screenSize === "desktop" && desktopLayout) {
+    return <>{desktopLayout}</>;
+  }
+  
+  // Apply responsive styles to children
+  const responsiveChildren = React.Children.map(children, (child) => {
+    if (!React.isValidElement(child)) {
+      return child;
+    }
+    
+    // Add responsive props to child components
+    const responsiveProps: Record<string, any> = {
+      "data-screen-size": screenSize,
+      "data-orientation": orientation
+    };
+    
+    if (screenSize === "mobile" || screenSize === "tablet") {
+      responsiveProps["data-mobile"] = true;
+    }
+    
+    return React.cloneElement(child, responsiveProps);
+  });
+  
+  return <>{responsiveChildren}</>;
 }
