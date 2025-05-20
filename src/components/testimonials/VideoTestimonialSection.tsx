@@ -1,85 +1,92 @@
 
-import dynamic from "next/dynamic";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import ErrorBoundary from "@/components/ErrorBoundary";
+import React from "react";
+import { Card, CardContent } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Play } from "lucide-react";
 import ClientOnlyWithFallback from "@/components/ClientOnlyWithFallback";
 
-// Dynamically import the VideoTestimonialGrid component with SSR disabled
-const VideoTestimonialGrid = dynamic(() => import("./VideoTestimonialGrid"), { ssr: false });
+interface VideoTestimonial {
+  id: string;
+  title: string;
+  description: string;
+  thumbnailUrl: string;
+  videoUrl: string;
+  patientName: string;
+  patientAge?: number;
+  concern: string;
+}
 
-// Sample video testimonial data
-const sampleVideos = [
-  {
-    id: "1",
-    title: "Finding Hope Through Depression",
-    description: "Sarah shares her journey of overcoming depression with therapy",
-    videoUrl: "/videos/testimonial-1.mp4",
-    thumbnailUrl: "https://images.unsplash.com/photo-1544717305-2782549b5136",
-    duration: "2:15",
-    category: "Depression & Anxiety",
-    tags: ["depression", "recovery", "hope"]
-  },
-  {
-    id: "2",
-    title: "Embracing My True Self",
-    description: "Alex discusses their gender identity journey and finding acceptance",
-    videoUrl: "/videos/testimonial-2.mp4",
-    thumbnailUrl: "https://images.unsplash.com/photo-1596075780750-81249df16d19",
-    duration: "3:45",
-    category: "Gender Identity",
-    tags: ["transgender", "acceptance", "growth"]
-  },
-  {
-    id: "3",
-    title: "Navigating Life Changes",
-    description: "Michael shares how therapy helped him through career transition",
-    videoUrl: "/videos/testimonial-3.mp4",
-    thumbnailUrl: "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4",
-    duration: "2:30",
-    category: "Life Transitions",
-    tags: ["career", "change", "growth"]
-  }
-];
+interface VideoTestimonialSectionProps {
+  title?: string;
+  description?: string;
+  testimonials: VideoTestimonial[];
+}
 
-export default function VideoTestimonialSection() {
+export default function VideoTestimonialSection({
+  title = "Hear From Our Clients",
+  description = "Real stories from real people who have experienced positive changes through therapy",
+  testimonials
+}: VideoTestimonialSectionProps) {
   return (
-    <section className="py-20 bg-gray-50">
-      <div className="container mx-auto px-4 md:px-6 lg:px-8">
+    <section className="py-12 px-4 sm:px-6 lg:px-8 bg-white">
+      <div className="max-w-7xl mx-auto">
         <div className="text-center mb-12">
-          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
-            Real Stories of Transformation
-          </h2>
-          <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-            Hear directly from clients about their therapy journeys and the positive changes they've experienced.
-          </p>
+          <h2 className="text-3xl font-bold text-gray-900 mb-4">{title}</h2>
+          <p className="text-xl text-gray-600 max-w-3xl mx-auto">{description}</p>
         </div>
         
-        <Card>
-          <CardHeader>
-            <CardTitle>Client Video Testimonials</CardTitle>
-            <CardDescription>
-              Watch stories from real clients who have found healing and growth through therapy.
-              All testimonials shared with explicit permission and some details changed to protect privacy.
-            </CardDescription>
-          </CardHeader>
-          
-          <CardContent>
-            <ErrorBoundary componentName="Video Testimonials">
-              <ClientOnlyWithFallback 
-                skeletonHeight="h-96" 
-                skeletonClassName="rounded-lg"
-                fallback={
-                  <div className="text-center p-8 bg-sage-50 rounded-lg border border-sage-100">
-                    <p className="text-sage-800 font-medium">Loading video testimonials...</p>
-                  </div>
-                }
-              >
-                <VideoTestimonialGrid videos={sampleVideos} />
-              </ClientOnlyWithFallback>
-            </ErrorBoundary>
-          </CardContent>
-        </Card>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {testimonials.map((testimonial) => (
+            <VideoTestimonialCard key={testimonial.id} testimonial={testimonial} />
+          ))}
+        </div>
       </div>
     </section>
+  );
+}
+
+function VideoTestimonialCard({ testimonial }: { testimonial: VideoTestimonial }) {
+  return (
+    <Card className="overflow-hidden border-sage-200 hover:shadow-md transition-shadow duration-300 h-full flex flex-col">
+      <div className="relative aspect-video">
+        <ClientOnlyWithFallback
+          fallback={
+            <div className="w-full h-full bg-gray-200 animate-pulse flex items-center justify-center">
+              <span className="sr-only">Loading video thumbnail</span>
+            </div>
+          }
+        >
+          <div className="relative w-full h-full">
+            <img
+              src={testimonial.thumbnailUrl}
+              alt={`Thumbnail for ${testimonial.title} video testimonial`}
+              className="w-full h-full object-cover"
+            />
+            <div className="absolute inset-0 bg-black bg-opacity-30 flex items-center justify-center group-hover:bg-opacity-40 transition-all duration-300">
+              <Button 
+                variant="outline" 
+                size="icon" 
+                className="rounded-full w-16 h-16 bg-white bg-opacity-80 hover:bg-opacity-100 text-sage-700"
+                aria-label={`Play video: ${testimonial.title}`}
+              >
+                <Play className="h-8 w-8" />
+              </Button>
+            </div>
+          </div>
+        </ClientOnlyWithFallback>
+      </div>
+      
+      <CardContent className="flex-grow flex flex-col p-6">
+        <h3 className="text-xl font-bold text-gray-900 mb-2">{testimonial.title}</h3>
+        <p className="text-gray-600 mb-4 flex-grow">{testimonial.description}</p>
+        <div className="mt-auto">
+          <p className="font-medium text-gray-900">{testimonial.patientName}</p>
+          <p className="text-sm text-gray-500">
+            {testimonial.patientAge ? `${testimonial.patientAge}, ` : ""}
+            {testimonial.concern}
+          </p>
+        </div>
+      </CardContent>
+    </Card>
   );
 }

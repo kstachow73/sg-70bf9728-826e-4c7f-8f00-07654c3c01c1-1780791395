@@ -1,153 +1,169 @@
 
-// Accessibility utility functions and constants
+/**
+ * Accessibility utilities for improving website accessibility
+ */
 
-// Minimum contrast ratios for WCAG compliance
-export const WCAG_AA_NORMAL_TEXT = 4.5; // Minimum contrast for normal text (AA)
-export const WCAG_AA_LARGE_TEXT = 3.0; // Minimum contrast for large text (AA)
-export const WCAG_AAA_NORMAL_TEXT = 7.0; // Minimum contrast for normal text (AAA)
-export const WCAG_AAA_LARGE_TEXT = 4.5; // Minimum contrast for large text (AAA)
+/**
+ * Checks if a color has sufficient contrast against a background color
+ * 
+ * @param foreground - Foreground color in hex format (e.g., "#ffffff")
+ * @param background - Background color in hex format (e.g., "#000000")
+ * @param largeText - Whether the text is large (>= 18pt or >= 14pt bold)
+ * @returns Whether the contrast ratio meets WCAG AA standards
+ */
+export function hasEnoughContrast(
+  foreground: string,
+  background: string,
+  largeText = false
+): boolean {
+  const ratio = getContrastRatio(foreground, background);
+  return largeText ? ratio >= 3 : ratio >= 4.5;
+}
 
-// Function to calculate contrast ratio between two colors
-// Colors should be in RGB format: [r, g, b] where r, g, b are 0-255
-export function calculateContrastRatio(foreground: number[], background: number[]): number {
-  // Convert RGB to relative luminance
-  const getLuminance = (rgb: number[]): number => {
-    const [r, g, b] = rgb.map(val => {
-      const sRGB = val / 255;
-      return sRGB <= 0.03928
-        ? sRGB / 12.92
-        : Math.pow((sRGB + 0.055) / 1.055, 2.4);
-    });
-    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
-  };
-
-  const luminance1 = getLuminance(foreground);
-  const luminance2 = getLuminance(background);
-
-  // Calculate contrast ratio
-  const lighter = Math.max(luminance1, luminance2);
-  const darker = Math.min(luminance1, luminance2);
+/**
+ * Gets the contrast ratio between two colors
+ * 
+ * @param foreground - Foreground color in hex format (e.g., "#ffffff")
+ * @param background - Background color in hex format (e.g., "#000000")
+ * @returns Contrast ratio (1-21)
+ */
+export function getContrastRatio(foreground: string, background: string): number {
+  const fgLuminance = getLuminance(foreground);
+  const bgLuminance = getLuminance(background);
+  
+  const lighter = Math.max(fgLuminance, bgLuminance);
+  const darker = Math.min(fgLuminance, bgLuminance);
+  
   return (lighter + 0.05) / (darker + 0.05);
 }
 
-// Keyboard navigation helpers
-export const keyboardNavigation = {
-  // Focus trap for modals and dialogs
-  trapFocus: (element: HTMLElement): (() => void) => {
-    const focusableElements = element.querySelectorAll(
-      'a[href], button, textarea, input, select, [tabindex]:not([tabindex="-1"])'
-    );
-    
-    if (focusableElements.length === 0) return () => {};
-    
-    const firstElement = focusableElements[0] as HTMLElement;
-    const lastElement = focusableElements[focusableElements.length - 1] as HTMLElement;
-    
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key !== 'Tab') return;
-      
-      if (e.shiftKey) {
-        if (document.activeElement === firstElement) {
-          lastElement.focus();
-          e.preventDefault();
-        }
-      } else {
-        if (document.activeElement === lastElement) {
-          firstElement.focus();
-          e.preventDefault();
-        }
-      }
-    };
-    
-    element.addEventListener('keydown', handleKeyDown);
-    firstElement.focus();
-    
-    return () => {
-      element.removeEventListener('keydown', handleKeyDown);
-    };
-  },
+/**
+ * Gets the relative luminance of a color
+ * 
+ * @param color - Color in hex format (e.g., "#ffffff")
+ * @returns Relative luminance (0-1)
+ */
+function getLuminance(color: string): number {
+  const rgb = hexToRgb(color);
+  if (!rgb) return 0;
   
-  // Handle arrow key navigation for components like tabs, menus, etc.
-  arrowKeyNavigation: (
-    elements: HTMLElement[],
-    options: { vertical?: boolean; horizontal?: boolean; loop?: boolean } = {}
-  ): ((e: KeyboardEvent) => void) => {
-    const { vertical = true, horizontal = true, loop = true } = options;
-    
-    return (e: KeyboardEvent) => {
-      const currentIndex = elements.findIndex(el => el === document.activeElement);
-      if (currentIndex === -1) return;
-      
-      let nextIndex = currentIndex;
-      
-      if (horizontal && e.key === 'ArrowRight') {
-        nextIndex = currentIndex + 1;
-      } else if (horizontal && e.key === 'ArrowLeft') {
-        nextIndex = currentIndex - 1;
-      } else if (vertical && e.key === 'ArrowDown') {
-        nextIndex = currentIndex + 1;
-      } else if (vertical && e.key === 'ArrowUp') {
-        nextIndex = currentIndex - 1;
-      } else {
-        return;
-      }
-      
-      if (loop) {
-        nextIndex = (nextIndex + elements.length) % elements.length;
-      } else {
-        nextIndex = Math.max(0, Math.min(nextIndex, elements.length - 1));
-      }
-      
-      elements[nextIndex].focus();
-      e.preventDefault();
-    };
-  }
-};
-
-// ARIA live region announcement
-export function announce(message: string, priority: 'polite' | 'assertive' = 'polite'): void {
-  // Create or get existing live region
-  let liveRegion = document.getElementById('a11y-live-region');
+  const { r, g, b } = rgb;
   
-  if (!liveRegion) {
-    liveRegion = document.createElement('div');
-    liveRegion.id = 'a11y-live-region';
-    liveRegion.setAttribute('aria-live', priority);
-    liveRegion.setAttribute('aria-atomic', 'true');
-    liveRegion.setAttribute('role', 'status');
-    liveRegion.style.position = 'absolute';
-    liveRegion.style.width = '1px';
-    liveRegion.style.height = '1px';
-    liveRegion.style.padding = '0';
-    liveRegion.style.margin = '-1px';
-    liveRegion.style.overflow = 'hidden';
-    liveRegion.style.clip = 'rect(0, 0, 0, 0)';
-    liveRegion.style.whiteSpace = 'nowrap';
-    liveRegion.style.border = '0';
-    document.body.appendChild(liveRegion);
-  }
+  const [rs, gs, bs] = [r, g, b].map(c => {
+    const value = c / 255;
+    return value <= 0.03928
+      ? value / 12.92
+      : Math.pow((value + 0.055) / 1.055, 2.4);
+  });
   
-  // Set the priority
-  liveRegion.setAttribute('aria-live', priority);
-  
-  // Update the content to trigger announcement
-  liveRegion.textContent = '';
-  setTimeout(() => {
-    liveRegion.textContent = message;
-  }, 50);
+  return 0.2126 * rs + 0.7152 * gs + 0.0722 * bs;
 }
 
-// Accessible hide/show content
-export function visuallyHidden(): React.CSSProperties {
-  return {
-    position: 'absolute',
-    width: '1px',
-    height: '1px',
-    padding: '0',
-    margin: '-1px',
-    overflow: 'hidden',
-    clip: 'rect(0, 0, 0, 0)',
-    whiteSpace: 'nowrap',
-    borderWidth: '0'
-  };
+/**
+ * Converts a hex color to RGB
+ * 
+ * @param hex - Color in hex format (e.g., "#ffffff")
+ * @returns RGB color object or null if invalid
+ */
+function hexToRgb(hex: string): { r: number; g: number; b: number } | null {
+  const result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
+  return result
+    ? {
+        r: parseInt(result[1], 16),
+        g: parseInt(result[2], 16),
+        b: parseInt(result[3], 16)
+      }
+    : null;
+}
+
+/**
+ * Checks if a text is readable on a given background color
+ * 
+ * @param text - Text to check
+ * @param backgroundColor - Background color in hex format (e.g., "#ffffff")
+ * @param fontSize - Font size in pixels
+ * @param isBold - Whether the text is bold
+ * @returns Whether the text is readable
+ */
+export function isTextReadable(
+  text: string,
+  backgroundColor: string,
+  fontSize: number,
+  isBold = false
+): boolean {
+  const textColor = getTextColor(backgroundColor);
+  const isLargeText = fontSize >= 18 || (fontSize >= 14 && isBold);
+  
+  return hasEnoughContrast(textColor, backgroundColor, isLargeText);
+}
+
+/**
+ * Gets the recommended text color for a given background color
+ * 
+ * @param backgroundColor - Background color in hex format (e.g., "#ffffff")
+ * @returns Recommended text color in hex format
+ */
+export function getTextColor(backgroundColor: string): string {
+  const luminance = getLuminance(backgroundColor);
+  return luminance > 0.5 ? "#000000" : "#ffffff";
+}
+
+/**
+ * Checks if a page is keyboard navigable
+ * 
+ * @returns Whether the page is keyboard navigable
+ */
+export function isKeyboardNavigable(): boolean {
+  if (typeof document === 'undefined') return false;
+  
+  const interactiveElements = document.querySelectorAll('a, button, input, select, textarea, [tabindex]:not([tabindex="-1"])');
+  
+  // Check if there are any interactive elements
+  if (interactiveElements.length === 0) return false;
+  
+  // Check if any interactive elements have a negative tab index
+  for (let i = 0; i < interactiveElements.length; i++) {
+    const element = interactiveElements[i] as HTMLElement;
+    
+    // Check if the element is visible and not disabled
+    const style = window.getComputedStyle(element);
+    const isVisible = style.display !== 'none' && style.visibility !== 'hidden' && style.opacity !== '0';
+    const isDisabled = element.hasAttribute('disabled');
+    
+    if (isVisible && !isDisabled && element.tabIndex < 0) {
+      return false;
+    }
+  }
+  
+  return true;
+}
+
+/**
+ * Checks if a page has proper heading structure
+ * 
+ * @returns Whether the page has proper heading structure
+ */
+export function hasProperHeadingStructure(): boolean {
+  if (typeof document === 'undefined') return false;
+  
+  const headings = Array.from(document.querySelectorAll('h1, h2, h3, h4, h5, h6'));
+  
+  // Check if there is at least one h1
+  if (!headings.some(h => h.tagName === 'H1')) return false;
+  
+  // Check if headings are in order
+  let previousLevel = 0;
+  
+  for (const heading of headings) {
+    const currentLevel = parseInt(heading.tagName.substring(1), 10);
+    
+    // Heading levels should not skip (e.g., h1 to h3)
+    if (currentLevel > previousLevel + 1 && previousLevel !== 0) {
+      return false;
+    }
+    
+    previousLevel = currentLevel;
+  }
+  
+  return true;
 }

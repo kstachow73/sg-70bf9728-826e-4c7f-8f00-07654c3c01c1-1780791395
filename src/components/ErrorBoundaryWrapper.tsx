@@ -1,88 +1,75 @@
 
-import React, { Component, ErrorInfo, ReactNode } from "react";
-import { Button } from "@/components/ui/button";
-import { AlertTriangle } from "lucide-react";
+import React from "react";
+import ErrorBoundary from "./ErrorBoundary";
 
-interface Props {
-  children: ReactNode;
-  fallback?: ReactNode;
-  onError?: (error: Error, errorInfo: ErrorInfo) => void;
-  resetKeys?: any[];
+interface ErrorBoundaryWrapperProps {
+  children: React.ReactNode;
+  fallback?: React.ReactNode;
+  onError?: (error: Error, errorInfo: React.ErrorInfo) => void;
   componentName?: string;
 }
 
-interface State {
-  hasError: boolean;
-  error: Error | null;
+/**
+ * A wrapper component that provides error boundary functionality with improved error reporting
+ * 
+ * @param children - The content to render
+ * @param fallback - Optional custom fallback UI to show when an error occurs
+ * @param onError - Optional callback function to handle errors
+ * @param componentName - Optional name of the component for better error reporting
+ */
+export default function ErrorBoundaryWrapper({
+  children,
+  fallback,
+  onError,
+  componentName = "Component"
+}: ErrorBoundaryWrapperProps) {
+  const handleError = (error: Error, errorInfo: React.ErrorInfo) => {
+    // Log the error to the console
+    console.error(`Error in ${componentName}:`, error);
+    console.error("Component stack:", errorInfo.componentStack);
+    
+    // Send the error to an error tracking service if available
+    if (typeof window !== "undefined" && (window as any).errorTrackingService) {
+      (window as any).errorTrackingService.captureError(error, {
+        componentName,
+        componentStack: errorInfo.componentStack,
+        timestamp: new Date().toISOString()
+      });
+    }
+    
+    // Call the custom error handler if provided
+    if (onError) {
+      onError(error, errorInfo);
+    }
+  };
+  
+  return (
+    <ErrorBoundary 
+      fallback={fallback || <DefaultErrorFallback componentName={componentName} />}
+      onError={handleError}
+    >
+      {children}
+    </ErrorBoundary>
+  );
 }
 
-/**
- * Enhanced ErrorBoundary component to catch JavaScript errors anywhere in the child component tree,
- * log those errors, and display a fallback UI instead of the component tree that crashed.
- */
-export default class ErrorBoundaryWrapper extends Component<Props, State> {
-  constructor(props: Props) {
-    super(props);
-    this.state = { hasError: false, error: null };
-  }
-
-  static getDerivedStateFromError(error: Error): State {
-    // Update state so the next render will show the fallback UI
-    return { hasError: true, error };
-  }
-
-  componentDidCatch(error: Error, errorInfo: ErrorInfo): void {
-    // Log the error to an error reporting service
-    console.error(`ErrorBoundary caught an error in ${this.props.componentName || "a component"}:`, error, errorInfo);
-    
-    // Call the onError callback if provided
-    if (this.props.onError) {
-      this.props.onError(error, errorInfo);
-    }
-  }
-
-  componentDidUpdate(prevProps: Props): void {
-    // If resetKeys changed, reset the error boundary
-    if (
-      this.state.hasError &&
-      this.props.resetKeys &&
-      prevProps.resetKeys &&
-      this.props.resetKeys.some((key, index) => key !== prevProps.resetKeys?.[index])
-    ) {
-      this.reset();
-    }
-  }
-
-  reset = (): void => {
-    this.setState({ hasError: false, error: null });
-  };
-
-  render(): ReactNode {
-    if (this.state.hasError) {
-      // Render custom fallback UI if provided, otherwise render default fallback
-      if (this.props.fallback) {
-        return this.props.fallback;
-      }
-
-      return (
-        <div className="flex flex-col items-center justify-center p-8 rounded-lg border border-sage-200 bg-white shadow-sm">
-          <AlertTriangle className="h-12 w-12 text-sage-600 mb-4" />
-          <h2 className="text-xl font-semibold text-gray-900 mb-2">Something went wrong</h2>
-          <p className="text-gray-600 mb-4 text-center max-w-md">
-            {this.props.componentName 
-              ? `There was an error loading the ${this.props.componentName} component.` 
-              : this.state.error?.message || "An unexpected error occurred"}
-          </p>
-          <Button 
-            onClick={this.reset}
-            className="bg-sage-600 hover:bg-sage-700"
-          >
-            Try Again
-          </Button>
-        </div>
-      );
-    }
-
-    return this.props.children;
-  }
+function DefaultErrorFallback({ componentName }: { componentName: string }) {
+  return (
+    <div 
+      className="p-4 border border-red-300 bg-red-50 rounded-md text-red-800"
+      role="alert"
+      aria-live="assertive"
+    >
+      <h3 className="text-lg font-medium mb-2">Something went wrong</h3>
+      <p className="mb-2">
+        There was an error loading the {componentName.toLowerCase()}.
+      </p>
+      <button
+        onClick={() => window.location.reload()}
+        className="px-4 py-2 bg-red-100 hover:bg-red-200 text-red-800 rounded-md transition-colors"
+      >
+        Reload page
+      </button>
+    </div>
+  );
 }
