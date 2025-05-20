@@ -93,11 +93,11 @@ export default function TestimonialManager({ initialTestimonials = [], readOnly 
     const hasHalfStar = rating % 1 !== 0;
 
     for (let i = 0; i < fullStars; i++) {
-      stars.push(<Star key={`star-${i}`} className="h-5 w-5 fill-amber-400 text-amber-400" />);
+      stars.push(<Star key={`star-${i}`} className="h-5 w-5 fill-sage-400 text-sage-400" />);
     }
 
     if (hasHalfStar) {
-      stars.push(<StarHalf key="half-star" className="h-5 w-5 fill-amber-400 text-amber-400" />);
+      stars.push(<StarHalf key="half-star" className="h-5 w-5 fill-sage-400 text-sage-400" />);
     }
 
     return stars;

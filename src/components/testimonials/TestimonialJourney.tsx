@@ -80,7 +80,7 @@ export default function TestimonialJourney({ journeys }: TestimonialJourneyProps
               <CardHeader>
                 <div className="flex justify-between items-center">
                   <div>
-                    <Badge className="mb-2 bg-amber-100 text-amber-800 hover:bg-amber-200">
+                    <Badge className="mb-2 bg-sage-100 text-sage-800 hover:bg-sage-200">
                       {journey.concern}
                     </Badge>
                     <CardTitle className="text-2xl">{journey.clientName}'s Journey</CardTitle>
@@ -132,7 +132,7 @@ export default function TestimonialJourney({ journeys }: TestimonialJourneyProps
                             className="flex-1 h-1 bg-gray-200 first:rounded-l-full last:rounded-r-full"
                           >
                             <div 
-                              className={`h-full rounded-full ${index <= activeStep ? 'bg-amber-500' : 'bg-gray-200'}`}
+                              className={`h-full rounded-full ${index <= activeStep ? 'bg-sage-500' : 'bg-gray-200'}`}
                             />
                           </div>
                         ))}
@@ -145,7 +145,7 @@ export default function TestimonialJourney({ journeys }: TestimonialJourneyProps
                             variant="ghost"
                             size="sm"
                             onClick={() => setActiveStep(index)}
-                            className={`h-6 px-2 text-xs ${index === activeStep ? 'text-amber-700 font-medium' : 'text-gray-500'}`}
+                            className={`h-6 px-2 text-xs ${index === activeStep ? 'text-sage-700 font-medium' : 'text-gray-500'}`}
                           >
                             {index + 1}
                           </Button>
@@ -180,8 +180,8 @@ export default function TestimonialJourney({ journeys }: TestimonialJourneyProps
                     )}
                     
                     {currentStep.quote && (
-                      <div className="bg-amber-50 p-4 rounded-lg border border-amber-100 relative">
-                        <Quote className="h-8 w-8 text-amber-300 absolute -top-4 -left-2" />
+                      <div className="bg-sage-50 p-4 rounded-lg border border-sage-100 relative">
+                        <Quote className="h-8 w-8 text-sage-300 absolute -top-4 -left-2" />
                         <p className="text-gray-700 italic pl-6">"{currentStep.quote}"</p>
                       </div>
                     )}
