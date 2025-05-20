@@ -30,6 +30,9 @@ export default function ClientSideGoogleMap({
   zoom,
   apiKey = process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY
 }: ClientSideGoogleMapProps) {
+  // Log the API key (without revealing the full key) to help with debugging
+  console.log("Google Maps API Key available:", !!apiKey);
+  
   return (
     <GoogleMapClient 
       address={address} 
