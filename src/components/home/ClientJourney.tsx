@@ -32,7 +32,7 @@ export default function ClientJourney() {
           <Button 
             asChild 
             size="lg" 
-            className="bg-amber-600 hover:bg-amber-700 text-white h-12 px-8 text-base font-medium"
+            className="bg-sage-600 hover:bg-sage-700 text-white h-12 px-8 text-base font-medium"
           >
             <Link href="https://ahealthieryoucounselingcenter.clientsecure.me">
               Schedule Your First Appointment
