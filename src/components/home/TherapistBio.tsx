@@ -23,10 +23,10 @@ export default function TherapistBio() {
             }
           >
             <div className="flex flex-col md:flex-row items-center gap-8">
-              <div className="w-48 h-48 relative rounded-full overflow-hidden border-4 border-amber-100">
+              <div className="w-48 h-48 relative rounded-full overflow-hidden border-4 border-sage-100">
                 <Image
-                  src="/images/tamara-grigsby.jpg"
-                  alt="Tamara Grigsby, LMSW"
+                  src="/portrait-bottom-right-maspdqw7.png"
+                  alt="Kevin B. Stachowiak, LMSW"
                   fill
                   className="object-cover"
                   sizes="(max-width: 768px) 192px, 192px"
@@ -36,12 +36,12 @@ export default function TherapistBio() {
               
               <div className="flex-1 text-left">
                 <div className="flex flex-wrap gap-2 mb-4">
-                  <Badge className="bg-amber-100 text-amber-800">LMSW</Badge>
+                  <Badge className="bg-sage-100 text-sage-800">LMSW</Badge>
                   <Badge variant="outline">Licensed Therapist</Badge>
                   <Badge variant="outline">Gender-Affirming Care</Badge>
                 </div>
                 
-                <h3 className="text-2xl font-bold text-gray-900 mb-2">Tamara Grigsby, LMSW</h3>
+                <h3 className="text-2xl font-bold text-gray-900 mb-2">Kevin B. Stachowiak, MSW, LMSW</h3>
                 <p className="text-gray-600 mb-4">
                   Dedicated to providing compassionate, evidence-based therapy with over 10 years of experience helping clients navigate life's challenges and find their path to healing.
                 </p>
@@ -64,7 +64,7 @@ export default function TherapistBio() {
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div>
                     <h4 className="flex items-center gap-2 text-lg font-semibold mb-3">
-                      <Heart className="h-5 w-5 text-amber-600" />
+                      <Heart className="h-5 w-5 text-sage-600" />
                       Compassionate Care
                     </h4>
                     <p className="text-gray-600">
@@ -73,7 +73,7 @@ export default function TherapistBio() {
                   </div>
                   <div>
                     <h4 className="flex items-center gap-2 text-lg font-semibold mb-3">
-                      <Brain className="h-5 w-5 text-amber-600" />
+                      <Brain className="h-5 w-5 text-sage-600" />
                       Evidence-Based Methods
                     </h4>
                     <p className="text-gray-600">
@@ -91,7 +91,7 @@ export default function TherapistBio() {
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div>
                     <h4 className="flex items-center gap-2 text-lg font-semibold mb-3">
-                      <Sparkles className="h-5 w-5 text-amber-600" />
+                      <Sparkles className="h-5 w-5 text-sage-600" />
                       Areas of Focus
                     </h4>
                     <ul className="space-y-2 text-gray-600">
@@ -103,7 +103,7 @@ export default function TherapistBio() {
                   </div>
                   <div>
                     <h4 className="flex items-center gap-2 text-lg font-semibold mb-3">
-                      <Award className="h-5 w-5 text-amber-600" />
+                      <Award className="h-5 w-5 text-sage-600" />
                       Additional Training
                     </h4>
                     <ul className="space-y-2 text-gray-600">
@@ -124,7 +124,7 @@ export default function TherapistBio() {
                 <div className="space-y-4">
                   <div>
                     <h4 className="flex items-center gap-2 text-lg font-semibold mb-3">
-                      <GraduationCap className="h-5 w-5 text-amber-600" />
+                      <GraduationCap className="h-5 w-5 text-sage-600" />
                       Educational Background
                     </h4>
                     <ul className="space-y-2 text-gray-600">
@@ -144,7 +144,7 @@ export default function TherapistBio() {
                 <div className="space-y-4">
                   <div>
                     <h4 className="flex items-center gap-2 text-lg font-semibold mb-3">
-                      <Award className="h-5 w-5 text-amber-600" />
+                      <Award className="h-5 w-5 text-sage-600" />
                       Professional Experience
                     </h4>
                     <ul className="space-y-2 text-gray-600">
