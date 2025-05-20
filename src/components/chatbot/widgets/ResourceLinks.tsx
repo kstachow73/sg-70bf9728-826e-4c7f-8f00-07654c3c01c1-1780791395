@@ -40,7 +40,7 @@ const ResourceLinks: React.FC<ResourceLinksProps> = ({ setState, actionProvider 
       <div className="flex flex-col gap-2 mt-2 mb-4">
         <Button
           variant="outline"
-          className="flex items-center justify-start gap-2 border-amber-200 hover:bg-amber-50 hover:text-amber-700"
+          className="flex items-center justify-start gap-2 border-sage-200 hover:bg-sage-50 hover:text-sage-700"
           onClick={() => handleResourceClick("Mental Health Resources", "/resources")}
         >
           <BookOpen className="h-4 w-4" />
@@ -50,7 +50,7 @@ const ResourceLinks: React.FC<ResourceLinksProps> = ({ setState, actionProvider 
         
         <Button
           variant="outline"
-          className="flex items-center justify-start gap-2 border-amber-200 hover:bg-amber-50 hover:text-amber-700"
+          className="flex items-center justify-start gap-2 border-sage-200 hover:bg-sage-50 hover:text-sage-700"
           onClick={() => handleResourceClick("Insurance & Fees Information", "/insurance-fees")}
         >
           <FileText className="h-4 w-4" />
@@ -60,7 +60,7 @@ const ResourceLinks: React.FC<ResourceLinksProps> = ({ setState, actionProvider 
         
         <Button
           variant="outline"
-          className="flex items-center justify-start gap-2 border-amber-200 hover:bg-amber-50 hover:text-amber-700"
+          className="flex items-center justify-start gap-2 border-sage-200 hover:bg-sage-50 hover:text-sage-700"
           onClick={() => handleResourceClick("New Client Information", "/new-clients")}
         >
           <FileText className="h-4 w-4" />

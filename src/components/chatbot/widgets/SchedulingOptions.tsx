@@ -39,9 +39,9 @@ const SchedulingOptions: React.FC<SchedulingOptionsProps> = ({
   return (
     <div className="scheduling-options mt-2 mb-4">
       <div className="grid grid-cols-1 gap-3">
-        <div className="bg-amber-50 p-4 rounded-lg border border-amber-100">
+        <div className="bg-sage-50 p-4 rounded-lg border border-sage-100">
           <div className="flex items-center mb-2">
-            <Calendar className="h-5 w-5 text-amber-600 mr-2" />
+            <Calendar className="h-5 w-5 text-sage-600 mr-2" />
             <h4 className="font-medium text-gray-900">Online Scheduling</h4>
           </div>
           <p className="text-sm text-gray-600 mb-3">
@@ -49,7 +49,7 @@ const SchedulingOptions: React.FC<SchedulingOptionsProps> = ({
           </p>
           <Button 
             asChild
-            className="w-full bg-amber-600 hover:bg-amber-700 text-white"
+            className="w-full bg-sage-600 hover:bg-sage-700 text-white"
           >
             <Link 
               href="https://ahealthieryoucounselingcenter.clientsecure.me" 
@@ -62,9 +62,9 @@ const SchedulingOptions: React.FC<SchedulingOptionsProps> = ({
           </Button>
         </div>
 
-        <div className="bg-amber-50 p-4 rounded-lg border border-amber-100">
+        <div className="bg-sage-50 p-4 rounded-lg border border-sage-100">
           <div className="flex items-center mb-2">
-            <Phone className="h-5 w-5 text-amber-600 mr-2" />
+            <Phone className="h-5 w-5 text-sage-600 mr-2" />
             <h4 className="font-medium text-gray-900">Call Our Office</h4>
           </div>
           <p className="text-sm text-gray-600 mb-3">
@@ -73,7 +73,7 @@ const SchedulingOptions: React.FC<SchedulingOptionsProps> = ({
           <Button 
             asChild
             variant="outline"
-            className="w-full border-amber-300 text-amber-700 hover:bg-amber-50"
+            className="w-full border-sage-300 text-sage-700 hover:bg-sage-50"
           >
             <a href="tel:+18662272708">
               Call (866) 227-2708
@@ -81,16 +81,16 @@ const SchedulingOptions: React.FC<SchedulingOptionsProps> = ({
           </Button>
         </div>
 
-        <div className="bg-amber-50 p-4 rounded-lg border border-amber-100">
+        <div className="bg-sage-50 p-4 rounded-lg border border-sage-100">
           <div className="flex items-center mb-2">
-            <Mail className="h-5 w-5 text-amber-600 mr-2" />
+            <Mail className="h-5 w-5 text-sage-600 mr-2" />
             <h4 className="font-medium text-gray-900">Request Contact</h4>
           </div>
           <p className="text-sm text-gray-600 mb-3">
             Provide your information and we'll reach out to schedule your appointment.
           </p>
           <Button 
-            className="w-full border-amber-300 bg-white text-amber-700 hover:bg-amber-50"
+            className="w-full border-sage-300 bg-white text-sage-700 hover:bg-sage-50"
             onClick={() => handleOptionClick("request")}
           >
             Request Contact
