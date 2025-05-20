@@ -138,7 +138,7 @@ export default function BlogPage() {
         <div className="container mx-auto px-4 md:px-6 lg:px-8">
           <div className="max-w-5xl mx-auto">
             <div className="text-center mb-12">
-              <div className="inline-flex items-center gap-2 bg-amber-100 text-amber-800 px-3 py-1 rounded-full mb-4">
+              <div className="inline-flex items-center gap-2 bg-sage-100 text-sage-800 px-3 py-1 rounded-full mb-4">
                 <BookOpen className="h-4 w-4" />
                 <span className="text-sm font-medium">Mental Health Blog</span>
               </div>
@@ -154,7 +154,7 @@ export default function BlogPage() {
                 <Input
                   type="search"
                   placeholder="Search articles by topic, keyword, or category..."
-                  className="pl-10 h-12 rounded-full border-amber-200"
+                  className="pl-10 h-12 rounded-full border-sage-200"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                 />
@@ -168,7 +168,7 @@ export default function BlogPage() {
                 <Card>
                   <CardHeader>
                     <CardTitle className="flex items-center gap-2">
-                      <Calendar className="h-5 w-5 text-amber-600" />
+                      <Calendar className="h-5 w-5 text-sage-600" />
                       Popular Topics
                     </CardTitle>
                   </CardHeader>
@@ -180,7 +180,7 @@ export default function BlogPage() {
                         <Link key={tag} href={`/blog/tag/${tag}`}>
                           <Badge 
                             variant="outline"
-                            className="cursor-pointer hover:bg-amber-50 border-amber-200"
+                            className="cursor-pointer hover:bg-sage-50 border-sage-200"
                           >
                             #{tag}
                           </Badge>
@@ -193,7 +193,7 @@ export default function BlogPage() {
                 <Card>
                   <CardHeader>
                     <CardTitle className="flex items-center gap-2">
-                      <Tag className="h-5 w-5 text-amber-600" />
+                      <Tag className="h-5 w-5 text-sage-600" />
                       Subscribe
                     </CardTitle>
                   </CardHeader>
@@ -206,7 +206,7 @@ export default function BlogPage() {
                       placeholder="Your email address" 
                       className="mb-3" 
                     />
-                    <Button className="w-full bg-amber-600 hover:bg-amber-700">
+                    <Button className="w-full bg-sage-600 hover:bg-sage-700">
                       Subscribe
                     </Button>
                   </CardContent>
