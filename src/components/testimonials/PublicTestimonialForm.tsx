@@ -121,8 +121,8 @@ export default function PublicTestimonialForm({ onSubmit, className }: PublicTes
         </CardHeader>
         <CardContent>
           <p className="text-center text-gray-600 mb-4">
-            We appreciate you taking the time to share your experience. Your feedback helps others
-            understand the value of our services.
+            I appreciate you taking the time to share your experience. Your feedback helps others
+            understand the value of my services.
           </p>
           <Button 
             className="w-full" 
@@ -150,7 +150,7 @@ export default function PublicTestimonialForm({ onSubmit, className }: PublicTes
       <CardHeader>
         <CardTitle>Share Your Experience</CardTitle>
         <CardDescription>
-          We value your feedback! Please share your experience with our therapy services.
+          I value your feedback! Please share your experience with my therapy services.
         </CardDescription>
       </CardHeader>
       <CardContent>
@@ -204,7 +204,7 @@ export default function PublicTestimonialForm({ onSubmit, className }: PublicTes
               name="content"
               value={formData.content}
               onChange={handleInputChange}
-              placeholder="Please share your experience with our services..."
+              placeholder="Please share your experience with my services..."
               rows={5}
               required
             />

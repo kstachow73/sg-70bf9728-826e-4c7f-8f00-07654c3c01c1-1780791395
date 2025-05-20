@@ -17,9 +17,9 @@ export default function PatientPortalPage() {
     <Layout>
       <Head>
         <title>Patient Portal | A Healthier You Counseling Center</title>
-        <meta name="description" content="Access your therapy documents, appointments, and secure messages through our HIPAA-compliant patient portal." />
+        <meta name="description" content="Access your therapy documents, appointments, and secure messages through my HIPAA-compliant patient portal." />
         <meta property="og:title" content="Patient Portal | A Healthier You Counseling Center" />
-        <meta property="og:description" content="Access your therapy documents, appointments, and secure messages through our HIPAA-compliant patient portal." />
+        <meta property="og:description" content="Access your therapy documents, appointments, and secure messages through my HIPAA-compliant patient portal." />
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://ahycc.com/patient-portal" />
       </Head>
@@ -30,7 +30,7 @@ export default function PatientPortalPage() {
         <div className="max-w-4xl mx-auto mb-12 text-center">
           <h1 className="text-3xl md:text-4xl font-bold mb-4">Patient Portal</h1>
           <p className="text-lg text-gray-600">
-            Securely access your therapy documents, manage appointments, and communicate with your therapist.
+            Securely access your therapy documents, manage appointments, and communicate with me directly.
           </p>
         </div>
         
@@ -39,7 +39,7 @@ export default function PatientPortalPage() {
             <Shield className="h-5 w-5 text-sage-500" />
             <AlertTitle>HIPAA Compliant & Secure</AlertTitle>
             <AlertDescription>
-              Our patient portal uses advanced encryption and security measures to protect your personal health information.
+              My patient portal uses advanced encryption and security measures to protect your personal health information.
             </AlertDescription>
           </Alert>
         </div>
@@ -81,7 +81,7 @@ export default function PatientPortalPage() {
             <div className="bg-sage-50 rounded-lg p-6">
               <h3 className="text-lg font-medium mb-3">Need Help?</h3>
               <p className="mb-4 text-sm">
-                If you're having trouble accessing your portal account, please contact our office for assistance.
+                If you're having trouble accessing your portal account, please contact me directly for assistance.
               </p>
               <div className="text-sm">
                 <p className="font-medium">Phone:</p>
@@ -94,8 +94,8 @@ export default function PatientPortalPage() {
             <div className="bg-sage-50 rounded-lg p-6">
               <h3 className="text-lg font-medium mb-3">First Time Users</h3>
               <p className="text-sm">
-                New patients will receive portal login information after their first appointment. 
-                If you haven't received your login details, please contact our office.
+                New patients will receive portal login information after your first appointment. 
+                If you haven't received your login details, please contact me directly.
               </p>
             </div>
           </div>
