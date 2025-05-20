@@ -34,6 +34,7 @@ export default function ClientSideGoogleMap({
   const [googleMapsApiKey, setGoogleMapsApiKey] = useState<string | undefined>(apiKey);
   const [isLoading, setIsLoading] = useState(true);
   const [hasError, setHasError] = useState(false);
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
   
   // Try to get API key from environment if not provided as prop
   useEffect(() => {
@@ -64,18 +65,28 @@ export default function ClientSideGoogleMap({
     if (!googleMapsApiKey) {
       console.warn("No Google Maps API key available - map may not display correctly");
       setHasError(true);
+      setErrorMessage("Missing Google Maps API key");
     }
   }, [googleMapsApiKey]);
   
   // Handle errors
-  const handleMapError = () => {
-    console.error("Error loading Google Map");
+  const handleMapError = (error: string) => {
+    console.error("Error loading Google Map:", error);
     setHasError(true);
+    setErrorMessage(error);
   };
   
   // If still loading or has error, show static map
   if (isLoading || hasError) {
-    return <StaticLocationMap address={address} className={className} />;
+    return (
+      <div className={className}>
+        <StaticLocationMap 
+          address={address} 
+          className={className} 
+          errorMessage={errorMessage}
+        />
+      </div>
+    );
   }
   
   return (
@@ -86,6 +97,7 @@ export default function ClientSideGoogleMap({
       zoom={zoom} 
       apiKey={googleMapsApiKey}
       showNearbyLandmarks={true}
+      onError={handleMapError}
     />
   );
 }

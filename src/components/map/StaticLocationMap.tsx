@@ -1,13 +1,18 @@
 
-import { MapPin, Phone, Mail, ExternalLink } from "lucide-react";
+import { MapPin, Phone, Mail, ExternalLink, AlertTriangle } from "lucide-react";
 import Link from "next/link";
 
 interface StaticLocationMapProps {
   address: string;
   className?: string;
+  errorMessage?: string | null;
 }
 
-export default function StaticLocationMap({ address, className = "h-48" }: StaticLocationMapProps) {
+export default function StaticLocationMap({ 
+  address, 
+  className = "h-48",
+  errorMessage = null
+}: StaticLocationMapProps) {
   // Encode the address for use in a Google Maps URL
   const encodedAddress = encodeURIComponent(address);
   const googleMapsUrl = `https://maps.google.com/?q=${encodedAddress}`;
@@ -23,6 +28,13 @@ export default function StaticLocationMap({ address, className = "h-48" }: Stati
       >
         <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-b from-sage-50 to-white">
           <div className="text-center p-6 max-w-xs">
+            {errorMessage && (
+              <div className="mb-4 p-2 bg-amber-50 border border-amber-200 rounded-md text-amber-700 text-xs flex items-center">
+                <AlertTriangle className="h-4 w-4 mr-1.5 flex-shrink-0" />
+                <span>Interactive map unavailable: {errorMessage}</span>
+              </div>
+            )}
+            
             <div className="bg-sage-100 p-3 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4 shadow-sm">
               <MapPin className="h-8 w-8 text-sage-600" />
             </div>
