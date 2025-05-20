@@ -219,13 +219,35 @@ export default function Footer() {
             </div>
             
             <h3 className="text-lg font-bold text-gray-900 mb-4">Location</h3>
-            {/* Interactive Google Map */}
-            <div className="h-48 rounded-lg overflow-hidden shadow-sm border border-gray-200">
+            {/* Interactive Google Map - Increased height for better visibility */}
+            <div className="h-80 rounded-lg overflow-hidden shadow-md border border-gray-200 hover:shadow-lg transition-shadow duration-300">
               <ClientSideGoogleMap 
                 address={officeAddress} 
-                className="h-48"
+                className="h-80"
                 zoom={15}
+                apiKey="AIzaSyA0o8gm1KCgzgucvn9Lr16kL4DD5fFzb8g"
               />
+            </div>
+            
+            {/* Map action buttons */}
+            <div className="flex gap-2 mt-3">
+              <a 
+                href={`https://maps.google.com/?q=${encodedAddress}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex-1 flex items-center justify-center px-3 py-2 bg-sage-600 text-white text-sm font-medium rounded-md hover:bg-sage-700 transition-colors"
+              >
+                <MapPin className="h-4 w-4 mr-1.5" />
+                View Larger Map
+              </a>
+              <a 
+                href={`https://www.google.com/maps/dir/?api=1&destination=${encodedAddress}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex-1 flex items-center justify-center px-3 py-2 bg-blue-600 text-white text-sm font-medium rounded-md hover:bg-blue-700 transition-colors"
+              >
+                Get Directions
+              </a>
             </div>
           </div>
         </div>
