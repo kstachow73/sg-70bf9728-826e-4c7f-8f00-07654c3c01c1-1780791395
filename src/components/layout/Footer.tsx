@@ -7,6 +7,8 @@ import dynamic from "next/dynamic";
 
 // Dynamically import Logo with SSR disabled
 const Logo = dynamic(() => import("./Logo"), { ssr: false });
+// Dynamically import the Google Map component
+const ClientSideGoogleMap = dynamic(() => import("../map/ClientSideGoogleMap"), { ssr: false });
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
@@ -217,28 +219,13 @@ export default function Footer() {
             </div>
             
             <h3 className="text-lg font-bold text-gray-900 mb-4">Location</h3>
-            {/* Simple location card instead of Google Maps iframe */}
-            <div className="h-48 rounded-lg overflow-hidden shadow-sm border border-gray-200 bg-white">
-              <a 
-                href={`https://maps.google.com/?q=${encodedAddress}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="block h-full w-full relative"
-              >
-                <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-b from-sage-50 to-white">
-                  <div className="text-center p-6 max-w-xs">
-                    <div className="bg-sage-100 p-3 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4 shadow-sm">
-                      <MapPin className="h-8 w-8 text-sage-600" />
-                    </div>
-                    <h3 className="font-bold text-gray-900 text-lg mb-2">A Healthier You Counseling Center</h3>
-                    <p className="text-gray-700 mb-3 text-sm">{officeAddress}</p>
-                    
-                    <div className="inline-flex items-center px-4 py-2 rounded-md bg-sage-600 text-white text-sm font-medium hover:bg-sage-700 transition-colors shadow-sm">
-                      View on Google Maps
-                    </div>
-                  </div>
-                </div>
-              </a>
+            {/* Interactive Google Map */}
+            <div className="h-48 rounded-lg overflow-hidden shadow-sm border border-gray-200">
+              <ClientSideGoogleMap 
+                address={officeAddress} 
+                className="h-48"
+                zoom={15}
+              />
             </div>
           </div>
         </div>
