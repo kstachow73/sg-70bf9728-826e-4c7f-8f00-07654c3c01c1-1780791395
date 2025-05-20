@@ -81,25 +81,21 @@ export default function Header() {
     >
       <div className="container mx-auto px-4 md:px-6 lg:px-8 max-w-[1400px]">
         <div className="flex items-center justify-between">
-          <div className="flex items-center">
-            <Link href="/" className="flex items-center">
-              <div className="relative h-10 w-10 mr-3">
-                <Image 
-                  src="/ahycc-transparent-logo-mar6gb1g.png"
-                  alt="A Healthier You Counseling Center Logo"
-                  fill
-                  className="object-contain"
-                  priority
-                />
-              </div>
-              <div>
-                <span className="font-bold text-lg text-gray-900">A Healthier You Counseling Center</span>
-              </div>
-            </Link>
-          </div>
+          <Link href="/" className="flex items-center shrink-0">
+            <div className="relative h-10 w-10 mr-3">
+              <Image 
+                src="/ahycc-transparent-logo-mar6gb1g.png"
+                alt="A Healthier You Counseling Center Logo"
+                fill
+                className="object-contain"
+                priority
+              />
+            </div>
+            <span className="font-bold text-base md:text-lg text-gray-900 whitespace-nowrap">A Healthier You</span>
+          </Link>
 
           {!isMobile ? (
-            <nav className="hidden md:flex items-center space-x-1">
+            <nav className="hidden md:flex items-center space-x-1 overflow-x-auto">
               {navItems.map((item, index) => {
                 if (item.children) {
                   return (
@@ -142,10 +138,10 @@ export default function Header() {
             </nav>
           ) : null}
 
-          <div className="flex items-center">
+          <div className="flex items-center shrink-0">
             <Button
               asChild
-              className="bg-amber-500 hover:bg-amber-600 text-white hidden md:flex h-9 px-4 text-sm"
+              className="bg-amber-500 hover:bg-amber-600 text-white hidden md:flex h-9 px-4 text-sm whitespace-nowrap"
             >
               <Link href="/new-clients">
                 <Calendar className="h-4 w-4 mr-1.5" />
@@ -182,8 +178,9 @@ export default function Header() {
                               className="object-contain"
                             />
                           </div>
-                          <div className="text-sm font-bold text-gray-900">
-                            A Healthier You Counseling Center
+                          <div className="flex flex-col">
+                            <span className="font-bold text-sm text-gray-900">A Healthier You</span>
+                            <span className="text-xs text-gray-600">Counseling Center</span>
                           </div>
                         </Link>
                         <Button
