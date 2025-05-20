@@ -40,6 +40,7 @@ export default function ClientSideGoogleMap({
       height={height} 
       zoom={zoom} 
       apiKey={apiKey}
+      showNearbyLandmarks={true}
     />
   );
 }
