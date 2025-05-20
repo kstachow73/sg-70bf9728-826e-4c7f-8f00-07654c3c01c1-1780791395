@@ -46,7 +46,7 @@ export default function AboutPage() {
               
               <div className="bg-amber-50 p-6 rounded-lg text-center max-w-md">
                 <h3 className="text-xl font-semibold mb-1">Kevin B. Stachowiak, MSW, LMSW</h3>
-                <p className="text-gray-600">Licensed Master Social Worker</p>
+                <p className="text-gray-600">Licensed Masters Social Worker</p>
               </div>
             </div>
           </div>
@@ -163,7 +163,7 @@ export default function AboutPage() {
                   <div className="md:w-2/3">
                     <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-4">My Professional Background</h2>
                     <p className="text-lg text-gray-700 mb-4">
-                      As a Licensed Master Social Worker (LMSW), I've received specialized training in mental health treatment with a focus on depression and anxiety. My education and clinical experience have equipped me with the knowledge and skills to provide effective, evidence-based therapy.
+                      As a Licensed Masters Social Worker (LMSW), I've received specialized training in mental health treatment with a focus on depression and anxiety. My education and clinical experience have equipped me with the knowledge and skills to provide effective, evidence-based therapy.
                     </p>
                     <p className="text-lg text-gray-700">
                       I'm committed to ongoing professional development and regularly participate in continuing education to stay current with the latest research and therapeutic approaches, including additional training in gender-affirming care. This ensures I can offer you the most effective strategies for addressing your unique concerns.

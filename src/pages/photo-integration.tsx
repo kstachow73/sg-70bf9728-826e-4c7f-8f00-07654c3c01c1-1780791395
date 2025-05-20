@@ -505,12 +505,12 @@ export default function PhotoIntegrationPage() {
                         </div>
                         <div>
                           <h2 className="text-2xl font-bold mb-2">Kevin B. Stachowiak, MSW, LMSW</h2>
-                          <p className="text-gray-600">Licensed Master Social Worker</p>
+                          <p className="text-gray-600">Licensed Masters Social Worker</p>
                         </div>
                       </div>
                       
                       <p className="text-gray-700 mb-4">
-                        As a Licensed Master Social Worker (LMSW), I bring a compassionate and evidence-based approach to therapy. My practice focuses on creating a safe, non-judgmental space where you can explore challenges and develop practical skills for lasting change.
+                        As a Licensed Masters Social Worker (LMSW), I bring a compassionate and evidence-based approach to therapy. My practice focuses on creating a safe, non-judgmental space where you can explore challenges and develop practical skills for lasting change.
                       </p>
                       
                       <div className="bg-white p-4 rounded-lg border border-amber-100">

@@ -166,7 +166,7 @@ export default function BlogPost({ post }: BlogPostProps) {
             </div>
           </div>
           <p className="text-gray-700">
-            Kevin B. Stachowiak, MSW, LMSW is a Licensed Master Social Worker specializing in depression, anxiety, and gender-affirming care. He provides compassionate, evidence-based therapy at A Healthier You Counseling Center in Grand Blanc, Michigan.
+            Kevin B. Stachowiak, MSW, LMSW is a Licensed Masters Social Worker specializing in depression, anxiety, and gender-affirming care. He provides compassionate, evidence-based therapy at A Healthier You Counseling Center in Grand Blanc, Michigan.
           </p>
         </div>
       </article>

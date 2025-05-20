@@ -131,7 +131,7 @@ export default function TherapistBio() {
                     <ul className="space-y-2 text-gray-600">
                       <li>• Master of Social Work (MSW) - University of Michigan</li>
                       <li>• Bachelor of Science in Psychology - University of Michigan</li>
-                      <li>• Licensed Master Social Worker (LMSW) - State of Michigan</li>
+                      <li>• Licensed Masters Social Worker (LMSW) - State of Michigan</li>
                     </ul>
                   </div>
                 </div>
