@@ -5,7 +5,7 @@ import "@/styles/globals.css";
 import "@/styles/light-sage.css";
 import dynamic from "next/dynamic";
 import { useEffect, useState } from "react";
-import { ErrorBoundary } from "@/components/ErrorBoundary";
+import ErrorBoundary from "@/components/ErrorBoundary";
 
 const DynamicAnalytics = dynamic(() => import("@/components/analytics/AnalyticsProvider"), {
   ssr: false,
@@ -20,7 +20,7 @@ export default function App({ Component, pageProps }: AppProps) {
   }, []);
 
   return (
-    <ErrorBoundary>
+    <ErrorBoundary componentName="Application">
       <Component {...pageProps} />
       <Toaster />
       {isBrowser && <DynamicAnalytics />}

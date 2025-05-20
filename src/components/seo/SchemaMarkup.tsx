@@ -7,12 +7,20 @@ interface SchemaMarkupProps {
   data: SchemaData;
 }
 
+/**
+ * Component for adding structured data schema markup to pages
+ * Generates JSON-LD schema for SEO and rich search results
+ */
 export default function SchemaMarkup({ type, data }: SchemaMarkupProps) {
   const generateSchema = () => {
     try {
+      // Ensure all required properties are present based on schema type
+      if (!data["@type"]) {
+        data = { ...data, "@type": type };
+      }
+      
       const baseSchema = {
         "@context": "https://schema.org",
-        "@type": type,
         ...data
       };
 
@@ -29,7 +37,7 @@ export default function SchemaMarkup({ type, data }: SchemaMarkupProps) {
   return (
     <Head>
       <script
-        key={`schema-${type}-${Date.now()}`}
+        key={`schema-${type}-${Math.random().toString(36).substring(2, 9)}`}
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: schemaString }}
       />
