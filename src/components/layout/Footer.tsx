@@ -7,6 +7,7 @@ import dynamic from "next/dynamic";
 
 // Dynamically import Logo with SSR disabled
 const Logo = dynamic(() => import("./Logo"), { ssr: false });
+const ClientSideGoogleMap = dynamic(() => import("../map/ClientSideGoogleMap"), { ssr: false });
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
@@ -217,18 +218,13 @@ export default function Footer() {
             </div>
             
             <h3 className="text-lg font-bold text-gray-900 mb-4">Location</h3>
-            {/* Use a direct Google Maps embed with a specific location */}
+            {/* Use ClientSideGoogleMap component for interactive map */}
             <div className="h-48 rounded-lg overflow-hidden shadow-sm border border-gray-200">
-              <iframe 
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2935.1731103108125!2d-83.63116548453856!3d42.62756797916941!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8824d1c5e2a9d9f7%3A0x5e1a8a5a8e3b6a0a!2s10751%20S%20Saginaw%20St%2C%20Grand%20Blanc%2C%20MI%2048439!5e0!3m2!1sen!2sus!4v1621436289123!5m2!1sen!2sus"
-                width="100%" 
-                height="100%" 
-                style={{ border: 0 }} 
-                allowFullScreen 
-                loading="lazy" 
-                referrerPolicy="no-referrer-when-downgrade"
-                title="A Healthier You Counseling Center location"
-              ></iframe>
+              <ClientSideGoogleMap 
+                address={officeAddress}
+                height="100%"
+                zoom={15}
+              />
             </div>
           </div>
         </div>

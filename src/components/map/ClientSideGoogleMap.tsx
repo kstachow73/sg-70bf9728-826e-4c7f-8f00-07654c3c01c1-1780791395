@@ -20,13 +20,15 @@ interface ClientSideGoogleMapProps {
   className?: string;
   height?: string;
   zoom?: number;
+  apiKey?: string;
 }
 
 export default function ClientSideGoogleMap({
   address,
   className,
   height,
-  zoom
+  zoom,
+  apiKey = process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY
 }: ClientSideGoogleMapProps) {
   return (
     <GoogleMapClient 
@@ -34,6 +36,7 @@ export default function ClientSideGoogleMap({
       className={className} 
       height={height} 
       zoom={zoom} 
+      apiKey={apiKey}
     />
   );
 }

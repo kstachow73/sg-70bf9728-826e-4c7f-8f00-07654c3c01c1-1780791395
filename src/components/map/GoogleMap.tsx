@@ -10,6 +10,7 @@ interface GoogleMapProps {
   className?: string;
   height?: string;
   zoom?: number;
+  apiKey?: string;
 }
 
 // Add global type for window with Google Maps callback
@@ -24,7 +25,8 @@ export default function GoogleMap({
   address, 
   className = "h-48", 
   height = "100%", 
-  zoom = 15 
+  zoom = 15,
+  apiKey = process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY || ""
 }: GoogleMapProps) {
   const [isLoaded, setIsLoaded] = useState(false);
   const [mapError, setMapError] = useState(false);
@@ -70,7 +72,7 @@ export default function GoogleMap({
 
     // Load Google Maps API
     const script = document.createElement("script");
-    script.src = `https://maps.googleapis.com/maps/api/js?key=&libraries=places&callback=initGoogleMap`;
+    script.src = `https://maps.googleapis.com/maps/api/js?key=${apiKey}&libraries=places&callback=initGoogleMap`;
     script.async = true;
     script.defer = true;
     script.onerror = () => {
@@ -93,7 +95,7 @@ export default function GoogleMap({
         script.parentNode.removeChild(script);
       }
     };
-  }, [initializeMap]);
+  }, [initializeMap, apiKey]);
 
   useEffect(() => {
     if (isLoaded) {
