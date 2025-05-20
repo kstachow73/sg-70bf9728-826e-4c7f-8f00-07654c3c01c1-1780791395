@@ -17,7 +17,7 @@ export default function MichiganResources() {
         keywords="Michigan mental health resources, Grand Blanc therapy resources, Michigan support groups, Genesee County mental health, Michigan seasonal depression, Michigan therapist"
       />
       
-      <section className="py-12 bg-amber-50">
+      <section className="py-12 bg-sage-50">
         <div className="container mx-auto px-4 md:px-6 lg:px-8 max-w-[2000px]">
           <div className="max-w-3xl mx-auto text-center mb-12">
             <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Michigan Mental Health Resources</h1>
@@ -40,7 +40,7 @@ export default function MichiganResources() {
                 <Card>
                   <CardHeader>
                     <CardTitle className="flex items-center">
-                      <MapPin className="h-5 w-5 text-amber-600 mr-2" />
+                      <MapPin className="h-5 w-5 text-sage-600 mr-2" />
                       Grand Blanc Community Resources
                     </CardTitle>
                     <CardDescription>Support services in our local community</CardDescription>
@@ -49,7 +49,7 @@ export default function MichiganResources() {
                     <div className="space-y-2">
                       <h3 className="font-medium">Genesee Health System</h3>
                       <p className="text-sm text-gray-600">Comprehensive mental health services for Genesee County residents.</p>
-                      <div className="flex items-center text-sm text-amber-700">
+                      <div className="flex items-center text-sm text-sage-700">
                         <Phone className="h-4 w-4 mr-1" />
                         <a href="tel:+18102574500" className="hover:underline">(810) 257-3705</a>
                       </div>
@@ -66,7 +66,7 @@ export default function MichiganResources() {
                     </div>
                   </CardContent>
                   <CardFooter>
-                    <Button asChild variant="outline" className="w-full border-amber-200 text-amber-700 hover:bg-amber-50">
+                    <Button asChild variant="outline" className="w-full border-sage-200 text-sage-700 hover:bg-sage-50">
                       <Link href="/resources/community">
                         View All Local Resources
                         <ExternalLink className="h-4 w-4 ml-2" />
@@ -78,7 +78,7 @@ export default function MichiganResources() {
                 <Card>
                   <CardHeader>
                     <CardTitle className="flex items-center">
-                      <Heart className="h-5 w-5 text-amber-600 mr-2" />
+                      <Heart className="h-5 w-5 text-sage-600 mr-2" />
                       Support Groups
                     </CardTitle>
                     <CardDescription>Connect with others in the Grand Blanc area</CardDescription>
@@ -103,7 +103,7 @@ export default function MichiganResources() {
                     <Button 
                       onClick={() => window.open("https://www.namigenesee.org/support-groups", "_blank", "noopener,noreferrer")}
                       variant="outline" 
-                      className="w-full border-amber-200 text-amber-700 hover:bg-amber-50"
+                      className="w-full border-sage-200 text-sage-700 hover:bg-sage-50"
                     >
                       Find a Support Group
                       <ExternalLink className="h-4 w-4 ml-2" />
@@ -118,7 +118,7 @@ export default function MichiganResources() {
               <Card>
                 <CardHeader>
                   <CardTitle className="flex items-center">
-                    <Shield className="h-5 w-5 text-amber-600 mr-2" />
+                    <Shield className="h-5 w-5 text-sage-600 mr-2" />
                     Michigan State Mental Health Programs
                   </CardTitle>
                   <CardDescription>State-funded resources and programs</CardDescription>
@@ -126,7 +126,7 @@ export default function MichiganResources() {
                 <CardContent>
                   <div className="space-y-6">
                     <div className="grid gap-4 md:grid-cols-2">
-                      <div className="bg-amber-50 p-4 rounded-lg border border-amber-100">
+                      <div className="bg-sage-50 p-4 rounded-lg border border-sage-100">
                         <h3 className="font-medium mb-2">Michigan Department of Health and Human Services</h3>
                         <p className="text-sm text-gray-600 mb-3">
                           Statewide mental health services, resources, and program information.
@@ -135,14 +135,14 @@ export default function MichiganResources() {
                           onClick={() => window.open("https://www.michigan.gov/mdhhs/adult-child-serv/mentalhealth", "_blank", "noopener,noreferrer")}
                           variant="outline" 
                           size="sm"
-                          className="w-full border-amber-200 text-amber-700 hover:bg-amber-50"
+                          className="w-full border-sage-200 text-sage-700 hover:bg-sage-50"
                         >
                           Visit Website
                           <ExternalLink className="h-3 w-3 ml-1" />
                         </Button>
                       </div>
                       
-                      <div className="bg-amber-50 p-4 rounded-lg border border-amber-100">
+                      <div className="bg-sage-50 p-4 rounded-lg border border-sage-100">
                         <h3 className="font-medium mb-2">Community Mental Health Association of Michigan</h3>
                         <p className="text-sm text-gray-600 mb-3">
                           Find your local Community Mental Health services and programs.
@@ -151,7 +151,7 @@ export default function MichiganResources() {
                           onClick={() => window.open("https://cmham.org/", "_blank", "noopener,noreferrer")}
                           variant="outline" 
                           size="sm"
-                          className="w-full border-amber-200 text-amber-700 hover:bg-amber-50"
+                          className="w-full border-sage-200 text-sage-700 hover:bg-sage-50"
                         >
                           Find Local CMH
                           <ExternalLink className="h-3 w-3 ml-1" />
@@ -166,15 +166,15 @@ export default function MichiganResources() {
                       </p>
                       <ul className="text-sm space-y-2">
                         <li className="flex items-start">
-                          <span className="text-amber-600 mr-2">•</span>
+                          <span className="text-sage-600 mr-2">•</span>
                           <span>Michigan's Mental Health Parity Law requires insurance plans to cover mental health services</span>
                         </li>
                         <li className="flex items-start">
-                          <span className="text-amber-600 mr-2">•</span>
+                          <span className="text-sage-600 mr-2">•</span>
                           <span>Medicaid expansion in Michigan (Healthy Michigan Plan) includes mental health coverage</span>
                         </li>
                         <li className="flex items-start">
-                          <span className="text-amber-600 mr-2">•</span>
+                          <span className="text-sage-600 mr-2">•</span>
                           <span>Michigan Medicare plans include mental health benefits</span>
                         </li>
                       </ul>
@@ -225,8 +225,8 @@ export default function MichiganResources() {
                     <div>
                       <h3 className="font-medium mb-3">Evidence-Based Treatments for SAD</h3>
                       <div className="grid gap-4 md:grid-cols-3">
-                        <div className="bg-amber-50 p-4 rounded-lg border border-amber-100">
-                          <h4 className="font-medium text-amber-800 mb-2">Light Therapy</h4>
+                        <div className="bg-sage-50 p-4 rounded-lg border border-sage-100">
+                          <h4 className="font-medium text-sage-800 mb-2">Light Therapy</h4>
                           <p className="text-sm text-gray-600 mb-3">
                             Using a light therapy box that mimics outdoor light can help regulate mood and improve symptoms.
                           </p>
@@ -234,15 +234,15 @@ export default function MichiganResources() {
                             onClick={() => window.open("https://www.mayoclinic.org/tests-procedures/light-therapy/about/pac-20384604", "_blank", "noopener,noreferrer")}
                             variant="outline" 
                             size="sm"
-                            className="w-full border-amber-200 text-amber-700 hover:bg-amber-50"
+                            className="w-full border-sage-200 text-sage-700 hover:bg-sage-50"
                           >
                             Learn More
                             <ExternalLink className="h-3 w-3 ml-1" />
                           </Button>
                         </div>
                         
-                        <div className="bg-amber-50 p-4 rounded-lg border border-amber-100">
-                          <h4 className="font-medium text-amber-800 mb-2">Vitamin D</h4>
+                        <div className="bg-sage-50 p-4 rounded-lg border border-sage-100">
+                          <h4 className="font-medium text-sage-800 mb-2">Vitamin D</h4>
                           <p className="text-sm text-gray-600 mb-3">
                             Supplementation may help, as Michigan winters can lead to vitamin D deficiency due to limited sun exposure.
                           </p>
@@ -250,15 +250,15 @@ export default function MichiganResources() {
                             onClick={() => window.open("https://www.health.harvard.edu/blog/vitamin-d-and-depression-2022121323858", "_blank", "noopener,noreferrer")}
                             variant="outline" 
                             size="sm"
-                            className="w-full border-amber-200 text-amber-700 hover:bg-amber-50"
+                            className="w-full border-sage-200 text-sage-700 hover:bg-sage-50"
                           >
                             Learn More
                             <ExternalLink className="h-3 w-3 ml-1" />
                           </Button>
                         </div>
                         
-                        <div className="bg-amber-50 p-4 rounded-lg border border-amber-100">
-                          <h4 className="font-medium text-amber-800 mb-2">Cognitive Behavioral Therapy</h4>
+                        <div className="bg-sage-50 p-4 rounded-lg border border-sage-100">
+                          <h4 className="font-medium text-sage-800 mb-2">Cognitive Behavioral Therapy</h4>
                           <p className="text-sm text-gray-600 mb-3">
                             CBT adapted for SAD can help change negative thoughts and behaviors related to winter.
                           </p>
@@ -266,7 +266,7 @@ export default function MichiganResources() {
                             onClick={() => window.open("https://portal.monarchtherapy.com/", "_blank", "noopener,noreferrer")}
                             variant="outline" 
                             size="sm"
-                            className="w-full border-amber-200 text-amber-700 hover:bg-amber-50"
+                            className="w-full border-sage-200 text-sage-700 hover:bg-sage-50"
                           >
                             Schedule Therapy
                             <Calendar className="h-3 w-3 ml-1" />
@@ -277,7 +277,7 @@ export default function MichiganResources() {
                   </div>
                 </CardContent>
                 <CardFooter>
-                  <Button asChild className="w-full bg-amber-600 hover:bg-amber-700">
+                  <Button asChild className="w-full bg-sage-600 hover:bg-sage-700">
                     <Link href="/resources/seasonal-depression">
                       View Complete Michigan SAD Guide
                     </Link>
@@ -342,7 +342,7 @@ export default function MichiganResources() {
                             24/7 crisis services for Genesee County residents.
                           </p>
                           <p className="text-sm font-medium">
-                            Crisis Line: <a href="tel:+18102574500" className="text-amber-700 hover:underline">(810) 257-3740</a>
+                            Crisis Line: <a href="tel:+18102574500" className="text-sage-700 hover:underline">(810) 257-3740</a>
                           </p>
                         </div>
                         
@@ -352,7 +352,7 @@ export default function MichiganResources() {
                             Peer support line for non-emergency emotional support.
                           </p>
                           <p className="text-sm font-medium">
-                            Call: <a href="tel:+18887335500" className="text-amber-700 hover:underline">(888) 733-7753</a>
+                            Call: <a href="tel:+18887335500" className="text-sage-700 hover:underline">(888) 733-7753</a>
                           </p>
                           <p className="text-sm text-gray-500">
                             Hours: 10am-2am, 7 days a week
@@ -365,7 +365,7 @@ export default function MichiganResources() {
                             Statewide crisis and access line for Michigan residents.
                           </p>
                           <p className="text-sm font-medium">
-                            Call: <a href="tel:+18449642244" className="text-amber-700 hover:underline">(844) 964-2244</a>
+                            Call: <a href="tel:+18449642244" className="text-sage-700 hover:underline">(844) 964-2244</a>
                           </p>
                           <p className="text-sm text-gray-500">
                             Available 24/7 in select counties, expanding statewide
@@ -377,7 +377,7 @@ export default function MichiganResources() {
                 </CardContent>
                 <CardFooter className="bg-gray-50 border-t border-gray-100">
                   <p className="text-sm text-gray-600 w-full text-center">
-                    If you're a current client in crisis, please call our office at <a href="tel:+18662272708" className="font-medium text-amber-700 hover:underline">(866) 227-2708</a> during business hours.
+                    If you're a current client in crisis, please call our office at <a href="tel:+18662272708" className="font-medium text-sage-700 hover:underline">(866) 227-2708</a> during business hours.
                   </p>
                 </CardFooter>
               </Card>
@@ -397,45 +397,45 @@ export default function MichiganResources() {
             </div>
             
             <div className="grid gap-6 md:grid-cols-3 mb-10">
-              <Card className="border-amber-200">
+              <Card className="border-sage-200">
                 <CardContent className="p-6">
                   <div className="text-center">
-                    <p className="text-4xl font-bold text-amber-600 mb-2">1 in 5</p>
+                    <p className="text-4xl font-bold text-sage-600 mb-2">1 in 5</p>
                     <p className="text-gray-700">Michigan adults experience a mental health condition each year</p>
                   </div>
                 </CardContent>
               </Card>
               
-              <Card className="border-amber-200">
+              <Card className="border-sage-200">
                 <CardContent className="p-6">
                   <div className="text-center">
-                    <p className="text-4xl font-bold text-amber-600 mb-2">40%</p>
+                    <p className="text-4xl font-bold text-sage-600 mb-2">40%</p>
                     <p className="text-gray-700">Higher rates of depression during Michigan winters compared to summer</p>
                   </div>
                 </CardContent>
               </Card>
               
-              <Card className="border-amber-200">
+              <Card className="border-sage-200">
                 <CardContent className="p-6">
                   <div className="text-center">
-                    <p className="text-4xl font-bold text-amber-600 mb-2">60%</p>
+                    <p className="text-4xl font-bold text-sage-600 mb-2">60%</p>
                     <p className="text-gray-700">Of Michigan adults with mental illness don't receive treatment</p>
                   </div>
                 </CardContent>
               </Card>
             </div>
             
-            <div className="bg-amber-50 p-6 rounded-lg border border-amber-100">
+            <div className="bg-sage-50 p-6 rounded-lg border border-sage-100">
               <div className="flex flex-col md:flex-row items-center gap-6">
                 <div className="md:w-1/4">
-                  <BookOpen className="h-16 w-16 text-amber-600 mx-auto" />
+                  <BookOpen className="h-16 w-16 text-sage-600 mx-auto" />
                 </div>
                 <div className="md:w-3/4 text-center md:text-left">
                   <h3 className="text-xl font-bold text-gray-900 mb-3">Download Our Michigan Mental Health Guide</h3>
                   <p className="text-gray-600 mb-4">
                     Our comprehensive guide includes local resources, insurance information, and self-help strategies specific to Michigan residents.
                   </p>
-                  <Button className="bg-amber-600 hover:bg-amber-700">
+                  <Button className="bg-sage-600 hover:bg-sage-700">
                     Download Free Guide
                   </Button>
                 </div>
