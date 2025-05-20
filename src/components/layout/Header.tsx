@@ -91,11 +91,11 @@ export default function Header() {
                 priority
               />
             </div>
-            <span className="font-bold text-base md:text-lg text-gray-900 whitespace-nowrap">A Healthier You</span>
+            <span className="font-bold text-base md:text-lg text-gray-900 whitespace-nowrap">A Healthier You Counseling Center</span>
           </Link>
 
           {!isMobile ? (
-            <nav className="hidden md:flex items-center space-x-1 overflow-x-auto">
+            <nav className="hidden md:flex items-center space-x-1">
               {navItems.map((item, index) => {
                 if (item.children) {
                   return (
@@ -141,7 +141,7 @@ export default function Header() {
           <div className="flex items-center shrink-0">
             <Button
               asChild
-              className="bg-amber-500 hover:bg-amber-600 text-white hidden md:flex h-9 px-4 text-sm whitespace-nowrap"
+              className="bg-amber-500 hover:bg-amber-600 text-white hidden md:flex h-9 px-4 text-sm"
             >
               <Link href="/new-clients">
                 <Calendar className="h-4 w-4 mr-1.5" />
@@ -178,9 +178,8 @@ export default function Header() {
                               className="object-contain"
                             />
                           </div>
-                          <div className="flex flex-col">
-                            <span className="font-bold text-sm text-gray-900">A Healthier You</span>
-                            <span className="text-xs text-gray-600">Counseling Center</span>
+                          <div className="text-sm font-bold text-gray-900">
+                            A Healthier You Counseling Center
                           </div>
                         </Link>
                         <Button

@@ -62,7 +62,7 @@ export default function Hero() {
                 <div className="absolute -inset-2 bg-amber-200 rounded-lg blur-xl opacity-20"></div>
                 <div className="relative bg-white rounded-lg shadow-md overflow-hidden border border-amber-100">
                   <div className="flex flex-col md:flex-row">
-                    <div className="md:w-2/5">
+                    <div className="md:w-1/2">
                       <div className="relative h-64 md:h-full">
                         <Image
                           src="/portrait-bottom-right-maspdqw7.png"
@@ -73,7 +73,7 @@ export default function Hero() {
                         />
                       </div>
                     </div>
-                    <div className="md:w-3/5 p-5">
+                    <div className="md:w-1/2 p-5">
                       <h2 className="text-xl font-bold text-gray-900 mb-1">Kevin B. Stachowiak, MSW, LMSW</h2>
                       <p className="text-sm text-gray-600 mb-3">Licensed Masters Social Worker</p>
                       <p className="text-sm text-gray-700">

@@ -85,7 +85,7 @@ export default function About() {
           
           <div className="order-1 lg:order-2 flex justify-center">
             <div className="relative max-w-md">
-              <div className="absolute -inset-4 bg-amber-100 rounded-full blur-3xl opacity-20"></div>
+              <div className="absolute -inset-4 bg-amber-100 rounded-lg blur-3xl opacity-20"></div>
               <div className="relative">
                 <div className="bg-white rounded-lg shadow-md overflow-hidden border border-amber-100">
                   <Image
@@ -93,7 +93,7 @@ export default function About() {
                     alt="A Healthier You Counseling Center"
                     width={500}
                     height={375}
-                    className="w-full h-auto object-cover"
+                    className="w-full h-auto object-cover rounded-lg"
                   />
                   <div className="p-6">
                     <h3 className="text-xl font-bold text-gray-900 mb-2">Our Mission</h3>
