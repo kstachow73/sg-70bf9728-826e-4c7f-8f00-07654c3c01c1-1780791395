@@ -195,7 +195,7 @@ export default function QuickAssessment() {
   const progress = ((currentQuestion + 1) / questions.length) * 100;
 
   return (
-    <Card className="w-full max-w-3xl mx-auto border-amber-200">
+    <Card className="w-full max-w-3xl mx-auto border-sage-200">
       {!showResults ? (
         <>
           <CardHeader>
@@ -219,11 +219,11 @@ export default function QuickAssessment() {
                 className="space-y-3"
               >
                 {questions[currentQuestion].options.map((option) => (
-                  <div key={option.value} className="flex items-center space-x-2 border border-gray-200 rounded-md p-3 hover:bg-amber-50 transition-colors">
+                  <div key={option.value} className="flex items-center space-x-2 border border-gray-200 rounded-md p-3 hover:bg-sage-50 transition-colors">
                     <RadioGroupItem 
                       value={option.value} 
                       id={`option-${option.value}`} 
-                      className="text-amber-600"
+                      className="text-sage-600"
                     />
                     <Label 
                       htmlFor={`option-${option.value}`}
@@ -241,7 +241,7 @@ export default function QuickAssessment() {
               variant="outline"
               onClick={handlePrevious}
               disabled={currentQuestion === 0}
-              className="border-amber-300 text-amber-700 hover:bg-amber-50"
+              className="border-sage-300 text-sage-700 hover:bg-sage-50"
             >
               <ArrowLeft className="mr-2 h-4 w-4" />
               Previous
@@ -262,7 +262,7 @@ export default function QuickAssessment() {
               ) : totalScore <= 10 ? (
                 <Info className="ml-2 h-5 w-5 text-blue-500" />
               ) : (
-                <AlertCircle className="ml-2 h-5 w-5 text-amber-500" />
+                <AlertCircle className="ml-2 h-5 w-5 text-sage-500" />
               )}
             </CardTitle>
             <CardDescription>
@@ -306,7 +306,7 @@ export default function QuickAssessment() {
                     key={index}
                     asChild
                     variant="outline" 
-                    className="w-full justify-start border-amber-200 hover:bg-amber-50 text-amber-700"
+                    className="w-full justify-start border-sage-200 hover:bg-sage-50 text-sage-700"
                   >
                     <Link href={link.url}>
                       {link.label}
@@ -329,13 +329,13 @@ export default function QuickAssessment() {
             <Button
               variant="outline"
               onClick={handleReset}
-              className="border-amber-300 text-amber-700 hover:bg-amber-50"
+              className="border-sage-300 text-sage-700 hover:bg-sage-50"
             >
               Take Assessment Again
             </Button>
             
             <Button 
-              className="bg-amber-600 hover:bg-amber-700"
+              className="bg-sage-600 hover:bg-sage-700"
               onClick={() => window.open("https://portal.monarchtherapy.com/", "_blank", "noopener,noreferrer")}
             >
               Schedule a Consultation

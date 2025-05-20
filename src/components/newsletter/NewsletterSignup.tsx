@@ -23,11 +23,11 @@ export default function NewsletterSignup() {
   };
 
   return (
-    <Card className="border-amber-200 bg-amber-50/50 overflow-hidden">
+    <Card className="border-sage-200 bg-sage-50/50 overflow-hidden">
       <CardContent className="p-6">
         <div className="flex items-start mb-4">
-          <div className="bg-amber-100 p-2 rounded-full mr-3 mt-1">
-            <Mail className="h-5 w-5 text-amber-600" />
+          <div className="bg-sage-100 p-2 rounded-full mr-3 mt-1">
+            <Mail className="h-5 w-5 text-sage-600" />
           </div>
           <div>
             <h3 className="text-xl font-semibold text-gray-900 mb-2">
@@ -58,11 +58,11 @@ export default function NewsletterSignup() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 required
-                className="border-amber-200 focus:border-amber-400 focus:ring-amber-400"
+                className="border-sage-200 focus:border-sage-400 focus:ring-sage-400"
               />
               <Button 
                 type="submit" 
-                className="bg-amber-600 hover:bg-amber-700 h-11"
+                className="bg-sage-600 hover:bg-sage-700 h-11"
                 disabled={isLoading}
               >
                 {isLoading ? "Subscribing..." : "Subscribe"}
