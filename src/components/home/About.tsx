@@ -13,7 +13,7 @@ export default function About() {
             
             <div className="space-y-4 text-gray-600">
               <p>
-                At A Healthier You Counseling Center, we believe in <span className="text-amber-600 font-semibold">empowering you to thrive, not just survive</span>. Our approach to therapy is centered on helping you develop the skills and insights needed to overcome challenges and build a more fulfilling life.
+                At A Healthier You Counseling Center, we believe in <span className="text-sage-600 font-semibold">empowering you to thrive, not just survive</span>. Our approach to therapy is centered on helping you develop the skills and insights needed to overcome challenges and build a more fulfilling life.
               </p>
               
               <p>
@@ -26,7 +26,7 @@ export default function About() {
             </div>
             
             <div className="mt-8">
-              <Button asChild variant="outline" className="border-amber-400 text-amber-700 hover:bg-amber-50">
+              <Button asChild variant="outline" className="border-sage-400 text-sage-700 hover:bg-sage-50">
                 <Link href="/about">
                   Learn More About Us
                 </Link>
@@ -35,7 +35,7 @@ export default function About() {
           </div>
           
           <div className="relative">
-            <div className="bg-amber-50 p-8 rounded-lg border border-amber-200">
+            <div className="bg-sage-50 p-8 rounded-lg border border-sage-200">
               <div className="flex items-center mb-6">
                 <div className="w-20 h-20 rounded-full overflow-hidden mr-4">
                   <Image 
@@ -67,7 +67,7 @@ export default function About() {
               </div>
               
               <div className="mt-6">
-                <Button asChild size="sm" className="bg-amber-600 hover:bg-amber-700 text-white">
+                <Button asChild size="sm" className="bg-sage-600 hover:bg-sage-700 text-white">
                   <Link href="/about#therapist">
                     Read Full Bio
                   </Link>
@@ -75,8 +75,8 @@ export default function About() {
               </div>
             </div>
             
-            <div className="absolute -bottom-6 -right-6 w-24 h-24 bg-amber-100 rounded-full -z-10"></div>
-            <div className="absolute -top-6 -left-6 w-32 h-32 bg-amber-200 rounded-full opacity-50 -z-10"></div>
+            <div className="absolute -bottom-6 -right-6 w-24 h-24 bg-sage-100 rounded-full -z-10"></div>
+            <div className="absolute -top-6 -left-6 w-32 h-32 bg-sage-200 rounded-full opacity-50 -z-10"></div>
           </div>
         </div>
       </div>
