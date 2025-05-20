@@ -42,8 +42,8 @@ const blogPosts = [
     slug: "managing-seasonal-depression-michigan",
     featuredImage: "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4",
     author: {
-      name: "Tamara Grigsby",
-      avatar: "/images/tamara-grigsby.jpg",
+      name: "Kevin B. Stachowiak",
+      avatar: "/portrait-bottom-right-maspdqw7.png",
       role: "LMSW, Therapist"
     },
     date: new Date().toISOString(),
@@ -90,7 +90,7 @@ export default function BlogPostPage() {
     url: `https://ahycc.com/blog/${post.slug}`,
     author: {
       "@type": "Person",
-      name: post.author.name,
+      name: "Kevin B. Stachowiak",
       url: "https://ahycc.com/about"
     },
     publisher: {

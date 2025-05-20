@@ -24,8 +24,8 @@ const blogPosts = [
     slug: "managing-seasonal-depression-michigan",
     featuredImage: "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4",
     author: {
-      name: "Tamara Grigsby",
-      avatar: "/images/tamara-grigsby.jpg",
+      name: "Kevin B. Stachowiak",
+      avatar: "/portrait-bottom-right-maspdqw7.png",
       role: "LMSW, Therapist"
     },
     date: new Date().toISOString(),
@@ -44,8 +44,8 @@ const blogPosts = [
     slug: "evidence-based-anxiety-techniques",
     featuredImage: "https://images.unsplash.com/photo-1499209974431-9dddcece7f88",
     author: {
-      name: "Tamara Grigsby",
-      avatar: "/images/tamara-grigsby.jpg",
+      name: "Kevin B. Stachowiak",
+      avatar: "/portrait-bottom-right-maspdqw7.png",
       role: "LMSW, Therapist"
     },
     date: new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString(),
@@ -63,8 +63,8 @@ const blogPosts = [
     slug: "supporting-transgender-child-guide",
     featuredImage: "https://images.unsplash.com/photo-1560807707-8cc77767d783",
     author: {
-      name: "Tamara Grigsby",
-      avatar: "/images/tamara-grigsby.jpg",
+      name: "Kevin B. Stachowiak",
+      avatar: "/portrait-bottom-right-maspdqw7.png",
       role: "LMSW, Therapist"
     },
     date: new Date(Date.now() - 14 * 24 * 60 * 60 * 1000).toISOString(),
@@ -82,8 +82,8 @@ const blogPosts = [
     slug: "navigating-life-transitions",
     featuredImage: "https://images.unsplash.com/photo-1454789548928-9efd52dc4031",
     author: {
-      name: "Tamara Grigsby",
-      avatar: "/images/tamara-grigsby.jpg",
+      name: "Kevin B. Stachowiak",
+      avatar: "/portrait-bottom-right-maspdqw7.png",
       role: "LMSW, Therapist"
     },
     date: new Date(Date.now() - 21 * 24 * 60 * 60 * 1000).toISOString(),
@@ -108,7 +108,7 @@ export default function BlogPage() {
     url: "https://ahycc.com/blog",
     author: {
       "@type": "Person",
-      name: "Tamara Grigsby",
+      name: "Kevin B. Stachowiak",
       url: "https://ahycc.com/about"
     },
     publisher: {

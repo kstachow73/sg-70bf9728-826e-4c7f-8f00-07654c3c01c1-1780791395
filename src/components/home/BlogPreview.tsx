@@ -19,8 +19,8 @@ const featuredPosts = [
     slug: "managing-seasonal-depression-michigan",
     featuredImage: "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4",
     author: {
-      name: "Tamara Grigsby",
-      avatar: "/images/tamara-grigsby.jpg",
+      name: "Kevin B. Stachowiak",
+      avatar: "/portrait-bottom-right-maspdqw7.png",
       role: "LMSW, Therapist"
     },
     date: new Date().toISOString(),
@@ -35,8 +35,8 @@ const featuredPosts = [
     slug: "evidence-based-anxiety-techniques",
     featuredImage: "https://images.unsplash.com/photo-1499209974431-9dddcece7f88",
     author: {
-      name: "Tamara Grigsby",
-      avatar: "/images/tamara-grigsby.jpg",
+      name: "Kevin B. Stachowiak",
+      avatar: "/portrait-bottom-right-maspdqw7.png",
       role: "LMSW, Therapist"
     },
     date: new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString(),
@@ -51,8 +51,8 @@ const featuredPosts = [
     slug: "supporting-transgender-child-guide",
     featuredImage: "https://images.unsplash.com/photo-1560807707-8cc77767d783",
     author: {
-      name: "Tamara Grigsby",
-      avatar: "/images/tamara-grigsby.jpg",
+      name: "Kevin B. Stachowiak",
+      avatar: "/portrait-bottom-right-maspdqw7.png",
       role: "LMSW, Therapist"
     },
     date: new Date(Date.now() - 14 * 24 * 60 * 60 * 1000).toISOString(),
