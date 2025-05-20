@@ -12,7 +12,7 @@ export default function TelehealthPage() {
   const serviceData: ServiceData = {
     "@type": "Service",
     name: "Telehealth Therapy Services",
-    description: "Secure, convenient online therapy sessions from the comfort of your home. HIPAA-compliant video sessions with Kevin B. Stachowiak, LMSW.",
+    description: "Secure, convenient online therapy sessions from the comfort of your home. HIPAA-compliant video sessions with Kevin B. Stachowiak, MSW, LMSW.",
     provider: {
       "@type": "Organization",
       name: "A Healthier You Counseling Center",
@@ -34,7 +34,7 @@ export default function TelehealthPage() {
         <title>Telehealth Therapy Services | A Healthier You Counseling Center</title>
         <meta 
           name="description" 
-          content="Convenient, secure online therapy from the comfort of your home. HIPAA-compliant telehealth sessions with Kevin B. Stachowiak, LMSW in Michigan."
+          content="Convenient, secure online therapy from the comfort of your home. HIPAA-compliant telehealth sessions with Kevin B. Stachowiak, MSW, LMSW in Michigan."
         />
       </Head>
 
