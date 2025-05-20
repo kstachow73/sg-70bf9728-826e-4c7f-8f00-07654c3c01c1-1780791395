@@ -246,7 +246,7 @@ export default function VideoCreatorContent() {
   }, []);
   
   return (
-    <section className="py-16 bg-gradient-to-b from-amber-50 to-white">
+    <section className="py-16 bg-gradient-to-b from-sage-50 to-white">
       <div className="container mx-auto px-4 md:px-6 lg:px-8 max-w-[2000px]">
         <div className="text-center mb-12">
           <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 mb-6">
@@ -330,7 +330,7 @@ export default function VideoCreatorContent() {
                       
                       {isProcessing && (
                         <div className="mt-4 text-center">
-                          <RefreshCw className="h-5 w-5 text-amber-600 animate-spin mx-auto mb-2" />
+                          <RefreshCw className="h-5 w-5 text-sage-600 animate-spin mx-auto mb-2" />
                           <p className="text-sm text-gray-600">Processing image...</p>
                         </div>
                       )}
@@ -503,7 +503,7 @@ export default function VideoCreatorContent() {
                       {!videoSrc && !isGenerating && (
                         <Button 
                           onClick={generateVideo}
-                          className="bg-amber-600 hover:bg-amber-700 mb-4"
+                          className="bg-sage-600 hover:bg-sage-700 mb-4"
                           disabled={!processedImage || !audioSrc || isGenerating}
                         >
                           <Play className="h-4 w-4 mr-2" />
@@ -518,7 +518,7 @@ export default function VideoCreatorContent() {
                           </p>
                           <div className="w-full bg-gray-200 rounded-full h-2.5">
                             <div 
-                              className="bg-amber-600 h-2.5 rounded-full" 
+                              className="bg-sage-600 h-2.5 rounded-full" 
                               style={{ width: `${generationProgress}%` }}
                             />
                           </div>
@@ -528,7 +528,7 @@ export default function VideoCreatorContent() {
                       {videoSrc && !isGenerating && (
                         <div className="flex space-x-4 mb-6">
                           <Button 
-                            className="bg-amber-600 hover:bg-amber-700 flex-1"
+                            className="bg-sage-600 hover:bg-sage-700 flex-1"
                             onClick={() => {
                               if (videoRef.current) {
                                 videoRef.current.play();
@@ -629,25 +629,25 @@ export default function VideoCreatorContent() {
             </TabsContent>
           </Tabs>
           
-          <div className="mt-8 bg-amber-50 p-6 rounded-lg">
+          <div className="mt-8 bg-sage-50 p-6 rounded-lg">
             <h3 className="text-xl font-semibold text-gray-900 mb-4">
               How to Use Your Talking Head Video
             </h3>
             <ul className="space-y-2 text-gray-700">
               <li className="flex items-start">
-                <span className="bg-amber-100 text-amber-800 rounded-full w-6 h-6 flex items-center justify-center mr-2 mt-0.5 flex-shrink-0">1</span>
+                <span className="bg-sage-100 text-sage-800 rounded-full w-6 h-6 flex items-center justify-center mr-2 mt-0.5 flex-shrink-0">1</span>
                 <span>Add it to your website's homepage as a personal introduction</span>
               </li>
               <li className="flex items-start">
-                <span className="bg-amber-100 text-amber-800 rounded-full w-6 h-6 flex items-center justify-center mr-2 mt-0.5 flex-shrink-0">2</span>
+                <span className="bg-sage-100 text-sage-800 rounded-full w-6 h-6 flex items-center justify-center mr-2 mt-0.5 flex-shrink-0">2</span>
                 <span>Include it in email newsletters to potential clients</span>
               </li>
               <li className="flex items-start">
-                <span className="bg-amber-100 text-amber-800 rounded-full w-6 h-6 flex items-center justify-center mr-2 mt-0.5 flex-shrink-0">3</span>
+                <span className="bg-sage-100 text-sage-800 rounded-full w-6 h-6 flex items-center justify-center mr-2 mt-0.5 flex-shrink-0">3</span>
                 <span>Share it on your social media profiles</span>
               </li>
               <li className="flex items-start">
-                <span className="bg-amber-100 text-amber-800 rounded-full w-6 h-6 flex items-center justify-center mr-2 mt-0.5 flex-shrink-0">4</span>
+                <span className="bg-sage-100 text-sage-800 rounded-full w-6 h-6 flex items-center justify-center mr-2 mt-0.5 flex-shrink-0">4</span>
                 <span>Use it in your online directory listings to stand out from other therapists</span>
               </li>
             </ul>

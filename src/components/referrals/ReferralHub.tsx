@@ -1,3 +1,4 @@
+
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -134,8 +135,8 @@ export default function ReferralHub({
   return (
     <ClientOnly>
       <div className="max-w-4xl mx-auto">
-        <Card className="border-amber-200">
-          <CardHeader className="bg-amber-50 border-b border-amber-100">
+        <Card className="border-sage-200">
+          <CardHeader className="bg-sage-50 border-b border-sage-100">
             <CardTitle className="text-2xl text-gray-800">Professional Referral Hub</CardTitle>
             <CardDescription>
               A secure portal for healthcare providers to refer patients for mental health services
@@ -147,20 +148,20 @@ export default function ReferralHub({
               <TabsList className="w-full justify-start border-b rounded-none p-0 h-auto">
                 <TabsTrigger 
                   value="login" 
-                  className="data-[state=active]:bg-amber-50 data-[state=active]:border-b-2 data-[state=active]:border-amber-500 rounded-none py-3 px-6"
+                  className="data-[state=active]:bg-sage-50 data-[state=active]:border-b-2 data-[state=active]:border-sage-500 rounded-none py-3 px-6"
                 >
                   Provider Login
                 </TabsTrigger>
                 <TabsTrigger 
                   value="referral-form" 
-                  className="data-[state=active]:bg-amber-50 data-[state=active]:border-b-2 data-[state=active]:border-amber-500 rounded-none py-3 px-6"
+                  className="data-[state=active]:bg-sage-50 data-[state=active]:border-b-2 data-[state=active]:border-sage-500 rounded-none py-3 px-6"
                   disabled={!isAuthenticated && activeTab !== "referral-form"}
                 >
                   Referral Form
                 </TabsTrigger>
                 <TabsTrigger 
                   value="resources" 
-                  className="data-[state=active]:bg-amber-50 data-[state=active]:border-b-2 data-[state=active]:border-amber-500 rounded-none py-3 px-6"
+                  className="data-[state=active]:bg-sage-50 data-[state=active]:border-b-2 data-[state=active]:border-sage-500 rounded-none py-3 px-6"
                 >
                   Provider Resources
                 </TabsTrigger>
@@ -204,7 +205,7 @@ export default function ReferralHub({
                     <div className="pt-2">
                       <Button 
                         type="submit" 
-                        className="w-full bg-amber-500 hover:bg-amber-600"
+                        className="w-full bg-sage-500 hover:bg-sage-600"
                         disabled={isLoggingIn}
                       >
                         {isLoggingIn ? "Logging in..." : "Login"}
@@ -226,7 +227,7 @@ export default function ReferralHub({
                     <p className="text-gray-600 mb-4">You can now access the referral form and provider resources.</p>
                     <Button 
                       onClick={() => setActiveTab("referral-form")}
-                      className="bg-amber-500 hover:bg-amber-600"
+                      className="bg-sage-500 hover:bg-sage-600"
                     >
                       Go to Referral Form
                     </Button>
@@ -240,7 +241,7 @@ export default function ReferralHub({
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                       <div className="space-y-4">
                         <h3 className="text-lg font-medium text-gray-800 flex items-center">
-                          <UserPlus className="h-5 w-5 mr-2 text-amber-500" />
+                          <UserPlus className="h-5 w-5 mr-2 text-sage-500" />
                           Patient Information
                         </h3>
                         
@@ -323,7 +324,7 @@ export default function ReferralHub({
                       
                       <div className="space-y-4">
                         <h3 className="text-lg font-medium text-gray-800 flex items-center">
-                          <ClipboardList className="h-5 w-5 mr-2 text-amber-500" />
+                          <ClipboardList className="h-5 w-5 mr-2 text-sage-500" />
                           Referral Details
                         </h3>
                         
@@ -413,7 +414,7 @@ export default function ReferralHub({
                     <div className="pt-2">
                       <Button 
                         type="submit" 
-                        className="w-full bg-amber-500 hover:bg-amber-600"
+                        className="w-full bg-sage-500 hover:bg-sage-600"
                         disabled={isSubmitting}
                       >
                         {isSubmitting ? "Submitting..." : "Submit Referral"}
@@ -431,13 +432,13 @@ export default function ReferralHub({
                       <Button 
                         variant="outline"
                         onClick={resetReferralForm}
-                        className="border-amber-300 text-amber-700"
+                        className="border-sage-300 text-sage-700"
                       >
                         Submit Another Referral
                       </Button>
                       <Button 
                         onClick={() => setActiveTab("resources")}
-                        className="bg-amber-500 hover:bg-amber-600"
+                        className="bg-sage-500 hover:bg-sage-600"
                       >
                         View Provider Resources
                       </Button>
@@ -449,7 +450,7 @@ export default function ReferralHub({
               <TabsContent value="resources" className="p-6">
                 <div className="space-y-6">
                   <h3 className="text-xl font-medium text-gray-800 flex items-center">
-                    <FileText className="h-5 w-5 mr-2 text-amber-500" />
+                    <FileText className="h-5 w-5 mr-2 text-sage-500" />
                     Provider Resources
                   </h3>
                   
@@ -458,25 +459,25 @@ export default function ReferralHub({
                       {
                         title: "Referral Guidelines",
                         description: "Learn about our referral process and criteria for accepting patients",
-                        icon: <ClipboardList className="h-5 w-5 text-amber-500" />
+                        icon: <ClipboardList className="h-5 w-5 text-sage-500" />
                       },
                       {
                         title: "Insurance Information",
                         description: "Details about accepted insurance plans and coverage verification",
-                        icon: <FileText className="h-5 w-5 text-amber-500" />
+                        icon: <FileText className="h-5 w-5 text-sage-500" />
                       },
                       {
                         title: "Treatment Approaches",
                         description: "Overview of our therapeutic approaches and specialties",
-                        icon: <Users className="h-5 w-5 text-amber-500" />
+                        icon: <Users className="h-5 w-5 text-sage-500" />
                       },
                       {
                         title: "Provider Directory",
                         description: "Connect with our network of mental health professionals",
-                        icon: <Users className="h-5 w-5 text-amber-500" />
+                        icon: <Users className="h-5 w-5 text-sage-500" />
                       }
                     ].map((resource, index) => (
-                      <Card key={index} className="border-amber-100">
+                      <Card key={index} className="border-sage-100">
                         <CardHeader className="pb-2">
                           <CardTitle className="text-lg flex items-center">
                             {resource.icon}
@@ -487,7 +488,7 @@ export default function ReferralHub({
                           <p className="text-gray-600">{resource.description}</p>
                         </CardContent>
                         <CardFooter>
-                          <Button variant="outline" className="w-full border-amber-300 text-amber-700">
+                          <Button variant="outline" className="w-full border-sage-300 text-sage-700">
                             View Resource
                           </Button>
                         </CardFooter>
@@ -495,13 +496,13 @@ export default function ReferralHub({
                     ))}
                   </div>
                   
-                  <div className="bg-amber-50 p-4 rounded-lg border border-amber-100 mt-6">
+                  <div className="bg-sage-50 p-4 rounded-lg border border-sage-100 mt-6">
                     <h4 className="font-medium text-gray-800 mb-2">Need assistance?</h4>
                     <p className="text-gray-600 mb-4">
                       If you have questions about referrals or need to discuss a patient case, please contact our provider liaison.
                     </p>
                     <div className="flex flex-col sm:flex-row sm:items-center gap-3">
-                      <Button variant="outline" className="border-amber-300 text-amber-700">
+                      <Button variant="outline" className="border-sage-300 text-sage-700">
                         Schedule a Consultation
                       </Button>
                       <span className="text-gray-500">or call (866) 227-2708</span>

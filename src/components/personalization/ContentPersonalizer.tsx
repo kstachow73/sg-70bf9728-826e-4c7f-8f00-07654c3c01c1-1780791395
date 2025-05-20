@@ -94,7 +94,7 @@ export default function ContentPersonalizer({
       id: "depression-guide",
       title: "Depression Recovery Guide",
       description: "A comprehensive guide to understanding and managing depression with evidence-based strategies.",
-      icon: <Brain className="h-8 w-8 text-amber-600" />,
+      icon: <Brain className="h-8 w-8 text-sage-600" />,
       link: "/resources/depression-recovery",
       tags: ["depression", "mood", "chronic", "symptom-focused"]
     },
@@ -102,7 +102,7 @@ export default function ContentPersonalizer({
       id: "anxiety-toolkit",
       title: "Anxiety Management Toolkit",
       description: "Practical tools and techniques to reduce anxiety and manage stress in daily life.",
-      icon: <Download className="h-8 w-8 text-amber-600" />,
+      icon: <Download className="h-8 w-8 text-sage-600" />,
       link: "/resources/anxiety-toolkit",
       tags: ["anxiety", "stress", "skills", "coping"]
     },
@@ -110,7 +110,7 @@ export default function ContentPersonalizer({
       id: "michigan-resources",
       title: "Michigan Mental Health Resources",
       description: "Local support options and resources specifically for Michigan residents.",
-      icon: <FileText className="h-8 w-8 text-amber-600" />,
+      icon: <FileText className="h-8 w-8 text-sage-600" />,
       link: "/resources/michigan",
       tags: ["michigan", "local", "general"]
     },
@@ -118,7 +118,7 @@ export default function ContentPersonalizer({
       id: "grand-blanc-support",
       title: "Grand Blanc Community Support",
       description: "Mental health resources and support groups in the Grand Blanc and Genesee County area.",
-      icon: <Users className="h-8 w-8 text-amber-600" />,
+      icon: <Users className="h-8 w-8 text-sage-600" />,
       link: "/resources/community",
       tags: ["michigan", "grand-blanc", "local", "relationships"]
     },
@@ -126,7 +126,7 @@ export default function ContentPersonalizer({
       id: "transgender-resources",
       title: "Gender-Affirming Care Guide",
       description: "Resources and information for individuals exploring gender identity or seeking transition support.",
-      icon: <Heart className="h-8 w-8 text-amber-600" />,
+      icon: <Heart className="h-8 w-8 text-sage-600" />,
       link: "/services/transgender-care",
       tags: ["lgbtq", "transgender", "self-awareness"]
     },
@@ -134,7 +134,7 @@ export default function ContentPersonalizer({
       id: "self-care",
       title: "Self-Care Strategies",
       description: "Practical approaches to maintaining and improving your mental wellness through self-care.",
-      icon: <BookOpen className="h-8 w-8 text-amber-600" />,
+      icon: <BookOpen className="h-8 w-8 text-sage-600" />,
       link: "/resources/self-care",
       tags: ["wellness", "general", "growth", "development"]
     },
@@ -142,7 +142,7 @@ export default function ContentPersonalizer({
       id: "seasonal-depression",
       title: "Seasonal Affective Disorder Guide",
       description: "Understanding and managing seasonal mood changes, especially during Michigan winters.",
-      icon: <Brain className="h-8 w-8 text-amber-600" />,
+      icon: <Brain className="h-8 w-8 text-sage-600" />,
       link: "/resources/seasonal-depression",
       tags: ["depression", "michigan", "cyclical", "seasonal"]
     },
@@ -150,7 +150,7 @@ export default function ContentPersonalizer({
       id: "relationship-skills",
       title: "Healthy Relationship Skills",
       description: "Communication techniques and relationship-building strategies for healthier connections.",
-      icon: <Users className="h-8 w-8 text-amber-600" />,
+      icon: <Users className="h-8 w-8 text-sage-600" />,
       link: "/resources/relationships",
       tags: ["relationships", "communication", "skills"]
     }
@@ -248,7 +248,7 @@ export default function ContentPersonalizer({
           <p className="text-gray-600 mb-6 max-w-2xl mx-auto">{description}</p>
           <Button 
             onClick={handleStart}
-            className="bg-amber-600 hover:bg-amber-700 text-white"
+            className="bg-sage-600 hover:bg-sage-700 text-white"
           >
             Start Quick Assessment
           </Button>
@@ -258,7 +258,7 @@ export default function ContentPersonalizer({
           <div className="mb-6">
             <div className="h-2 w-full bg-gray-200 rounded-full overflow-hidden">
               <div 
-                className="h-full bg-amber-600 transition-all duration-300"
+                className="h-full bg-sage-600 transition-all duration-300"
                 style={{ width: `${((currentQuestionIndex + 1) / questions.length) * 100}%` }}
               ></div>
             </div>
@@ -281,13 +281,13 @@ export default function ContentPersonalizer({
                 {currentQuestion.options.map(option => (
                   <div 
                     key={option.id}
-                    className="flex items-center space-x-2 p-3 rounded-lg border border-gray-200 hover:border-amber-300 hover:bg-amber-50 cursor-pointer transition-colors"
+                    className="flex items-center space-x-2 p-3 rounded-lg border border-gray-200 hover:border-sage-300 hover:bg-sage-50 cursor-pointer transition-colors"
                     onClick={() => handleAnswer(currentQuestion.id, option.id, option.tags)}
                   >
                     <RadioGroupItem 
                       value={option.id} 
                       id={`${currentQuestion.id}-${option.id}`} 
-                      className="text-amber-600"
+                      className="text-sage-600"
                     />
                     <Label 
                       htmlFor={`${currentQuestion.id}-${option.id}`}
@@ -318,18 +318,18 @@ export default function ContentPersonalizer({
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.3, delay: index * 0.1 }}
               >
-                <Card className="h-full border-amber-200 hover:shadow-md transition-shadow duration-300">
+                <Card className="h-full border-sage-200 hover:shadow-md transition-shadow duration-300">
                   <CardContent className="p-6 flex flex-col h-full">
-                    <div className="bg-amber-50 p-3 rounded-full w-12 h-12 flex items-center justify-center mb-4">
+                    <div className="bg-sage-50 p-3 rounded-full w-12 h-12 flex items-center justify-center mb-4">
                       {resource.icon}
                     </div>
                     <h4 className="text-lg font-bold text-gray-900 mb-2">{resource.title}</h4>
                     <p className="text-gray-600 mb-auto">{resource.description}</p>
-                    <div className="mt-4 pt-4 border-t border-amber-100">
+                    <div className="mt-4 pt-4 border-t border-sage-100">
                       <Button 
                         asChild 
                         variant="outline" 
-                        className="w-full border-amber-400 text-amber-700 hover:bg-amber-50"
+                        className="w-full border-sage-400 text-sage-700 hover:bg-sage-50"
                       >
                         <Link href={resource.link}>
                           View Resource
@@ -342,7 +342,7 @@ export default function ContentPersonalizer({
             ))}
           </div>
           
-          <div className="bg-amber-50 p-6 rounded-lg border border-amber-200 text-center">
+          <div className="bg-sage-50 p-6 rounded-lg border border-sage-200 text-center">
             <h4 className="text-xl font-bold text-gray-900 mb-2">Ready for personalized support?</h4>
             <p className="text-gray-600 mb-4">
               {generateCTA()}
@@ -350,7 +350,7 @@ export default function ContentPersonalizer({
             <div className="flex flex-col sm:flex-row gap-3 justify-center">
               <Button 
                 asChild
-                className="bg-amber-600 hover:bg-amber-700 text-white"
+                className="bg-sage-600 hover:bg-sage-700 text-white"
               >
                 <Link href="https://ahealthieryoucounselingcenter.clientsecure.me">
                   Schedule Consultation
@@ -358,7 +358,7 @@ export default function ContentPersonalizer({
               </Button>
               <Button 
                 variant="outline" 
-                className="border-amber-400 text-amber-700 hover:bg-amber-50"
+                className="border-sage-400 text-sage-700 hover:bg-sage-50"
                 onClick={resetQuestionnaire}
               >
                 Retake Assessment
