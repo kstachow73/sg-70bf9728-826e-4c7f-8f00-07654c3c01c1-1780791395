@@ -28,7 +28,7 @@ export default function Resources() {
         <h3>When to Seek Professional Help</h3>
         <p>If anxiety is significantly impacting your daily life, relationships, or work, it may be time to speak with a mental health professional. Therapy can provide personalized strategies and support.</p>
       `,
-      icon: <Brain className="h-8 w-8 text-amber-600" />,
+      icon: <Brain className="h-8 w-8 text-sage-600" />,
       type: "Guide"
     },
     {
@@ -63,7 +63,7 @@ export default function Resources() {
         <h3>Self-Care Strategies</h3>
         <p>Establish a routine, set small achievable goals, practice self-compassion, and maintain healthy sleep habits. Remember that recovery is possible with the right support and treatment.</p>
       `,
-      icon: <HeartPulse className="h-8 w-8 text-amber-600" />,
+      icon: <HeartPulse className="h-8 w-8 text-sage-600" />,
       type: "Article"
     },
     {
@@ -96,7 +96,7 @@ export default function Resources() {
         <h3>Getting Started</h3>
         <p>Start with just 5 minutes daily and gradually increase. Consistency is more important than duration. Remember, mindfulness is a skill that improves with practice.</p>
       `,
-      icon: <Sparkles className="h-8 w-8 text-amber-600" />,
+      icon: <Sparkles className="h-8 w-8 text-sage-600" />,
       type: "Guide"
     },
     {
@@ -147,7 +147,7 @@ export default function Resources() {
         <h3>Creating Your Self-Care Plan</h3>
         <p>Identify areas with lower scores and choose 2-3 specific actions to incorporate into your routine. Start small and be consistent. Review and adjust your plan regularly.</p>
       `,
-      icon: <FileText className="h-8 w-8 text-amber-600" />,
+      icon: <FileText className="h-8 w-8 text-sage-600" />,
       type: "Worksheet"
     },
     {
@@ -187,7 +187,7 @@ export default function Resources() {
         <h3>Recognizing Unhealthy Patterns</h3>
         <p>Be aware of warning signs like controlling behavior, disrespect, dishonesty, or patterns that leave you feeling consistently drained or diminished.</p>
       `,
-      icon: <Video className="h-8 w-8 text-amber-600" />,
+      icon: <Video className="h-8 w-8 text-sage-600" />,
       type: "Guide"
     },
     {
@@ -225,7 +225,7 @@ export default function Resources() {
         
         <p>These books are meant to supplement therapy, not replace it. We can discuss which might be most helpful for your specific situation during our sessions.</p>
       `,
-      icon: <Book className="h-8 w-8 text-amber-600" />,
+      icon: <Book className="h-8 w-8 text-sage-600" />,
       type: "List"
     }
   ];
@@ -250,7 +250,7 @@ export default function Resources() {
 
   return (
     <Layout>
-      <div className="bg-amber-50 py-12">
+      <div className="bg-sage-50 py-12">
         <div className="container mx-auto px-4 md:px-6 lg:px-8 max-w-[2000px]">
           <div className="max-w-3xl mx-auto text-center">
             <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Helpful Resources</h1>
@@ -267,11 +267,11 @@ export default function Resources() {
           
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {resources.map((resource, index) => (
-              <Card key={index} id={resource.id} className="border-amber-200 hover:shadow-md transition-shadow duration-300 scroll-mt-20">
+              <Card key={index} id={resource.id} className="border-sage-200 hover:shadow-md transition-shadow duration-300 scroll-mt-20">
                 <CardHeader className="pb-2">
                   <div className="flex items-center justify-between">
                     <div className="mb-2">{resource.icon}</div>
-                    <span className="text-sm font-medium text-amber-600 bg-amber-50 px-2 py-1 rounded">
+                    <span className="text-sm font-medium text-sage-600 bg-sage-50 px-2 py-1 rounded">
                       {resource.type}
                     </span>
                   </div>
@@ -283,7 +283,7 @@ export default function Resources() {
                   </CardDescription>
                   <Button 
                     variant="outline" 
-                    className="w-full border-amber-300 text-amber-700 hover:bg-amber-50"
+                    className="w-full border-sage-300 text-sage-700 hover:bg-sage-50"
                     onClick={() => {
                       document.getElementById(`${resource.id}-content`)?.scrollIntoView({ behavior: 'smooth' });
                     }}
@@ -298,7 +298,7 @@ export default function Resources() {
       </section>
 
       {resources.map((resource, index) => (
-        <section key={index} id={`${resource.id}-content`} className={`py-16 ${index % 2 === 0 ? 'bg-white' : 'bg-amber-50'} scroll-mt-20`}>
+        <section key={index} id={`${resource.id}-content`} className={`py-16 ${index % 2 === 0 ? 'bg-white' : 'bg-sage-50'} scroll-mt-20`}>
           <div className="container mx-auto px-4 md:px-6 lg:px-8 max-w-[2000px]">
             <div className="max-w-4xl mx-auto">
               <div className="flex items-center mb-6">
@@ -312,7 +312,7 @@ export default function Resources() {
               <div className="mt-8 flex justify-between items-center">
                 <Button 
                   variant="outline" 
-                  className="border-amber-300 text-amber-700 hover:bg-amber-50"
+                  className="border-sage-300 text-sage-700 hover:bg-sage-50"
                   onClick={() => {
                     window.scrollTo({ top: 0, behavior: 'smooth' });
                   }}
@@ -334,10 +334,10 @@ export default function Resources() {
           
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {links.map((link, index) => (
-              <Card key={index} className="border-amber-200">
+              <Card key={index} className="border-sage-200">
                 <CardHeader className="pb-2">
                   <div className="flex items-center mb-2">
-                    <LinkIcon className="h-5 w-5 text-amber-600 mr-2" />
+                    <LinkIcon className="h-5 w-5 text-sage-600 mr-2" />
                     <CardTitle className="text-lg font-semibold text-gray-900">{link.title}</CardTitle>
                   </div>
                 </CardHeader>
@@ -345,7 +345,7 @@ export default function Resources() {
                   <CardDescription className="text-gray-600 mb-4">
                     {link.description}
                   </CardDescription>
-                  <Button asChild variant="link" className="text-amber-600 p-0">
+                  <Button asChild variant="link" className="text-sage-600 p-0">
                     <a href={link.url} target="_blank" rel="noopener noreferrer">
                       Visit Website
                     </a>
@@ -357,7 +357,7 @@ export default function Resources() {
         </div>
       </section>
 
-      <section className="py-16 bg-amber-50">
+      <section className="py-16 bg-sage-50">
         <div className="container mx-auto px-4 md:px-6 lg:px-8 max-w-[2000px] text-center">
           <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-4">Need Personalized Support?</h2>
           <p className="text-xl text-gray-600 max-w-3xl mx-auto mb-8">
@@ -366,7 +366,7 @@ export default function Resources() {
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <AppointmentWidget />
-            <Button asChild className="bg-amber-600 hover:bg-amber-700 h-11 min-w-[180px]">
+            <Button asChild className="bg-sage-600 hover:bg-sage-700 h-11 min-w-[180px]">
               <Link href="/#contact">
                 Contact Me
               </Link>

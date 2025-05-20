@@ -16,7 +16,7 @@ export default function ServicesPage() {
         description="Specialized therapy for depression, anxiety, and other mental health concerns in Grand Blanc, Michigan. Evidence-based care tailored to your unique needs."
       />
       
-      <section className="py-16 bg-gradient-to-b from-amber-50 to-white">
+      <section className="py-16 bg-gradient-to-b from-sage-50 to-white">
         <div className="container mx-auto px-4 md:px-6 lg:px-8 max-w-[2000px]">
           <div className="text-center mb-12">
             <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 mb-6">Therapy Services</h1>
@@ -27,17 +27,17 @@ export default function ServicesPage() {
 
           {/* Depression & Anxiety Section */}
           <div id="depression-anxiety" className="mb-16 scroll-mt-24">
-            <Card className="border-amber-200 overflow-hidden">
+            <Card className="border-sage-200 overflow-hidden">
               <CardContent className="p-0">
                 <div className="grid grid-cols-1 lg:grid-cols-2">
                   <div className="p-8 lg:p-10">
                     <div className="flex items-start mb-6">
-                      <div className="bg-amber-100 p-3 rounded-full mr-4">
-                        <Brain className="h-8 w-8 text-amber-600" />
+                      <div className="bg-sage-100 p-3 rounded-full mr-4">
+                        <Brain className="h-8 w-8 text-sage-600" />
                       </div>
                       <div>
                         <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-1">Depression & Anxiety Therapy</h2>
-                        <p className="text-amber-600 font-medium">Evidence-based approaches for symptom relief</p>
+                        <p className="text-sage-600 font-medium">Evidence-based approaches for symptom relief</p>
                       </div>
                     </div>
                     
@@ -48,19 +48,19 @@ export default function ServicesPage() {
                     <h3 className="text-xl font-semibold text-gray-900 mb-3">My Approach Includes:</h3>
                     <ul className="space-y-3 mb-6">
                       <li className="flex items-start">
-                        <span className="bg-amber-100 text-amber-800 rounded-full w-6 h-6 flex items-center justify-center mr-3 mt-0.5 flex-shrink-0">1</span>
+                        <span className="bg-sage-100 text-sage-800 rounded-full w-6 h-6 flex items-center justify-center mr-3 mt-0.5 flex-shrink-0">1</span>
                         <span className="text-gray-700">Cognitive Behavioral Therapy (CBT) to identify and change negative thought patterns</span>
                       </li>
                       <li className="flex items-start">
-                        <span className="bg-amber-100 text-amber-800 rounded-full w-6 h-6 flex items-center justify-center mr-3 mt-0.5 flex-shrink-0">2</span>
+                        <span className="bg-sage-100 text-sage-800 rounded-full w-6 h-6 flex items-center justify-center mr-3 mt-0.5 flex-shrink-0">2</span>
                         <span className="text-gray-700">Mindfulness techniques to reduce stress and increase present-moment awareness</span>
                       </li>
                       <li className="flex items-start">
-                        <span className="bg-amber-100 text-amber-800 rounded-full w-6 h-6 flex items-center justify-center mr-3 mt-0.5 flex-shrink-0">3</span>
+                        <span className="bg-sage-100 text-sage-800 rounded-full w-6 h-6 flex items-center justify-center mr-3 mt-0.5 flex-shrink-0">3</span>
                         <span className="text-gray-700">Behavioral activation to help you engage in meaningful activities</span>
                       </li>
                       <li className="flex items-start">
-                        <span className="bg-amber-100 text-amber-800 rounded-full w-6 h-6 flex items-center justify-center mr-3 mt-0.5 flex-shrink-0">4</span>
+                        <span className="bg-sage-100 text-sage-800 rounded-full w-6 h-6 flex items-center justify-center mr-3 mt-0.5 flex-shrink-0">4</span>
                         <span className="text-gray-700">Practical coping skills you can use in your daily life</span>
                       </li>
                     </ul>
@@ -75,12 +75,12 @@ export default function ServicesPage() {
                     </div>
                   </div>
                   
-                  <div className="bg-amber-50 p-8 lg:p-10 flex flex-col justify-center">
+                  <div className="bg-sage-50 p-8 lg:p-10 flex flex-col justify-center">
                     <h3 className="text-xl font-semibold text-gray-900 mb-4">Common Concerns I Help With:</h3>
                     <ul className="space-y-3 mb-6">
                       <li className="flex items-start">
                         <div className="bg-white p-2 rounded-full mr-3 mt-0.5">
-                          <Brain className="h-5 w-5 text-amber-600" />
+                          <Brain className="h-5 w-5 text-sage-600" />
                         </div>
                         <div>
                           <span className="font-medium text-gray-900">Generalized Anxiety</span>
@@ -89,7 +89,7 @@ export default function ServicesPage() {
                       </li>
                       <li className="flex items-start">
                         <div className="bg-white p-2 rounded-full mr-3 mt-0.5">
-                          <Brain className="h-5 w-5 text-amber-600" />
+                          <Brain className="h-5 w-5 text-sage-600" />
                         </div>
                         <div>
                           <span className="font-medium text-gray-900">Social Anxiety</span>
@@ -98,7 +98,7 @@ export default function ServicesPage() {
                       </li>
                       <li className="flex items-start">
                         <div className="bg-white p-2 rounded-full mr-3 mt-0.5">
-                          <Brain className="h-5 w-5 text-amber-600" />
+                          <Brain className="h-5 w-5 text-sage-600" />
                         </div>
                         <div>
                           <span className="font-medium text-gray-900">Panic Attacks</span>
@@ -107,7 +107,7 @@ export default function ServicesPage() {
                       </li>
                       <li className="flex items-start">
                         <div className="bg-white p-2 rounded-full mr-3 mt-0.5">
-                          <Brain className="h-5 w-5 text-amber-600" />
+                          <Brain className="h-5 w-5 text-sage-600" />
                         </div>
                         <div>
                           <span className="font-medium text-gray-900">Major Depression</span>
@@ -116,7 +116,7 @@ export default function ServicesPage() {
                       </li>
                       <li className="flex items-start">
                         <div className="bg-white p-2 rounded-full mr-3 mt-0.5">
-                          <Brain className="h-5 w-5 text-amber-600" />
+                          <Brain className="h-5 w-5 text-sage-600" />
                         </div>
                         <div>
                           <span className="font-medium text-gray-900">Persistent Depressive Disorder</span>
@@ -125,7 +125,7 @@ export default function ServicesPage() {
                       </li>
                     </ul>
                     
-                    <div className="bg-white p-4 rounded-lg border border-amber-200">
+                    <div className="bg-white p-4 rounded-lg border border-sage-200">
                       <p className="text-gray-700 italic">
                         "Working with Kevin has given me practical tools to manage my anxiety. For the first time in years, I feel like I have control over my thoughts instead of them controlling me."
                       </p>
@@ -139,15 +139,15 @@ export default function ServicesPage() {
 
           {/* Individual Therapy Section */}
           <div id="individual" className="mb-16 scroll-mt-24">
-            <Card className="border-amber-200 overflow-hidden">
+            <Card className="border-sage-200 overflow-hidden">
               <CardContent className="p-0">
                 <div className="grid grid-cols-1 lg:grid-cols-2">
-                  <div className="order-2 lg:order-1 bg-amber-50 p-8 lg:p-10 flex flex-col justify-center">
+                  <div className="order-2 lg:order-1 bg-sage-50 p-8 lg:p-10 flex flex-col justify-center">
                     <h3 className="text-xl font-semibold text-gray-900 mb-4">Individual Therapy Can Help With:</h3>
                     <ul className="space-y-4 mb-6">
                       <li className="flex items-start">
                         <div className="bg-white p-2 rounded-full mr-3 mt-0.5">
-                          <Sparkles className="h-5 w-5 text-amber-600" />
+                          <Sparkles className="h-5 w-5 text-sage-600" />
                         </div>
                         <div>
                           <span className="font-medium text-gray-900">Life Transitions</span>
@@ -156,7 +156,7 @@ export default function ServicesPage() {
                       </li>
                       <li className="flex items-start">
                         <div className="bg-white p-2 rounded-full mr-3 mt-0.5">
-                          <Sparkles className="h-5 w-5 text-amber-600" />
+                          <Sparkles className="h-5 w-5 text-sage-600" />
                         </div>
                         <div>
                           <span className="font-medium text-gray-900">Grief and Loss</span>
@@ -165,7 +165,7 @@ export default function ServicesPage() {
                       </li>
                       <li className="flex items-start">
                         <div className="bg-white p-2 rounded-full mr-3 mt-0.5">
-                          <Sparkles className="h-5 w-5 text-amber-600" />
+                          <Sparkles className="h-5 w-5 text-sage-600" />
                         </div>
                         <div>
                           <span className="font-medium text-gray-900">Self-Esteem Issues</span>
@@ -174,7 +174,7 @@ export default function ServicesPage() {
                       </li>
                       <li className="flex items-start">
                         <div className="bg-white p-2 rounded-full mr-3 mt-0.5">
-                          <Sparkles className="h-5 w-5 text-amber-600" />
+                          <Sparkles className="h-5 w-5 text-sage-600" />
                         </div>
                         <div>
                           <span className="font-medium text-gray-900">Stress Management</span>
@@ -183,7 +183,7 @@ export default function ServicesPage() {
                       </li>
                     </ul>
                     
-                    <div className="bg-white p-4 rounded-lg border border-amber-200">
+                    <div className="bg-white p-4 rounded-lg border border-sage-200">
                       <p className="text-gray-700 italic">
                         "Kevin creates a space where I feel completely accepted and understood. His guidance has helped me navigate some of the most challenging periods of my life with greater clarity and confidence."
                       </p>
@@ -193,12 +193,12 @@ export default function ServicesPage() {
                   
                   <div className="order-1 lg:order-2 p-8 lg:p-10">
                     <div className="flex items-start mb-6">
-                      <div className="bg-amber-100 p-3 rounded-full mr-4">
-                        <Sparkles className="h-8 w-8 text-amber-600" />
+                      <div className="bg-sage-100 p-3 rounded-full mr-4">
+                        <Sparkles className="h-8 w-8 text-sage-600" />
                       </div>
                       <div>
                         <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-1">Individual Therapy</h2>
-                        <p className="text-amber-600 font-medium">Personalized support for your unique journey</p>
+                        <p className="text-sage-600 font-medium">Personalized support for your unique journey</p>
                       </div>
                     </div>
                     
@@ -209,19 +209,19 @@ export default function ServicesPage() {
                     <h3 className="text-xl font-semibold text-gray-900 mb-3">What to Expect:</h3>
                     <ul className="space-y-3 mb-6">
                       <li className="flex items-start">
-                        <span className="bg-amber-100 text-amber-800 rounded-full w-6 h-6 flex items-center justify-center mr-3 mt-0.5 flex-shrink-0">1</span>
+                        <span className="bg-sage-100 text-sage-800 rounded-full w-6 h-6 flex items-center justify-center mr-3 mt-0.5 flex-shrink-0">1</span>
                         <span className="text-gray-700">A collaborative approach where your input shapes our work together</span>
                       </li>
                       <li className="flex items-start">
-                        <span className="bg-amber-100 text-amber-800 rounded-full w-6 h-6 flex items-center justify-center mr-3 mt-0.5 flex-shrink-0">2</span>
+                        <span className="bg-sage-100 text-sage-800 rounded-full w-6 h-6 flex items-center justify-center mr-3 mt-0.5 flex-shrink-0">2</span>
                         <span className="text-gray-700">Evidence-based techniques adapted to your unique situation</span>
                       </li>
                       <li className="flex items-start">
-                        <span className="bg-amber-100 text-amber-800 rounded-full w-6 h-6 flex items-center justify-center mr-3 mt-0.5 flex-shrink-0">3</span>
+                        <span className="bg-sage-100 text-sage-800 rounded-full w-6 h-6 flex items-center justify-center mr-3 mt-0.5 flex-shrink-0">3</span>
                         <span className="text-gray-700">Regular progress reviews to ensure we're meeting your goals</span>
                       </li>
                       <li className="flex items-start">
-                        <span className="bg-amber-100 text-amber-800 rounded-full w-6 h-6 flex items-center justify-center mr-3 mt-0.5 flex-shrink-0">4</span>
+                        <span className="bg-sage-100 text-sage-800 rounded-full w-6 h-6 flex items-center justify-center mr-3 mt-0.5 flex-shrink-0">4</span>
                         <span className="text-gray-700">A non-judgmental space where all aspects of your identity are respected</span>
                       </li>
                     </ul>
@@ -242,17 +242,17 @@ export default function ServicesPage() {
 
           {/* Family Therapy Section */}
           <div id="family" className="mb-16 scroll-mt-24">
-            <Card className="border-amber-200 overflow-hidden">
+            <Card className="border-sage-200 overflow-hidden">
               <CardContent className="p-0">
                 <div className="grid grid-cols-1 lg:grid-cols-2">
                   <div className="p-8 lg:p-10">
                     <div className="flex items-start mb-6">
-                      <div className="bg-amber-100 p-3 rounded-full mr-4">
-                        <Users className="h-8 w-8 text-amber-600" />
+                      <div className="bg-sage-100 p-3 rounded-full mr-4">
+                        <Users className="h-8 w-8 text-sage-600" />
                       </div>
                       <div>
                         <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-1">Family Therapy</h2>
-                        <p className="text-amber-600 font-medium">Strengthening relationships and improving communication</p>
+                        <p className="text-sage-600 font-medium">Strengthening relationships and improving communication</p>
                       </div>
                     </div>
                     
@@ -263,19 +263,19 @@ export default function ServicesPage() {
                     <h3 className="text-xl font-semibold text-gray-900 mb-3">Benefits of Family Therapy:</h3>
                     <ul className="space-y-3 mb-6">
                       <li className="flex items-start">
-                        <span className="bg-amber-100 text-amber-800 rounded-full w-6 h-6 flex items-center justify-center mr-3 mt-0.5 flex-shrink-0">1</span>
+                        <span className="bg-sage-100 text-sage-800 rounded-full w-6 h-6 flex items-center justify-center mr-3 mt-0.5 flex-shrink-0">1</span>
                         <span className="text-gray-700">Improved communication patterns and listening skills</span>
                       </li>
                       <li className="flex items-start">
-                        <span className="bg-amber-100 text-amber-800 rounded-full w-6 h-6 flex items-center justify-center mr-3 mt-0.5 flex-shrink-0">2</span>
+                        <span className="bg-sage-100 text-sage-800 rounded-full w-6 h-6 flex items-center justify-center mr-3 mt-0.5 flex-shrink-0">2</span>
                         <span className="text-gray-700">Strategies for resolving conflicts in healthy ways</span>
                       </li>
                       <li className="flex items-start">
-                        <span className="bg-amber-100 text-amber-800 rounded-full w-6 h-6 flex items-center justify-center mr-3 mt-0.5 flex-shrink-0">3</span>
+                        <span className="bg-sage-100 text-sage-800 rounded-full w-6 h-6 flex items-center justify-center mr-3 mt-0.5 flex-shrink-0">3</span>
                         <span className="text-gray-700">Greater understanding of each family member's needs</span>
                       </li>
                       <li className="flex items-start">
-                        <span className="bg-amber-100 text-amber-800 rounded-full w-6 h-6 flex items-center justify-center mr-3 mt-0.5 flex-shrink-0">4</span>
+                        <span className="bg-sage-100 text-sage-800 rounded-full w-6 h-6 flex items-center justify-center mr-3 mt-0.5 flex-shrink-0">4</span>
                         <span className="text-gray-700">Stronger family bonds and more supportive relationships</span>
                       </li>
                     </ul>
@@ -290,12 +290,12 @@ export default function ServicesPage() {
                     </div>
                   </div>
                   
-                  <div className="bg-amber-50 p-8 lg:p-10 flex flex-col justify-center">
+                  <div className="bg-sage-50 p-8 lg:p-10 flex flex-col justify-center">
                     <h3 className="text-xl font-semibold text-gray-900 mb-4">Common Reasons Families Seek Therapy:</h3>
                     <ul className="space-y-3 mb-6">
                       <li className="flex items-start">
                         <div className="bg-white p-2 rounded-full mr-3 mt-0.5">
-                          <Users className="h-5 w-5 text-amber-600" />
+                          <Users className="h-5 w-5 text-sage-600" />
                         </div>
                         <div>
                           <span className="font-medium text-gray-900">Communication Breakdowns</span>
@@ -304,7 +304,7 @@ export default function ServicesPage() {
                       </li>
                       <li className="flex items-start">
                         <div className="bg-white p-2 rounded-full mr-3 mt-0.5">
-                          <Users className="h-5 w-5 text-amber-600" />
+                          <Users className="h-5 w-5 text-sage-600" />
                         </div>
                         <div>
                           <span className="font-medium text-gray-900">Parenting Challenges</span>
@@ -313,7 +313,7 @@ export default function ServicesPage() {
                       </li>
                       <li className="flex items-start">
                         <div className="bg-white p-2 rounded-full mr-3 mt-0.5">
-                          <Users className="h-5 w-5 text-amber-600" />
+                          <Users className="h-5 w-5 text-sage-600" />
                         </div>
                         <div>
                           <span className="font-medium text-gray-900">Major Life Transitions</span>
@@ -322,7 +322,7 @@ export default function ServicesPage() {
                       </li>
                       <li className="flex items-start">
                         <div className="bg-white p-2 rounded-full mr-3 mt-0.5">
-                          <Users className="h-5 w-5 text-amber-600" />
+                          <Users className="h-5 w-5 text-sage-600" />
                         </div>
                         <div>
                           <span className="font-medium text-gray-900">Supporting a Family Member</span>
@@ -331,7 +331,7 @@ export default function ServicesPage() {
                       </li>
                     </ul>
                     
-                    <div className="bg-white p-4 rounded-lg border border-amber-200">
+                    <div className="bg-white p-4 rounded-lg border border-sage-200">
                       <p className="text-gray-700 italic">
                         "Kevin helped our family learn to really listen to each other. We've developed tools to work through conflicts in a way that brings us closer rather than pushing us apart."
                       </p>
@@ -345,15 +345,15 @@ export default function ServicesPage() {
 
           {/* Telehealth Services Section */}
           <div id="telehealth" className="mb-16 scroll-mt-24">
-            <Card className="border-amber-200 overflow-hidden">
+            <Card className="border-sage-200 overflow-hidden">
               <CardContent className="p-0">
                 <div className="grid grid-cols-1 lg:grid-cols-2">
-                  <div className="order-2 lg:order-1 bg-amber-50 p-8 lg:p-10 flex flex-col justify-center">
+                  <div className="order-2 lg:order-1 bg-sage-50 p-8 lg:p-10 flex flex-col justify-center">
                     <h3 className="text-xl font-semibold text-gray-900 mb-4">Benefits of Telehealth Therapy:</h3>
                     <ul className="space-y-4 mb-6">
                       <li className="flex items-start">
                         <div className="bg-white p-2 rounded-full mr-3 mt-0.5">
-                          <Clock className="h-5 w-5 text-amber-600" />
+                          <Clock className="h-5 w-5 text-sage-600" />
                         </div>
                         <div>
                           <span className="font-medium text-gray-900">Convenience</span>
@@ -362,7 +362,7 @@ export default function ServicesPage() {
                       </li>
                       <li className="flex items-start">
                         <div className="bg-white p-2 rounded-full mr-3 mt-0.5">
-                          <Clock className="h-5 w-5 text-amber-600" />
+                          <Clock className="h-5 w-5 text-sage-600" />
                         </div>
                         <div>
                           <span className="font-medium text-gray-900">Comfort</span>
@@ -371,7 +371,7 @@ export default function ServicesPage() {
                       </li>
                       <li className="flex items-start">
                         <div className="bg-white p-2 rounded-full mr-3 mt-0.5">
-                          <Clock className="h-5 w-5 text-amber-600" />
+                          <Clock className="h-5 w-5 text-sage-600" />
                         </div>
                         <div>
                           <span className="font-medium text-gray-900">Consistency</span>
@@ -380,7 +380,7 @@ export default function ServicesPage() {
                       </li>
                       <li className="flex items-start">
                         <div className="bg-white p-2 rounded-full mr-3 mt-0.5">
-                          <Clock className="h-5 w-5 text-amber-600" />
+                          <Clock className="h-5 w-5 text-sage-600" />
                         </div>
                         <div>
                           <span className="font-medium text-gray-900">Accessibility</span>
@@ -389,7 +389,7 @@ export default function ServicesPage() {
                       </li>
                     </ul>
                     
-                    <div className="bg-white p-4 rounded-lg border border-amber-200">
+                    <div className="bg-white p-4 rounded-lg border border-sage-200">
                       <p className="text-gray-700 italic">
                         "Telehealth sessions with Kevin have been just as effective as in-person therapy, but so much more convenient for my busy schedule. The quality of care hasn't changed at all."
                       </p>
@@ -399,12 +399,12 @@ export default function ServicesPage() {
                   
                   <div className="order-1 lg:order-2 p-8 lg:p-10">
                     <div className="flex items-start mb-6">
-                      <div className="bg-amber-100 p-3 rounded-full mr-4">
-                        <Clock className="h-8 w-8 text-amber-600" />
+                      <div className="bg-sage-100 p-3 rounded-full mr-4">
+                        <Clock className="h-8 w-8 text-sage-600" />
                       </div>
                       <div>
                         <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-1">Telehealth Services</h2>
-                        <p className="text-amber-600 font-medium">Quality care from the comfort of your home</p>
+                        <p className="text-sage-600 font-medium">Quality care from the comfort of your home</p>
                       </div>
                     </div>
                     
@@ -415,19 +415,19 @@ export default function ServicesPage() {
                     <h3 className="text-xl font-semibold text-gray-900 mb-3">How Telehealth Works:</h3>
                     <ul className="space-y-3 mb-6">
                       <li className="flex items-start">
-                        <span className="bg-amber-100 text-amber-800 rounded-full w-6 h-6 flex items-center justify-center mr-3 mt-0.5 flex-shrink-0">1</span>
+                        <span className="bg-sage-100 text-sage-800 rounded-full w-6 h-6 flex items-center justify-center mr-3 mt-0.5 flex-shrink-0">1</span>
                         <span className="text-gray-700">Schedule your appointment through our secure client portal</span>
                       </li>
                       <li className="flex items-start">
-                        <span className="bg-amber-100 text-amber-800 rounded-full w-6 h-6 flex items-center justify-center mr-3 mt-0.5 flex-shrink-0">2</span>
+                        <span className="bg-sage-100 text-sage-800 rounded-full w-6 h-6 flex items-center justify-center mr-3 mt-0.5 flex-shrink-0">2</span>
                         <span className="text-gray-700">Receive a link to join your private, secure video session</span>
                       </li>
                       <li className="flex items-start">
-                        <span className="bg-amber-100 text-amber-800 rounded-full w-6 h-6 flex items-center justify-center mr-3 mt-0.5 flex-shrink-0">3</span>
+                        <span className="bg-sage-100 text-sage-800 rounded-full w-6 h-6 flex items-center justify-center mr-3 mt-0.5 flex-shrink-0">3</span>
                         <span className="text-gray-700">Connect using your computer, tablet, or smartphone</span>
                       </li>
                       <li className="flex items-start">
-                        <span className="bg-amber-100 text-amber-800 rounded-full w-6 h-6 flex items-center justify-center mr-3 mt-0.5 flex-shrink-0">4</span>
+                        <span className="bg-sage-100 text-sage-800 rounded-full w-6 h-6 flex items-center justify-center mr-3 mt-0.5 flex-shrink-0">4</span>
                         <span className="text-gray-700">Engage in therapy just as you would in person, with the same quality of care</span>
                       </li>
                     </ul>
@@ -448,17 +448,17 @@ export default function ServicesPage() {
 
           {/* Specialized Services Section */}
           <div id="specialized" className="mb-16 scroll-mt-24">
-            <Card className="border-amber-200 overflow-hidden">
+            <Card className="border-sage-200 overflow-hidden">
               <CardContent className="p-0">
                 <div className="grid grid-cols-1 lg:grid-cols-2">
                   <div className="p-8 lg:p-10">
                     <div className="flex items-start mb-6">
-                      <div className="bg-amber-100 p-3 rounded-full mr-4">
-                        <Heart className="h-8 w-8 text-amber-600" />
+                      <div className="bg-sage-100 p-3 rounded-full mr-4">
+                        <Heart className="h-8 w-8 text-sage-600" />
                       </div>
                       <div>
                         <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-1">Specialized Services</h2>
-                        <p className="text-amber-600 font-medium">Tailored approaches for specific needs</p>
+                        <p className="text-sage-600 font-medium">Tailored approaches for specific needs</p>
                       </div>
                     </div>
                     
@@ -473,15 +473,15 @@ export default function ServicesPage() {
                       </p>
                       <ul className="space-y-2 mb-4">
                         <li className="flex items-start">
-                          <span className="bg-amber-100 text-amber-800 rounded-full w-6 h-6 flex items-center justify-center mr-3 mt-0.5 flex-shrink-0">•</span>
+                          <span className="bg-sage-100 text-sage-800 rounded-full w-6 h-6 flex items-center justify-center mr-3 mt-0.5 flex-shrink-0">•</span>
                           <span className="text-gray-700">Supportive therapy throughout gender exploration and transition</span>
                         </li>
                         <li className="flex items-start">
-                          <span className="bg-amber-100 text-amber-800 rounded-full w-6 h-6 flex items-center justify-center mr-3 mt-0.5 flex-shrink-0">•</span>
+                          <span className="bg-sage-100 text-sage-800 rounded-full w-6 h-6 flex items-center justify-center mr-3 mt-0.5 flex-shrink-0">•</span>
                           <span className="text-gray-700">Letters for gender-affirming medical care when appropriate</span>
                         </li>
                         <li className="flex items-start">
-                          <span className="bg-amber-100 text-amber-800 rounded-full w-6 h-6 flex items-center justify-center mr-3 mt-0.5 flex-shrink-0">•</span>
+                          <span className="bg-sage-100 text-sage-800 rounded-full w-6 h-6 flex items-center justify-center mr-3 mt-0.5 flex-shrink-0">•</span>
                           <span className="text-gray-700">Assistance navigating family, social, and workplace transitions</span>
                         </li>
                       </ul>
@@ -494,15 +494,15 @@ export default function ServicesPage() {
                       </p>
                       <ul className="space-y-2">
                         <li className="flex items-start">
-                          <span className="bg-amber-100 text-amber-800 rounded-full w-6 h-6 flex items-center justify-center mr-3 mt-0.5 flex-shrink-0">•</span>
+                          <span className="bg-sage-100 text-sage-800 rounded-full w-6 h-6 flex items-center justify-center mr-3 mt-0.5 flex-shrink-0">•</span>
                           <span className="text-gray-700">Creating a safe, trustworthy therapeutic environment</span>
                         </li>
                         <li className="flex items-start">
-                          <span className="bg-amber-100 text-amber-800 rounded-full w-6 h-6 flex items-center justify-center mr-3 mt-0.5 flex-shrink-0">•</span>
+                          <span className="bg-sage-100 text-sage-800 rounded-full w-6 h-6 flex items-center justify-center mr-3 mt-0.5 flex-shrink-0">•</span>
                           <span className="text-gray-700">Empowerment-focused approaches that restore a sense of control</span>
                         </li>
                         <li className="flex items-start">
-                          <span className="bg-amber-100 text-amber-800 rounded-full w-6 h-6 flex items-center justify-center mr-3 mt-0.5 flex-shrink-0">•</span>
+                          <span className="bg-sage-100 text-sage-800 rounded-full w-6 h-6 flex items-center justify-center mr-3 mt-0.5 flex-shrink-0">•</span>
                           <span className="text-gray-700">Recognition of cultural, historical, and gender issues in trauma</span>
                         </li>
                       </ul>
@@ -518,7 +518,7 @@ export default function ServicesPage() {
                     </div>
                   </div>
                   
-                  <div className="bg-amber-50 p-8 lg:p-10 flex flex-col justify-center">
+                  <div className="bg-sage-50 p-8 lg:p-10 flex flex-col justify-center">
                     <div className="mb-6">
                       <h3 className="text-xl font-semibold text-gray-900 mb-3">Grief and Loss Counseling</h3>
                       <p className="text-gray-700 mb-4">
@@ -527,19 +527,19 @@ export default function ServicesPage() {
                       <ul className="space-y-2">
                         <li className="flex items-start">
                           <span className="bg-white p-2 rounded-full mr-3 mt-0.5">
-                            <Heart className="h-5 w-5 text-amber-600" />
+                            <Heart className="h-5 w-5 text-sage-600" />
                           </span>
                           <span className="text-gray-700">Loss of loved ones</span>
                         </li>
                         <li className="flex items-start">
                           <span className="bg-white p-2 rounded-full mr-3 mt-0.5">
-                            <Heart className="h-5 w-5 text-amber-600" />
+                            <Heart className="h-5 w-5 text-sage-600" />
                           </span>
                           <span className="text-gray-700">Major life transitions and changes</span>
                         </li>
                         <li className="flex items-start">
                           <span className="bg-white p-2 rounded-full mr-3 mt-0.5">
-                            <Heart className="h-5 w-5 text-amber-600" />
+                            <Heart className="h-5 w-5 text-sage-600" />
                           </span>
                           <span className="text-gray-700">Anticipatory grief</span>
                         </li>
@@ -551,9 +551,9 @@ export default function ServicesPage() {
                       <p className="text-gray-700 mb-4">
                         While I focus my practice on the methods where I have the most expertise, I maintain a network of trusted colleagues for specialized treatments:
                       </p>
-                      <div className="bg-white p-4 rounded-lg border border-amber-200 mb-4">
+                      <div className="bg-white p-4 rounded-lg border border-sage-200 mb-4">
                         <div className="flex items-start">
-                          <AlertCircle className="h-5 w-5 text-amber-600 mr-2 mt-0.5 flex-shrink-0" />
+                          <AlertCircle className="h-5 w-5 text-sage-600 mr-2 mt-0.5 flex-shrink-0" />
                           <div>
                             <p className="text-gray-700 text-sm">
                               For specialized treatments like EMDR and DBT, I can provide thoughtful referrals to ensure you receive the most appropriate care for your specific needs.
@@ -563,7 +563,7 @@ export default function ServicesPage() {
                       </div>
                     </div>
                     
-                    <div className="bg-white p-4 rounded-lg border border-amber-200">
+                    <div className="bg-white p-4 rounded-lg border border-sage-200">
                       <p className="text-gray-700 italic">
                         "As a transgender person, finding a therapist who truly understood gender identity issues was crucial. Kevin provided the affirming care I needed during my transition, including helping me navigate the medical system."
                       </p>
@@ -576,14 +576,14 @@ export default function ServicesPage() {
           </div>
 
           {/* CTA Section */}
-          <div className="bg-amber-50 p-8 rounded-lg max-w-3xl mx-auto text-center">
+          <div className="bg-sage-50 p-8 rounded-lg max-w-3xl mx-auto text-center">
             <h3 className="text-2xl font-semibold text-gray-900 mb-4">Ready to Begin Your Healing Journey?</h3>
             <p className="text-gray-600 mb-6">
               Taking the first step toward better mental health is a sign of strength. I'm here to support you with compassionate, evidence-based care tailored to your unique needs.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <AppointmentWidget />
-              <Button asChild className="bg-amber-600 hover:bg-amber-700 h-11 min-w-[180px]">
+              <Button asChild className="bg-sage-600 hover:bg-sage-700 h-11 min-w-[180px]">
                 <Link href="/#contact">
                   Contact Me
                 </Link>

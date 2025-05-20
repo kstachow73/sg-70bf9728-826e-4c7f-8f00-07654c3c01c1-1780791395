@@ -48,7 +48,7 @@ export default function MentalHealthAssessmentsPage() {
 
   return (
     <Layout>
-      <section className="py-16 bg-gradient-to-b from-amber-50 to-white">
+      <section className="py-16 bg-gradient-to-b from-sage-50 to-white">
         <div className="container mx-auto px-4 md:px-6 lg:px-8 max-w-[2000px]">
           <div className="text-center mb-12">
             <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 mb-6">Mental Health Assessments</h1>
@@ -58,10 +58,10 @@ export default function MentalHealthAssessmentsPage() {
           </div>
 
           <div className="max-w-4xl mx-auto mb-12">
-            <Card className="border-amber-200 bg-amber-50">
+            <Card className="border-sage-200 bg-sage-50">
               <CardContent className="p-6">
                 <div className="flex items-start">
-                  <AlertCircle className="h-6 w-6 text-amber-600 mr-3 mt-0.5 flex-shrink-0" />
+                  <AlertCircle className="h-6 w-6 text-sage-600 mr-3 mt-0.5 flex-shrink-0" />
                   <div>
                     <h3 className="text-xl font-semibold text-gray-900 mb-2">Important Disclaimer</h3>
                     <p className="text-gray-700">
@@ -78,16 +78,16 @@ export default function MentalHealthAssessmentsPage() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
             {assessments.map((assessment, index) => (
-              <Card key={index} className="border-amber-200 hover:shadow-md transition-shadow duration-300">
+              <Card key={index} className="border-sage-200 hover:shadow-md transition-shadow duration-300">
                 <CardContent className="p-6">
                   <div className="flex items-center mb-4">
-                    <FileText className="h-6 w-6 text-amber-600 mr-3" />
+                    <FileText className="h-6 w-6 text-sage-600 mr-3" />
                     <h3 className="text-xl font-semibold text-gray-900">{assessment.title}</h3>
                   </div>
                   <p className="text-gray-700 mb-4">{assessment.description}</p>
                   <div className="flex justify-between items-center">
                     <span className="text-sm text-gray-500">Completion time: {assessment.time}</span>
-                    <Button asChild variant="outline" className="border-amber-300 text-amber-700 hover:bg-amber-50">
+                    <Button asChild variant="outline" className="border-sage-300 text-sage-700 hover:bg-sage-50">
                       <a href={assessment.link} target="_blank" rel="noopener noreferrer" className="flex items-center">
                         Take Assessment <ExternalLink className="ml-2 h-4 w-4" />
                       </a>
@@ -101,7 +101,7 @@ export default function MentalHealthAssessmentsPage() {
           <div className="max-w-4xl mx-auto mb-16">
             <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-6 text-center">Understanding Your Results</h2>
             
-            <Card className="border-amber-200 mb-8">
+            <Card className="border-sage-200 mb-8">
               <CardContent className="p-6">
                 <h3 className="text-xl font-semibold text-gray-900 mb-4">What Do These Scores Mean?</h3>
                 <p className="text-gray-700 mb-4">
@@ -113,7 +113,7 @@ export default function MentalHealthAssessmentsPage() {
               </CardContent>
             </Card>
 
-            <Card className="border-amber-200">
+            <Card className="border-sage-200">
               <CardContent className="p-6">
                 <h3 className="text-xl font-semibold text-gray-900 mb-4">Next Steps</h3>
                 <p className="text-gray-700 mb-4">
@@ -132,14 +132,14 @@ export default function MentalHealthAssessmentsPage() {
             </Card>
           </div>
 
-          <div className="bg-amber-50 p-8 rounded-lg max-w-3xl mx-auto text-center">
+          <div className="bg-sage-50 p-8 rounded-lg max-w-3xl mx-auto text-center">
             <h3 className="text-2xl font-semibold text-gray-900 mb-4">Ready for Professional Support?</h3>
             <p className="text-lg text-gray-700 mb-6">
               Self-assessment is a great first step, but working with a professional provides personalized guidance and support. I'm here to help you navigate your mental health journey.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <AppointmentWidget />
-              <Button asChild className="bg-amber-600 hover:bg-amber-700 h-11 min-w-[180px]">
+              <Button asChild className="bg-sage-600 hover:bg-sage-700 h-11 min-w-[180px]">
                 <Link href="/#contact">
                   Contact Me
                 </Link>

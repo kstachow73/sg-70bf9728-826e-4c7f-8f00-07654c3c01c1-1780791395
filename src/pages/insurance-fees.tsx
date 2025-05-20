@@ -22,7 +22,7 @@ export default function InsuranceFeesPage() {
 
   return (
     <Layout>
-      <section className="py-16 bg-gradient-to-b from-amber-50 to-white">
+      <section className="py-16 bg-gradient-to-b from-sage-50 to-white">
         <div className="container mx-auto px-4 md:px-6 lg:px-8 max-w-[2000px]">
           <div className="text-center mb-12">
             <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 mb-6">Insurance & Fees</h1>
@@ -32,11 +32,11 @@ export default function InsuranceFeesPage() {
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 mb-16">
-            <Card className="border-amber-200 overflow-hidden">
+            <Card className="border-sage-200 overflow-hidden">
               <CardContent className="p-8">
                 <div className="flex items-center mb-6">
-                  <div className="bg-amber-100 p-4 rounded-full mr-4">
-                    <CreditCard className="h-8 w-8 text-amber-600" />
+                  <div className="bg-sage-100 p-4 rounded-full mr-4">
+                    <CreditCard className="h-8 w-8 text-sage-600" />
                   </div>
                   <h2 className="text-2xl md:text-3xl font-bold text-gray-900">Insurance Coverage</h2>
                 </div>
@@ -49,15 +49,15 @@ export default function InsuranceFeesPage() {
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-3 mb-8">
                   {insuranceAccepted.map((insurance, index) => (
                     <div key={index} className="flex items-center">
-                      <div className="h-2 w-2 rounded-full bg-amber-500 mr-2"></div>
+                      <div className="h-2 w-2 rounded-full bg-sage-500 mr-2"></div>
                       <span className="text-gray-700">{insurance}</span>
                     </div>
                   ))}
                 </div>
 
-                <div className="bg-amber-50 p-6 rounded-lg mb-6">
+                <div className="bg-sage-50 p-6 rounded-lg mb-6">
                   <div className="flex items-start">
-                    <AlertCircle className="h-6 w-6 text-amber-600 mr-3 mt-0.5 flex-shrink-0" />
+                    <AlertCircle className="h-6 w-6 text-sage-600 mr-3 mt-0.5 flex-shrink-0" />
                     <div>
                       <h4 className="font-semibold text-gray-900 mb-2">Important Insurance Information</h4>
                       <p className="text-gray-700">
@@ -80,11 +80,11 @@ export default function InsuranceFeesPage() {
               </CardContent>
             </Card>
 
-            <Card className="border-amber-200 overflow-hidden">
+            <Card className="border-sage-200 overflow-hidden">
               <CardContent className="p-8">
                 <div className="flex items-center mb-6">
-                  <div className="bg-amber-100 p-4 rounded-full mr-4">
-                    <FileCheck className="h-8 w-8 text-amber-600" />
+                  <div className="bg-sage-100 p-4 rounded-full mr-4">
+                    <FileCheck className="h-8 w-8 text-sage-600" />
                   </div>
                   <h2 className="text-2xl md:text-3xl font-bold text-gray-900">Fee Structure</h2>
                 </div>
@@ -114,9 +114,9 @@ export default function InsuranceFeesPage() {
                   If you don't have insurance coverage or choose not to use it, I offer self-pay options. Payment is due at the time of service and can be made via credit card, HSA/FSA cards, or other electronic payment methods.
                 </p>
 
-                <div className="bg-amber-50 p-6 rounded-lg">
+                <div className="bg-sage-50 p-6 rounded-lg">
                   <div className="flex items-start">
-                    <HelpCircle className="h-6 w-6 text-amber-600 mr-3 mt-0.5 flex-shrink-0" />
+                    <HelpCircle className="h-6 w-6 text-sage-600 mr-3 mt-0.5 flex-shrink-0" />
                     <div>
                       <h4 className="font-semibold text-gray-900 mb-2">Sliding Scale Availability</h4>
                       <p className="text-gray-700">
@@ -130,7 +130,7 @@ export default function InsuranceFeesPage() {
           </div>
 
           <div className="max-w-3xl mx-auto">
-            <Card className="border-amber-200 overflow-hidden">
+            <Card className="border-sage-200 overflow-hidden">
               <CardContent className="p-8">
                 <h3 className="text-2xl font-semibold text-gray-900 mb-4 text-center">Frequently Asked Questions</h3>
                 
@@ -160,14 +160,14 @@ export default function InsuranceFeesPage() {
             </Card>
           </div>
 
-          <div className="mt-12 bg-amber-50 p-8 rounded-lg max-w-3xl mx-auto text-center">
+          <div className="mt-12 bg-sage-50 p-8 rounded-lg max-w-3xl mx-auto text-center">
             <h3 className="text-2xl font-semibold text-gray-900 mb-4">Have Questions About Insurance or Fees?</h3>
             <p className="text-lg text-gray-700 mb-6">
               I'm happy to help you navigate insurance coverage and payment options. Contact me directly to discuss your specific situation.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <AppointmentWidget />
-              <Button asChild className="bg-amber-600 hover:bg-amber-700 h-11 min-w-[180px]">
+              <Button asChild className="bg-sage-600 hover:bg-sage-700 h-11 min-w-[180px]">
                 <Link href="/#contact">
                   Contact Me
                 </Link>
