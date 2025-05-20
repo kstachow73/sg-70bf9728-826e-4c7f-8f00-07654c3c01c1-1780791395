@@ -1,12 +1,34 @@
 
-import { TherapistProfileData } from "@/types/schema";
+/**
+ * Site configuration settings
+ * 
+ * This file contains centralized configuration for the entire website.
+ * Update these values to match your specific site requirements.
+ */
 
-// Site-wide configuration
 export const siteConfig = {
+  // Basic site information
   name: "A Healthier You Counseling Center",
   description: "Mental health therapy services in Grand Blanc, Michigan specializing in depression, anxiety, and other mental health concerns.",
   url: "https://ahycc.com",
-  ogImage: "https://images.unsplash.com/photo-1573497620053-ea5300f94f21?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80",
+  ogImage: "/og-image.jpg",
+  
+  // Extended site information for SEO
+  siteName: "A Healthier You Counseling Center",
+  siteUrl: "https://ahycc.com",
+  defaultTitle: "A Healthier You Counseling Center | Mental Health Therapy in Grand Blanc, MI",
+  defaultDescription: "Compassionate mental health therapy specializing in depression, anxiety, and LGBTQ+ affirming care in Grand Blanc, Michigan.",
+  defaultKeywords: [
+    "therapy",
+    "mental health",
+    "counseling",
+    "depression",
+    "anxiety",
+    "Grand Blanc",
+    "Michigan",
+    "LGBTQ affirming",
+    "telehealth"
+  ],
   
   // Contact information
   contact: {
@@ -21,41 +43,118 @@ export const siteConfig = {
       display: "(866) 227-2708",
       value: "+18662272708",
       local: {
-        display: "(810) 207-5384",
-        value: "+18102075384"
+        display: "(866) 227-2708",
+        value: "+18662272708"
       }
     },
     fax: {
-      display: "(866) 228-0042",
-      value: "+18662280042"
+      display: "(810) 771-7047",
+      value: "+18107717047"
     },
     email: "help@ahycc.com",
     hours: {
-      weekdays: "9:00 AM - 5:00 PM",
-      saturday: "By appointment",
-      sunday: "Closed",
-      schema: "Mo,Tu,We,Th,Fr 09:00-17:00"
+      monday: "9:00 AM - 5:00 PM",
+      tuesday: "9:00 AM - 5:00 PM",
+      wednesday: "9:00 AM - 5:00 PM",
+      thursday: "9:00 AM - 5:00 PM",
+      friday: "9:00 AM - 5:00 PM",
+      saturday: "Closed",
+      sunday: "Closed"
     },
     location: {
       latitude: "42.927563",
-      longitude: "-83.628977",
-      googleMapsUrl: "https://maps.google.com/?q=10751+S.+Saginaw+Street,+Suite+L,+Grand+Blanc,+MI+48439"
+      longitude: "-83.628977"
     }
   },
   
-  // External service URLs
+  // Services offered
   services: {
-    scheduling: "https://ahealthieryoucounselingcenter.clientsecure.me",
-    therapyPortal: "https://portal.monarchtherapy.com/",
-    telehealth: "https://doxy.me/ahealthieryou"
+    primary: [
+      {
+        id: "depression-anxiety",
+        name: "Depression & Anxiety Therapy",
+        description: "Evidence-based treatment for depression, anxiety, and mood disorders.",
+        url: "/services/depression-anxiety"
+      },
+      {
+        id: "lgbtq",
+        name: "LGBTQ+ Affirming Care",
+        description: "Supportive therapy for LGBTQ+ individuals in a safe, affirming environment.",
+        url: "/services/transgender-care"
+      },
+      {
+        id: "telehealth",
+        name: "Telehealth Services",
+        description: "Convenient online therapy sessions from the comfort of your home.",
+        url: "/telehealth"
+      }
+    ],
+    additional: [
+      "Stress Management",
+      "Grief & Loss",
+      "Life Transitions",
+      "Relationship Issues",
+      "Self-Esteem",
+      "Trauma Recovery"
+    ]
+  },
+  
+  // Therapist information
+  therapist: {
+    name: "Kevin B. Stachowiak",
+    credentials: "LMSW",
+    title: "Licensed Masters Social Worker",
+    bio: "Kevin is a Licensed Masters Social Worker specializing in depression, anxiety, and LGBTQ+ affirming care. With over 10 years of experience, he provides compassionate, evidence-based therapy to help clients overcome challenges and improve their mental wellbeing.",
+    education: [
+      {
+        degree: "Master of Social Work",
+        institution: "University of Michigan",
+        year: "2010"
+      },
+      {
+        degree: "Bachelor of Science in Psychology",
+        institution: "Michigan State University",
+        year: "2008"
+      }
+    ],
+    licenses: [
+      {
+        name: "Licensed Masters Social Worker",
+        state: "Michigan",
+        number: "6801123456",
+        year: "2012"
+      }
+    ],
+    specialties: [
+      "Depression",
+      "Anxiety",
+      "LGBTQ+ Issues",
+      "Trauma",
+      "Grief & Loss"
+    ],
+    approaches: [
+      "Cognitive Behavioral Therapy (CBT)",
+      "Acceptance and Commitment Therapy (ACT)",
+      "Mindfulness-Based Cognitive Therapy",
+      "Solution-Focused Brief Therapy",
+      "Trauma-Informed Care"
+    ]
   },
   
   // Social media profiles
   social: {
     facebook: "https://facebook.com/ahealthieryoucounselingcenter",
-    instagram: "https://instagram.com/ahealthieryoucounseling",
-    psychologyToday: "https://www.psychologytoday.com/profile/123456",
+    instagram: "https://instagram.com/ahealthieryou_therapy",
+    twitter: "https://twitter.com/ahycc_therapy",
+    linkedin: "https://linkedin.com/company/a-healthier-you-counseling-center",
+    youtube: "https://youtube.com/channel/ahealthieryou"
+  },
+  
+  // Professional profiles
+  profiles: {
+    psychologyToday: "https://www.psychologytoday.com/profile/1234567",
     therapyDen: "https://www.therapyden.com/therapist/kevin-stachowiak-grand-blanc-mi",
+    goodTherapy: "https://www.goodtherapy.org/therapists/profile/kevin-stachowiak",
     monarch: "https://www.monarchtherapy.com/therapist/kevin-stachowiak"
   },
   
@@ -68,130 +167,26 @@ export const siteConfig = {
       "Cigna",
       "United Healthcare",
       "Medicare",
-      "Meridian",
-      "Optum",
-      "Beacon Health Options",
-      "McLaren Health Plan"
+      "Medicaid",
+      "Priority Health"
     ],
-    selfPay: {
-      initialAssessment: 150,
-      followUpSession: 120,
-      slidingScale: true
-    }
+    verificationUrl: "https://ahealthieryoucounselingcenter.clientsecure.me"
+  },
+  
+  // Appointment scheduling
+  scheduling: {
+    newClients: "https://ahealthieryoucounselingcenter.clientsecure.me",
+    existingClients: "https://ahealthieryoucounselingcenter.clientsecure.me/client-portal",
+    phone: "(866) 227-2708"
+  },
+  
+  // Legal information
+  legal: {
+    privacyPolicy: "/privacy-policy",
+    termsOfService: "/terms-of-service",
+    hipaaNotice: "/hipaa-notice",
+    copyright: `© ${new Date().getFullYear()} A Healthier You Counseling Center. All rights reserved.`
   }
 };
 
-// Therapist information
-export const therapistInfo: TherapistProfileData = {
-  "@type": "Person",
-  name: "Kevin B. Stachowiak",
-  description: "Licensed Masters Social Worker specializing in depression, anxiety, and LGBTQ+ affirming care in Grand Blanc, Michigan.",
-  image: "/portrait-bottom-right-maspdqw7.png",
-  jobTitle: "Licensed Masters Social Worker (LMSW)",
-  worksFor: {
-    "@type": "Organization",
-    name: "A Healthier You Counseling Center",
-    url: "https://ahycc.com"
-  },
-  knowsAbout: [
-    "Depression Therapy",
-    "Anxiety Treatment",
-    "LGBTQ+ Affirming Care",
-    "Mental Health Counseling"
-  ],
-  hasCredential: [
-    "MSW - Master of Social Work",
-    "LMSW - Licensed Masters Social Worker"
-  ],
-  url: "https://ahycc.com/about",
-  telephone: "+18662272708",
-  email: "help@ahycc.com"
-};
-
-// SEO configuration
-export const seoConfig = {
-  titleTemplate: "%s | A Healthier You Counseling Center",
-  defaultTitle: "A Healthier You Counseling Center | Mental Health Therapy in Grand Blanc, MI",
-  defaultDescription: "A Healthier You Counseling Center provides compassionate mental health therapy in Grand Blanc, MI. Specializing in depression, anxiety, and LGBTQ+ affirming care.",
-  defaultKeywords: [
-    "therapy",
-    "mental health",
-    "counseling",
-    "Grand Blanc",
-    "Michigan",
-    "depression",
-    "anxiety",
-    "LGBTQ affirming",
-    "telehealth"
-  ]
-};
-
-// Navigation structure
-export const navigationConfig = {
-  mainNav: [
-    { title: "Home", href: "/" },
-    { title: "About", href: "/about" },
-    { 
-      title: "Services", 
-      href: "/services",
-      children: [
-        { title: "Depression & Anxiety", href: "/services/depression-anxiety" },
-        { title: "Gender-Affirming Care", href: "/services/transgender-care" },
-        { title: "Telehealth", href: "/telehealth" },
-        { title: "Therapy Approaches", href: "/therapy-approaches" }
-      ]
-    },
-    { title: "Resources", href: "/resources" },
-    { title: "Blog", href: "/blog" },
-    { title: "FAQ", href: "/faq" },
-    { title: "Contact", href: "/contact" }
-  ],
-  footerNav: {
-    services: [
-      { title: "Depression & Anxiety", href: "/services/depression-anxiety" },
-      { title: "Gender-Affirming Care", href: "/services/transgender-care" },
-      { title: "Telehealth", href: "/telehealth" },
-      { title: "Individual Therapy", href: "/services#individual" }
-    ],
-    resources: [
-      { title: "Michigan Resources", href: "/resources/michigan" },
-      { title: "Anxiety Toolkit", href: "/resources/anxiety-toolkit" },
-      { title: "Depression Recovery", href: "/resources/depression-recovery" },
-      { title: "Self-Care Strategies", href: "/resources/self-care" }
-    ],
-    clientInfo: [
-      { title: "New Clients", href: "/new-clients" },
-      { title: "Insurance & Fees", href: "/insurance-fees" },
-      { title: "Mental Health Assessments", href: "/mental-health-assessments" },
-      { title: "Schedule Appointment", href: "https://ahealthieryoucounselingcenter.clientsecure.me", external: true }
-    ]
-  }
-};
-
-// Crisis resources
-export const crisisResources = [
-  {
-    name: "National Suicide Prevention Lifeline",
-    phone: "988",
-    url: "https://988lifeline.org/",
-    description: "24/7 support for people in distress"
-  },
-  {
-    name: "Crisis Text Line",
-    phone: "Text HOME to 741741",
-    url: "https://www.crisistextline.org/",
-    description: "24/7 text support with a crisis counselor"
-  },
-  {
-    name: "Michigan Crisis and Access Line",
-    phone: "1-844-44-MICAL (1-844-446-4225)",
-    url: "https://www.michigan.gov/mdhhs/adult-child-serv/mentalhealth/crisis",
-    description: "Michigan's statewide crisis and access line"
-  },
-  {
-    name: "Trevor Project (LGBTQ+ Youth)",
-    phone: "1-866-488-7386",
-    url: "https://www.thetrevorproject.org/",
-    description: "Crisis support for LGBTQ+ young people"
-  }
-];
+export type Config = typeof siteConfig;

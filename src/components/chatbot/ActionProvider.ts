@@ -1,6 +1,6 @@
 
 import { createClientMessage } from "react-chatbot-kit";
-import { ActionProviderProps } from "@/types/chatbot";
+import { ActionProvider as ActionProviderType } from "@/types/chatbot";
 import { handleGreeting } from "./handlers/GreetingHandler";
 import { handleCrisis } from "./handlers/CrisisHandler";
 import { handleScheduling, handleAppointmentTypeSelected, handleScheduleNow } from "./handlers/SchedulingHandler";
@@ -17,7 +17,7 @@ import { handleFAQs } from "./handlers/FAQHandler";
 import { handleFollowUp, handleRequestFollowup, handleFollowupMethod } from "./handlers/FollowupHandler";
 import { handleDefault, handleGoodbye } from "./handlers/GeneralHandler";
 
-class ActionProvider {
+class ActionProvider implements ActionProviderType {
   createChatBotMessage: any;
   setState: any;
   createClientMessage: any;

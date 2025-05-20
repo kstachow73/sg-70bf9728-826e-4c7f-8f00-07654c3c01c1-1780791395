@@ -1,125 +1,118 @@
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
-import { AnimatePresence } from "framer-motion";
-import { ContentPersonalizerProps, Resource } from "./types";
 import { personalizedQuestions } from "./data/questionsData";
-import { personalizedResources } from "./data/resourcesData";
-import { generatePersonalizedCTA, sortResourcesByRelevance } from "./utils/personalizationUtils";
+import { personalizedResources as allResources } from "./data/resourcesData";
+import { generatePersonalizedCTA } from "./utils/personalizationUtils";
+import usePersonalization from "./hooks/usePersonalization";
 import QuestionnaireProgress from "./components/QuestionnaireProgress";
 import QuestionDisplay from "./components/QuestionDisplay";
 import ResourcesGrid from "./components/ResourcesGrid";
 import CallToAction from "./components/CallToAction";
 
+interface ContentPersonalizerProps {
+  title?: string;
+  description?: string;
+  maxItems?: number;
+}
+
+/**
+ * A component that personalizes content recommendations based on user responses
+ * to a brief questionnaire.
+ */
 export default function ContentPersonalizer({
-  title = "Personalized Resources",
-  description = "Answer a few questions to get resources tailored to your needs",
+  title = "Find Resources Tailored to Your Needs",
+  description = "Answer a few questions to get personalized mental health resources",
   maxItems = 3
 }: ContentPersonalizerProps) {
-  const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
-  const [answers, setAnswers] = useState<Record<string, string>>({});
-  const [selectedTags, setSelectedTags] = useState<string[]>([]);
-  const [personalizedResourcesList, setPersonalizedResourcesList] = useState<Resource[]>([]);
-  const [isCompleted, setIsCompleted] = useState(false);
-  const [isStarted, setIsStarted] = useState(false);
-  const [isMichigan, setIsMichigan] = useState(false);
+  // Track if the component has been viewed for analytics
+  const [hasBeenViewed, setHasBeenViewed] = useState(false);
+  
+  // Use the personalization hook to manage state and logic
+  const {
+    currentQuestionIndex,
+    currentQuestion,
+    answers,
+    personalizedResources,
+    isCompleted,
+    isStarted,
+    handleStart,
+    handleAnswer,
+    resetQuestionnaire,
+    totalQuestions
+  } = usePersonalization({
+    questions: personalizedQuestions,
+    resources: allResources,
+    maxItems
+  });
 
-  const handleStart = () => {
-    setIsStarted(true);
-  };
-
-  const handleAnswer = (questionId: string, optionId: string, tags: string[]) => {
-    // Save the answer
-    setAnswers(prev => ({
-      ...prev,
-      [questionId]: optionId
-    }));
-
-    // Add tags to selected tags
-    setSelectedTags(prev => [...prev, ...tags]);
-
-    // Check if Michigan-related answer was selected
-    if (tags.includes("michigan") || tags.includes("grand-blanc")) {
-      setIsMichigan(true);
+  // Generate a personalized CTA message based on the primary concern
+  const ctaMessage = generatePersonalizedCTA(answers["primary_concern"]);
+  
+  // Track when the component is viewed
+  useEffect(() => {
+    if (!hasBeenViewed) {
+      // In a real app, you would track this event with your analytics provider
+      // Example: analytics.track('content_personalizer_viewed');
+      setHasBeenViewed(true);
     }
-
-    // Move to next question or finish
-    if (currentQuestionIndex < personalizedQuestions.length - 1) {
-      setCurrentQuestionIndex(prev => prev + 1);
-    } else {
-      finishQuestionnaire();
-    }
-  };
-
-  const finishQuestionnaire = () => {
-    // Sort resources by relevance and take top N
-    const sortedResources = sortResourcesByRelevance(
-      personalizedResources,
-      selectedTags,
-      isMichigan
-    );
-    
-    setPersonalizedResourcesList(sortedResources.slice(0, maxItems));
-    setIsCompleted(true);
-  };
-
-  const resetQuestionnaire = () => {
-    setCurrentQuestionIndex(0);
-    setAnswers({});
-    setSelectedTags([]);
-    setPersonalizedResourcesList([]);
-    setIsCompleted(false);
-    setIsStarted(false);
-    setIsMichigan(false);
-  };
-
-  const currentQuestion = personalizedQuestions[currentQuestionIndex];
-  const ctaMessage = generatePersonalizedCTA(answers.primary_concern);
-
-  if (!isStarted) {
-    return (
-      <div className="w-full text-center">
-        <h3 className="text-2xl font-bold text-gray-900 mb-3">{title}</h3>
-        <p className="text-gray-600 mb-6 max-w-2xl mx-auto">{description}</p>
-        <Button 
-          onClick={handleStart}
-          className="bg-sage-600 hover:bg-sage-700 text-white"
-        >
-          Start Quick Assessment
-        </Button>
-      </div>
-    );
-  }
-
-  if (!isCompleted) {
-    return (
-      <div className="w-full max-w-2xl mx-auto">
-        <QuestionnaireProgress 
-          currentIndex={currentQuestionIndex} 
-          totalQuestions={personalizedQuestions.length} 
-        />
-        
-        <AnimatePresence mode="wait">
-          <QuestionDisplay 
-            question={currentQuestion} 
-            onAnswer={handleAnswer} 
-          />
-        </AnimatePresence>
-      </div>
-    );
-  }
+  }, [hasBeenViewed]);
 
   return (
-    <div className="w-full">
-      <div className="text-center mb-8">
-        <h3 className="text-2xl font-bold text-gray-900 mb-2">Your Personalized Resources</h3>
-        <p className="text-gray-600 max-w-2xl mx-auto">
-          Based on your responses, we've selected these resources that may be helpful for you.
+    <section 
+      className="bg-white py-12 px-4 sm:px-6 rounded-lg shadow-sm border border-gray-100"
+      aria-labelledby="personalizer-title"
+    >
+      <div className="max-w-3xl mx-auto">
+        <h2 
+          id="personalizer-title"
+          className="text-2xl font-bold text-center text-gray-900 mb-3"
+        >
+          {title}
+        </h2>
+        
+        <p className="text-center text-gray-600 mb-8">
+          {description}
         </p>
+        
+        {!isStarted ? (
+          <div className="text-center">
+            <Button 
+              onClick={handleStart}
+              className="bg-sage-600 hover:bg-sage-700 text-white px-6 py-2 rounded-md focus:outline-none focus:ring-2 focus:ring-sage-500 focus:ring-offset-2"
+              aria-label="Start personalization questionnaire"
+              data-testid="start-questionnaire-button"
+            >
+              Get Started
+            </Button>
+          </div>
+        ) : !isCompleted ? (
+          <div>
+            <QuestionnaireProgress 
+              currentIndex={currentQuestionIndex} 
+              totalQuestions={totalQuestions} 
+            />
+            
+            <QuestionDisplay 
+              question={currentQuestion} 
+              onAnswer={handleAnswer} 
+            />
+          </div>
+        ) : (
+          <div>
+            <h3 className="text-xl font-bold text-center text-gray-900 mb-6">
+              Your Personalized Resources
+            </h3>
+            
+            <ResourcesGrid resources={personalizedResources} />
+            
+            <CallToAction 
+              message={ctaMessage} 
+              onReset={resetQuestionnaire} 
+            />
+          </div>
+        )}
       </div>
-      
-      <ResourcesGrid resources={personalizedResourcesList} />
-      <CallToAction message={ctaMessage} onReset={resetQuestionnaire} />
-    </div>
+    </section>
   );
 }

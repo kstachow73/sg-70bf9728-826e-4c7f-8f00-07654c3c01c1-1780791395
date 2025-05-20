@@ -15,6 +15,19 @@ interface MetaTagsProps {
   children?: React.ReactNode;
 }
 
+/**
+ * Enhanced meta tags component for improved SEO
+ * 
+ * @param title - Page title
+ * @param description - Page description
+ * @param keywords - Array of keywords
+ * @param ogImage - Open Graph image URL
+ * @param ogType - Open Graph content type
+ * @param canonicalUrl - Canonical URL path (without domain)
+ * @param noIndex - Whether to prevent search engines from indexing
+ * @param structuredData - JSON-LD structured data
+ * @param children - Additional head elements
+ */
 export default function DynamicMetaTags({
   title,
   description,
@@ -49,6 +62,12 @@ export default function DynamicMetaTags({
       <meta name="description" content={metaDescription} />
       <meta name="keywords" content={metaKeywords.join(", ")} />
       
+      {/* Performance and Mobile Optimization */}
+      <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+      <meta name="theme-color" content="#ffffff" />
+      <meta name="apple-mobile-web-app-capable" content="yes" />
+      <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+      
       {/* Canonical Link */}
       <link rel="canonical" href={fullCanonicalUrl} />
       
@@ -59,6 +78,7 @@ export default function DynamicMetaTags({
       <meta property="og:description" content={metaDescription} />
       <meta property="og:image" content={ogImageUrl} />
       <meta property="og:site_name" content={siteConfig.siteName} />
+      <meta property="og:locale" content="en_US" />
       
       {/* Twitter */}
       <meta name="twitter:card" content="summary_large_image" />
@@ -66,12 +86,17 @@ export default function DynamicMetaTags({
       <meta name="twitter:title" content={metaTitle} />
       <meta name="twitter:description" content={metaDescription} />
       <meta name="twitter:image" content={ogImageUrl} />
+      <meta name="twitter:creator" content="@ahycc_therapy" />
       
       {/* Robots */}
       {noIndex ? (
         <meta name="robots" content="noindex, nofollow" />
       ) : (
-        <meta name="robots" content="index, follow" />
+        <>
+          <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+          <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+          <meta name="bingbot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+        </>
       )}
       
       {/* Structured Data */}
