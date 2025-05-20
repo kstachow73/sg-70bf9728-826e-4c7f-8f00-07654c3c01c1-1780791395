@@ -48,13 +48,13 @@ export default function BlogCard({ post, featured = false }: BlogCardProps) {
         <CardHeader>
           <div className="flex flex-wrap gap-2 mb-2">
             {categories.map((category) => (
-              <Badge key={category} variant="outline" className="bg-amber-50 text-amber-700 hover:bg-amber-100">
+              <Badge key={category} variant="outline" className="bg-sage-50 text-sage-700 hover:bg-sage-100">
                 {category}
               </Badge>
             ))}
           </div>
           <CardTitle className="text-xl md:text-2xl">
-            <Link href={`/blog/${slug}`} className="hover:text-amber-600 transition-colors">
+            <Link href={`/blog/${slug}`} className="hover:text-sage-600 transition-colors">
               {title}
             </Link>
           </CardTitle>
@@ -96,7 +96,7 @@ export default function BlogCard({ post, featured = false }: BlogCardProps) {
           
           <Link
             href={`/blog/${slug}`}
-            className="text-amber-600 hover:text-amber-700 text-sm font-medium transition-colors"
+            className="text-sage-600 hover:text-sage-700 text-sm font-medium transition-colors"
           >
             Read More
           </Link>

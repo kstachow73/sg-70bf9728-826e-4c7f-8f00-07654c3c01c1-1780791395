@@ -192,7 +192,7 @@ export default function AccessibilityMenu({ initialOpen = false }: Accessibility
         variant="outline"
         size="icon"
         onClick={() => setIsOpen(!isOpen)}
-        className="h-10 w-10 rounded-full bg-white shadow-md border-amber-200 text-amber-700 hover:bg-amber-50"
+        className="h-10 w-10 rounded-full bg-white shadow-md border-sage-200 text-sage-700 hover:bg-sage-50"
         aria-label="Accessibility options"
       >
         {isOpen ? <X className="h-5 w-5" /> : <Glasses className="h-5 w-5" />}
@@ -239,7 +239,7 @@ export default function AccessibilityMenu({ initialOpen = false }: Accessibility
                     variant={textSize === "normal" ? "default" : "outline"}
                     size="sm"
                     onClick={() => setTextSize("normal")}
-                    className={textSize === "normal" ? "bg-amber-600 hover:bg-amber-700" : ""}
+                    className={textSize === "normal" ? "bg-sage-600 hover:bg-sage-700" : ""}
                   >
                     A
                   </Button>
@@ -247,7 +247,7 @@ export default function AccessibilityMenu({ initialOpen = false }: Accessibility
                     variant={textSize === "large" ? "default" : "outline"}
                     size="sm"
                     onClick={() => setTextSize("large")}
-                    className={textSize === "large" ? "bg-amber-600 hover:bg-amber-700" : ""}
+                    className={textSize === "large" ? "bg-sage-600 hover:bg-sage-700" : ""}
                   >
                     A+
                   </Button>
@@ -255,7 +255,7 @@ export default function AccessibilityMenu({ initialOpen = false }: Accessibility
                     variant={textSize === "x-large" ? "default" : "outline"}
                     size="sm"
                     onClick={() => setTextSize("x-large")}
-                    className={textSize === "x-large" ? "bg-amber-600 hover:bg-amber-700" : ""}
+                    className={textSize === "x-large" ? "bg-sage-600 hover:bg-sage-700" : ""}
                   >
                     A++
                   </Button>
@@ -273,7 +273,7 @@ export default function AccessibilityMenu({ initialOpen = false }: Accessibility
                     variant={contrast === "normal" ? "default" : "outline"}
                     size="sm"
                     onClick={() => setContrast("normal")}
-                    className={contrast === "normal" ? "bg-amber-600 hover:bg-amber-700" : ""}
+                    className={contrast === "normal" ? "bg-sage-600 hover:bg-sage-700" : ""}
                   >
                     Normal
                   </Button>
@@ -281,7 +281,7 @@ export default function AccessibilityMenu({ initialOpen = false }: Accessibility
                     variant={contrast === "high" ? "default" : "outline"}
                     size="sm"
                     onClick={() => setContrast("high")}
-                    className={contrast === "high" ? "bg-amber-600 hover:bg-amber-700" : ""}
+                    className={contrast === "high" ? "bg-sage-600 hover:bg-sage-700" : ""}
                   >
                     High Contrast
                   </Button>
@@ -309,7 +309,7 @@ export default function AccessibilityMenu({ initialOpen = false }: Accessibility
                           variant={fontFamily === "default" ? "default" : "outline"}
                           size="sm"
                           onClick={() => setFontFamily("default")}
-                          className={fontFamily === "default" ? "bg-amber-600 hover:bg-amber-700" : ""}
+                          className={fontFamily === "default" ? "bg-sage-600 hover:bg-sage-700" : ""}
                         >
                           Default
                         </Button>
@@ -317,7 +317,7 @@ export default function AccessibilityMenu({ initialOpen = false }: Accessibility
                           variant={fontFamily === "dyslexic" ? "default" : "outline"}
                           size="sm"
                           onClick={() => setFontFamily("dyslexic")}
-                          className={fontFamily === "dyslexic" ? "bg-amber-600 hover:bg-amber-700" : ""}
+                          className={fontFamily === "dyslexic" ? "bg-sage-600 hover:bg-sage-700" : ""}
                         >
                           Dyslexia-friendly
                         </Button>
@@ -335,7 +335,7 @@ export default function AccessibilityMenu({ initialOpen = false }: Accessibility
                           variant={!focusMode ? "default" : "outline"}
                           size="sm"
                           onClick={() => setFocusMode(false)}
-                          className={!focusMode ? "bg-amber-600 hover:bg-amber-700" : ""}
+                          className={!focusMode ? "bg-sage-600 hover:bg-sage-700" : ""}
                         >
                           Off
                         </Button>
@@ -343,7 +343,7 @@ export default function AccessibilityMenu({ initialOpen = false }: Accessibility
                           variant={focusMode ? "default" : "outline"}
                           size="sm"
                           onClick={() => setFocusMode(true)}
-                          className={focusMode ? "bg-amber-600 hover:bg-amber-700" : ""}
+                          className={focusMode ? "bg-sage-600 hover:bg-sage-700" : ""}
                         >
                           On
                         </Button>
@@ -360,7 +360,7 @@ export default function AccessibilityMenu({ initialOpen = false }: Accessibility
                         variant="outline"
                         size="sm"
                         onClick={speakSelectedText}
-                        className="w-full border-amber-300 text-amber-700"
+                        className="w-full border-sage-300 text-sage-700"
                       >
                         Read Selected Text
                       </Button>

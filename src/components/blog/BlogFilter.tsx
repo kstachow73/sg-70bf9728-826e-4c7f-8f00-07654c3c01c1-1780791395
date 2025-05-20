@@ -92,7 +92,7 @@ export default function BlogFilter({ categories, tags, onFilterChange }: BlogFil
             <TabsList className="w-full justify-start flex-wrap h-auto bg-transparent p-0 space-x-2 space-y-2">
               <TabsTrigger 
                 value="all" 
-                className={`rounded-full px-4 py-1.5 h-auto data-[state=active]:bg-amber-100 data-[state=active]:text-amber-900 data-[state=active]:shadow-none ${category === 'all' ? 'bg-amber-100 text-amber-900' : 'bg-gray-100 text-gray-700'}`}
+                className={`rounded-full px-4 py-1.5 h-auto data-[state=active]:bg-sage-100 data-[state=active]:text-sage-900 data-[state=active]:shadow-none ${category === 'all' ? 'bg-sage-100 text-sage-900' : 'bg-gray-100 text-gray-700'}`}
               >
                 All
               </TabsTrigger>
@@ -100,7 +100,7 @@ export default function BlogFilter({ categories, tags, onFilterChange }: BlogFil
                 <TabsTrigger 
                   key={cat} 
                   value={cat}
-                  className={`rounded-full px-4 py-1.5 h-auto data-[state=active]:bg-amber-100 data-[state=active]:text-amber-900 data-[state=active]:shadow-none ${category === cat ? 'bg-amber-100 text-amber-900' : 'bg-gray-100 text-gray-700'}`}
+                  className={`rounded-full px-4 py-1.5 h-auto data-[state=active]:bg-sage-100 data-[state=active]:text-sage-900 data-[state=active]:shadow-none ${category === cat ? 'bg-sage-100 text-sage-900' : 'bg-gray-100 text-gray-700'}`}
                 >
                   {cat}
                 </TabsTrigger>
@@ -118,7 +118,7 @@ export default function BlogFilter({ categories, tags, onFilterChange }: BlogFil
                 variant="outline"
                 className={`cursor-pointer hover:bg-gray-100 ${
                   selectedTags.includes(tag) 
-                    ? 'bg-amber-100 text-amber-900 border-amber-300' 
+                    ? 'bg-sage-100 text-sage-900 border-sage-300' 
                     : 'bg-white'
                 }`}
                 onClick={() => handleTagToggle(tag)}
@@ -135,19 +135,19 @@ export default function BlogFilter({ categories, tags, onFilterChange }: BlogFil
             <TabsList className="w-full justify-start bg-transparent p-0 space-x-2">
               <TabsTrigger 
                 value="latest" 
-                className={`rounded-full px-4 py-1.5 h-auto data-[state=active]:bg-amber-100 data-[state=active]:text-amber-900 data-[state=active]:shadow-none ${sortBy === 'latest' ? 'bg-amber-100 text-amber-900' : 'bg-gray-100 text-gray-700'}`}
+                className={`rounded-full px-4 py-1.5 h-auto data-[state=active]:bg-sage-100 data-[state=active]:text-sage-900 data-[state=active]:shadow-none ${sortBy === 'latest' ? 'bg-sage-100 text-sage-900' : 'bg-gray-100 text-gray-700'}`}
               >
                 Latest
               </TabsTrigger>
               <TabsTrigger 
                 value="popular" 
-                className={`rounded-full px-4 py-1.5 h-auto data-[state=active]:bg-amber-100 data-[state=active]:text-amber-900 data-[state=active]:shadow-none ${sortBy === 'popular' ? 'bg-amber-100 text-amber-900' : 'bg-gray-100 text-gray-700'}`}
+                className={`rounded-full px-4 py-1.5 h-auto data-[state=active]:bg-sage-100 data-[state=active]:text-sage-900 data-[state=active]:shadow-none ${sortBy === 'popular' ? 'bg-sage-100 text-sage-900' : 'bg-gray-100 text-gray-700'}`}
               >
                 Most Popular
               </TabsTrigger>
               <TabsTrigger 
                 value="oldest" 
-                className={`rounded-full px-4 py-1.5 h-auto data-[state=active]:bg-amber-100 data-[state=active]:text-amber-900 data-[state=active]:shadow-none ${sortBy === 'oldest' ? 'bg-amber-100 text-amber-900' : 'bg-gray-100 text-gray-700'}`}
+                className={`rounded-full px-4 py-1.5 h-auto data-[state=active]:bg-sage-100 data-[state=active]:text-sage-900 data-[state=active]:shadow-none ${sortBy === 'oldest' ? 'bg-sage-100 text-sage-900' : 'bg-gray-100 text-gray-700'}`}
               >
                 Oldest
               </TabsTrigger>

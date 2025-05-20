@@ -18,35 +18,35 @@ export default function BlogCategoryLinks() {
     {
       name: "Depression & Anxiety",
       slug: "depression-anxiety",
-      icon: <Brain className="h-5 w-5 text-amber-600" />,
+      icon: <Brain className="h-5 w-5 text-sage-600" />,
       description: "Evidence-based strategies for managing symptoms and finding relief",
       count: 12
     },
     {
       name: "Self-Care",
       slug: "self-care",
-      icon: <Heart className="h-5 w-5 text-amber-600" />,
+      icon: <Heart className="h-5 w-5 text-sage-600" />,
       description: "Practical approaches to maintaining mental wellness",
       count: 8
     },
     {
       name: "Relationships",
       slug: "relationships",
-      icon: <Users className="h-5 w-5 text-amber-600" />,
+      icon: <Users className="h-5 w-5 text-sage-600" />,
       description: "Building healthier connections with others",
       count: 6
     },
     {
       name: "Gender & Identity",
       slug: "gender-identity",
-      icon: <Sparkles className="h-5 w-5 text-amber-600" />,
+      icon: <Sparkles className="h-5 w-5 text-sage-600" />,
       description: "Resources for gender-affirming care and support",
       count: 5
     },
     {
       name: "Life Transitions",
       slug: "life-transitions",
-      icon: <Clock className="h-5 w-5 text-amber-600" />,
+      icon: <Clock className="h-5 w-5 text-sage-600" />,
       description: "Navigating major life changes with resilience",
       count: 7
     }
@@ -56,7 +56,7 @@ export default function BlogCategoryLinks() {
     <Card>
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
-          <BookOpen className="h-5 w-5 text-amber-600" />
+          <BookOpen className="h-5 w-5 text-sage-600" />
           Blog Categories
         </CardTitle>
       </CardHeader>
@@ -68,8 +68,8 @@ export default function BlogCategoryLinks() {
               href={`/blog/category/${category.slug}`}
               className="block"
             >
-              <div className="flex items-start gap-3 p-3 rounded-lg hover:bg-amber-50 transition-colors">
-                <div className="bg-amber-100 p-2 rounded-full">
+              <div className="flex items-start gap-3 p-3 rounded-lg hover:bg-sage-50 transition-colors">
+                <div className="bg-sage-100 p-2 rounded-full">
                   {category.icon}
                 </div>
                 <div className="flex-1">
