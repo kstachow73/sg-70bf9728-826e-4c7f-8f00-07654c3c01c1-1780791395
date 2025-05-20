@@ -53,7 +53,7 @@ const QuickReplyOptions: React.FC<QuickReplyOptionsProps> = ({
             key={index}
             variant="outline"
             size="sm"
-            className="border-amber-300 text-amber-700 hover:bg-amber-50 text-sm"
+            className="border-sage-300 text-sage-700 hover:bg-sage-50 text-sm"
             onClick={() => handleOptionClick(option)}
           >
             {option.text}

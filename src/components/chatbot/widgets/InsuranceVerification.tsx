@@ -61,7 +61,7 @@ const InsuranceVerification: React.FC<InsuranceVerificationProps> = ({
 
   return (
     <div className="insurance-verification mt-2 mb-2">
-      <div className="bg-amber-50 p-3 rounded-lg border border-amber-100 mb-3">
+      <div className="bg-sage-50 p-3 rounded-lg border border-sage-100 mb-3">
         <p className="text-sm text-gray-700 mb-2">
           Please select your insurance provider:
         </p>
@@ -73,7 +73,7 @@ const InsuranceVerification: React.FC<InsuranceVerificationProps> = ({
           {insuranceProviders.map((provider) => (
             <div 
               key={provider}
-              className="flex items-center space-x-2 p-2 rounded-md hover:bg-amber-100/50 cursor-pointer"
+              className="flex items-center space-x-2 p-2 rounded-md hover:bg-sage-100/50 cursor-pointer"
               onClick={() => handleInsuranceSelect(provider)}
             >
               <RadioGroupItem 
@@ -95,7 +95,7 @@ const InsuranceVerification: React.FC<InsuranceVerificationProps> = ({
       <Button
         onClick={handleSubmit}
         disabled={!selectedInsurance}
-        className="w-full bg-amber-600 hover:bg-amber-700 text-white disabled:opacity-50"
+        className="w-full bg-sage-600 hover:bg-sage-700 text-white disabled:opacity-50"
       >
         Verify Coverage
       </Button>

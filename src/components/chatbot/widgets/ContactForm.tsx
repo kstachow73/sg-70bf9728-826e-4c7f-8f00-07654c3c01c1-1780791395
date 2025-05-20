@@ -242,7 +242,7 @@ const ContactForm: React.FC<ContactFormProps> = ({ setState, actionProvider }) =
                 value="email"
                 checked={formData.preferredContact === "email"}
                 onChange={() => handleRadioChange("email")}
-                className="h-4 w-4 text-amber-600 focus:ring-amber-500"
+                className="h-4 w-4 text-sage-600 focus:ring-sage-500"
               />
               <Label htmlFor="email-contact" className="ml-2 text-sm">
                 Email
@@ -256,7 +256,7 @@ const ContactForm: React.FC<ContactFormProps> = ({ setState, actionProvider }) =
                 value="phone"
                 checked={formData.preferredContact === "phone"}
                 onChange={() => handleRadioChange("phone")}
-                className="h-4 w-4 text-amber-600 focus:ring-amber-500"
+                className="h-4 w-4 text-sage-600 focus:ring-sage-500"
               />
               <Label htmlFor="phone-contact" className="ml-2 text-sm">
                 Phone
@@ -293,7 +293,7 @@ const ContactForm: React.FC<ContactFormProps> = ({ setState, actionProvider }) =
         
         <Button
           type="submit"
-          className="w-full bg-amber-600 hover:bg-amber-700 text-white"
+          className="w-full bg-sage-600 hover:bg-sage-700 text-white"
           disabled={isSubmitting}
         >
           {isSubmitting ? "Submitting..." : "Submit Contact Request"}

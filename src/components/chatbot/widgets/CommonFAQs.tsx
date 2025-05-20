@@ -47,7 +47,7 @@ const CommonFAQs: React.FC<CommonFAQsProps> = ({ setState, actionProvider, state
           <Button
             key={index}
             variant="outline"
-            className="text-left justify-start h-auto py-2 border-amber-200 hover:bg-amber-50 hover:text-amber-700"
+            className="text-left justify-start h-auto py-2 border-sage-200 hover:bg-sage-50 hover:text-sage-700"
             onClick={() => handleFAQClick(faq.question)}
           >
             {faq.question}
@@ -55,7 +55,7 @@ const CommonFAQs: React.FC<CommonFAQsProps> = ({ setState, actionProvider, state
         ))}
         <Button
           variant="link"
-          className="text-amber-600 hover:text-amber-700 text-sm mt-1"
+          className="text-sage-600 hover:text-sage-700 text-sm mt-1"
           onClick={() => {
             actionProvider.createChatBotMessage(
               "Here are some more frequently asked questions:",
