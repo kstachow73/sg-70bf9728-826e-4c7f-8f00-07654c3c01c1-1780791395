@@ -58,6 +58,28 @@
     @apply bg-background text-foreground;
     font-feature-settings: "rlig" 1, "calt" 1;
   }
+  
+  /* Improved focus styles for accessibility */
+  :focus-visible {
+    outline: 2px solid hsl(var(--primary));
+    outline-offset: 2px;
+  }
+  
+  /* Improved link underlines */
+  a:not(.no-underline) {
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+  }
+  
+  /* Improved heading styles */
+  h1, h2, h3, h4, h5, h6 {
+    scroll-margin-top: 100px;
+  }
+  
+  /* Improved image rendering */
+  img {
+    image-rendering: auto;
+  }
 }
 
 /* Animation for rainbow divider */
@@ -163,4 +185,44 @@
 /* Skip to content link for accessibility */
 .skip-to-content {
   @apply sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-white focus:text-primary focus:shadow-md focus:rounded;
+}
+
+/* Improved touch targets for mobile */
+@media (max-width: 640px) {
+  button, 
+  [role="button"],
+  a {
+    @apply min-h-[44px] min-w-[44px];
+  }
+  
+  input,
+  select,
+  textarea {
+    @apply min-h-[44px];
+  }
+}
+
+/* Lazy loading animation */
+.lazy-load-image-background.opacity {
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.lazy-load-image-background.opacity.lazy-load-image-loaded {
+  opacity: 1;
+}
+
+/* Print styles */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  
+  body {
+    font-size: 12pt;
+  }
+  
+  a[href]:after {
+    content: " (" attr(href) ")";
+  }
 }

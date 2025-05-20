@@ -1,4 +1,5 @@
-import { useEffect, useRef } from "react";
+
+import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import ClientOnly from "@/components/ClientOnly";
 
@@ -25,6 +26,25 @@ interface CalendlyEmbedProps {
   buttonVariant?: "default" | "destructive" | "outline" | "secondary" | "ghost" | "link";
   buttonClassName?: string;
   height?: string;
+}
+
+// Add type definition for Calendly
+declare global {
+  interface Window {
+    Calendly?: {
+      initInlineWidget: (options: {
+        url: string;
+        parentElement: HTMLElement;
+        prefill?: any;
+        utm?: any;
+        hideEventTypeDetails?: boolean;
+        hideGdprBanner?: boolean;
+        backgroundColor?: string;
+        textColor?: string;
+        primaryColor?: string;
+      }) => void;
+    };
+  }
 }
 
 export default function CalendlyEmbed({
@@ -73,7 +93,9 @@ export default function CalendlyEmbed({
     };
 
     return () => {
-      document.body.removeChild(script);
+      if (document.body.contains(script)) {
+        document.body.removeChild(script);
+      }
     };
   }, [
     url, 
@@ -95,16 +117,18 @@ export default function CalendlyEmbed({
         {!showEmbed ? (
           <Button 
             variant={buttonVariant}
-            className={`${buttonClassName} ${buttonVariant === "default" ? "bg-amber-500 hover:bg-amber-600" : ""}`}
+            className={`${buttonClassName} ${buttonVariant === "default" ? "bg-amber-500 hover:bg-amber-600" : ""} min-h-[44px] min-w-[44px]`}
             onClick={() => setShowEmbed(true)}
+            aria-label={`Open ${buttonText} calendar`}
           >
             {buttonText}
           </Button>
         ) : (
           <div 
             ref={embedRef} 
-            className="calendly-inline-widget" 
+            className="calendly-inline-widget rounded-md overflow-hidden" 
             style={{ minWidth: "320px", height }}
+            aria-label="Calendly scheduling widget"
           />
         )}
       </div>

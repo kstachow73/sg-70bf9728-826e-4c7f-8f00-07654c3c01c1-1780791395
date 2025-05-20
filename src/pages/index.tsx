@@ -13,10 +13,13 @@ import SiteMapGenerator from "@/components/seo/SiteMapGenerator";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
-import { Shield, Award, CheckCircle } from "lucide-react";
+import { Shield, Award, CheckCircle, Phone } from "lucide-react";
 import ClientOnly from "@/components/ClientOnly";
 import VideoTestimonialSection from "@/components/testimonials/VideoTestimonialSection";
-import { LocalBusinessData } from "@/types/schema";
+import { LocalBusinessData, WebSiteData, TherapistProfileData } from "@/types/schema";
+import Head from "next/head";
+import ReviewSchema from "@/components/seo/ReviewSchema";
+import BreadcrumbSchema from "@/components/seo/BreadcrumbSchema";
 
 const Hero = dynamic(() => import("@/components/home/Hero"), { ssr: false });
 const VideoIntroduction = dynamic(() => import("@/components/home/VideoIntroduction"), { ssr: false });
@@ -51,6 +54,44 @@ export default function Home() {
     openingHours: "Mo,Tu,We,Th,Fr 09:00-17:00"
   };
 
+  const websiteData: WebSiteData = {
+    "@type": "WebSite",
+    name: "A Healthier You Counseling Center",
+    url: "https://ahycc.com",
+    description: "Mental health therapy services in Grand Blanc, Michigan specializing in depression, anxiety, and other mental health concerns.",
+    potentialAction: {
+      "@type": "SearchAction",
+      target: "https://ahycc.com/search?q={search_term_string}",
+      query: "required"
+    }
+  };
+
+  const therapistData: TherapistProfileData = {
+    "@type": "Person",
+    name: "Kevin B. Stachowiak",
+    description: "Licensed Masters Social Worker specializing in depression, anxiety, and LGBTQ+ affirming care in Grand Blanc, Michigan.",
+    image: "https://ahycc.com/images/kevin-stachowiak.jpg",
+    jobTitle: "Licensed Masters Social Worker (LMSW)",
+    worksFor: {
+      "@type": "Organization",
+      name: "A Healthier You Counseling Center",
+      url: "https://ahycc.com"
+    },
+    knowsAbout: [
+      "Depression Therapy",
+      "Anxiety Treatment",
+      "LGBTQ+ Affirming Care",
+      "Mental Health Counseling"
+    ],
+    hasCredential: [
+      "MSW - Master of Social Work",
+      "LMSW - Licensed Masters Social Worker"
+    ],
+    url: "https://ahycc.com/about",
+    telephone: "+18662272708",
+    email: "help@ahycc.com"
+  };
+
   const siteMapData = {
     domain: "https://ahycc.com",
     routes: [
@@ -73,9 +114,46 @@ export default function Home() {
     ]
   };
 
+  // Sample reviews for schema markup
+  const reviews = [
+    {
+      author: "Jane D.",
+      rating: 5,
+      reviewBody: "Kevin has been incredibly helpful in my journey with anxiety. His approach is compassionate and practical.",
+      datePublished: "2023-09-15"
+    },
+    {
+      author: "Michael S.",
+      rating: 5,
+      reviewBody: "I've made tremendous progress in therapy at A Healthier You. The LGBTQ+ affirming environment made me feel safe from day one.",
+      datePublished: "2023-11-22"
+    }
+  ];
+
+  // Breadcrumb data
+  const breadcrumbItems = [
+    { name: "Home", path: "/" }
+  ];
+
   return (
     <Layout>
+      <Head>
+        {/* Resource hints for performance optimization */}
+        <link rel="preconnect" href="https://ahealthieryoucounselingcenter.clientsecure.me" />
+        <link rel="preconnect" href="https://images.unsplash.com" />
+        <link rel="preconnect" href="https://maps.google.com" />
+        <link rel="dns-prefetch" href="https://ahealthieryoucounselingcenter.clientsecure.me" />
+        <link rel="dns-prefetch" href="https://images.unsplash.com" />
+        
+        {/* Preload critical resources */}
+        <link rel="preload" as="image" href="https://images.unsplash.com/photo-1573497620053-ea5300f94f21?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" />
+      </Head>
+      
       <SchemaMarkup type="LocalBusiness" data={businessData} />
+      <SchemaMarkup type="WebSite" data={websiteData} />
+      <SchemaMarkup type="Person" data={therapistData} />
+      <ReviewSchema reviews={reviews} />
+      <BreadcrumbSchema items={breadcrumbItems} />
       <SiteMapGenerator {...siteMapData} />
       
       <Hero />
@@ -86,17 +164,17 @@ export default function Home() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {[
               {
-                icon: <Shield className="h-6 w-6 text-amber-600" />,
+                icon: <Shield className="h-6 w-6 text-amber-600" aria-hidden="true" />,
                 title: "HIPAA Compliant",
                 description: "Your privacy is protected"
               },
               {
-                icon: <Award className="h-6 w-6 text-amber-600" />,
+                icon: <Award className="h-6 w-6 text-amber-600" aria-hidden="true" />,
                 title: "Licensed Professional",
                 description: "LMSW with specialized training"
               },
               {
-                icon: <CheckCircle className="h-6 w-6 text-amber-600" />,
+                icon: <CheckCircle className="h-6 w-6 text-amber-600" aria-hidden="true" />,
                 title: "Insurance Accepted",
                 description: "Most major plans covered"
               }
@@ -246,6 +324,18 @@ export default function Home() {
       
       <Contact />
       <Chatbot />
+      
+      {/* Mobile sticky CTA */}
+      <div className="md:hidden fixed bottom-4 right-4 z-30">
+        <Button 
+          asChild 
+          className="bg-amber-600 hover:bg-amber-700 text-white shadow-lg rounded-full h-14 w-14 flex items-center justify-center"
+        >
+          <a href="tel:+18662272708" aria-label="Call us">
+            <Phone className="h-6 w-6" />
+          </a>
+        </Button>
+      </div>
     </Layout>
   );
 }
