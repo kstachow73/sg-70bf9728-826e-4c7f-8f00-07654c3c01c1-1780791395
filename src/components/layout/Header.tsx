@@ -92,9 +92,8 @@ export default function Header() {
                   priority
                 />
               </div>
-              <div className="flex flex-col">
-                <span className="font-bold text-lg text-gray-900">A Healthier You</span>
-                <span className="text-xs text-gray-600">Counseling Center</span>
+              <div>
+                <span className="font-bold text-lg text-gray-900">A Healthier You Counseling Center</span>
               </div>
             </Link>
           </div>
@@ -183,13 +182,8 @@ export default function Header() {
                               className="object-contain"
                             />
                           </div>
-                          <div className="flex flex-col">
-                            <span className="font-bold text-base text-gray-900">
-                              A Healthier You
-                            </span>
-                            <span className="text-xs text-gray-600">
-                              Counseling Center
-                            </span>
+                          <div className="text-sm font-bold text-gray-900">
+                            A Healthier You Counseling Center
                           </div>
                         </Link>
                         <Button
