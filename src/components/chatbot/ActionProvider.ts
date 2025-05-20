@@ -1,12 +1,12 @@
 
+import { ActionProvider as ActionProviderType } from "@/types/chatbot";
 import { handleGreeting } from "./handlers/GreetingHandler";
 import { handleCrisis } from "./handlers/CrisisHandler";
 import { handleScheduling, handleAppointmentTypeSelected, handleScheduleNow } from "./handlers/SchedulingHandler";
-import { handleInsuranceSelected } from "./handlers/InsuranceHandler";
+import { handleInsuranceSelected, handleInsurance } from "./handlers/InsuranceHandler";
 import { handleConcernDuration, handleConcernSeverity } from "./handlers/ConcernHandler";
 import { handleContactInfo } from "./handlers/ContactHandler";
 import { handleServices, handleServiceInfo } from "./handlers/ServicesHandler";
-import { handleInsurance } from "./handlers/InsuranceHandler";
 import { handleLocation, handleDirections, handleParking } from "./handlers/LocationHandler";
 import { handleMentalHealth } from "./handlers/MentalHealthHandler";
 import { handleTelehealth, handleTelehealthTech, handleTelehealthInsurance } from "./handlers/TelehealthHandler";
@@ -16,12 +16,16 @@ import { handleFAQs } from "./handlers/FAQHandler";
 import { handleFollowUp, handleRequestFollowup, handleFollowupMethod } from "./handlers/FollowupHandler";
 import { handleGoodbye, handleDefault } from "./handlers/GeneralHandler";
 
-class ActionProvider {
-  createChatBotMessage;
-  setState;
-  createClientMessage;
+class ActionProvider implements ActionProviderType {
+  createChatBotMessage: ActionProviderType["createChatBotMessage"];
+  setState: ActionProviderType["setState"];
+  createClientMessage: ActionProviderType["createClientMessage"];
 
-  constructor(createChatBotMessage, setStateFunc, createClientMessage) {
+  constructor(
+    createChatBotMessage: ActionProviderType["createChatBotMessage"], 
+    setStateFunc: ActionProviderType["setState"], 
+    createClientMessage: ActionProviderType["createClientMessage"]
+  ) {
     this.createChatBotMessage = createChatBotMessage;
     this.setState = setStateFunc;
     this.createClientMessage = createClientMessage;
@@ -32,13 +36,13 @@ class ActionProvider {
     this.handleScheduling = handleScheduling.bind(this);
     this.handleAppointmentTypeSelected = handleAppointmentTypeSelected.bind(this);
     this.handleScheduleNow = handleScheduleNow.bind(this);
+    this.handleInsurance = handleInsurance.bind(this);
     this.handleInsuranceSelected = handleInsuranceSelected.bind(this);
     this.handleConcernDuration = handleConcernDuration.bind(this);
     this.handleConcernSeverity = handleConcernSeverity.bind(this);
     this.handleContactInfo = handleContactInfo.bind(this);
     this.handleServices = handleServices.bind(this);
     this.handleServiceInfo = handleServiceInfo.bind(this);
-    this.handleInsurance = handleInsurance.bind(this);
     this.handleLocation = handleLocation.bind(this);
     this.handleDirections = handleDirections.bind(this);
     this.handleParking = handleParking.bind(this);
@@ -56,7 +60,7 @@ class ActionProvider {
     this.handleDefault = handleDefault.bind(this);
   }
 
-  addMessageToState(message) {
+  addMessageToState(message: any): void {
     this.setState((prevState) => ({
       ...prevState,
       messages: [...prevState.messages, message],
