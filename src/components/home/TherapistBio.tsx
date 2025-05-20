@@ -44,7 +44,7 @@ export default function TherapistBio() {
                 
                 <h3 className="text-2xl font-bold text-gray-900 mb-2">Kevin B. Stachowiak, MSW, LMSW</h3>
                 <p className="text-gray-600 mb-4">
-                  Dedicated to providing compassionate, evidence-based therapy with over 10 years of experience helping clients navigate life's challenges and find their path to healing.
+                  Dedicated to providing compassionate, evidence-based therapy helping clients navigate life's challenges and find their path to healing.
                 </p>
               </div>
             </div>
@@ -130,7 +130,7 @@ export default function TherapistBio() {
                     </h4>
                     <ul className="space-y-2 text-gray-600">
                       <li>• Master of Social Work (MSW) - University of Michigan</li>
-                      <li>• Bachelor of Science in Psychology - Michigan State University</li>
+                      <li>• Bachelor of Science in Psychology - University of Michigan</li>
                       <li>• Licensed Master Social Worker (LMSW) - State of Michigan</li>
                     </ul>
                   </div>
@@ -149,8 +149,8 @@ export default function TherapistBio() {
                       Professional Experience
                     </h4>
                     <ul className="space-y-2 text-gray-600">
-                      <li>• 10+ Years Clinical Experience</li>
-                      <li>• Private Practice Owner since 2018</li>
+                      <li>• Clinical Experience in Mental Health</li>
+                      <li>• Private Practice Owner</li>
                       <li>• Former Crisis Counselor at Community Mental Health</li>
                       <li>• Mental Health Workshop Facilitator</li>
                     </ul>

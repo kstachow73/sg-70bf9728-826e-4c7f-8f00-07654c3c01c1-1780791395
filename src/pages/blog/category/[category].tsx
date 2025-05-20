@@ -23,7 +23,7 @@ const allBlogPosts = [
     author: {
       name: "Kevin B. Stachowiak",
       avatar: "/portrait-bottom-right-maspdqw7.png",
-      role: "LMSW, Therapist"
+      role: "MSW, LMSW, Therapist"
     },
     date: new Date().toISOString(),
     readTime: "6 min",
@@ -43,7 +43,7 @@ const allBlogPosts = [
     author: {
       name: "Kevin B. Stachowiak",
       avatar: "/portrait-bottom-right-maspdqw7.png",
-      role: "LMSW, Therapist"
+      role: "MSW, LMSW, Therapist"
     },
     date: new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString(),
     readTime: "8 min",
@@ -62,7 +62,7 @@ const allBlogPosts = [
     author: {
       name: "Kevin B. Stachowiak",
       avatar: "/portrait-bottom-right-maspdqw7.png",
-      role: "LMSW, Therapist"
+      role: "MSW, LMSW, Therapist"
     },
     date: new Date(Date.now() - 14 * 24 * 60 * 60 * 1000).toISOString(),
     readTime: "10 min",
@@ -81,7 +81,7 @@ const allBlogPosts = [
     author: {
       name: "Kevin B. Stachowiak",
       avatar: "/portrait-bottom-right-maspdqw7.png",
-      role: "LMSW, Therapist"
+      role: "MSW, LMSW, Therapist"
     },
     date: new Date(Date.now() - 21 * 24 * 60 * 60 * 1000).toISOString(),
     readTime: "7 min",
@@ -100,7 +100,7 @@ const allBlogPosts = [
     author: {
       name: "Kevin B. Stachowiak",
       avatar: "/portrait-bottom-right-maspdqw7.png",
-      role: "LMSW, Therapist"
+      role: "MSW, LMSW, Therapist"
     },
     date: new Date(Date.now() - 3 * 24 * 60 * 60 * 1000).toISOString(),
     readTime: "9 min",
@@ -119,7 +119,7 @@ const allBlogPosts = [
     author: {
       name: "Kevin B. Stachowiak",
       avatar: "/portrait-bottom-right-maspdqw7.png",
-      role: "LMSW, Therapist"
+      role: "MSW, LMSW, Therapist"
     },
     date: new Date(Date.now() - 28 * 24 * 60 * 60 * 1000).toISOString(),
     readTime: "7 min",
