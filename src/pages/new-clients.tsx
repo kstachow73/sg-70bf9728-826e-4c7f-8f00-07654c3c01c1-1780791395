@@ -19,7 +19,7 @@ export default function NewClientsPage() {
     },
     {
       question: "What's the difference between a therapist, psychologist, and psychiatrist?",
-      answer: "As a Licensed Master Social Worker (LMSW), I provide therapy and counseling services. Psychologists typically have a doctoral degree and may offer psychological testing in addition to therapy. Psychiatrists are medical doctors who can prescribe medication but often don't provide talk therapy. While I don't prescribe medication, I can collaborate with your psychiatrist or primary care physician if medication is part of your treatment plan."
+      answer: "As a Licensed Masters Social Worker (LMSW), I provide therapy and counseling services. Psychologists typically have a doctoral degree and may offer psychological testing in addition to therapy. Psychiatrists are medical doctors who can prescribe medication but often don't provide talk therapy. While I don't prescribe medication, I can collaborate with your psychiatrist or primary care physician if medication is part of your treatment plan."
     },
     {
       question: "Will my insurance cover therapy sessions?",
