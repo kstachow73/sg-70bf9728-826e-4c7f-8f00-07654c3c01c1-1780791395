@@ -50,7 +50,7 @@ export default function PatientPortal() {
   ];
 
   const mockMessages = [
-    { id: "1", date: "2025-05-18", from: "Kevin Stachowiak, LMSW", subject: "Follow-up from our session", read: true },
+    { id: "1", date: "2025-05-18", from: "Kevin Stachowiak, LMSW", subject: "Follow-up from my session", read: true },
     { id: "2", date: "2025-05-20", from: "Office Admin", subject: "Insurance verification complete", read: false }
   ];
 
