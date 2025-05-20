@@ -26,7 +26,7 @@ export default function PatientJourneyVisualization() {
       id: "initial-contact",
       title: "Initial Contact",
       description: "Reach out to schedule your first appointment through our online portal, by phone, or email.",
-      icon: <Phone className="h-8 w-8 text-amber-600" />,
+      icon: <Phone className="h-8 w-8 text-sage-600" />,
       testimonial: {
         quote: "I was nervous about reaching out, but the scheduling process was so easy and the staff was incredibly warm and welcoming.",
         author: "Sarah K."
@@ -43,7 +43,7 @@ export default function PatientJourneyVisualization() {
       id: "first-session",
       title: "First Session",
       description: "Your initial appointment focuses on understanding your needs and establishing a therapeutic relationship.",
-      icon: <Calendar className="h-8 w-8 text-amber-600" />,
+      icon: <Calendar className="h-8 w-8 text-sage-600" />,
       testimonial: {
         quote: "Kevin made me feel comfortable right away. He really listened and helped me clarify what I wanted to work on.",
         author: "Michael T."
@@ -61,7 +61,7 @@ export default function PatientJourneyVisualization() {
       id: "ongoing-therapy",
       title: "Ongoing Sessions",
       description: "Regular sessions help you develop insights, learn coping skills, and work toward your goals.",
-      icon: <MessageCircle className="h-8 w-8 text-amber-600" />,
+      icon: <MessageCircle className="h-8 w-8 text-sage-600" />,
       testimonial: {
         quote: "The consistent support and practical strategies Kevin provided helped me manage my anxiety in ways I never thought possible.",
         author: "Jamie R."
@@ -79,7 +79,7 @@ export default function PatientJourneyVisualization() {
       id: "assessment",
       title: "Progress Evaluation",
       description: "Regular check-ins to measure progress, adjust approaches, and ensure therapy is meeting your needs.",
-      icon: <FileText className="h-8 w-8 text-amber-600" />,
+      icon: <FileText className="h-8 w-8 text-sage-600" />,
       testimonial: {
         quote: "I appreciated how Kevin regularly checked in on my progress. It helped me see how far I'd come, even when I couldn't see it myself.",
         author: "Alex P."
@@ -97,7 +97,7 @@ export default function PatientJourneyVisualization() {
       id: "completion",
       title: "Completion & Maintenance",
       description: "As you achieve your goals, sessions may become less frequent with a focus on maintaining progress.",
-      icon: <Award className="h-8 w-8 text-amber-600" />,
+      icon: <Award className="h-8 w-8 text-sage-600" />,
       testimonial: {
         quote: "The skills I learned in therapy with Kevin continue to help me years later. I know I can always return if I need a refresher.",
         author: "Taylor M."
@@ -144,9 +144,9 @@ export default function PatientJourneyVisualization() {
               }}
               className={`relative z-10 w-10 h-10 rounded-full flex items-center justify-center transition-all duration-300 ${
                 index === activeStep
-                  ? "bg-amber-600 text-white scale-110 shadow-md"
+                  ? "bg-sage-600 text-white scale-110 shadow-md"
                   : index < activeStep
-                  ? "bg-amber-200 text-amber-700"
+                  ? "bg-sage-200 text-sage-700"
                   : "bg-gray-100 text-gray-400"
               }`}
               aria-label={`Go to step ${index + 1}: ${step.title}`}
@@ -165,11 +165,11 @@ export default function PatientJourneyVisualization() {
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -20 }}
           transition={{ duration: 0.3 }}
-          className="bg-white rounded-xl shadow-md border border-amber-100 overflow-hidden"
+          className="bg-white rounded-xl shadow-md border border-sage-100 overflow-hidden"
         >
           <div className="p-6 md:p-8">
             <div className="flex flex-col md:flex-row md:items-center gap-6">
-              <div className="bg-amber-50 p-4 rounded-full">
+              <div className="bg-sage-50 p-4 rounded-full">
                 {currentStep.icon}
               </div>
               <div className="flex-1">
@@ -180,7 +180,7 @@ export default function PatientJourneyVisualization() {
 
             {/* Testimonial */}
             {currentStep.testimonial && (
-              <div className="mt-6 bg-amber-50 p-4 rounded-lg border border-amber-100">
+              <div className="mt-6 bg-sage-50 p-4 rounded-lg border border-sage-100">
                 <blockquote className="text-gray-700 italic">
                   "{currentStep.testimonial.quote}"
                 </blockquote>
@@ -193,7 +193,7 @@ export default function PatientJourneyVisualization() {
               <Button
                 variant="outline"
                 onClick={toggleDetails}
-                className="w-full border-amber-200 text-amber-700 hover:bg-amber-50 justify-between"
+                className="w-full border-sage-200 text-sage-700 hover:bg-sage-50 justify-between"
               >
                 <span>{showDetails ? "Hide Details" : "Show Details"}</span>
                 <span className="ml-2">
@@ -217,7 +217,7 @@ export default function PatientJourneyVisualization() {
                   <ul className="space-y-2">
                     {currentStep.details.map((detail, index) => (
                       <li key={index} className="flex items-start">
-                        <span className="text-amber-600 mr-2">•</span>
+                        <span className="text-sage-600 mr-2">•</span>
                         <span className="text-gray-700">{detail}</span>
                       </li>
                     ))}
