@@ -83,7 +83,7 @@ export default function VideoTestimonial({ video, className }: VideoTestimonialP
         {/* Video controls */}
         <div className="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/60 to-transparent">
           <div className="flex items-center justify-between">
-            <Badge className="bg-amber-500 text-white">
+            <Badge className="bg-sage-500 text-white">
               {video.category}
             </Badge>
             <Button
