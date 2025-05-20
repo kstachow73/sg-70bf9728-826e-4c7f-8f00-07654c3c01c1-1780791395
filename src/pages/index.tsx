@@ -70,7 +70,7 @@ export default function Home() {
     "@type": "Person",
     name: "Kevin B. Stachowiak",
     description: "Licensed Masters Social Worker specializing in depression, anxiety, and LGBTQ+ affirming care in Grand Blanc, Michigan.",
-    image: "https://ahycc.com/images/kevin-stachowiak.jpg",
+    image: "/portrait-bottom-right-maspdqw7.png",
     jobTitle: "Licensed Masters Social Worker (LMSW)",
     worksFor: {
       "@type": "Organization",
@@ -100,6 +100,7 @@ export default function Home() {
       "/services",
       "/services/depression-anxiety",
       "/services/transgender-care",
+      "/telehealth",
       "/therapy-approaches",
       "/resources",
       "/resources/michigan",
