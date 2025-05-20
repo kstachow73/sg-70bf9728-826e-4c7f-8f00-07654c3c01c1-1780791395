@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, useCallback } from "react";
 import { MapPin } from "lucide-react";
 import StaticLocationMap from "./StaticLocationMap";
 
@@ -10,6 +10,14 @@ interface GoogleMapProps {
   className?: string;
   height?: string;
   zoom?: number;
+}
+
+// Add global type for window with Google Maps callback
+declare global {
+  interface Window {
+    initGoogleMap?: () => void;
+    google?: any;
+  }
 }
 
 export default function GoogleMap({ 
@@ -23,6 +31,32 @@ export default function GoogleMap({
   const mapRef = useRef<HTMLDivElement>(null);
   const encodedAddress = encodeURIComponent(address);
   const googleMapsUrl = `https://maps.google.com/?q=${encodedAddress}`;
+
+  // Memoize the initializeMap function to avoid dependency issues
+  const initializeMap = useCallback(() => {
+    if (!mapRef.current || !window.google || !window.google.maps) return;
+
+    const geocoder = new window.google.maps.Geocoder();
+    geocoder.geocode({ address }, (results: any, status: string) => {
+      if (status === "OK" && results && results[0]) {
+        const map = new window.google.maps.Map(mapRef.current, {
+          center: results[0].geometry.location,
+          zoom: zoom,
+          mapTypeControl: false,
+          streetViewControl: false,
+          fullscreenControl: false,
+        });
+
+        new window.google.maps.Marker({
+          map: map,
+          position: results[0].geometry.location,
+          animation: window.google.maps.Animation.DROP,
+        });
+      } else {
+        setMapError(true);
+      }
+    });
+  }, [address, zoom]);
 
   useEffect(() => {
     // Only run on client side
@@ -55,40 +89,17 @@ export default function GoogleMap({
       if (window.initGoogleMap) {
         delete window.initGoogleMap;
       }
-      document.head.removeChild(script);
+      if (script.parentNode) {
+        script.parentNode.removeChild(script);
+      }
     };
-  }, []);
+  }, [initializeMap]);
 
   useEffect(() => {
     if (isLoaded) {
       initializeMap();
     }
-  }, [isLoaded, address]);
-
-  const initializeMap = () => {
-    if (!mapRef.current || !window.google || !window.google.maps) return;
-
-    const geocoder = new window.google.maps.Geocoder();
-    geocoder.geocode({ address }, (results, status) => {
-      if (status === "OK" && results && results[0]) {
-        const map = new window.google.maps.Map(mapRef.current, {
-          center: results[0].geometry.location,
-          zoom: zoom,
-          mapTypeControl: false,
-          streetViewControl: false,
-          fullscreenControl: false,
-        });
-
-        new window.google.maps.Marker({
-          map: map,
-          position: results[0].geometry.location,
-          animation: window.google.maps.Animation.DROP,
-        });
-      } else {
-        setMapError(true);
-      }
-    });
-  };
+  }, [isLoaded, initializeMap]);
 
   // If there's an error or the map isn't loaded yet, show the static fallback
   if (mapError || !isLoaded) {
