@@ -32,8 +32,8 @@ export default function BlogImage({ src, alt, className, priority = false }: Blo
           onError={handleImageError}
         />
       ) : (
-        <div className="w-full h-full flex items-center justify-center bg-amber-50 border border-amber-200">
-          <div className="flex flex-col items-center justify-center text-amber-600 p-4 text-center">
+        <div className="w-full h-full flex items-center justify-center bg-sage-50 border border-sage-200">
+          <div className="flex flex-col items-center justify-center text-sage-600 p-4 text-center">
             <ImageOff className="h-12 w-12 mb-2 opacity-70" />
             <p className="text-sm font-medium">{alt || "Image not available"}</p>
           </div>
