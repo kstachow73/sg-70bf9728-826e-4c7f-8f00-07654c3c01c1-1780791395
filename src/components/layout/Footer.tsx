@@ -7,7 +7,6 @@ import dynamic from "next/dynamic";
 
 // Dynamically import Logo with SSR disabled
 const Logo = dynamic(() => import("./Logo"), { ssr: false });
-const ClientSideGoogleMap = dynamic(() => import("../map/ClientSideGoogleMap"), { ssr: false });
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
@@ -58,6 +57,9 @@ export default function Footer() {
       logoSrc: "/monarch-matwjlz8.webp"
     }
   ];
+
+  // Google Maps iframe URL with API key
+  const googleMapsIframeUrl = `https://www.google.com/maps/embed/v1/place?key=${process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY}&q=${encodedAddress}&zoom=15`;
 
   return (
     <footer className="bg-gray-50 border-t border-gray-200">
@@ -218,13 +220,18 @@ export default function Footer() {
             </div>
             
             <h3 className="text-lg font-bold text-gray-900 mb-4">Location</h3>
-            {/* Use ClientSideGoogleMap component for interactive map */}
+            {/* Direct Google Maps iframe embed for reliable display */}
             <div className="h-48 rounded-lg overflow-hidden shadow-sm border border-gray-200">
-              <ClientSideGoogleMap 
-                address={officeAddress}
+              <iframe
+                title="Office Location"
+                width="100%"
                 height="100%"
-                zoom={15}
-              />
+                style={{ border: 0 }}
+                loading="lazy"
+                allowFullScreen
+                referrerPolicy="no-referrer-when-downgrade"
+                src={googleMapsIframeUrl}
+              ></iframe>
             </div>
           </div>
         </div>
