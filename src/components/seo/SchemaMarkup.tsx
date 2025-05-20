@@ -1,3 +1,4 @@
+
 import { SchemaData } from "@/types/schema";
 import Head from "next/head";
 
@@ -8,19 +9,29 @@ interface SchemaMarkupProps {
 
 export default function SchemaMarkup({ type, data }: SchemaMarkupProps) {
   const generateSchema = () => {
-    const baseSchema = {
-      "@context": "https://schema.org",
-      ...data
-    };
+    try {
+      const baseSchema = {
+        "@context": "https://schema.org",
+        "@type": type,
+        ...data
+      };
 
-    return JSON.stringify(baseSchema);
+      return JSON.stringify(baseSchema, null, 2);
+    } catch (error) {
+      console.error("Error generating schema markup:", error);
+      return "";
+    }
   };
+
+  const schemaString = generateSchema();
+  if (!schemaString) return null;
 
   return (
     <Head>
       <script
+        key={`schema-${type}-${Date.now()}`}
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: generateSchema() }}
+        dangerouslySetInnerHTML={{ __html: schemaString }}
       />
     </Head>
   );
