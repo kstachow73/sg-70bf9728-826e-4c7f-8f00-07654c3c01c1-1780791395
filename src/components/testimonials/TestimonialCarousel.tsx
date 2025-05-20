@@ -80,9 +80,9 @@ const TestimonialCarouselComponent = () => {
 
   return (
     <div className="relative">
-      <Card className="border-amber-200 bg-amber-50 overflow-hidden">
+      <Card className="border-sage-200 bg-sage-50 overflow-hidden">
         <CardContent className="p-8 relative">
-          <div className="absolute top-6 left-6 text-amber-300">
+          <div className="absolute top-6 left-6 text-sage-300">
             <Quote size={48} />
           </div>
           
@@ -96,7 +96,7 @@ const TestimonialCarouselComponent = () => {
                   <p className="font-semibold text-gray-900">— {testimonials[activeIndex].author}</p>
                   <div className="flex mt-2">
                     {[...Array(testimonials[activeIndex].rating)].map((_, i) => (
-                      <svg key={i} className="w-5 h-5 text-amber-500 fill-current" viewBox="0 0 24 24">
+                      <svg key={i} className="w-5 h-5 text-sage-500 fill-current" viewBox="0 0 24 24">
                         <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
                       </svg>
                     ))}
@@ -114,7 +114,7 @@ const TestimonialCarouselComponent = () => {
             key={index}
             onClick={() => handleDotClick(index)}
             className={`w-2.5 h-2.5 rounded-full transition-colors ${
-              index === activeIndex ? "bg-amber-600" : "bg-amber-200"
+              index === activeIndex ? "bg-sage-600" : "bg-sage-200"
             }`}
             aria-label={`Go to testimonial ${index + 1}`}
           />
@@ -124,7 +124,7 @@ const TestimonialCarouselComponent = () => {
       <Button
         variant="outline"
         size="icon"
-        className="absolute top-1/2 left-4 -translate-y-1/2 bg-white/80 border-amber-200 text-amber-700 hover:bg-amber-50 rounded-full hidden md:flex"
+        className="absolute top-1/2 left-4 -translate-y-1/2 bg-white/80 border-sage-200 text-sage-700 hover:bg-sage-50 rounded-full hidden md:flex"
         onClick={handlePrev}
         aria-label="Previous testimonial"
       >
@@ -134,7 +134,7 @@ const TestimonialCarouselComponent = () => {
       <Button
         variant="outline"
         size="icon"
-        className="absolute top-1/2 right-4 -translate-y-1/2 bg-white/80 border-amber-200 text-amber-700 hover:bg-amber-50 rounded-full hidden md:flex"
+        className="absolute top-1/2 right-4 -translate-y-1/2 bg-white/80 border-sage-200 text-sage-700 hover:bg-sage-50 rounded-full hidden md:flex"
         onClick={handleNext}
         aria-label="Next testimonial"
       >
