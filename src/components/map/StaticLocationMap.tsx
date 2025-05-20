@@ -1,4 +1,5 @@
-import { MapPin, Phone, Mail } from "lucide-react";
+
+import { MapPin, Phone, Mail, ExternalLink } from "lucide-react";
 import Link from "next/link";
 
 interface StaticLocationMapProps {
@@ -10,6 +11,7 @@ export default function StaticLocationMap({ address, className = "h-48" }: Stati
   // Encode the address for use in a Google Maps URL
   const encodedAddress = encodeURIComponent(address);
   const googleMapsUrl = `https://maps.google.com/?q=${encodedAddress}`;
+  const directionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${encodedAddress}`;
   
   return (
     <div className={`bg-white rounded-lg overflow-hidden shadow-md border border-sage-200 hover:shadow-lg transition-shadow duration-300 ${className}`}>
@@ -37,8 +39,18 @@ export default function StaticLocationMap({ address, className = "h-48" }: Stati
               <span>help@ahycc.com</span>
             </div>
             
-            <div className="inline-flex items-center px-4 py-2 rounded-md bg-sage-600 text-white text-sm font-medium hover:bg-sage-700 transition-colors shadow-sm">
-              View on Google Maps
+            <div className="flex flex-col sm:flex-row gap-2 mt-4">
+              <div className="inline-flex items-center px-4 py-2 rounded-md bg-sage-600 text-white text-sm font-medium hover:bg-sage-700 transition-colors shadow-sm">
+                View on Google Maps <ExternalLink className="ml-1 h-3 w-3" />
+              </div>
+              <a 
+                href={directionsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center px-4 py-2 rounded-md bg-blue-600 text-white text-sm font-medium hover:bg-blue-700 transition-colors shadow-sm"
+              >
+                Get Directions <ExternalLink className="ml-1 h-3 w-3" />
+              </a>
             </div>
           </div>
         </div>
