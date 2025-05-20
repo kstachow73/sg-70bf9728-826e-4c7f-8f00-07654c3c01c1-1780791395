@@ -4,11 +4,18 @@ import { Button } from "@/components/ui/button";
 import { Phone, Mail, MapPin, ExternalLink, User } from "lucide-react";
 import Image from "next/image";
 import dynamic from "next/dynamic";
+import StaticLocationMap from "@/components/map/StaticLocationMap";
 
+// Dynamically import components with SSR disabled
 const Logo = dynamic(() => import("./Logo"), { ssr: false });
+const ClientSideGoogleMap = dynamic(() => import("@/components/map/ClientSideGoogleMap"), { 
+  ssr: false,
+  loading: () => <StaticLocationMap address="10751 S. Saginaw Street, Suite L, Grand Blanc, MI 48439" />
+});
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
+  const officeAddress = "10751 S. Saginaw Street, Suite L, Grand Blanc, MI 48439";
   
   const quickLinks = [
     { href: "/about", label: "About" },
@@ -214,24 +221,7 @@ export default function Footer() {
             </div>
             
             <h3 className="text-lg font-bold text-gray-900 mb-4">Location</h3>
-            <div className="bg-white rounded-lg overflow-hidden shadow-sm border border-gray-200 h-48">
-              <a 
-                href="https://maps.google.com/?q=10751+S.+Saginaw+Street,+Suite+L,+Grand+Blanc,+MI+48439" 
-                target="_blank" 
-                rel="noopener noreferrer"
-                className="block h-full w-full relative"
-              >
-                <div className="absolute inset-0 flex items-center justify-center bg-gray-100">
-                  <div className="text-center p-4">
-                    <MapPin className="h-8 w-8 text-sage-600 mx-auto mb-2" />
-                    <p className="font-medium text-gray-900">A Healthier You Counseling Center</p>
-                    <p className="text-sm text-gray-600">10751 S. Saginaw St, Suite L</p>
-                    <p className="text-sm text-gray-600">Grand Blanc, MI 48439</p>
-                    <p className="text-xs text-sage-600 mt-2">Click to view on Google Maps</p>
-                  </div>
-                </div>
-              </a>
-            </div>
+            <ClientSideGoogleMap address={officeAddress} />
           </div>
         </div>
       </div>
