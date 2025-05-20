@@ -90,8 +90,8 @@ export default function Hero() {
                   className="border-sage-400 text-sage-700 hover:bg-sage-50 h-12 px-6 text-base font-medium group a11y-touch-target"
                   asChild
                 >
-                  <Link href="/services" aria-label="Learn more about our therapy services">
-                    <span>See How We Can Help</span>
+                  <Link href="/services" aria-label="Learn more about my therapy services">
+                    <span>See How I Can Help</span>
                     <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
                   </Link>
                 </Button>
@@ -101,7 +101,7 @@ export default function Hero() {
                 <a 
                   href="tel:+18662272708"
                   className="flex items-center px-4 py-2 rounded-full bg-white shadow-sm border border-sage-200 text-sage-700 hover:bg-sage-50 transition-colors a11y-touch-target"
-                  aria-label="Call us at 866-227-2708"
+                  aria-label="Call me at 866-227-2708"
                 >
                   <Phone className="h-4 w-4 mr-2" aria-hidden="true" />
                   <span className="font-medium">(866) 227-2708</span>
@@ -150,7 +150,7 @@ export default function Hero() {
                       target="_blank" 
                       rel="noopener noreferrer"
                       className="text-xs text-sage-600 hover:underline mt-1 inline-block"
-                      aria-label="Get directions to our office in Grand Blanc"
+                      aria-label="Get directions to my office in Grand Blanc"
                     >
                       Get Directions →
                     </a>

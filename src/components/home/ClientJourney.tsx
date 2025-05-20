@@ -16,7 +16,7 @@ export default function ClientJourney() {
           <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Your Therapy Journey</h2>
           <p className="text-xl text-gray-600 max-w-3xl mx-auto">
             Understanding what to expect can help ease anxiety about starting therapy. 
-            Here's how the process typically unfolds when working with us.
+            Here's how the process typically unfolds when working with me.
           </p>
         </div>
         

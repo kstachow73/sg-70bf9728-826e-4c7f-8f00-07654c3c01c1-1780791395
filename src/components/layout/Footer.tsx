@@ -158,7 +158,7 @@ export default function Footer() {
           
           {/* Column 3: Services */}
           <div>
-            <h3 className="text-lg font-bold text-gray-900 mb-4">Our Services</h3>
+            <h3 className="text-lg font-bold text-gray-900 mb-4">My Services</h3>
             <ul className="space-y-2">
               {services.map((service) => (
                 <li key={service.href}>

@@ -104,10 +104,21 @@ export default function TestimonialsPage() {
     }
   ];
 
-  // Schema data for SEO
+  // Schema data for SEO - using LocalBusiness type which supports reviews
   const reviewsSchemaData = {
-    "@type": "Organization",
+    "@type": "LocalBusiness",
     name: "A Healthier You Counseling Center",
+    description: "Mental health therapy services in Grand Blanc, Michigan specializing in depression, anxiety, and other mental health concerns.",
+    url: "https://ahycc.com",
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: "10751 S. Saginaw Street, Suite L",
+      addressLocality: "Grand Blanc",
+      addressRegion: "MI",
+      postalCode: "48439",
+      addressCountry: "US"
+    },
+    telephone: "+18662272708",
     review: testimonials.map(t => ({
       "@type": "Review",
       author: {
@@ -141,7 +152,7 @@ export default function TestimonialsPage() {
         <meta property="og:url" content="https://ahycc.com/testimonials" />
       </Head>
       
-      <SchemaMarkup type="Organization" data={reviewsSchemaData} />
+      <SchemaMarkup type="LocalBusiness" data={reviewsSchemaData} />
       <BreadcrumbSchema items={breadcrumbItems} />
       
       <div className="container mx-auto px-4 py-12">
@@ -162,18 +173,18 @@ export default function TestimonialsPage() {
           
           <TabsContent value="written" className="pt-4">
             <div className="mb-8">
-              <h2 className="text-2xl font-semibold mb-6">What Our Clients Say</h2>
+              <h2 className="text-2xl font-semibold mb-6">What My Clients Say</h2>
               <TestimonialCarousel testimonials={testimonials} />
             </div>
             
             <div className="bg-sage-50 rounded-lg p-6 mt-12">
               <h3 className="text-xl font-medium mb-4">Why Client Feedback Matters</h3>
               <p className="mb-4">
-                At A Healthier You Counseling Center, we value the experiences of our clients. Your feedback helps us 
-                improve our services and provides insight for others who may be considering therapy.
+                At A Healthier You Counseling Center, I value the experiences of my clients. Your feedback helps me 
+                improve my services and provides insight for others who may be considering therapy.
               </p>
               <p>
-                All testimonials are shared with permission, and we respect the privacy and confidentiality of all our clients. 
+                All testimonials are shared with permission, and I respect the privacy and confidentiality of all my clients. 
                 Some details may be altered to protect identities while preserving the essence of each person's journey.
               </p>
             </div>
@@ -184,7 +195,7 @@ export default function TestimonialsPage() {
             <VideoTestimonialGrid testimonials={videoTestimonials} />
             
             <div className="bg-sage-50 rounded-lg p-6 mt-12">
-              <h3 className="text-xl font-medium mb-4">About Our Video Testimonials</h3>
+              <h3 className="text-xl font-medium mb-4">About My Video Testimonials</h3>
               <p>
                 These video stories are shared by clients who wanted to speak directly about their therapy experience. 
                 All participants have provided consent for their stories to be shared, and some have chosen to use only 
@@ -199,13 +210,13 @@ export default function TestimonialsPage() {
                 <h2 className="text-2xl font-semibold mb-4">Share Your Experience</h2>
                 <p className="mb-4">
                   Your story can help others who are considering therapy or struggling with similar challenges. 
-                  We invite you to share your experience with A Healthier You Counseling Center.
+                  I invite you to share your experience with A Healthier You Counseling Center.
                 </p>
                 <div className="bg-sage-50 rounded-lg p-6 mb-6">
                   <h3 className="text-lg font-medium mb-2">Privacy Commitment</h3>
                   <p className="text-sm">
-                    We respect your privacy. Your email will never be published or shared. You can choose how your name appears, 
-                    and we'll review all submissions before publishing to ensure confidentiality is maintained.
+                    I respect your privacy. Your email will never be published or shared. You can choose how your name appears, 
+                    and I'll review all submissions before publishing to ensure confidentiality is maintained.
                   </p>
                 </div>
                 <div className="bg-sage-50 rounded-lg p-6">

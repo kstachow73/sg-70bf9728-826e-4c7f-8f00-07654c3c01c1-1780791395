@@ -171,7 +171,7 @@ export default function AppointmentPage() {
                     You will receive a confirmation email with your appointment details. Please arrive 15 minutes early to complete any necessary paperwork.
                   </p>
                   <p className="text-gray-600">
-                    If you need to reschedule or cancel your appointment, please contact us at least 24 hours in advance at (866) 227-2708.
+                    If you need to reschedule or cancel your appointment, please contact me at least 24 hours in advance at (866) 227-2708.
                   </p>
                 </div>
                 

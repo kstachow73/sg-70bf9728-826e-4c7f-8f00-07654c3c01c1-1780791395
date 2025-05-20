@@ -40,9 +40,9 @@ export default function Services() {
     <section id="services" className="py-16 bg-sage-50">
       <div className="container mx-auto px-4 md:px-6 lg:px-8 max-w-[1400px]">
         <div className="text-center mb-12">
-          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Our Services</h2>
+          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">My Services</h2>
           <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-            Evidence-based therapy services tailored to your unique needs, delivered with compassion and expertise.
+            Evidence-based therapy services tailored to your unique needs, delivered with my compassion and expertise.
           </p>
         </div>
         
@@ -86,7 +86,7 @@ export default function Services() {
             <div className="bg-white p-6 rounded-lg border border-sage-200 shadow-sm">
               <h3 className="text-xl font-bold text-gray-900 mb-3">LGBTQ+ Affirming Care</h3>
               <p className="text-gray-600 mb-4">
-                A Healthier You Counseling Center is committed to providing a safe, affirming space for LGBTQ+ individuals. We respect and validate your identity, experiences, and journey.
+                As a therapist at A Healthier You Counseling Center, I am committed to providing a safe, affirming space for LGBTQ+ individuals. I respect and validate your identity, experiences, and journey.
               </p>
               <Button 
                 asChild 
@@ -94,7 +94,7 @@ export default function Services() {
                 className="border-sage-400 text-sage-700 hover:bg-sage-50"
               >
                 <Link href="/services/transgender-care">
-                  Learn About Our Affirming Approach
+                  Learn About My Affirming Approach
                 </Link>
               </Button>
             </div>

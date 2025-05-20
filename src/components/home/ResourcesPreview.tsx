@@ -24,7 +24,7 @@ export default function ResourcesPreview() {
       id: "anxiety-workbook",
       icon: <Download className="h-10 w-10 text-sage-600" />,
       title: "Anxiety Management Toolkit",
-      description: "Download our comprehensive workbook with practical exercises, journaling prompts, and mindfulness techniques for managing anxiety.",
+      description: "Download my comprehensive workbook with practical exercises, journaling prompts, and mindfulness techniques for managing anxiety.",
       link: "/resources/anxiety-toolkit"
     },
     {
@@ -61,7 +61,7 @@ export default function ResourcesPreview() {
         <div className="text-center mb-12">
           <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Mental Health Resources</h2>
           <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-            Access our library of evidence-based resources to support your mental health journey, including Michigan-specific guides and downloadable tools.
+            Access my library of evidence-based resources to support your mental health journey, including Michigan-specific guides and downloadable tools.
           </p>
         </div>
 
@@ -123,7 +123,7 @@ export default function ResourcesPreview() {
               <div className="flex-grow text-center md:text-left">
                 <h3 className="text-2xl font-bold text-gray-900 mb-2">Comprehensive Resource Library</h3>
                 <p className="text-gray-600 mb-4">
-                  Our extensive library includes Michigan-specific resources, self-help workbooks, and evidence-based guides organized by condition, life stage, and treatment approach.
+                  My extensive library includes Michigan-specific resources, self-help workbooks, and evidence-based guides organized by condition, life stage, and treatment approach.
                 </p>
                 <Button asChild size="lg" className="bg-sage-600 hover:bg-sage-700 text-white h-12 px-8 text-base font-medium">
                   <Link href="/resources">
@@ -142,11 +142,11 @@ export default function ResourcesPreview() {
               <div className="flex-grow text-center md:text-left">
                 <h3 className="text-2xl font-bold text-gray-900 mb-2">Mental Health Blog</h3>
                 <p className="text-gray-600 mb-4">
-                  Explore our regularly updated blog with evidence-based articles, practical mental health tips, and insights from our experienced therapists.
+                  Explore my regularly updated blog with evidence-based articles, practical mental health tips, and insights from my experience as a therapist.
                 </p>
                 <Button asChild size="lg" className="bg-sage-600 hover:bg-sage-700 text-white h-12 px-8 text-base font-medium">
                   <Link href="/blog">
-                    Read Our Latest Articles
+                    Read My Latest Articles
                   </Link>
                 </Button>
               </div>
