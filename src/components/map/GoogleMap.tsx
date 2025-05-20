@@ -277,35 +277,37 @@ export default function GoogleMap({
             }
           }, 1000);
           
-          // Create custom styled info window with improved layout and sizing
+          // Create custom styled info window with improved layout and positioning
+          // Adjusted to ensure full practice name is visible
           const contentString = `
-            <div style="padding: 16px; max-width: 320px; font-family: system-ui, -apple-system, sans-serif;">
-              <div style="margin-bottom: 12px; padding-bottom: 12px; border-bottom: 1px solid #e5e7eb;">
-                <h3 style="margin: 0 0 6px; font-size: 16px; color: #4b7b5c; font-weight: 600; line-height: 1.3;">A Healthier You Counseling Center</h3>
-                <p style="margin: 0; font-size: 14px; color: #6b7280; font-style: italic;">Kevin B. Stachowiak, MSW, LMSW</p>
+            <div style="padding: 12px; max-width: 300px; font-family: system-ui, -apple-system, sans-serif; position: relative; top: -25px;">
+              <div style="margin-bottom: 8px; padding-bottom: 8px; border-bottom: 1px solid #e5e7eb;">
+                <h3 style="margin: 0 0 4px; font-size: 14px; color: #4b7b5c; font-weight: 600; line-height: 1.2;">A Healthier You Counseling Center</h3>
+                <p style="margin: 0; font-size: 12px; color: #6b7280; font-style: italic;">Kevin B. Stachowiak, MSW, LMSW</p>
               </div>
-              <p style="margin: 10px 0; font-size: 14px; color: #374151; line-height: 1.4;">${address}</p>
-              <div style="display: flex; align-items: center; margin: 12px 0;">
-                <div style="width: 20px; height: 20px; margin-right: 10px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6c9b7d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <p style="margin: 6px 0; font-size: 12px; color: #374151; line-height: 1.3;">${address}</p>
+              <div style="display: flex; align-items: center; margin: 8px 0;">
+                <div style="width: 16px; height: 16px; margin-right: 6px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#6c9b7d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
                   </svg>
                 </div>
-                <a href="tel:+18662272708" style="color: #6c9b7d; font-size: 14px; text-decoration: none; font-weight: 500; white-space: nowrap;">(866) 227-2708</a>
+                <a href="tel:+18662272708" style="color: #6c9b7d; font-size: 12px; text-decoration: none; font-weight: 500; white-space: nowrap;">(866) 227-2708</a>
               </div>
-              <div style="display: flex; gap: 8px; margin-top: 16px;">
-                <a href="https://maps.google.com/?q=${encodedAddress}" target="_blank" style="flex: 1; display: inline-block; padding: 8px 10px; background-color: #6c9b7d; color: white; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 500; text-align: center; transition: background-color 0.2s; white-space: nowrap;">View on Maps</a>
-                <a href="${directionsUrl}" target="_blank" style="flex: 1; display: inline-block; padding: 8px 10px; background-color: #4285F4; color: white; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 500; text-align: center; transition: background-color 0.2s; white-space: nowrap;">Get Directions</a>
+              <div style="display: flex; gap: 4px; margin-top: 8px;">
+                <a href="https://maps.google.com/?q=${encodedAddress}" target="_blank" style="flex: 1; display: inline-block; padding: 5px 6px; background-color: #6c9b7d; color: white; text-decoration: none; border-radius: 4px; font-size: 11px; font-weight: 500; text-align: center; transition: background-color 0.2s; white-space: nowrap;">View on Maps</a>
+                <a href="${directionsUrl}" target="_blank" style="flex: 1; display: inline-block; padding: 5px 6px; background-color: #4285F4; color: white; text-decoration: none; border-radius: 4px; font-size: 11px; font-weight: 500; text-align: center; transition: background-color 0.2s; white-space: nowrap;">Get Directions</a>
               </div>
-              <div style="margin-top: 12px; font-size: 12px; color: #6b7280;">
-                <p style="margin: 4px 0;">Office Hours: Monday-Friday 9:00 AM - 5:00 PM</p>
+              <div style="margin-top: 8px; font-size: 10px; color: #6b7280;">
+                <p style="margin: 2px 0;">Office Hours: Monday-Friday 9:00 AM - 5:00 PM</p>
               </div>
             </div>
           `;
           
           const infoWindow = new window.google.maps.InfoWindow({
             content: contentString,
-            maxWidth: 320,
+            maxWidth: 300,
+            pixelOffset: new window.google.maps.Size(0, -20),
             ariaLabel: "A Healthier You Counseling Center"
           });
           
