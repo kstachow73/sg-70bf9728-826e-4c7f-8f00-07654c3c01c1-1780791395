@@ -48,6 +48,19 @@ export default function Document() {
                   script.src = 'https://polyfill.io/v3/polyfill.min.js?features=IntersectionObserver';
                   document.head.appendChild(script);
                 }
+                
+                // Prevent hydration errors from date/time differences
+                window.__HYDRATION_TIME__ = new Date().toISOString();
+                
+                // Prevent hydration errors from viewport size differences
+                window.__VIEWPORT_WIDTH__ = window.innerWidth;
+                window.__VIEWPORT_HEIGHT__ = window.innerHeight;
+                
+                // Prevent hydration errors from user agent differences
+                window.__USER_AGENT__ = navigator.userAgent;
+                
+                // Prevent hydration errors from random values
+                window.__STABLE_RANDOM__ = 0.5; // Use a fixed value for initial render
               })();
             `,
           }}
