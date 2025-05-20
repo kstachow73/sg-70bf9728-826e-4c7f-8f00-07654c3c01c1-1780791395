@@ -1,4 +1,3 @@
-
 export interface ArticleData {
   "@type": "Article";
   headline: string;
@@ -46,9 +45,13 @@ export interface LocalBusinessData {
 
 export interface FAQPageData {
   "@type": "FAQPage";
-  questions: Array<{
-    question: string;
-    answer: string;
+  mainEntity: Array<{
+    "@type": "Question";
+    name: string;
+    acceptedAnswer: {
+      "@type": "Answer";
+      text: string;
+    };
   }>;
 }
 
@@ -65,4 +68,106 @@ export interface ServiceData {
   areaServed: string;
 }
 
-export type SchemaData = ArticleData | LocalBusinessData | FAQPageData | ServiceData;
+export interface TherapistProfileData {
+  "@type": "Person";
+  name: string;
+  description: string;
+  image: string;
+  jobTitle: string;
+  worksFor: {
+    "@type": "Organization";
+    name: string;
+    url: string;
+  };
+  knowsAbout: string[];
+  hasCredential: string[];
+  url: string;
+  telephone?: string;
+  email?: string;
+}
+
+export interface ReviewData {
+  "@type": "Review";
+  itemReviewed: {
+    "@type": "LocalBusiness";
+    name: string;
+    url: string;
+  };
+  reviewRating: {
+    "@type": "Rating";
+    ratingValue: string;
+    bestRating: string;
+  };
+  author: {
+    "@type": "Person";
+    name: string;
+  };
+  reviewBody: string;
+  datePublished: string;
+}
+
+export interface WebSiteData {
+  "@type": "WebSite";
+  name: string;
+  url: string;
+  description: string;
+  potentialAction: {
+    "@type": "SearchAction";
+    target: string;
+    query: string;
+  };
+}
+
+export interface BreadcrumbListData {
+  "@type": "BreadcrumbList";
+  itemListElement: Array<{
+    "@type": "ListItem";
+    position: number;
+    name: string;
+    item: string;
+  }>;
+}
+
+export interface EventData {
+  "@type": "Event";
+  name: string;
+  description: string;
+  startDate: string;
+  endDate: string;
+  location: {
+    "@type": "Place";
+    name: string;
+    address: {
+      "@type": "PostalAddress";
+      streetAddress: string;
+      addressLocality: string;
+      addressRegion: string;
+      postalCode: string;
+      addressCountry: string;
+    };
+  };
+  organizer: {
+    "@type": "Organization";
+    name: string;
+    url: string;
+  };
+  offers: {
+    "@type": "Offer";
+    price: string;
+    priceCurrency: string;
+    availability: string;
+    url: string;
+  };
+  image?: string;
+}
+
+export type SchemaData = 
+  | ArticleData 
+  | LocalBusinessData 
+  | FAQPageData 
+  | ServiceData 
+  | TherapistProfileData 
+  | ReviewData 
+  | WebSiteData 
+  | BreadcrumbListData 
+  | EventData;

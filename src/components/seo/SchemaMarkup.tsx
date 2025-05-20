@@ -1,9 +1,8 @@
-
-import { ArticleData, LocalBusinessData, FAQPageData, ServiceData, SchemaData } from "@/types/schema";
+import { SchemaData } from "@/types/schema";
 import Head from "next/head";
 
 interface SchemaMarkupProps {
-  type: "Article" | "LocalBusiness" | "FAQPage" | "Service";
+  type: "Article" | "LocalBusiness" | "FAQPage" | "Service" | "Person" | "Review" | "WebSite" | "BreadcrumbList" | "Event";
   data: SchemaData;
 }
 
