@@ -8,7 +8,7 @@ import { Label } from "@/components/ui/label";
 import { useToast } from "@/hooks/use-toast";
 import { Lock, FileText, Calendar, MessageCircle, FileUp, Download } from "lucide-react";
 
-export default function PatientPortal() {
+export default function ClientPortal() {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [loginData, setLoginData] = useState({ email: "", password: "" });
   const { toast } = useToast();
@@ -21,7 +21,7 @@ export default function PatientPortal() {
       setIsLoggedIn(true);
       toast({
         title: "Logged in successfully",
-        description: "Welcome to your patient portal."
+        description: "Welcome to your client portal."
       });
     } else {
       toast({
@@ -59,7 +59,7 @@ export default function PatientPortal() {
       <Card className="w-full max-w-md mx-auto">
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <Lock className="h-5 w-5" /> Patient Portal Login
+            <Lock className="h-5 w-5" /> Client Portal Login
           </CardTitle>
           <CardDescription>
             Access your documents, appointments, and messages securely.
@@ -108,7 +108,7 @@ export default function PatientPortal() {
     <Card className="w-full">
       <CardHeader>
         <div className="flex justify-between items-center">
-          <CardTitle>Patient Portal</CardTitle>
+          <CardTitle>Client Portal</CardTitle>
           <Button variant="outline" size="sm" onClick={handleLogout}>
             Log Out
           </Button>

@@ -82,7 +82,7 @@ const SchedulingHandler = {
 
     if (isCancellationQuery) {
       const cancellationMessage = createChatBotMessage(
-        "I understand that things come up. I request at least 24 hours notice for cancellations or rescheduling. Late cancellations or missed appointments may incur a fee, though I evaluate each situation individually. You can cancel or reschedule through the patient portal or by calling my office."
+        "I understand that things come up. I request at least 24 hours notice for cancellations or rescheduling. Late cancellations or missed appointments may incur a fee, though I evaluate each situation individually. You can cancel or reschedule through the client portal or by calling my office."
       );
 
       actionProvider.addMessage(cancellationMessage);

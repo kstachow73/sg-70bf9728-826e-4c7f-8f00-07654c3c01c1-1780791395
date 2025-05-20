@@ -25,7 +25,7 @@ const navItems = [
   { href: "/resources", label: "Resources" },
   { href: "/insurance-fees", label: "Insurance" },
   { href: "/new-clients", label: "New Clients" },
-  { href: "/patient-portal", label: "Patient Portal", icon: User },
+  { href: "/client-portal", label: "Client Portal", icon: User },
   { href: "/faq", label: "FAQ" },
   { href: "/contact", label: "Contact" }
 ];
