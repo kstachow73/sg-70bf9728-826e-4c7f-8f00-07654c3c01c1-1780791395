@@ -4,6 +4,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Play } from "lucide-react";
 import ClientOnlyWithFallback from "@/components/ClientOnlyWithFallback";
+import Image from "next/image";
 
 interface VideoTestimonial {
   id: string;
@@ -57,10 +58,12 @@ function VideoTestimonialCard({ testimonial }: { testimonial: VideoTestimonial }
           }
         >
           <div className="relative w-full h-full">
-            <img
+            <Image
               src={testimonial.thumbnailUrl}
               alt={`Thumbnail for ${testimonial.title} video testimonial`}
-              className="w-full h-full object-cover"
+              className="object-cover"
+              fill
+              sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
             />
             <div className="absolute inset-0 bg-black bg-opacity-30 flex items-center justify-center group-hover:bg-opacity-40 transition-all duration-300">
               <Button 
