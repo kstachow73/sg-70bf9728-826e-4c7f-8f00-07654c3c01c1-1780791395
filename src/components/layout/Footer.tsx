@@ -5,8 +5,8 @@ import { Phone, Mail, MapPin, ExternalLink, User } from "lucide-react";
 import Image from "next/image";
 import dynamic from "next/dynamic";
 
-// Import the static map directly (not dynamically)
-import StaticLocationMap from "@/components/map/StaticLocationMap";
+// Import the ClientSideGoogleMap component instead of StaticLocationMap
+import ClientSideGoogleMap from "@/components/map/ClientSideGoogleMap";
 
 // Dynamically import Logo with SSR disabled
 const Logo = dynamic(() => import("./Logo"), { ssr: false });
@@ -219,8 +219,8 @@ export default function Footer() {
             </div>
             
             <h3 className="text-lg font-bold text-gray-900 mb-4">Location</h3>
-            {/* Use the static map directly instead of the dynamic import */}
-            <StaticLocationMap address={officeAddress} />
+            {/* Use ClientSideGoogleMap instead of StaticLocationMap */}
+            <ClientSideGoogleMap address={officeAddress} />
           </div>
         </div>
       </div>
