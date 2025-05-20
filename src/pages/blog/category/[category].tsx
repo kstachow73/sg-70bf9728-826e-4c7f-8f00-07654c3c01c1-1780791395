@@ -244,7 +244,7 @@ export default function CategoryPage() {
               </Button>
               
               <div className="text-center mb-12">
-                <div className="inline-flex items-center gap-2 bg-amber-100 text-amber-800 px-3 py-1 rounded-full mb-4">
+                <div className="inline-flex items-center gap-2 bg-sage-100 text-sage-800 px-3 py-1 rounded-full mb-4">
                   <BookOpen className="h-4 w-4" />
                   <span className="text-sm font-medium">Category</span>
                 </div>
@@ -260,7 +260,7 @@ export default function CategoryPage() {
                   <Input
                     type="search"
                     placeholder={`Search ${formattedCategory} articles...`}
-                    className="pl-10 h-12 rounded-full border-amber-200"
+                    className="pl-10 h-12 rounded-full border-sage-200"
                     value={searchQuery}
                     onChange={(e) => {
                       setSearchQuery(e.target.value);
