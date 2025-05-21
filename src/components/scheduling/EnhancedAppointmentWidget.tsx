@@ -1,142 +1,158 @@
 
-"use client";
-
-import { useState, useCallback } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Calendar, Clock, Phone, Video } from "lucide-react";
-import { useToast } from "@/hooks/use-toast";
+import { Calendar, Clock, Video, MapPin } from "lucide-react";
+import { trackEvent } from "@/lib/analytics";
+import ClientOnlyWithFallback from "@/components/ClientOnlyWithFallback";
 
-interface AppointmentType {
-  id: string;
-  title: string;
-  description: string;
-  icon: React.ReactNode;
-  duration: string;
-  price: string;
+interface EnhancedAppointmentWidgetProps {
+  title?: string;
+  subtitle?: string;
+  buttonText?: string;
+  showIcon?: boolean;
+  showOptions?: boolean;
+  className?: string;
+  trackingCategory?: string;
+  trackingAction?: string;
+  trackingLabel?: string;
 }
 
-const appointmentTypes: AppointmentType[] = [
-  {
-    id: "initial-consultation",
-    title: "Initial Consultation",
-    description: "First meeting to discuss your needs and goals",
-    icon: <Phone className="h-5 w-5" />,
-    duration: "30 min",
-    price: "Free"
-  },
-  {
-    id: "therapy-session",
-    title: "Therapy Session",
-    description: "One-on-one therapy session",
-    icon: <Video className="h-5 w-5" />,
-    duration: "50 min",
-    price: "Insurance/Self-pay"
-  },
-  {
-    id: "follow-up",
-    title: "Follow-up Session",
-    description: "Regular therapy session for existing clients",
-    icon: <Calendar className="h-5 w-5" />,
-    duration: "50 min",
-    price: "Insurance/Self-pay"
-  }
-];
+export default function EnhancedAppointmentWidget({
+  title = "Ready to Get Started?",
+  subtitle = "Schedule your initial consultation today.",
+  buttonText = "Schedule Appointment",
+  showIcon = true,
+  showOptions = true,
+  className = "",
+  trackingCategory = "Scheduling",
+  trackingAction = "Click",
+  trackingLabel = "Enhanced Appointment Widget"
+}: EnhancedAppointmentWidgetProps) {
+  const [showDropdown, setShowDropdown] = useState(false);
+  const dropdownRef = useRef<HTMLDivElement>(null);
+  const buttonRef = useRef<HTMLButtonElement>(null);
 
-export default function EnhancedAppointmentWidget() {
-  const [appointmentType, setAppointmentType] = useState<string>("");
-  const { toast } = useToast();
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (
+        dropdownRef.current && 
+        buttonRef.current && 
+        !dropdownRef.current.contains(event.target as Node) && 
+        !buttonRef.current.contains(event.target as Node)
+      ) {
+        setShowDropdown(false);
+      }
+    };
 
-  const handleAppointmentRequest = useCallback(() => {
-    if (!appointmentType) {
-      toast({
-        title: "Please Select Session Type",
-        description: "Choose the type of appointment you'd like to schedule.",
-        variant: "destructive",
-      });
-      return;
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
+  }, []);
+
+  const handleButtonClick = () => {
+    if (showOptions) {
+      setShowDropdown(!showDropdown);
+    } else {
+      handleOptionClick("online");
     }
+  };
 
-    // Track event if we're in the browser
-    if (typeof window !== "undefined") {
-      // Import analytics dynamically to avoid SSR issues
-      import("@/lib/analytics").then(({ trackEvent }) => {
-        trackEvent("Appointment Request", {
-          category: "Scheduling",
-          action: "Appointment Request",
-          label: appointmentType,
-        });
-      });
+  const handleOptionClick = (option: string) => {
+    let url = "";
+    let action = "";
+    
+    switch (option) {
+      case "online":
+        url = "https://ahealthieryoucounselingcenter.clientsecure.me";
+        action = "Online Scheduling";
+        break;
+      case "telehealth":
+        url = "https://ahealthieryoucounselingcenter.clientsecure.me?service=telehealth";
+        action = "Telehealth Appointment";
+        break;
+      case "inperson":
+        url = "https://ahealthieryoucounselingcenter.clientsecure.me?service=inperson";
+        action = "In-Person Appointment";
+        break;
+      default:
+        url = "https://ahealthieryoucounselingcenter.clientsecure.me";
+        action = "Online Scheduling";
     }
-
-    // Open scheduling portal
-    window.open("https://portal.monarchtherapy.com/", "_blank");
-  }, [appointmentType, toast]);
+    
+    // Track the event
+    trackEvent({
+      category: trackingCategory,
+      action: action,
+      label: trackingLabel
+    });
+    
+    // Open the scheduling URL
+    window.open(url, "_blank");
+    
+    // Close the dropdown
+    setShowDropdown(false);
+  };
 
   return (
-    <Card className="w-full max-w-2xl mx-auto">
-      <CardHeader>
-        <CardTitle>Schedule Your Session</CardTitle>
-        <CardDescription>
-          Choose your preferred session type and schedule a time that works for you.
-        </CardDescription>
-      </CardHeader>
-      
-      <CardContent>
-        <div className="space-y-4">
-          <div className="space-y-2">
-            <label className="text-sm font-medium">Session Type</label>
-            <Select value={appointmentType} onValueChange={setAppointmentType}>
-              <SelectTrigger>
-                <SelectValue placeholder="Select session type" />
-              </SelectTrigger>
-              <SelectContent>
-                {appointmentTypes.map((type) => (
-                  <SelectItem key={type.id} value={type.id}>
-                    <div className="flex items-center gap-2">
-                      {type.icon}
-                      <div>
-                        <p className="font-medium">{type.title}</p>
-                        <p className="text-xs text-gray-500">
-                          {type.duration} • {type.price}
-                        </p>
-                      </div>
-                    </div>
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          </div>
-
-          {appointmentType && (
-            <div className="bg-sage-50 p-4 rounded-lg">
-              <div className="flex items-start gap-3">
-                <Clock className="h-5 w-5 text-sage-600 mt-1" />
-                <div>
-                  <h4 className="font-medium text-sage-900">
-                    What to Expect
-                  </h4>
-                  <p className="text-sm text-sage-800 mt-1">
-                    {appointmentTypes.find(type => type.id === appointmentType)?.description}
-                  </p>
-                </div>
+    <ClientOnlyWithFallback>
+      <div className={`enhanced-appointment-widget ${className}`}>
+        {title && <h3 className="text-xl font-semibold mb-2">{title}</h3>}
+        {subtitle && <p className="text-sage-600 mb-4">{subtitle}</p>}
+        
+        <div className="relative">
+          <Button
+            ref={buttonRef}
+            onClick={handleButtonClick}
+            className="bg-sage-600 hover:bg-sage-700 text-white w-full md:w-auto"
+          >
+            {showIcon && <Calendar className="mr-2 h-4 w-4" />}
+            {buttonText}
+          </Button>
+          
+          {showOptions && showDropdown && (
+            <div 
+              ref={dropdownRef}
+              className="absolute z-10 mt-2 w-full md:w-64 bg-white rounded-md shadow-lg border border-sage-200 overflow-hidden"
+            >
+              <div className="py-1">
+                <button
+                  onClick={() => handleOptionClick("online")}
+                  className="flex items-center w-full px-4 py-3 text-left text-sm hover:bg-sage-50"
+                >
+                  <Calendar className="mr-3 h-5 w-5 text-sage-600" />
+                  <div>
+                    <div className="font-medium">Online Scheduling</div>
+                    <div className="text-sage-500 text-xs">View all available appointments</div>
+                  </div>
+                </button>
+                
+                <button
+                  onClick={() => handleOptionClick("telehealth")}
+                  className="flex items-center w-full px-4 py-3 text-left text-sm hover:bg-sage-50"
+                >
+                  <Video className="mr-3 h-5 w-5 text-sage-600" />
+                  <div>
+                    <div className="font-medium">Telehealth Session</div>
+                    <div className="text-sage-500 text-xs">Virtual therapy from anywhere in Michigan</div>
+                  </div>
+                </button>
+                
+                <button
+                  onClick={() => handleOptionClick("inperson")}
+                  className="flex items-center w-full px-4 py-3 text-left text-sm hover:bg-sage-50"
+                >
+                  <MapPin className="mr-3 h-5 w-5 text-sage-600" />
+                  <div>
+                    <div className="font-medium">In-Person Session</div>
+                    <div className="text-sage-500 text-xs">At our Grand Blanc office</div>
+                  </div>
+                </button>
               </div>
             </div>
           )}
         </div>
-      </CardContent>
-      
-      <CardFooter>
-        <Button 
-          onClick={handleAppointmentRequest}
-          className="w-full bg-sage-500 hover:bg-sage-600 text-white"
-          disabled={!appointmentType}
-        >
-          <Calendar className="mr-2 h-4 w-4" />
-          Schedule Now
-        </Button>
-      </CardFooter>
-    </Card>
+      </div>
+    </ClientOnlyWithFallback>
   );
 }

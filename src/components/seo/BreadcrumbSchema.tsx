@@ -1,6 +1,5 @@
 
-import { BreadcrumbListData } from "@/types/schema";
-import SchemaMarkup from "./SchemaMarkup";
+import React from "react";
 
 interface BreadcrumbItem {
   name: string;
@@ -8,28 +7,26 @@ interface BreadcrumbItem {
 }
 
 interface BreadcrumbSchemaProps {
-  items: Array<BreadcrumbItem>;
-  baseUrl?: string;
+  items: BreadcrumbItem[];
 }
 
-/**
- * Component for generating BreadcrumbList schema markup
- * Improves SEO by providing structured breadcrumb data for search engines
- */
-export default function BreadcrumbSchema({ 
-  items, 
-  baseUrl = "https://ahycc.com" 
-}: BreadcrumbSchemaProps) {
-  // Create schema data in the correct format
-  const schemaData: BreadcrumbListData = {
+export default function BreadcrumbSchema({ items }: BreadcrumbSchemaProps) {
+  // Create the schema markup for breadcrumbs
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: items.map((item, index) => ({
       "@type": "ListItem",
       position: index + 1,
       name: item.name,
-      item: `${baseUrl}${item.path}`
+      item: `https://ahycc.com${item.path}`
     }))
   };
 
-  return <SchemaMarkup type="BreadcrumbList" data={schemaData} />;
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+    />
+  );
 }

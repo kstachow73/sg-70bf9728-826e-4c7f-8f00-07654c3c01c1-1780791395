@@ -100,7 +100,8 @@ export function useIsMobile() {
   };
 }
 
-export default {
+// Export named functions instead of a default object
+export const mobileUtils = {
   useIsMobile,
   useMediaQuery,
   useMobileDetection,

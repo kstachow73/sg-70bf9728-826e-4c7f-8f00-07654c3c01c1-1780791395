@@ -9,15 +9,7 @@ export default function TransgenderCarePage() {
     name: "LGBTQ+ Affirming Therapy & Transgender Care",
     provider: {
       "@type": "Person",
-      name: "Kevin B. Stachowiak",
-      address: {
-        "@type": "PostalAddress",
-        streetAddress: "10751 S. Saginaw Street, Suite L",
-        addressLocality: "Grand Blanc",
-        addressRegion: "MI",
-        postalCode: "48439",
-        addressCountry: "US"
-      }
+      name: "Kevin B. Stachowiak"
     },
     description: "Specialized LGBTQ+ affirming therapy and transgender care services in Grand Blanc, Michigan. Providing a safe, supportive environment for gender identity exploration, transition support, and mental health care.",
     audience: "LGBTQ+ individuals, transgender and non-binary people",
