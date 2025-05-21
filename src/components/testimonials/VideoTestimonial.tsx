@@ -5,6 +5,7 @@ import { Play } from "lucide-react";
 import Image from "next/image";
 import { useState } from "react";
 import { Dialog, DialogContent, DialogTrigger } from "@/components/ui/dialog";
+import ClientOnlyWithFallback from "@/components/ClientOnlyWithFallback";
 
 interface VideoTestimonialProps {
   video: {
@@ -19,7 +20,7 @@ interface VideoTestimonialProps {
   };
 }
 
-export default function VideoTestimonial({ video }: VideoTestimonialProps) {
+function VideoTestimonialContent({ video }: VideoTestimonialProps) {
   const [isPlaying, setIsPlaying] = useState(false);
 
   return (
@@ -80,5 +81,28 @@ export default function VideoTestimonial({ video }: VideoTestimonialProps) {
         </div>
       </DialogContent>
     </Dialog>
+  );
+}
+
+// Wrap the component with ClientOnlyWithFallback to prevent hydration errors
+export default function VideoTestimonial(props: VideoTestimonialProps) {
+  return (
+    <ClientOnlyWithFallback
+      fallback={
+        <Card className="overflow-hidden h-full flex flex-col">
+          <div className="relative aspect-video bg-gray-200 animate-pulse"></div>
+          <CardContent className="flex flex-col flex-grow p-5">
+            <div className="mb-2">
+              <span className="inline-block px-2 py-1 text-xs font-medium rounded-full bg-gray-200 w-20 h-5"></span>
+            </div>
+            <div className="h-6 bg-gray-200 rounded w-3/4 mb-2"></div>
+            <div className="h-16 bg-gray-200 rounded mb-4"></div>
+            <div className="h-4 bg-gray-200 rounded w-1/3"></div>
+          </CardContent>
+        </Card>
+      }
+    >
+      <VideoTestimonialContent {...props} />
+    </ClientOnlyWithFallback>
   );
 }

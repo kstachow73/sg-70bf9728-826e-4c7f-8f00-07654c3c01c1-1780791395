@@ -1,10 +1,11 @@
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Star, Quote, ArrowRight } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
+import ClientOnlyWithFallback from "@/components/ClientOnlyWithFallback";
 
 interface Testimonial {
   id: string;
@@ -22,16 +23,30 @@ interface ClientTestimonialsProps {
   className?: string;
 }
 
-export default function ClientTestimonials({
+function ClientTestimonialsContent({
   testimonials,
   title = "Hear From My Clients",
   description = "Read about the experiences of individuals who have worked with me on their mental health journey.",
   className = "",
 }: ClientTestimonialsProps) {
   const [activeIndex, setActiveIndex] = useState(0);
+  const [displayCount, setDisplayCount] = useState(3);
   
-  // Show 3 testimonials at a time on desktop, 1 on mobile
-  const displayCount = typeof window !== "undefined" && window.innerWidth < 768 ? 1 : 3;
+  // Update display count based on window width
+  useEffect(() => {
+    const handleResize = () => {
+      setDisplayCount(window.innerWidth < 768 ? 1 : 3);
+    };
+    
+    // Set initial value
+    handleResize();
+    
+    // Add event listener
+    window.addEventListener("resize", handleResize);
+    
+    // Clean up
+    return () => window.removeEventListener("resize", handleResize);
+  }, []);
   
   // Calculate total number of pages
   const pageCount = Math.ceil(testimonials.length / displayCount);
@@ -169,5 +184,44 @@ export default function ClientTestimonials({
         </div>
       </div>
     </section>
+  );
+}
+
+// Wrap the component with ClientOnlyWithFallback to prevent hydration errors
+export default function ClientTestimonials(props: ClientTestimonialsProps) {
+  return (
+    <ClientOnlyWithFallback
+      fallback={
+        <section className={`py-16 bg-sage-50 ${props.className}`}>
+          <div className="container mx-auto px-4 md:px-6 lg:px-8 max-w-[1400px]">
+            <div className="text-center mb-12">
+              <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">{props.title || "Hear From My Clients"}</h2>
+              <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+                {props.description || "Read about the experiences of individuals who have worked with me on their mental health journey."}
+              </p>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+              {[1, 2, 3].map((i) => (
+                <Card key={i} className="border-sage-200 h-full animate-pulse">
+                  <CardContent className="p-6 flex flex-col h-full">
+                    <div className="h-4 bg-gray-200 rounded w-1/3 mb-4"></div>
+                    <div className="h-24 bg-gray-200 rounded mb-6"></div>
+                    <div className="mt-auto pt-4 border-t border-sage-100 flex items-center">
+                      <div className="w-10 h-10 rounded-full bg-gray-200 mr-3"></div>
+                      <div>
+                        <div className="h-4 bg-gray-200 rounded w-24 mb-2"></div>
+                        <div className="h-3 bg-gray-200 rounded w-16"></div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+          </div>
+        </section>
+      }
+    >
+      <ClientTestimonialsContent {...props} />
+    </ClientOnlyWithFallback>
   );
 }
