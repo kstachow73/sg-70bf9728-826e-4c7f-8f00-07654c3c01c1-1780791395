@@ -8,6 +8,7 @@ import { Label } from "@/components/ui/label";
 import { Checkbox } from "@/components/ui/checkbox";
 import { useToast } from "@/hooks/use-toast";
 import { Star } from "lucide-react";
+import { testimonialService } from "@/services/testimonialService";
 
 export interface TestimonialSubmission {
   name: string;
@@ -19,7 +20,7 @@ export interface TestimonialSubmission {
 }
 
 interface PublicTestimonialFormProps {
-  onSubmit: (data: TestimonialSubmission) => void;
+  onSubmit?: (data: TestimonialSubmission) => void;
   className?: string;
 }
 
@@ -69,13 +70,23 @@ export default function PublicTestimonialForm({ onSubmit, className }: PublicTes
     setIsSubmitting(true);
     
     try {
-      await onSubmit(formData);
+      // If custom onSubmit is provided, use it
+      if (onSubmit) {
+        await onSubmit(formData);
+      } else {
+        // Otherwise use the Supabase service
+        const { error } = await testimonialService.submitTestimonial(formData);
+        
+        if (error) throw error;
+      }
+      
       setSubmitted(true);
       toast({
         title: "Testimonial submitted",
         description: "Thank you for sharing your experience!",
       });
     } catch (error) {
+      console.error("Error submitting testimonial:", error);
       toast({
         title: "Submission failed",
         description: "There was an error submitting your testimonial. Please try again.",
