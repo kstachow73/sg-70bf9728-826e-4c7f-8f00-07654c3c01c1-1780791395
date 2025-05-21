@@ -2,42 +2,22 @@
 "use client";
 
 import { useEffect } from "react";
-import { useRouter } from "next/router";
+import analytics from "@/lib/analytics";
 
-export default function AnalyticsProvider() {
-  const router = useRouter();
+interface AnalyticsProviderProps {
+  children: React.ReactNode;
+}
 
+export default function AnalyticsProvider({ children }: AnalyticsProviderProps) {
   useEffect(() => {
-    // Only run in browser environment
-    if (typeof window === "undefined") return;
-
-    // Import analytics module dynamically
-    const initAnalytics = async () => {
-      const { initializeAnalytics, trackPageView } = await import("@/lib/analytics");
-      
-      // Initialize analytics
-      initializeAnalytics();
-      
-      // Track initial page view
-      trackPageView(window.location.pathname);
-    };
-
-    initAnalytics();
-
-    // Track page views on route changes
-    const handleRouteChange = async (url: string) => {
-      if (typeof window === "undefined") return;
-      
-      const { trackPageView } = await import("@/lib/analytics");
-      trackPageView(url);
-    };
-
-    router.events.on("routeChangeComplete", handleRouteChange);
+    // Initialize analytics on mount
+    const { Analytics } = analytics;
+    const analyticsComponent = Analytics();
     
     return () => {
-      router.events.off("routeChangeComplete", handleRouteChange);
+      // Cleanup if needed
     };
-  }, [router]);
+  }, []);
 
-  return null;
+  return <>{children}</>;
 }

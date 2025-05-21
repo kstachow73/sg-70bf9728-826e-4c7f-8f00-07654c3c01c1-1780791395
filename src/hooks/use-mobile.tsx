@@ -1,10 +1,55 @@
 
 import { useState, useEffect } from "react";
 
-/**
- * Custom hook to detect mobile devices and screen sizes
- * @returns Object with mobile detection utilities
- */
+export function useMediaQuery(query: string): boolean {
+  const [matches, setMatches] = useState(false);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    
+    const media = window.matchMedia(query);
+    setMatches(media.matches);
+
+    const listener = (e: MediaQueryListEvent) => setMatches(e.matches);
+    media.addEventListener("change", listener);
+
+    return () => media.removeEventListener("change", listener);
+  }, [query]);
+
+  return matches;
+}
+
+export function useMobileDetection() {
+  return useMediaQuery("(max-width: 767px)");
+}
+
+export function useTabletDetection() {
+  return useMediaQuery("(min-width: 768px) and (max-width: 1023px)");
+}
+
+export function useOrientation() {
+  const [orientation, setOrientation] = useState<"portrait" | "landscape">("portrait");
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+
+    const updateOrientation = () => {
+      setOrientation(window.innerWidth > window.innerHeight ? "landscape" : "portrait");
+    };
+
+    updateOrientation();
+    window.addEventListener("resize", updateOrientation);
+    window.addEventListener("orientationchange", updateOrientation);
+
+    return () => {
+      window.removeEventListener("resize", updateOrientation);
+      window.removeEventListener("orientationchange", updateOrientation);
+    };
+  }, []);
+
+  return orientation;
+}
+
 export function useIsMobile() {
   const [isMobile, setIsMobile] = useState(false);
   const [isTablet, setIsTablet] = useState(false);
@@ -13,33 +58,28 @@ export function useIsMobile() {
   const [screenHeight, setScreenHeight] = useState(0);
 
   useEffect(() => {
-    // Only run on client side
     if (typeof window === "undefined") return;
 
-    // Initial check
-    checkDevice();
+    const checkDevice = () => {
+      const width = window.innerWidth;
+      const height = window.innerHeight;
+      
+      setScreenWidth(width);
+      setScreenHeight(height);
+      setIsMobile(width < 768);
+      setIsTablet(width >= 768 && width < 1024);
+      setIsLandscape(width > height);
+    };
 
-    // Add resize listener
+    checkDevice();
     window.addEventListener("resize", checkDevice);
     window.addEventListener("orientationchange", checkDevice);
 
-    // Cleanup
     return () => {
       window.removeEventListener("resize", checkDevice);
       window.removeEventListener("orientationchange", checkDevice);
     };
   }, []);
-
-  const checkDevice = () => {
-    const width = window.innerWidth;
-    const height = window.innerHeight;
-    
-    setScreenWidth(width);
-    setScreenHeight(height);
-    setIsMobile(width < 768);
-    setIsTablet(width >= 768 && width < 1024);
-    setIsLandscape(width > height);
-  };
 
   const isTouchDevice = () => {
     if (typeof window === "undefined") return false;
@@ -60,9 +100,10 @@ export function useIsMobile() {
   };
 }
 
-// Default export for backward compatibility
-const mobileUtils = {
-  useIsMobile
+export default {
+  useIsMobile,
+  useMediaQuery,
+  useMobileDetection,
+  useTabletDetection,
+  useOrientation
 };
-
-export default mobileUtils;

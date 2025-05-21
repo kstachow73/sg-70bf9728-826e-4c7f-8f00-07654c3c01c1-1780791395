@@ -35,25 +35,20 @@ export default class SchedulingHandler {
     const message = "I'd be happy to help you schedule an appointment! You can book directly through our online scheduling system, which shows all available times.";
     
     this.actionProvider.addMessageToState(
-      this.actionProvider.createChatBotMessage(message, {})
+      this.actionProvider.createChatBotMessage(message, {
+        delay: 1000,
+        widget: "schedulingOptions"
+      })
     );
-    
-    setTimeout(() => {
-      const followUpMessage = "Would you like to schedule an initial consultation or a regular therapy session?";
-      
-      this.actionProvider.addMessageToState(
-        this.actionProvider.createChatBotMessage(followUpMessage, {
-          widget: "schedulingOptions",
-        })
-      );
-    }, 1000);
   }
   
   handleCancelAppointment() {
     const message = "If you need to cancel an appointment, you can do so through the client portal or by calling our office at (866) 227-2708. Please note that we require 24 hours notice for cancellations to avoid a cancellation fee.";
     
     this.actionProvider.addMessageToState(
-      this.actionProvider.createChatBotMessage(message, {})
+      this.actionProvider.createChatBotMessage(message, {
+        delay: 1000
+      })
     );
   }
   
@@ -61,16 +56,11 @@ export default class SchedulingHandler {
     const message = "To reschedule your appointment, please log in to the client portal or call our office at (866) 227-2708. You can see all available times and select a new appointment time that works for you.";
     
     this.actionProvider.addMessageToState(
-      this.actionProvider.createChatBotMessage(message, {})
+      this.actionProvider.createChatBotMessage(message, {
+        delay: 1000,
+        widget: "schedulingOptions"
+      })
     );
-    
-    setTimeout(() => {
-      const followUpMessage = "Is there a specific day or time that works better for you?";
-      
-      this.actionProvider.addMessageToState(
-        this.actionProvider.createChatBotMessage(followUpMessage, {})
-      );
-    }, 1000);
   }
   
   handleSchedulingQuestion(question: string) {
@@ -87,7 +77,9 @@ export default class SchedulingHandler {
     }
     
     this.actionProvider.addMessageToState(
-      this.actionProvider.createChatBotMessage(response, {})
+      this.actionProvider.createChatBotMessage(response, {
+        delay: 1000
+      })
     );
   }
 }
