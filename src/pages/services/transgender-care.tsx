@@ -1,26 +1,34 @@
 
 import Layout from "@/components/layout/Layout";
-import SchemaMarkup from "@/components/seo/SchemaMarkup";
 import { ServiceData } from "@/types/schema";
+import SchemaMarkup from "@/components/seo/SchemaMarkup";
 
 export default function TransgenderCarePage() {
-  const schemaData: ServiceData = {
+  const serviceSchema: ServiceData = {
     "@type": "Service",
-    name: "Gender-Affirming Therapy Services",
-    description: "Compassionate and affirming mental health care for transgender, non-binary, and gender-questioning individuals in Grand Blanc, Michigan.",
+    name: "LGBTQ+ Affirming Therapy & Transgender Care",
     provider: {
-      "@type": "Organization",
-      name: "A Healthier You Counseling Center",
-      url: "https://ahycc.com"
+      "@type": "Person",
+      name: "Kevin B. Stachowiak",
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: "10751 S. Saginaw Street, Suite L",
+        addressLocality: "Grand Blanc",
+        addressRegion: "MI",
+        postalCode: "48439",
+        addressCountry: "US"
+      }
     },
-    serviceType: "Mental Health Service",
+    description: "Specialized LGBTQ+ affirming therapy and transgender care services in Grand Blanc, Michigan. Providing a safe, supportive environment for gender identity exploration, transition support, and mental health care.",
+    audience: "LGBTQ+ individuals, transgender and non-binary people",
+    serviceType: "Mental Health Therapy",
     areaServed: "Grand Blanc, Michigan and surrounding areas"
   };
 
   return (
     <Layout>
-      <SchemaMarkup type="Service" data={schemaData} />
-      {/* Rest of the transgender care page content */}
+      <SchemaMarkup type="Service" data={serviceSchema} />
+      {/* Rest of the page content */}
     </Layout>
   );
 }

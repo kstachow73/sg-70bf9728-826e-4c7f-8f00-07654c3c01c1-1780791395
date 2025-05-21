@@ -1,22 +1,13 @@
 
+import { ReactNode } from "react";
+
 export interface LocalBusinessData {
   "@type": "LocalBusiness";
   name: string;
   description: string;
   url: string;
-  address: {
-    "@type": "PostalAddress";
-    streetAddress: string;
-    addressLocality: string;
-    addressRegion: string;
-    postalCode: string;
-    addressCountry: string;
-  };
-  geo?: {
-    "@type": "GeoCoordinates";
-    latitude: string;
-    longitude: string;
-  };
+  address: PostalAddressData;
+  geo?: GeoCoordinatesData;
   telephone: string;
   priceRange?: string;
   openingHours?: string;
@@ -24,16 +15,33 @@ export interface LocalBusinessData {
   sameAs?: string[];
 }
 
+export interface PostalAddressData {
+  "@type": "PostalAddress";
+  streetAddress: string;
+  addressLocality: string;
+  addressRegion: string;
+  postalCode: string;
+  addressCountry: string;
+}
+
+export interface GeoCoordinatesData {
+  "@type": "GeoCoordinates";
+  latitude: string;
+  longitude: string;
+}
+
 export interface WebSiteData {
   "@type": "WebSite";
   name: string;
   url: string;
   description?: string;
-  potentialAction?: {
-    "@type": "SearchAction";
-    target: string;
-    query: string;
-  };
+  potentialAction?: SearchActionData;
+}
+
+export interface SearchActionData {
+  "@type": "SearchAction";
+  target: string;
+  query: string;
 }
 
 export interface TherapistProfileData {
@@ -42,11 +50,7 @@ export interface TherapistProfileData {
   description: string;
   image?: string;
   jobTitle: string;
-  worksFor: {
-    "@type": "Organization";
-    name: string;
-    url?: string;
-  };
+  worksFor: OrganizationReferenceData;
   knowsAbout?: string[];
   hasCredential?: string[];
   url?: string;
@@ -55,105 +59,109 @@ export interface TherapistProfileData {
   sameAs?: string[];
 }
 
+export interface OrganizationReferenceData {
+  "@type": "Organization";
+  name: string;
+  url?: string;
+}
+
 export interface ArticleData {
   "@type": "Article";
   headline: string;
   image: string;
   datePublished: string;
   dateModified?: string;
-  author: {
-    "@type": "Person";
-    name: string;
-  };
-  publisher: {
-    "@type": "Organization";
-    name: string;
-    logo: {
-      "@type": "ImageObject";
-      url: string;
-    };
-  };
+  author: PersonReferenceData;
+  publisher: PublisherData;
   description?: string;
-  mainEntityOfPage?: {
-    "@type": "WebPage";
-    "@id": string;
-  };
+  mainEntityOfPage?: WebPageReferenceData;
   url: string;
+}
+
+export interface PersonReferenceData {
+  "@type": "Person";
+  name: string;
+  url?: string;
+}
+
+export interface PublisherData {
+  "@type": "Organization";
+  name: string;
+  logo: ImageObjectData;
+}
+
+export interface ImageObjectData {
+  "@type": "ImageObject";
+  url: string;
+}
+
+export interface WebPageReferenceData {
+  "@type": "WebPage";
+  "@id": string;
 }
 
 export interface FAQData {
   "@type": "FAQPage";
-  mainEntity: Array<{
-    "@type": "Question";
-    name: string;
-    acceptedAnswer: {
-      "@type": "Answer";
-      text: string;
-    };
-  }>;
+  mainEntity: QuestionData[];
+}
+
+export interface QuestionData {
+  "@type": "Question";
+  name: string;
+  acceptedAnswer: AnswerData;
+}
+
+export interface AnswerData {
+  "@type": "Answer";
+  text: string;
 }
 
 export interface ServiceData {
   "@type": "Service";
   name: string;
-  provider: {
-    "@type": "Organization" | "Person";
-    name: string;
-    address?: {
-      "@type": "PostalAddress";
-      streetAddress: string;
-      addressLocality: string;
-      addressRegion: string;
-      postalCode: string;
-      addressCountry: string;
-    };
-  };
+  provider: ServiceProviderData;
   description: string;
   audience?: string;
   serviceType?: string;
   areaServed?: string;
 }
 
+export type ServiceProviderData = OrganizationReferenceData | PersonReferenceData;
+
 export interface OrganizationData {
   "@type": "Organization";
   name: string;
   description?: string;
   url: string;
-  address?: {
-    "@type": "PostalAddress";
-    streetAddress: string;
-    addressLocality: string;
-    addressRegion: string;
-    postalCode: string;
-    addressCountry: string;
-  };
+  address?: PostalAddressData;
   telephone?: string;
-  review?: Array<{
-    "@type": "Review";
-    author: {
-      "@type": "Person";
-      name: string;
-    };
-    reviewRating: {
-      "@type": "Rating";
-      ratingValue: number;
-      bestRating: number;
-    };
-    reviewBody?: string;
-    datePublished?: string;
-  }>;
+  review?: ReviewData[];
 }
 
 export interface ReviewData {
-  author: string;
-  rating: number;
+  "@type": "Review";
+  author: PersonReferenceData;
+  reviewRating: RatingData;
   reviewBody?: string;
   datePublished?: string;
 }
 
+export interface RatingData {
+  "@type": "Rating";
+  ratingValue: number;
+  bestRating: number;
+}
+
+export interface BreadcrumbListData {
+  "@type": "BreadcrumbList";
+  itemListElement: BreadcrumbItemData[];
+}
+
 export interface BreadcrumbItemData {
+  "@type": "ListItem";
+  position: number;
   name: string;
-  path: string;
+  item: string;
 }
 
 export type SchemaData = 
@@ -163,4 +171,21 @@ export type SchemaData =
   | ArticleData 
   | FAQData 
   | ServiceData 
-  | OrganizationData;
+  | OrganizationData
+  | BreadcrumbListData;
+
+export interface SchemaMarkupProps {
+  type: keyof typeof schemaTypes;
+  data: SchemaData;
+}
+
+const schemaTypes = {
+  LocalBusiness: "LocalBusiness",
+  WebSite: "WebSite",
+  Person: "Person",
+  Article: "Article",
+  FAQPage: "FAQPage",
+  Service: "Service",
+  Organization: "Organization",
+  BreadcrumbList: "BreadcrumbList"
+} as const;

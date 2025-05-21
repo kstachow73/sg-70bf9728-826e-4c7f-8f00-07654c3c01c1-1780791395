@@ -30,12 +30,14 @@ export default function ClientSideGoogleMap({
   const [mapElement, setMapElement] = useState<HTMLDivElement | null>(null);
   const [loadError, setLoadError] = useState<Error | null>(null);
   const [currentKeyIndex, setCurrentKeyIndex] = useState(0);
+  const [isLoading, setIsLoading] = useState(true);
   
   // Use provided API key or fallback to environment variables
-  // Using useMemo to avoid recreating this array on every render
   const API_KEYS = useMemo(() => {
-    const BACKUP_API_KEYS = process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEYS?.split(",") || [];
-    return apiKey ? [apiKey, ...BACKUP_API_KEYS] : BACKUP_API_KEYS;
+    const envKeys = process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEYS?.split(",") || [];
+    const mainKey = process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY;
+    const allKeys = mainKey ? [mainKey, ...envKeys] : envKeys;
+    return apiKey ? [apiKey, ...allKeys] : allKeys;
   }, [apiKey]);
 
   useEffect(() => {
@@ -43,11 +45,13 @@ export default function ClientSideGoogleMap({
 
     const initializeMap = async () => {
       try {
+        setIsLoading(true);
         console.log(`Attempting to load map with API key index: ${currentKeyIndex}`);
         
         const loader = new Loader({
           apiKey: API_KEYS[currentKeyIndex],
-          version: "weekly"
+          version: "weekly",
+          libraries: ["places"]
         });
 
         const google = await loader.load();
@@ -80,12 +84,18 @@ export default function ClientSideGoogleMap({
         const marker = new google.maps.Marker({
           position: geocodeResult,
           map,
-          title: address
+          title: address,
+          animation: google.maps.Animation.DROP
         });
 
         // Add info window with address
         const infoWindow = new google.maps.InfoWindow({
-          content: `<div style="padding: 8px; max-width: 200px;">${address}</div>`
+          content: `
+            <div style="padding: 8px; max-width: 200px;">
+              <p style="margin: 0; font-weight: bold;">A Healthier You Counseling Center</p>
+              <p style="margin: 4px 0 0 0;">${address}</p>
+            </div>
+          `
         });
 
         marker.addListener("click", () => {
@@ -97,6 +107,7 @@ export default function ClientSideGoogleMap({
 
         onLoad?.();
         setLoadError(null);
+        setIsLoading(false);
       } catch (error) {
         console.error("Map loading error:", error);
         if (currentKeyIndex < API_KEYS.length - 1) {
@@ -104,6 +115,7 @@ export default function ClientSideGoogleMap({
           setCurrentKeyIndex(prev => prev + 1);
         } else {
           setLoadError(error as Error);
+          setIsLoading(false);
           onError?.(error as Error);
         }
       }
@@ -116,7 +128,17 @@ export default function ClientSideGoogleMap({
     <ErrorBoundary>
       <ClientOnlyWithFallback
         fallback={
-          <div style={{ height, width, backgroundColor: "#f0f0f0", display: "flex", alignItems: "center", justifyContent: "center" }}>
+          <div 
+            style={{ 
+              height, 
+              width, 
+              backgroundColor: "#f0f0f0", 
+              display: "flex", 
+              alignItems: "center", 
+              justifyContent: "center",
+              borderRadius: "0.5rem"
+            }}
+          >
             Loading map...
           </div>
         }
@@ -124,13 +146,13 @@ export default function ClientSideGoogleMap({
         <div
           ref={setMapElement}
           style={{ height, width }}
-          className={className}
+          className={`rounded-lg overflow-hidden ${className || ""}`}
           role="region"
           aria-label={`Map showing location: ${address}`}
         />
-        {loadError && (
-          <div style={{ textAlign: "center", marginTop: "1rem", color: "red" }}>
-            Unable to load map. Please try again later.
+        {loadError && !isLoading && (
+          <div className="text-center mt-4 p-4 bg-red-50 text-red-700 rounded-lg">
+            Unable to load map. Please try refreshing the page or check your internet connection.
           </div>
         )}
       </ClientOnlyWithFallback>
