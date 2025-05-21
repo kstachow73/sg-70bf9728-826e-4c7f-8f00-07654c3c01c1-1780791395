@@ -1,24 +1,35 @@
 
 import { ActionProviderInstance } from "../types/ActionProviderTypes";
 
-export function handlePrivacyQuestion(this: ActionProviderInstance) {
-  const message = this.createChatBotMessage(
-    "Your privacy is extremely important to us. As a mental health practice, we adhere to strict HIPAA regulations to protect your personal information and therapy records.",
-    {
-      delay: 500,
+export default class PrivacyHandler {
+  private actionProvider: ActionProviderInstance;
+  
+  constructor(actionProvider: ActionProviderInstance) {
+    this.actionProvider = actionProvider;
+  }
+  
+  handle(message: string) {
+    const lowerCaseMessage = message.toLowerCase();
+    
+    if (
+      lowerCaseMessage.includes("privacy") ||
+      lowerCaseMessage.includes("confidential") ||
+      lowerCaseMessage.includes("hipaa") ||
+      lowerCaseMessage.includes("secure") ||
+      lowerCaseMessage.includes("data") ||
+      lowerCaseMessage.includes("information")
+    ) {
+      this.handlePrivacyQuestion();
     }
-  );
-
-  const detailsMessage = this.createChatBotMessage(
-    "Here's how we protect your privacy:\n\n• All therapy sessions and records are confidential\n• Our electronic systems are HIPAA-compliant\n• Information is only shared with your explicit consent (except in cases of imminent danger)\n• Telehealth sessions use secure, encrypted platforms",
-    {
-      widget: "privacyNotice",
-      delay: 1000,
-    }
-  );
-
-  this.addMessageToState(message);
-  setTimeout(() => {
-    this.addMessageToState(detailsMessage);
-  }, 1000);
+  }
+  
+  handlePrivacyQuestion() {
+    const message = "I take your privacy and confidentiality very seriously. All therapy sessions and client information are protected under HIPAA (Health Insurance Portability and Accountability Act) regulations.";
+    
+    this.actionProvider.addMessageToState(
+      this.actionProvider.createChatBotMessage(message, {
+        widget: "privacyNotice"
+      })
+    );
+  }
 }

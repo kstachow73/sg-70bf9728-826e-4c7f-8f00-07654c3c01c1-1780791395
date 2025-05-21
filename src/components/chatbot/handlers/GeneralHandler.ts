@@ -1,32 +1,30 @@
 
 import { ActionProviderInstance } from "../types/ActionProviderTypes";
 
-export function handleGoodbye(this: ActionProviderInstance) {
-  const message = this.createChatBotMessage(
-    "Thank you for chatting with us today! If you have any other questions or would like to schedule an appointment, feel free to reach out again. Have a great day!",
-    {
-      delay: 500,
+export default class GeneralHandler {
+  private actionProvider: ActionProviderInstance;
+  
+  constructor(actionProvider: ActionProviderInstance) {
+    this.actionProvider = actionProvider;
+  }
+  
+  handle(message: string) {
+    // This is a fallback handler for messages that don't match other patterns
+    // Only respond if no other handler has responded
+    
+    // Check if this is the first message or a greeting
+    if (message.trim().length < 5) {
+      // Very short message, likely just a greeting
+      return;
     }
-  );
-
-  this.addMessageToState(message);
-}
-
-export function handleDefault(this: ActionProviderInstance) {
-  const message = this.createChatBotMessage(
-    "I'm not sure I understand. As an automated assistant, I have some limitations. Would you like to:",
-    {
-      widget: "quickReplyOptions",
-      payload: {
-        options: [
-          { text: "Schedule appointment", value: "schedule" },
-          { text: "Learn about services", value: "services" },
-          { text: "Contact the office", value: "contact_info" }
-        ]
-      },
-      delay: 500,
-    }
-  );
-
-  this.addMessageToState(message);
+    
+    // Generic response for messages that don't match specific patterns
+    const response = "Thank you for your message. I provide therapy services for depression, anxiety, trauma, and LGBTQ+ affirming care. How can I help you today?";
+    
+    this.actionProvider.addMessageToState(
+      this.actionProvider.createChatBotMessage(response, {
+        widget: "quickReplyOptions"
+      })
+    );
+  }
 }

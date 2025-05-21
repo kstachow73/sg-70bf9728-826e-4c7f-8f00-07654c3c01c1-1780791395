@@ -1,24 +1,36 @@
 
 import { ActionProviderInstance } from "../types/ActionProviderTypes";
 
-export function handleCrisis(this: ActionProviderInstance) {
-  const message = this.createChatBotMessage(
-    "I notice you may be in distress. This chatbot is not equipped to handle crisis situations. If you're experiencing a mental health emergency, please use these resources immediately:",
-    {
-      widget: "crisisResources",
-      delay: 300,
+export default class CrisisHandler {
+  private actionProvider: ActionProviderInstance;
+  
+  constructor(actionProvider: ActionProviderInstance) {
+    this.actionProvider = actionProvider;
+  }
+  
+  handle(message: string) {
+    const lowerCaseMessage = message.toLowerCase();
+    
+    if (
+      lowerCaseMessage.includes("crisis") ||
+      lowerCaseMessage.includes("emergency") ||
+      lowerCaseMessage.includes("suicidal") ||
+      lowerCaseMessage.includes("kill myself") ||
+      lowerCaseMessage.includes("hurt myself") ||
+      lowerCaseMessage.includes("end my life") ||
+      lowerCaseMessage.includes("suicide")
+    ) {
+      this.handleCrisis();
     }
-  );
-
-  const followUpMessage = this.createChatBotMessage(
-    "For non-emergency support, please call our office at (866) 227-2708 during business hours to speak with our staff.",
-    {
-      delay: 1000,
-    }
-  );
-
-  this.addMessageToState(message);
-  setTimeout(() => {
-    this.addMessageToState(followUpMessage);
-  }, 1000);
+  }
+  
+  handleCrisis() {
+    const message = "If you're experiencing a mental health crisis or emergency, please call 988 (National Suicide Prevention Lifeline) or text HOME to 741741 to reach the Crisis Text Line. If it's a life-threatening emergency, please call 911 or go to your nearest emergency room.";
+    
+    this.actionProvider.addMessageToState(
+      this.actionProvider.createChatBotMessage(message, {
+        widget: "crisisResources"
+      })
+    );
+  }
 }

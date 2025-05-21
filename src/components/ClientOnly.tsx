@@ -1,26 +1,40 @@
 
 "use client";
 
-import { useState, useEffect, ReactNode } from "react";
+import { useEffect, useState } from "react";
 
 interface ClientOnlyProps {
-  children: ReactNode;
-  fallback?: ReactNode;
+  children: React.ReactNode;
 }
 
-/**
- * Wrapper component to only render children on the client side
- * This prevents hydration errors by not rendering during SSR
- */
-export default function ClientOnly({ children, fallback = null }: ClientOnlyProps) {
-  const [isMounted, setIsMounted] = useState(false);
+export default function ClientOnly({ children }: ClientOnlyProps) {
+  const [hasMounted, setHasMounted] = useState(false);
 
   useEffect(() => {
-    setIsMounted(true);
+    setHasMounted(true);
   }, []);
 
-  // Using isMounted instead of isClient for clarity
-  if (!isMounted) {
+  if (!hasMounted) {
+    return null;
+  }
+
+  return <>{children}</>;
+}
+
+export function ClientOnlyWithFallback({ 
+  children, 
+  fallback = null 
+}: { 
+  children: React.ReactNode; 
+  fallback?: React.ReactNode;
+}) {
+  const [hasMounted, setHasMounted] = useState(false);
+
+  useEffect(() => {
+    setHasMounted(true);
+  }, []);
+
+  if (!hasMounted) {
     return fallback;
   }
 

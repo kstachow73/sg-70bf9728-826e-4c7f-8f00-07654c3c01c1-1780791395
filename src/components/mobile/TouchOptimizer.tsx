@@ -1,204 +1,147 @@
 
-import React, { useEffect, useState } from "react";
-import { useRouter } from "next/router";
+"use client";
+
+import { useState, useEffect, useRef, useCallback } from "react";
 
 interface TouchOptimizerProps {
   children: React.ReactNode;
-  enableSwipeNavigation?: boolean;
   enableHapticFeedback?: boolean;
-  minTouchTargetSize?: number;
+  enableTouchHighlight?: boolean;
+  touchHighlightColor?: string;
+  touchHighlightDuration?: number;
+  touchHighlightSize?: number;
+  className?: string;
+  style?: React.CSSProperties;
 }
 
-/**
- * TouchOptimizer enhances the mobile experience by optimizing touch interactions
- * - Increases touch target sizes
- * - Enables swipe navigation between pages
- * - Provides haptic feedback when supported
- * - Improves touch response times
- */
 export default function TouchOptimizer({
   children,
-  enableSwipeNavigation = true,
   enableHapticFeedback = true,
-  minTouchTargetSize = 44
+  enableTouchHighlight = true,
+  touchHighlightColor = "rgba(0, 0, 0, 0.1)",
+  touchHighlightDuration = 300,
+  touchHighlightSize = 100,
+  className = "",
+  style = {}
 }: TouchOptimizerProps) {
-  const router = useRouter();
-  const [touchStartX, setTouchStartX] = useState<number | null>(null);
-  const [touchStartY, setTouchStartY] = useState<number | null>(null);
-  const [isMobile, setIsMobile] = useState(false);
+  const [touchPosition, setTouchPosition] = useState<{ x: number; y: number } | null>(null);
+  const [showTouchHighlight, setShowTouchHighlight] = useState(false);
+  const containerRef = useRef<HTMLDivElement>(null);
+  const highlightTimeoutRef = useRef<NodeJS.Timeout | null>(null);
 
-  // Detect mobile devices
-  useEffect(() => {
-    const checkMobile = () => {
-      const userAgent = 
-        typeof window !== "undefined" ? window.navigator.userAgent : "";
-      const mobile = Boolean(
-        userAgent.match(
-          /Android|BlackBerry|iPhone|iPad|iPod|Opera Mini|IEMobile|WPDesktop/i
-        )
-      );
-      setIsMobile(mobile);
-    };
-
-    checkMobile();
-    window.addEventListener("resize", checkMobile);
-    return () => window.removeEventListener("resize", checkMobile);
-  }, []);
-
-  // Apply touch optimizations only on mobile devices
-  useEffect(() => {
-    if (!isMobile) return;
-
-    // Apply CSS optimizations for touch targets
-    const style = document.createElement("style");
-    style.innerHTML = `
-      button, 
-      [role="button"],
-      a,
-      input[type="checkbox"],
-      input[type="radio"],
-      select,
-      .touch-target {
-        min-height: ${minTouchTargetSize}px !important;
-        min-width: ${minTouchTargetSize}px !important;
-      }
-      
-      input,
-      select,
-      textarea {
-        font-size: 16px !important; /* Prevents iOS zoom on focus */
-      }
-      
-      /* Add touch-friendly padding to small elements */
-      .touch-padding {
-        padding: 8px !important;
-      }
-      
-      /* Improve touch feedback */
-      a:active, button:active, [role="button"]:active {
-        opacity: 0.7;
-        transform: scale(0.98);
-      }
-      
-      /* Remove hover states on touch devices */
-      @media (hover: none) {
-        a:hover, button:hover, [role="button"]:hover {
-          opacity: 1;
-          transform: none;
-        }
-      }
-      
-      /* Optimize scrolling */
-      * {
-        -webkit-overflow-scrolling: touch;
-      }
-    `;
-    document.head.appendChild(style);
-
-    return () => {
-      document.head.removeChild(style);
-    };
-  }, [isMobile, minTouchTargetSize]);
-
-  // Handle swipe navigation
-  useEffect(() => {
-    if (!isMobile || !enableSwipeNavigation) return;
-
-    const handleTouchStart = (e: TouchEvent) => {
-      setTouchStartX(e.touches[0].clientX);
-      setTouchStartY(e.touches[0].clientY);
-    };
-
-    const handleTouchEnd = (e: TouchEvent) => {
-      if (touchStartX === null || touchStartY === null) return;
-
-      const touchEndX = e.changedTouches[0].clientX;
-      const touchEndY = e.changedTouches[0].clientY;
-      
-      const diffX = touchStartX - touchEndX;
-      const diffY = touchStartY - touchEndY;
-
-      // Only trigger navigation if horizontal swipe is more significant than vertical
-      if (Math.abs(diffX) > Math.abs(diffY) * 2 && Math.abs(diffX) > 100) {
-        // Check if the target is a scrollable element
-        const target = e.target as HTMLElement;
-        let isScrollable = false;
-        let element: HTMLElement | null = target;
-        
-        while (element && !isScrollable) {
-          const style = window.getComputedStyle(element);
-          if (
-            style.overflowX === "auto" || 
-            style.overflowX === "scroll" || 
-            style.overflowY === "auto" || 
-            style.overflowY === "scroll"
-          ) {
-            isScrollable = true;
-          }
-          element = element.parentElement;
-        }
-
-        // Don't navigate if we're in a scrollable element
-        if (isScrollable) return;
-
-        // Navigate based on swipe direction
-        if (diffX > 0) {
-          // Swipe left - go forward
-          router.push(router.asPath);
-          if (enableHapticFeedback) triggerHapticFeedback("medium");
-        } else {
-          // Swipe right - go back
-          router.back();
-          if (enableHapticFeedback) triggerHapticFeedback("medium");
-        }
-      }
-
-      setTouchStartX(null);
-      setTouchStartY(null);
-    };
-
-    document.addEventListener("touchstart", handleTouchStart, { passive: true });
-    document.addEventListener("touchend", handleTouchEnd, { passive: true });
-
-    return () => {
-      document.removeEventListener("touchstart", handleTouchStart);
-      document.removeEventListener("touchend", handleTouchEnd);
-    };
-  }, [isMobile, enableSwipeNavigation, enableHapticFeedback, touchStartX, touchStartY, router]);
-
-  // Haptic feedback function
-  const triggerHapticFeedback = (intensity: "light" | "medium" | "heavy") => {
+  // Function to trigger haptic feedback if available
+  const triggerHapticFeedback = useCallback(() => {
     if (!enableHapticFeedback) return;
     
-    if (typeof window !== "undefined" && "navigator" in window) {
-      if ("vibrate" in navigator) {
-        switch (intensity) {
-          case "light":
-            navigator.vibrate(10);
-            break;
-          case "medium":
-            navigator.vibrate(15);
-            break;
-          case "heavy":
-            navigator.vibrate([10, 30, 20]);
-            break;
-        }
+    // Check for vibration API support
+    if (typeof navigator !== "undefined" && navigator.vibrate) {
+      navigator.vibrate(10); // Short vibration
+    }
+  }, [enableHapticFeedback]);
+
+  const handleTouchStart = (e: React.TouchEvent) => {
+    // Get touch position relative to the container
+    if (containerRef.current) {
+      const rect = containerRef.current.getBoundingClientRect();
+      const x = e.touches[0].clientX - rect.left;
+      const y = e.touches[0].clientY - rect.top;
+      
+      setTouchPosition({ x, y });
+      setShowTouchHighlight(true);
+      
+      // Trigger haptic feedback
+      triggerHapticFeedback();
+      
+      // Clear any existing timeout
+      if (highlightTimeoutRef.current) {
+        clearTimeout(highlightTimeoutRef.current);
       }
+      
+      // Set timeout to hide the highlight
+      highlightTimeoutRef.current = setTimeout(() => {
+        setShowTouchHighlight(false);
+      }, touchHighlightDuration);
     }
   };
 
-  // Expose haptic feedback to window for use in other components
+  const handleTouchEnd = () => {
+    // Optionally provide feedback on touch end
+    triggerHapticFeedback();
+  };
+
+  // Clean up timeout on unmount
   useEffect(() => {
-    if (typeof window !== "undefined" && isMobile && enableHapticFeedback) {
-      (window as any).triggerHapticFeedback = triggerHapticFeedback;
-    }
-    
     return () => {
-      if (typeof window !== "undefined") {
-        delete (window as any).triggerHapticFeedback;
+      if (highlightTimeoutRef.current) {
+        clearTimeout(highlightTimeoutRef.current);
       }
     };
-  }, [isMobile, enableHapticFeedback]);
+  }, [triggerHapticFeedback]);
 
-  return <>{children}</>;
+  // Add passive touch listeners to improve performance
+  useEffect(() => {
+    const element = containerRef.current;
+    if (!element) return;
+    
+    const handleTouchStartPassive = (e: TouchEvent) => {
+      // This is just to ensure the passive listener is working
+      // The actual logic is in the React onTouchStart handler
+      triggerHapticFeedback();
+    };
+    
+    element.addEventListener("touchstart", handleTouchStartPassive, { passive: true });
+    
+    return () => {
+      element.removeEventListener("touchstart", handleTouchStartPassive);
+    };
+  }, [triggerHapticFeedback]);
+
+  return (
+    <div
+      ref={containerRef}
+      className={`touch-optimizer-container ${className}`}
+      style={{
+        position: "relative",
+        overflow: "hidden",
+        ...style
+      }}
+      onTouchStart={handleTouchStart}
+      onTouchEnd={handleTouchEnd}
+    >
+      {children}
+      
+      {/* Touch highlight effect */}
+      {enableTouchHighlight && showTouchHighlight && touchPosition && (
+        <div
+          className="touch-highlight"
+          style={{
+            position: "absolute",
+            top: touchPosition.y - touchHighlightSize / 2,
+            left: touchPosition.x - touchHighlightSize / 2,
+            width: touchHighlightSize,
+            height: touchHighlightSize,
+            borderRadius: "50%",
+            backgroundColor: touchHighlightColor,
+            opacity: 0.6,
+            pointerEvents: "none",
+            transform: "scale(0)",
+            animation: `touch-highlight-animation ${touchHighlightDuration}ms ease-out forwards`
+          }}
+        />
+      )}
+      
+      <style jsx>{`
+        @keyframes touch-highlight-animation {
+          0% {
+            transform: scale(0);
+            opacity: 0.6;
+          }
+          100% {
+            transform: scale(1);
+            opacity: 0;
+          }
+        }
+      `}</style>
+    </div>
+  );
 }

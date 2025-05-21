@@ -1,44 +1,36 @@
 
-"use client";
-
 import { useState } from "react";
-import Image from "next/image";
-import { ImageOff } from "lucide-react";
+import Image, { ImageProps } from "next/image";
+import { ErrorBoundary } from "@/components/ErrorBoundary";
 
-interface BlogImageProps {
-  src: string;
-  alt: string;
-  className?: string;
-  priority?: boolean;
+interface BlogImageProps extends Omit<ImageProps, "onError"> {
+  fallbackSrc?: string;
 }
 
-export default function BlogImage({ src, alt, className, priority = false }: BlogImageProps) {
-  const [imageError, setImageError] = useState(false);
+export function BlogImage({
+  src,
+  alt,
+  fallbackSrc = "https://images.unsplash.com/photo-1497032628192-86f99bcd76bc?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80",
+  ...props
+}: BlogImageProps) {
+  const [imgSrc, setImgSrc] = useState(src);
+  const [hasError, setHasError] = useState(false);
 
-  const handleImageError = () => {
-    setImageError(true);
+  const handleError = () => {
+    if (!hasError) {
+      setImgSrc(fallbackSrc);
+      setHasError(true);
+    }
   };
 
   return (
-    <div className={`relative overflow-hidden ${className}`}>
-      {!imageError ? (
-        <Image
-          src={src}
-          alt={alt}
-          fill
-          className="object-cover"
-          priority={priority}
-          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-          onError={handleImageError}
-        />
-      ) : (
-        <div className="w-full h-full flex items-center justify-center bg-sage-50 border border-sage-200">
-          <div className="flex flex-col items-center justify-center text-sage-600 p-4 text-center">
-            <ImageOff className="h-12 w-12 mb-2 opacity-70" />
-            <p className="text-sm font-medium">{alt || "Image not available"}</p>
-          </div>
-        </div>
-      )}
-    </div>
+    <ErrorBoundary>
+      <Image
+        src={imgSrc}
+        alt={alt}
+        {...props}
+        onError={handleError}
+      />
+    </ErrorBoundary>
   );
 }

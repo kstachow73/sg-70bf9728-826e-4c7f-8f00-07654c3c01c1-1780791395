@@ -2,81 +2,67 @@
 import { useState, useEffect } from "react";
 
 /**
- * Custom hook for responsive design using media queries
- * 
- * @param query - CSS media query string
- * @returns Boolean indicating if the media query matches
+ * Custom hook to detect mobile devices and screen sizes
+ * @returns Object with mobile detection utilities
  */
-export function useMediaQuery(query: string): boolean {
-  const [matches, setMatches] = useState(false);
-  const [isClient, setIsClient] = useState(false);
+export function useIsMobile() {
+  const [isMobile, setIsMobile] = useState(false);
+  const [isTablet, setIsTablet] = useState(false);
+  const [isLandscape, setIsLandscape] = useState(false);
+  const [screenWidth, setScreenWidth] = useState(0);
+  const [screenHeight, setScreenHeight] = useState(0);
 
   useEffect(() => {
-    setIsClient(true);
-    
-    if (!isClient) return;
-    
-    const mediaQuery = window.matchMedia(query);
-    setMatches(mediaQuery.matches);
+    // Only run on client side
+    if (typeof window === "undefined") return;
 
-    const handler = (event: MediaQueryListEvent) => {
-      setMatches(event.matches);
-    };
+    // Initial check
+    checkDevice();
 
-    // Add event listener with modern API
-    if (mediaQuery.addEventListener) {
-      mediaQuery.addEventListener("change", handler);
-    } else {
-      // Fallback for older browsers
-      mediaQuery.addListener(handler);
-    }
+    // Add resize listener
+    window.addEventListener("resize", checkDevice);
+    window.addEventListener("orientationchange", checkDevice);
 
+    // Cleanup
     return () => {
-      // Clean up with modern API
-      if (mediaQuery.removeEventListener) {
-        mediaQuery.removeEventListener("change", handler);
-      } else {
-        // Fallback for older browsers
-        mediaQuery.removeListener(handler);
-      }
+      window.removeEventListener("resize", checkDevice);
+      window.removeEventListener("orientationchange", checkDevice);
     };
-  }, [query, isClient]);
+  }, []);
 
-  // Always return false on server to prevent hydration mismatch
-  return isClient ? matches : false;
+  const checkDevice = () => {
+    const width = window.innerWidth;
+    const height = window.innerHeight;
+    
+    setScreenWidth(width);
+    setScreenHeight(height);
+    setIsMobile(width < 768);
+    setIsTablet(width >= 768 && width < 1024);
+    setIsLandscape(width > height);
+  };
+
+  const isTouchDevice = () => {
+    if (typeof window === "undefined") return false;
+    return 'ontouchstart' in window || 
+      navigator.maxTouchPoints > 0 || 
+      (navigator as any).msMaxTouchPoints > 0;
+  };
+
+  return {
+    isMobile,
+    isTablet,
+    isDesktop: !isMobile && !isTablet,
+    isLandscape,
+    isPortrait: !isLandscape,
+    isTouchDevice: isTouchDevice(),
+    screenWidth,
+    screenHeight,
+  };
 }
 
-/**
- * Custom hook for detecting mobile devices
- * 
- * @returns Boolean indicating if the device is mobile
- */
-export function useMobileDetection(): boolean {
-  return useMediaQuery("(max-width: 768px)");
-}
-
-/**
- * Custom hook for detecting tablet devices
- * 
- * @returns Boolean indicating if the device is a tablet
- */
-export function useTabletDetection(): boolean {
-  return useMediaQuery("(min-width: 769px) and (max-width: 1024px)");
-}
-
-/**
- * Custom hook for detecting device orientation
- * 
- * @returns String indicating the device orientation ('portrait' or 'landscape')
- */
-export function useOrientation(): "portrait" | "landscape" {
-  const isPortrait = useMediaQuery("(orientation: portrait)");
-  return isPortrait ? "portrait" : "landscape";
-}
-
-export default {
-  useMediaQuery,
-  useMobileDetection,
-  useTabletDetection,
-  useOrientation
+// Default export for backward compatibility
+const mobileUtils = {
+  useIsMobile
 };
+
+export default mobileUtils;

@@ -1,25 +1,35 @@
 
-import { ActionProvider } from "@/types/chatbot";
-import { QuickReplyOption } from "@/types/chatbot";
+import { ActionProviderInstance } from "../types/ActionProviderTypes";
 
-export function handleGreeting(this: ActionProvider, { message }: { message?: string }) {
-  const quickReplyOptions: QuickReplyOption[] = [
-    { text: "Schedule Appointment", value: "schedule", action: "handleScheduling" },
-    { text: "Insurance Questions", value: "insurance", action: "handleInsurance" },
-    { text: "Services Offered", value: "services", action: "handleServices" },
-    { text: "Location & Directions", value: "location", action: "handleLocation" }
-  ];
-
-  const greetingMessage = this.createChatBotMessage(
-    message || "Hi there! I'm the virtual assistant for A Healthier You Counseling Center. How can I help you today?",
-    {
-      widget: "quickReplies",
-      payload: {
-        options: quickReplyOptions
-      },
-      delay: 500
+export default class GreetingHandler {
+  private actionProvider: ActionProviderInstance;
+  
+  constructor(actionProvider: ActionProviderInstance) {
+    this.actionProvider = actionProvider;
+  }
+  
+  handle(message: string) {
+    const lowerCaseMessage = message.toLowerCase();
+    
+    if (
+      lowerCaseMessage.includes("hello") ||
+      lowerCaseMessage.includes("hi") ||
+      lowerCaseMessage.includes("hey") ||
+      lowerCaseMessage === "hello" ||
+      lowerCaseMessage === "hi" ||
+      lowerCaseMessage === "hey"
+    ) {
+      this.handleGreeting();
     }
-  );
-
-  this.addMessageToState(greetingMessage);
+  }
+  
+  handleGreeting() {
+    const message = "Hello! Welcome to A Healthier You Counseling Center. How can I help you today?";
+    
+    this.actionProvider.addMessageToState(
+      this.actionProvider.createChatBotMessage(message, {
+        widget: "quickReplyOptions"
+      })
+    );
+  }
 }

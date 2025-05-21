@@ -1,104 +1,75 @@
 
-export interface UserInfo {
-  name?: string;
-  email?: string;
-  phone?: string;
-  concern?: string;
-  concernDuration?: string;
-  concernSeverity?: string;
-  insurance?: string;
-  preferredContact?: string;
-}
-
-export interface QuickReplyOption {
-  text: string;
-  value: string;
-  action?: string;
-}
-
-export interface ActionProvider {
-  createChatBotMessage: (message: string, options?: any) => any;
-  setState: (state: any) => void;
-  createClientMessage: (message: string) => any;
-  addMessageToState: (message: any) => void;
-  handleGreeting: (props: any) => void;
-  handleCrisis: (props: any) => void;
-  handleScheduling: (props: any) => void;
-  handleAppointmentTypeSelected: (props: any) => void;
-  handleScheduleNow: (props: any) => void;
-  handleInsurance: (props: any) => void;
-  handleInsuranceSelected: (props: any) => void;
-  handleConcernDuration: (props: any) => void;
-  handleConcernSeverity: (props: any) => void;
-  handleContactInfo: (props: any) => void;
-  handleServices: (props: any) => void;
-  handleServiceInfo: (props: any) => void;
-  handleLocation: (props: any) => void;
-  handleDirections: (props: any) => void;
-  handleParking: (props: any) => void;
-  handleMentalHealth: (props: any) => void;
-  handleTelehealth: (props: any) => void;
-  handleTelehealthTech: (props: any) => void;
-  handleTelehealthInsurance: (props: any) => void;
-  handleAboutTherapist: (props: any) => void;
-  handlePrivacyQuestion: (props: any) => void;
-  handleFAQs: (props: any) => void;
-  handleFollowUp: (props: any) => void;
-  handleRequestFollowup: (props: any) => void;
-  handleFollowupMethod: (props: any) => void;
-  handleGoodbye: (props: any) => void;
-  handleDefault: (props: any) => void;
-}
-
 export interface ChatbotMessage {
-  type: 'bot' | 'user' | 'system';
+  id: string;
   message: string;
-  id?: string;
-  widget?: string;
-  loading?: boolean;
-  delay?: number;
-  payload?: any;
+  type: 'user' | 'bot';
+  timestamp: number;
 }
 
 export interface ChatbotState {
   messages: ChatbotMessage[];
-  userInfo: UserInfo;
-  conversationContext: {
-    lastIntent?: string;
-    followUpQuestion?: string;
-    appointmentType?: string;
-    serviceType?: string;
-    needsHumanFollowUp?: boolean;
+  currentTopic?: string;
+  userInfo?: {
+    name?: string;
+    email?: string;
+    phone?: string;
+    concern?: string;
+    insurance?: string;
   };
+  isInCrisis?: boolean;
+  needsScheduling?: boolean;
+  needsInsuranceInfo?: boolean;
+  lastInteraction: number;
 }
 
 export interface ChatbotConfig {
-  initialMessages: ChatbotMessage[];
-  widgets: Record<string, any>;
-  customComponents: Record<string, any>;
+  initialMessages: string[];
   botName: string;
-  customStyles: Record<string, any>;
-  state: ChatbotState;
+  userGreeting: string;
+  botAvatar: string;
+  userAvatar: string;
+  placeholderText: string;
+  headerText: string;
+  customStyles: {
+    botMessageColor: string;
+    userMessageColor: string;
+    fontFamily: string;
+    fontSize: string;
+    backgroundColor: string;
+    headerColor: string;
+  };
+  widgetOptions: {
+    showCloseButton: boolean;
+    showHeader: boolean;
+    showTypingIndicator: boolean;
+    enableVoiceInput: boolean;
+    enableAttachments: boolean;
+    enableHistory: boolean;
+  };
+  privacyOptions: {
+    showPrivacyNotice: boolean;
+    privacyNoticeText: string;
+    requirePrivacyAcknowledgment: boolean;
+    dataRetentionPeriod: number;
+  };
+  accessibilityOptions: {
+    highContrast: boolean;
+    largeText: boolean;
+    screenReaderSupport: boolean;
+    keyboardNavigation: boolean;
+  };
 }
 
-export interface MessageParserProps {
-  children: any;
-  actions: ActionProvider;
-}
-
-export interface ActionProviderProps {
+export interface ActionProviderInstance {
   createChatBotMessage: (message: string, options?: any) => any;
-  setState: (state: any) => void;
-  children: any;
+  createClientMessage: (message: string, options?: any) => any;
+  setState: (setter: (prevState: any) => any) => void;
+  addMessageToState: (message: any) => void;
+  setChatbotMessage: (message: string) => void;
+  addWidget: (widgetName: string, widgetData?: any) => void;
 }
 
-export interface ChatbotProps {
-  config: ChatbotConfig;
-  actionProvider: any;
-  messageParser: any;
-}
-
-export interface WidgetProps {
-  actionProvider: ActionProvider;
-  setState: (state: any) => void;
+export interface MessageParserInstance {
+  state: any;
+  actionProvider: ActionProviderInstance;
 }

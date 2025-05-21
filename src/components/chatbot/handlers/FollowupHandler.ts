@@ -1,58 +1,53 @@
 
 import { ActionProviderInstance } from "../types/ActionProviderTypes";
 
-export function handleFollowUp(this: ActionProviderInstance) {
-  const message = this.createChatBotMessage(
-    "After your initial appointment, follow-up sessions are typically scheduled weekly or bi-weekly, depending on your needs and treatment plan. These sessions last 50 minutes and focus on working toward your therapy goals.",
-    {
-      delay: 500,
+export default class FollowupHandler {
+  private actionProvider: ActionProviderInstance;
+  
+  constructor(actionProvider: ActionProviderInstance) {
+    this.actionProvider = actionProvider;
+  }
+  
+  handle(message: string) {
+    const lowerCaseMessage = message.toLowerCase();
+    
+    if (
+      lowerCaseMessage.includes("follow up") ||
+      lowerCaseMessage.includes("follow-up") ||
+      lowerCaseMessage.includes("followup") ||
+      lowerCaseMessage.includes("after session") ||
+      lowerCaseMessage.includes("between sessions") ||
+      lowerCaseMessage.includes("homework") ||
+      lowerCaseMessage.includes("exercises") ||
+      lowerCaseMessage.includes("practice")
+    ) {
+      this.handleFollowupQuestion();
     }
-  );
-
-  this.addMessageToState(message);
-}
-
-export function handleRequestFollowup(this: ActionProviderInstance) {
-  const message = this.createChatBotMessage(
-    "I'd be happy to have someone from our office follow up with you. How would you prefer to be contacted?",
-    {
-      widget: "quickReplyOptions",
-      payload: {
-        options: [
-          { text: "Phone call", value: "phone_followup" },
-          { text: "Email", value: "email_followup" }
-        ]
-      },
-      delay: 500,
-    }
-  );
-
-  this.addMessageToState(message);
-}
-
-export function handleFollowupMethod(this: ActionProviderInstance, method: string) {
-  // Update state with preferred contact method
-  this.setState((prevState) => ({
-    ...prevState,
-    userInfo: {
-      ...prevState.userInfo,
-      contactMethod: method
-    }
-  }));
-
-  const message = this.createChatBotMessage(
-    "Great! When would be the best time for us to reach out to you?",
-    {
-      widget: "quickReplyOptions",
-      payload: {
-        options: [
-          { text: "Morning (9am-12pm)", value: "morning" },
-          { text: "Afternoon (12pm-5pm)", value: "afternoon" }
-        ]
-      },
-      delay: 500,
-    }
-  );
-
-  this.addMessageToState(message);
+  }
+  
+  handleFollowupQuestion() {
+    const message = "Follow-up and between-session work are important parts of the therapeutic process. Depending on your goals and treatment plan, I may provide resources, exercises, or reflective activities to support your progress between sessions.";
+    
+    this.actionProvider.addMessageToState(
+      this.actionProvider.createChatBotMessage(message, {})
+    );
+    
+    setTimeout(() => {
+      const followUpMessage = "You can access these resources through the client portal, and we'll review your experiences and insights during our next session. This helps reinforce the skills and insights gained in therapy.";
+      
+      this.actionProvider.addMessageToState(
+        this.actionProvider.createChatBotMessage(followUpMessage, {})
+      );
+      
+      setTimeout(() => {
+        const finalMessage = "Would you like to learn more about the therapy process or schedule a session?";
+        
+        this.actionProvider.addMessageToState(
+          this.actionProvider.createChatBotMessage(finalMessage, {
+            widget: "schedulingOptions"
+          })
+        );
+      }, 1000);
+    }, 1000);
+  }
 }

@@ -13,6 +13,15 @@ interface ErrorBoundaryState {
   error: Error | null;
 }
 
+// Define the error tracking service interface for TypeScript
+declare global {
+  interface Window {
+    errorTrackingService?: {
+      captureException: (error: Error, context?: any) => void;
+    };
+  }
+}
+
 const DefaultErrorFallback = ({ error, reset }: { error: Error; reset: () => void }) => (
   <div className="flex flex-col items-center justify-center min-h-[200px] p-4 bg-sage-50 rounded-lg">
     <h2 className="text-xl font-semibold text-sage-900 mb-2">Something went wrong</h2>
@@ -37,6 +46,7 @@ export class ErrorBoundary extends React.Component<ErrorBoundaryProps, ErrorBoun
   }
 
   componentDidCatch(error: Error, errorInfo: React.ErrorInfo) {
+    // Only access window in client-side context
     if (typeof window !== "undefined" && window.errorTrackingService) {
       window.errorTrackingService.captureException(error, { extra: errorInfo });
     }

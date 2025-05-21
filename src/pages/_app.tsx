@@ -1,29 +1,20 @@
 
-import type { AppProps } from "next/app";
-import { Toaster } from "@/components/ui/toaster";
 import "@/styles/globals.css";
+import "@/styles/unified-theme.css";
+import type { AppProps } from "next/app";
+import { ErrorBoundary } from "@/components/ErrorBoundary";
 import dynamic from "next/dynamic";
-import { useEffect, useState } from "react";
-import ErrorBoundary from "@/components/ErrorBoundary";
 
-// Dynamically import analytics to prevent SSR issues
-const DynamicAnalytics = dynamic(() => import("@/components/analytics/AnalyticsProvider"), {
-  ssr: false,
-  loading: () => <div className="hidden">Loading analytics...</div>
+// Dynamically import Analytics to avoid SSR issues
+const Analytics = dynamic(() => import("@/lib/analytics").then(mod => mod.Analytics), {
+  ssr: false
 });
 
 export default function App({ Component, pageProps }: AppProps) {
-  const [isMounted, setIsMounted] = useState(false);
-
-  useEffect(() => {
-    setIsMounted(true);
-  }, []);
-
   return (
-    <ErrorBoundary componentName="Application">
+    <ErrorBoundary>
+      <Analytics />
       <Component {...pageProps} />
-      <Toaster />
-      {isMounted && <DynamicAnalytics />}
     </ErrorBoundary>
   );
 }

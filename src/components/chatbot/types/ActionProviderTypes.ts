@@ -1,12 +1,9 @@
 
-import { ActionProvider } from "@/types/chatbot";
-import { UserInfo, QuickReplyOption } from "@/types/chatbot";
-
-export interface ActionHandlerProps {
-  message?: string;
-  options?: QuickReplyOption[];
-  userInfo?: Partial<UserInfo>;
-  [key: string]: any;
+export interface ActionProviderInstance {
+  createChatBotMessage: (message: string, options?: any) => any;
+  createClientMessage: (message: string, options?: any) => any;
+  setState: (setter: (prevState: any) => any) => void;
+  addMessageToState: (message: any) => void;
+  setChatbotMessage: (message: string) => void;
+  addWidget: (widgetName: string, widgetData?: any) => void;
 }
-
-export type ActionHandler = (this: ActionProvider, props: ActionHandlerProps) => void;

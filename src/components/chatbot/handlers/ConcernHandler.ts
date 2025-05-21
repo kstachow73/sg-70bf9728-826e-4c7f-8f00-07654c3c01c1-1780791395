@@ -1,77 +1,65 @@
 
 import { ActionProviderInstance } from "../types/ActionProviderTypes";
 
-export function handleConcernDuration(this: ActionProviderInstance, duration: string) {
-  // Update state with concern duration
-  this.setState((prevState) => ({
-    ...prevState,
-    userInfo: {
-      ...prevState.userInfo,
-      concernDuration: duration
-    }
-  }));
-
-  const message = this.createChatBotMessage(
-    "Thank you for sharing that. How would you describe the severity of your symptoms?",
-    {
-      widget: "quickReplyOptions",
-      payload: {
-        options: [
-          { text: "Mild - Noticeable but manageable", value: "mild" },
-          { text: "Moderate - Affecting daily life", value: "moderate" },
-          { text: "Significant - Major impact on functioning", value: "severe" }
-        ]
-      },
-      delay: 500,
-    }
-  );
-
-  this.addMessageToState(message);
-}
-
-export function handleConcernSeverity(this: ActionProviderInstance, severity: string) {
-  // Update state with concern severity
-  this.setState((prevState) => ({
-    ...prevState,
-    userInfo: {
-      ...prevState.userInfo,
-      concernLevel: severity
-    }
-  }));
-
-  let recommendationMessage;
+export default class ConcernHandler {
+  private actionProvider: ActionProviderInstance;
   
-  if (severity === "severe") {
-    recommendationMessage = "Based on what you've shared, I recommend scheduling an appointment as soon as possible. Kevin has experience helping clients with significant symptoms like yours.";
-  } else if (severity === "moderate") {
-    recommendationMessage = "Based on what you've shared, scheduling an appointment in the next week or two would be beneficial. Kevin can help you develop strategies to manage your symptoms.";
-  } else {
-    recommendationMessage = "Based on what you've shared, therapy could be helpful in preventing your symptoms from worsening and developing good coping strategies.";
+  constructor(actionProvider: ActionProviderInstance) {
+    this.actionProvider = actionProvider;
   }
-
-  const message = this.createChatBotMessage(
-    recommendationMessage,
-    {
-      delay: 500,
+  
+  handle(message: string) {
+    const lowerCaseMessage = message.toLowerCase();
+    
+    if (
+      lowerCaseMessage.includes("depression") ||
+      lowerCaseMessage.includes("anxiety") ||
+      lowerCaseMessage.includes("stress") ||
+      lowerCaseMessage.includes("trauma") ||
+      lowerCaseMessage.includes("ptsd") ||
+      lowerCaseMessage.includes("grief") ||
+      lowerCaseMessage.includes("loss") ||
+      lowerCaseMessage.includes("relationship") ||
+      lowerCaseMessage.includes("lgbt") ||
+      lowerCaseMessage.includes("transgender") ||
+      lowerCaseMessage.includes("gender") ||
+      lowerCaseMessage.includes("identity") ||
+      lowerCaseMessage.includes("sexuality")
+    ) {
+      this.handleConcern(lowerCaseMessage);
     }
-  );
-
-  const scheduleMessage = this.createChatBotMessage(
-    "Would you like to schedule an appointment now or provide your contact information for us to reach out to you?",
-    {
-      widget: "quickReplyOptions",
-      payload: {
-        options: [
-          { text: "Schedule now", value: "schedule_now" },
-          { text: "Provide contact info", value: "contact_info" }
-        ]
-      },
-      delay: 1000,
+  }
+  
+  handleConcern(message: string) {
+    let response = "";
+    let widget = "";
+    
+    if (message.includes("depression")) {
+      response = "Depression is one of my specialties. I provide evidence-based therapy approaches to help manage symptoms and develop coping strategies. Would you like to learn more about my approach to treating depression?";
+      widget = "depressionResources";
+    } else if (message.includes("anxiety")) {
+      response = "I specialize in treating anxiety disorders using evidence-based approaches like CBT and mindfulness techniques. Would you like to learn more about how I help clients manage anxiety?";
+      widget = "anxietyResources";
+    } else if (message.includes("trauma") || message.includes("ptsd")) {
+      response = "I provide trauma-informed care and have experience working with clients who have experienced various types of trauma. Would you like to learn more about my approach to trauma therapy?";
+      widget = "traumaResources";
+    } else if (message.includes("lgbt") || message.includes("transgender") || message.includes("gender") || message.includes("identity") || message.includes("sexuality")) {
+      response = "I provide LGBTQ+ affirming care and create a safe, supportive environment for exploring gender and sexuality. Would you like to learn more about my approach to LGBTQ+ affirming therapy?";
+      widget = "lgbtqResources";
+    } else if (message.includes("grief") || message.includes("loss")) {
+      response = "Grief and loss can be overwhelming experiences. I provide compassionate support to help you navigate these difficult emotions. Would you like to learn more about grief counseling?";
+      widget = "griefResources";
+    } else if (message.includes("relationship")) {
+      response = "Relationship challenges can be difficult to navigate alone. I can help you develop communication skills and explore patterns that may be affecting your relationships. Would you like to learn more?";
+    } else {
+      response = "I provide therapy for a wide range of concerns including depression, anxiety, trauma, grief, relationship issues, and LGBTQ+ affirming care. Would you like to schedule a consultation to discuss your specific needs?";
+      widget = "schedulingOptions";
     }
-  );
-
-  this.addMessageToState(message);
-  setTimeout(() => {
-    this.addMessageToState(scheduleMessage);
-  }, 1000);
+    
+    this.actionProvider.addMessageToState(
+      this.actionProvider.createChatBotMessage(response, {
+        widget: widget || undefined
+      })
+    );
+  }
 }

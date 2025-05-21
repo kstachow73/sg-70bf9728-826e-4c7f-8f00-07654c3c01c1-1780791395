@@ -1,82 +1,115 @@
 
-import { useCallback } from "react";
-import therapistInfo from "@/config/therapistInfo";
-import { validateTherapistInfo } from "@/utils/therapistValidation";
+import { useState, useEffect } from "react";
+import therapistValidation from "@/utils/therapistValidation";
 
-/**
- * Custom hook to access therapist information throughout the application
- * This ensures consistent usage of therapist details across all components
- */
 export function useTherapistInfo() {
-  // Get the full therapist name with credentials
-  const getFullName = useCallback(() => {
-    return `${therapistInfo.name}, ${therapistInfo.credentials}`;
-  }, []);
-  
-  // Get the therapist's professional title
-  const getTitle = useCallback(() => {
-    return therapistInfo.fullTitle;
-  }, []);
-  
-  // Get the therapist's contact information
-  const getContactInfo = useCallback(() => {
-    return {
-      email: therapistInfo.email,
-      phone: therapistInfo.phone,
-      address: therapistInfo.practiceAddress
-    };
-  }, []);
-  
-  // Get the therapist's practice information
-  const getPracticeInfo = useCallback(() => {
-    return {
-      name: therapistInfo.practiceName,
-      address: therapistInfo.practiceAddress,
-      hours: therapistInfo.officeHours
-    };
-  }, []);
-  
-  // Get the therapist's specialties
-  const getSpecialties = useCallback(() => {
-    return therapistInfo.specialties;
-  }, []);
-  
-  // Get the therapist's approaches
-  const getApproaches = useCallback(() => {
-    return therapistInfo.approaches;
-  }, []);
-  
-  // Get the therapist's education and credentials
-  const getEducation = useCallback(() => {
-    return therapistInfo.education;
-  }, []);
-  
-  // Get the therapist's profile URLs
-  const getProfiles = useCallback(() => {
-    return therapistInfo.profiles;
-  }, []);
-  
-  // Validate therapist information to prevent errors
-  const validateInfo = useCallback((info: {
-    name?: string;
-    credentials?: string;
-    title?: string;
-  }) => {
-    return validateTherapistInfo(info);
-  }, []);
-  
+  const [therapistInfo, setTherapistInfo] = useState({
+    name: "Kevin B. Stachowiak",
+    credentials: ["LMSW", "MSW"],
+    title: "Licensed Masters Social Worker",
+    email: "help@ahycc.com",
+    phone: "(866) 227-2708",
+    address: {
+      street: "10751 S. Saginaw Street, Suite L",
+      city: "Grand Blanc",
+      state: "MI",
+      zip: "48439"
+    },
+    specialties: [
+      "Depression",
+      "Anxiety",
+      "LGBTQ+ Affirming Care",
+      "Trauma",
+      "Stress Management"
+    ],
+    education: [
+      "Master of Social Work (MSW), University of Michigan",
+      "Bachelor of Science in Psychology, Michigan State University"
+    ],
+    licenses: [
+      "Licensed Masters Social Worker (LMSW), State of Michigan"
+    ],
+    acceptedInsurance: [
+      "Blue Cross Blue Shield",
+      "Aetna",
+      "Cigna",
+      "United Healthcare",
+      "Medicare",
+      "Medicaid",
+      "Priority Health"
+    ],
+    bio: "I am a Licensed Masters Social Worker (LMSW) specializing in depression, anxiety, and LGBTQ+ affirming care. With over 10 years of experience, I am dedicated to helping clients navigate life's challenges and develop effective coping strategies. My approach is client-centered, compassionate, and evidence-based, drawing from cognitive-behavioral therapy, mindfulness practices, and strengths-based interventions.",
+    profileImage: "/portrait-bottom-right-maspdqw7.png"
+  });
+
+  const [errors, setErrors] = useState<Record<string, string>>({});
+  const [isValid, setIsValid] = useState(true);
+
+  useEffect(() => {
+    const validationResult = therapistValidation.validateTherapistInfo(therapistInfo);
+    setErrors(validationResult.errors);
+    setIsValid(validationResult.isValid);
+  }, [therapistInfo]);
+
+  const updateTherapistInfo = (updates: Partial<typeof therapistInfo>) => {
+    setTherapistInfo(prev => ({
+      ...prev,
+      ...updates
+    }));
+  };
+
+  const updateAddress = (addressUpdates: Partial<typeof therapistInfo.address>) => {
+    setTherapistInfo(prev => ({
+      ...prev,
+      address: {
+        ...prev.address,
+        ...addressUpdates
+      }
+    }));
+  };
+
+  const addSpecialty = (specialty: string) => {
+    if (!therapistInfo.specialties.includes(specialty)) {
+      setTherapistInfo(prev => ({
+        ...prev,
+        specialties: [...prev.specialties, specialty]
+      }));
+    }
+  };
+
+  const removeSpecialty = (specialty: string) => {
+    setTherapistInfo(prev => ({
+      ...prev,
+      specialties: prev.specialties.filter(s => s !== specialty)
+    }));
+  };
+
+  const addInsurance = (insurance: string) => {
+    if (!therapistInfo.acceptedInsurance.includes(insurance)) {
+      setTherapistInfo(prev => ({
+        ...prev,
+        acceptedInsurance: [...prev.acceptedInsurance, insurance]
+      }));
+    }
+  };
+
+  const removeInsurance = (insurance: string) => {
+    setTherapistInfo(prev => ({
+      ...prev,
+      acceptedInsurance: prev.acceptedInsurance.filter(i => i !== insurance)
+    }));
+  };
+
   return {
-    getFullName,
-    getTitle,
-    getContactInfo,
-    getPracticeInfo,
-    getSpecialties,
-    getApproaches,
-    getEducation,
-    getProfiles,
-    validateInfo,
-    // Direct access to the raw data
-    info: therapistInfo
+    therapistInfo,
+    errors,
+    isValid,
+    updateTherapistInfo,
+    updateAddress,
+    addSpecialty,
+    removeSpecialty,
+    addInsurance,
+    removeInsurance
   };
 }
 

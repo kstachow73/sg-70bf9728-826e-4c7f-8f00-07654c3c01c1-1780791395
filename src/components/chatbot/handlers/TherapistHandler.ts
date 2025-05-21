@@ -1,40 +1,61 @@
 
 import { ActionProviderInstance } from "../types/ActionProviderTypes";
 
-export function handleAboutTherapist(this: ActionProviderInstance) {
-  const message = this.createChatBotMessage(
-    "Kevin B. Stachowiak is a Licensed Masters Social Worker (LMSW) specializing in depression, anxiety, and LGBTQ+ affirming care. He received his Master of Social Work degree and has extensive experience helping clients navigate life's challenges.",
-    {
-      delay: 500,
+export default class TherapistHandler {
+  private actionProvider: ActionProviderInstance;
+  
+  constructor(actionProvider: ActionProviderInstance) {
+    this.actionProvider = actionProvider;
+  }
+  
+  handle(message: string) {
+    const lowerCaseMessage = message.toLowerCase();
+    
+    if (
+      lowerCaseMessage.includes("therapist") ||
+      lowerCaseMessage.includes("about you") ||
+      lowerCaseMessage.includes("kevin") ||
+      lowerCaseMessage.includes("stachowiak") ||
+      lowerCaseMessage.includes("credentials") ||
+      lowerCaseMessage.includes("license") ||
+      lowerCaseMessage.includes("education") ||
+      lowerCaseMessage.includes("experience") ||
+      lowerCaseMessage.includes("background") ||
+      lowerCaseMessage.includes("approach") ||
+      lowerCaseMessage.includes("specialty")
+    ) {
+      this.handleTherapistQuestion();
     }
-  );
-
-  const approachMessage = this.createChatBotMessage(
-    "Kevin's therapeutic approach combines evidence-based techniques like Cognitive Behavioral Therapy (CBT) with a warm, empathetic style. He creates a safe, non-judgmental space where clients can explore their concerns and develop practical strategies for growth and healing.",
-    {
-      delay: 1000,
-    }
-  );
-
-  const followUpMessage = this.createChatBotMessage(
-    "Would you like to learn more about Kevin's specialties or schedule an appointment?",
-    {
-      widget: "quickReplyOptions",
-      payload: {
-        options: [
-          { text: "Learn about specialties", value: "services" },
-          { text: "Schedule appointment", value: "schedule" }
-        ]
-      },
-      delay: 1500,
-    }
-  );
-
-  this.addMessageToState(message);
-  setTimeout(() => {
-    this.addMessageToState(approachMessage);
+  }
+  
+  handleTherapistQuestion() {
+    const message = "I'm Kevin B. Stachowiak, a Licensed Masters Social Worker (LMSW) with over 10 years of experience in mental health therapy. I specialize in depression, anxiety, trauma, and LGBTQ+ affirming care.";
+    
+    this.actionProvider.addMessageToState(
+      this.actionProvider.createChatBotMessage(message, {})
+    );
+    
     setTimeout(() => {
-      this.addMessageToState(followUpMessage);
+      const education = "My educational background includes:";
+      const educationDetails = "• Master of Social Work (MSW) from the University of Michigan\n• Bachelor of Science in Psychology from Michigan State University\n• Ongoing professional development in evidence-based therapy approaches";
+      
+      this.actionProvider.addMessageToState(
+        this.actionProvider.createChatBotMessage(education)
+      );
+      
+      setTimeout(() => {
+        this.actionProvider.addMessageToState(
+          this.actionProvider.createChatBotMessage(educationDetails)
+        );
+        
+        setTimeout(() => {
+          const approach = "My therapeutic approach is client-centered, compassionate, and evidence-based. I draw from cognitive-behavioral therapy, mindfulness practices, and strengths-based interventions to help clients develop effective coping strategies and achieve their goals.";
+          
+          this.actionProvider.addMessageToState(
+            this.actionProvider.createChatBotMessage(approach)
+          );
+        }, 1000);
+      }, 1000);
     }, 1000);
-  }, 1000);
+  }
 }

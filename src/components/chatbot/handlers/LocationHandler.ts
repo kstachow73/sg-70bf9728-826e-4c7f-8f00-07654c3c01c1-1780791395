@@ -1,62 +1,53 @@
 
 import { ActionProviderInstance } from "../types/ActionProviderTypes";
 
-export function handleLocation(this: ActionProviderInstance) {
-  const message = this.createChatBotMessage(
-    "A Healthier You Counseling Center is located at 10751 S. Saginaw Street, Suite L, Grand Blanc, MI 48439. We're conveniently located in the Grand Blanc area with easy access from surrounding communities.",
-    {
-      delay: 500,
+export default class LocationHandler {
+  private actionProvider: ActionProviderInstance;
+  
+  constructor(actionProvider: ActionProviderInstance) {
+    this.actionProvider = actionProvider;
+  }
+  
+  handle(message: string) {
+    const lowerCaseMessage = message.toLowerCase();
+    
+    if (
+      lowerCaseMessage.includes("location") ||
+      lowerCaseMessage.includes("address") ||
+      lowerCaseMessage.includes("office") ||
+      lowerCaseMessage.includes("where") ||
+      lowerCaseMessage.includes("directions") ||
+      lowerCaseMessage.includes("find you") ||
+      lowerCaseMessage.includes("grand blanc") ||
+      lowerCaseMessage.includes("michigan") ||
+      lowerCaseMessage.includes("mi")
+    ) {
+      this.handleLocationQuestion();
     }
-  );
-
-  const followUpMessage = this.createChatBotMessage(
-    "Would you like directions to our office or information about parking?",
-    {
-      widget: "quickReplyOptions",
-      payload: {
-        options: [
-          { text: "Get directions", value: "directions" },
-          { text: "Parking information", value: "parking" }
-        ]
-      },
-      delay: 1000,
-    }
-  );
-
-  this.addMessageToState(message);
-  setTimeout(() => {
-    this.addMessageToState(followUpMessage);
-  }, 1000);
-}
-
-export function handleDirections(this: ActionProviderInstance) {
-  const message = this.createChatBotMessage(
-    "You can get directions to our office using Google Maps:",
-    {
-      delay: 500,
-    }
-  );
-
-  const linkMessage = this.createChatBotMessage(
-    "https://maps.google.com/?q=10751+S.+Saginaw+Street,+Suite+L,+Grand+Blanc,+MI+48439",
-    {
-      delay: 1000,
-    }
-  );
-
-  this.addMessageToState(message);
-  setTimeout(() => {
-    this.addMessageToState(linkMessage);
-  }, 1000);
-}
-
-export function handleParking(this: ActionProviderInstance) {
-  const message = this.createChatBotMessage(
-    "We have free parking available in the lot directly in front of our building. There are typically plenty of spaces available, and the lot is well-lit for evening appointments.",
-    {
-      delay: 500,
-    }
-  );
-
-  this.addMessageToState(message);
+  }
+  
+  handleLocationQuestion() {
+    const message = "My office is located at:";
+    const address = "10751 S. Saginaw Street, Suite L\nGrand Blanc, MI 48439";
+    
+    this.actionProvider.addMessageToState(
+      this.actionProvider.createChatBotMessage(message)
+    );
+    
+    setTimeout(() => {
+      this.actionProvider.addMessageToState(
+        this.actionProvider.createChatBotMessage(address)
+      );
+      
+      setTimeout(() => {
+        const followUpMessage = "I'm conveniently located in Grand Blanc, Michigan, serving clients throughout Genesee County and surrounding areas. I also offer telehealth services for clients throughout Michigan.";
+        
+        this.actionProvider.addMessageToState(
+          this.actionProvider.createChatBotMessage(followUpMessage, {
+            widget: "locationMap"
+          })
+        );
+      }, 1000);
+    }, 1000);
+  }
 }

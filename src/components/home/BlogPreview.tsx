@@ -1,166 +1,138 @@
 
-import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { CalendarDays, Clock, ArrowRight, BookOpen } from "lucide-react";
 import Link from "next/link";
-import BlogImage from "@/components/blog/BlogImage";
-import { formatShortDate } from "@/utils/dateUtils";
-import ErrorBoundary from "@/components/ErrorBoundary";
-import dynamic from "next/dynamic";
+import Image from "next/image";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { ErrorBoundary } from "@/components/ErrorBoundary";
+import { BlogImage } from "@/components/blog/BlogImage";
 
-// Sample blog post data
-const featuredPosts = [
-  {
-    id: "1",
-    title: "Understanding and Managing Seasonal Depression in Michigan",
-    excerpt: "Learn about the unique challenges of seasonal affective disorder (SAD) in Michigan and effective strategies for managing symptoms.",
-    slug: "managing-seasonal-depression-michigan",
-    featuredImage: "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4",
-    author: {
-      name: "Kevin B. Stachowiak",
-      avatar: "/portrait-bottom-right-maspdqw7.png",
-      role: "MSW, LMSW, Therapist"
-    },
-    date: new Date().toISOString(),
-    readTime: "6 min",
-    categories: ["Depression", "Seasonal"],
-    tags: ["depression", "michigan", "seasonal", "mental-health"]
-  },
-  {
-    id: "2",
-    title: "5 Evidence-Based Techniques for Managing Anxiety",
-    excerpt: "Discover practical, research-backed strategies to reduce anxiety symptoms and regain control of your thoughts and emotions.",
-    slug: "evidence-based-anxiety-techniques",
-    featuredImage: "https://images.unsplash.com/photo-1499209974431-9dddcece7f88",
-    author: {
-      name: "Kevin B. Stachowiak",
-      avatar: "/portrait-bottom-right-maspdqw7.png",
-      role: "MSW, LMSW, Therapist"
-    },
-    date: new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString(),
-    readTime: "8 min",
-    categories: ["Anxiety"],
-    tags: ["anxiety", "coping-skills", "mental-health", "therapy-tips"]
-  },
-  {
-    id: "3",
-    title: "Supporting Your Transgender Child: A Guide for Parents",
-    excerpt: "Practical advice and resources for parents looking to provide a supportive environment for their transgender or gender-questioning child.",
-    slug: "supporting-transgender-child-guide",
-    featuredImage: "https://images.unsplash.com/photo-1560807707-8cc77767d783",
-    author: {
-      name: "Kevin B. Stachowiak",
-      avatar: "/portrait-bottom-right-maspdqw7.png",
-      role: "MSW, LMSW, Therapist"
-    },
-    date: new Date(Date.now() - 14 * 24 * 60 * 60 * 1000).toISOString(),
-    readTime: "10 min",
-    categories: ["Gender Identity", "Parenting"],
-    tags: ["transgender", "parenting", "support", "gender", "lgbtq"]
-  }
-];
+interface BlogPost {
+  slug: string;
+  title: string;
+  excerpt: string;
+  date: string;
+  author: {
+    name: string;
+    image: string;
+  };
+  category: string;
+  tags: string[];
+  image: string;
+}
 
 export default function BlogPreview() {
+  // Sample blog posts for preview
+  const blogPosts: BlogPost[] = [
+    {
+      slug: "understanding-depression",
+      title: "Understanding Depression: Signs, Symptoms, and Treatment Options",
+      excerpt: "Depression is more than just feeling sad. Learn about the signs, symptoms, and effective treatment approaches for depression.",
+      date: "2023-11-15",
+      author: {
+        name: "Kevin B. Stachowiak",
+        image: "/portrait-bottom-right-maspdqw7.png"
+      },
+      category: "Depression",
+      tags: ["depression", "mental health", "therapy", "treatment"],
+      image: "https://images.unsplash.com/photo-1493836512294-502baa1986e2?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80"
+    },
+    {
+      slug: "managing-anxiety",
+      title: "5 Effective Strategies for Managing Anxiety in Daily Life",
+      excerpt: "Anxiety can be overwhelming, but there are practical strategies that can help. Discover five effective approaches to manage anxiety.",
+      date: "2023-10-22",
+      author: {
+        name: "Kevin B. Stachowiak",
+        image: "/portrait-bottom-right-maspdqw7.png"
+      },
+      category: "Anxiety",
+      tags: ["anxiety", "coping skills", "mental health", "self-care"],
+      image: "https://images.unsplash.com/photo-1499209974431-9dddcece7f88?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80"
+    },
+    {
+      slug: "lgbtq-affirming-therapy",
+      title: "The Importance of LGBTQ+ Affirming Therapy",
+      excerpt: "LGBTQ+ affirming therapy creates a safe space for individuals to explore their identity. Learn why this approach matters.",
+      date: "2023-09-18",
+      author: {
+        name: "Kevin B. Stachowiak",
+        image: "/portrait-bottom-right-maspdqw7.png"
+      },
+      category: "LGBTQ+",
+      tags: ["lgbtq", "affirming therapy", "mental health", "identity"],
+      image: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80"
+    }
+  ];
+
   return (
-    <section className="py-20 bg-white">
-      <div className="container mx-auto px-4 md:px-6 lg:px-8 max-w-[1400px]">
-        <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-12">
-          <div>
-            <div className="flex items-center gap-2 mb-2">
-              <BookOpen className="h-5 w-5 text-sage-600" />
-              <h2 className="text-3xl md:text-4xl font-bold text-gray-900">Mental Health Insights</h2>
-            </div>
-            <p className="text-xl text-gray-600 max-w-2xl">
-              Evidence-based articles and practical guidance for your mental health journey.
-            </p>
-          </div>
-          <Button 
-            asChild 
-            className="mt-4 md:mt-0 bg-sage-600 hover:bg-sage-700 text-white"
-          >
-            <Link href="/blog" className="flex items-center gap-2">
-              View All Articles
-              <ArrowRight className="h-4 w-4" />
-            </Link>
-          </Button>
+    <section className="py-16 bg-sage-50">
+      <div className="container mx-auto px-4">
+        <div className="text-center mb-12">
+          <h2 className="text-3xl font-bold text-sage-900 mb-4">Latest Insights & Resources</h2>
+          <p className="text-sage-600 max-w-2xl mx-auto">
+            Explore articles on mental health, therapy approaches, and self-care strategies to support your well-being journey.
+          </p>
         </div>
-        
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {featuredPosts.map((post) => (
-            <ErrorBoundary key={post.id} componentName="Blog Preview Card">
-              <Card className="overflow-hidden h-full flex flex-col">
-                <div className="aspect-video relative">
+
+        <ErrorBoundary>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {blogPosts.map((post) => (
+              <Card key={post.slug} className="overflow-hidden h-full flex flex-col">
+                <div className="relative h-48 w-full">
                   <BlogImage
-                    src={post.featuredImage}
+                    src={post.image}
                     alt={post.title}
-                    className="w-full h-full"
+                    fill
+                    style={{ objectFit: "cover" }}
+                    className="transition-transform duration-300 hover:scale-105"
                   />
-                  <div className="absolute top-2 right-2">
-                    {post.categories.map((category) => (
-                      <Badge key={category} className="bg-white/80 text-gray-800 hover:bg-white ml-2">
-                        {category}
-                      </Badge>
-                    ))}
-                  </div>
                 </div>
-                
                 <CardHeader className="pb-2">
-                  <div className="flex items-center justify-between mb-2">
-                    <div className="flex items-center space-x-2">
-                      <Avatar className="h-8 w-8">
-                        <AvatarImage src={post.author.avatar} alt={post.author.name} />
-                        <AvatarFallback>{post.author.name.split(' ').map(n => n[0]).join('')}</AvatarFallback>
-                      </Avatar>
-                      <span className="text-sm font-medium">{post.author.name}</span>
-                    </div>
-                    <div className="flex items-center text-gray-500 text-sm">
-                      <CalendarDays className="h-3 w-3 mr-1" />
-                      <span>{formatShortDate(post.date)}</span>
-                    </div>
+                  <div className="flex justify-between items-center mb-2">
+                    <Badge variant="outline" className="bg-sage-100 text-sage-800 hover:bg-sage-200">
+                      {post.category}
+                    </Badge>
+                    <span className="text-sm text-sage-500">{new Date(post.date).toLocaleDateString()}</span>
                   </div>
-                  <CardTitle className="text-xl line-clamp-2">{post.title}</CardTitle>
-                </CardHeader>
-                
-                <CardContent className="pb-2 flex-grow">
-                  <p className="text-gray-600 line-clamp-3">{post.excerpt}</p>
-                </CardContent>
-                
-                <CardFooter className="flex justify-between pt-4 border-t mt-auto">
-                  <div className="flex items-center text-sm text-gray-500">
-                    <Clock className="h-4 w-4 mr-1" />
-                    <span>{post.readTime} read</span>
-                  </div>
-                  
-                  <Button asChild variant="ghost" size="sm">
-                    <Link href={`/blog/${post.slug}`}>
-                      Read More
+                  <CardTitle className="text-xl text-sage-900 line-clamp-2">
+                    <Link href={`/blog/${post.slug}`} className="hover:text-sage-700 transition-colors">
+                      {post.title}
                     </Link>
-                  </Button>
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className="pb-4 flex-grow">
+                  <CardDescription className="text-sage-600 line-clamp-3">
+                    {post.excerpt}
+                  </CardDescription>
+                </CardContent>
+                <CardFooter className="pt-0 flex items-center justify-between">
+                  <div className="flex items-center">
+                    <div className="relative w-8 h-8 rounded-full overflow-hidden mr-2">
+                      <Image
+                        src={post.author.image}
+                        alt={post.author.name}
+                        fill
+                        className="object-cover"
+                      />
+                    </div>
+                    <span className="text-sm text-sage-700">{post.author.name}</span>
+                  </div>
+                  <Link href={`/blog/${post.slug}`} className="text-sm text-sage-600 hover:text-sage-800">
+                    Read more →
+                  </Link>
                 </CardFooter>
               </Card>
-            </ErrorBoundary>
-          ))}
-        </div>
-        
-        <div className="mt-12 bg-sage-50 p-8 rounded-xl border border-sage-200 max-w-4xl mx-auto">
-          <div className="flex flex-col md:flex-row items-center gap-6">
-            <div className="bg-white p-4 rounded-full">
-              <BookOpen className="h-12 w-12 text-sage-600" />
-            </div>
-            <div className="flex-grow text-center md:text-left">
-              <h3 className="text-2xl font-bold text-gray-900 mb-2">Subscribe to Our Blog</h3>
-              <p className="text-gray-600 mb-4">
-                Get the latest mental health insights, practical tips, and resources delivered directly to your inbox.
-              </p>
-              <Button asChild size="lg" className="bg-sage-600 hover:bg-sage-700 text-white h-12 px-8 text-base font-medium">
-                <Link href="/blog">
-                  Explore Our Blog
-                </Link>
-              </Button>
-            </div>
+            ))}
           </div>
+        </ErrorBoundary>
+
+        <div className="text-center mt-12">
+          <Link href="/blog">
+            <Button variant="outline" className="bg-white hover:bg-sage-50 border-sage-200 text-sage-800">
+              View All Articles
+            </Button>
+          </Link>
         </div>
       </div>
     </section>

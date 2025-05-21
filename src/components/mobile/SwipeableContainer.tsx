@@ -1,5 +1,7 @@
 
-import React, { useRef, useState, useEffect } from "react";
+"use client";
+
+import { useState, useEffect, useRef, useCallback } from "react";
 
 interface SwipeableContainerProps {
   children: React.ReactNode;
@@ -8,24 +10,11 @@ interface SwipeableContainerProps {
   onSwipeUp?: () => void;
   onSwipeDown?: () => void;
   threshold?: number;
-  preventDefaultTouchmove?: boolean;
-  disableSwipeOnElements?: string[];
+  disableSwipe?: boolean;
   className?: string;
+  style?: React.CSSProperties;
 }
 
-/**
- * A container component that detects swipe gestures
- * 
- * @param children - The content to render
- * @param onSwipeLeft - Callback when swiped left
- * @param onSwipeRight - Callback when swiped right
- * @param onSwipeUp - Callback when swiped up
- * @param onSwipeDown - Callback when swiped down
- * @param threshold - Minimum distance in pixels to trigger a swipe
- * @param preventDefaultTouchmove - Whether to prevent default touchmove behavior
- * @param disableSwipeOnElements - Selectors for elements to disable swipe on
- * @param className - Additional CSS classes
- */
 export default function SwipeableContainer({
   children,
   onSwipeLeft,
@@ -33,49 +22,69 @@ export default function SwipeableContainer({
   onSwipeUp,
   onSwipeDown,
   threshold = 50,
-  preventDefaultTouchmove = false,
-  disableSwipeOnElements = ["input", "textarea", "select", "button", "a", "[role=button]"],
-  className = ""
+  disableSwipe = false,
+  className = "",
+  style = {}
 }: SwipeableContainerProps) {
-  const containerRef = useRef<HTMLDivElement>(null);
   const [touchStart, setTouchStart] = useState<{ x: number; y: number } | null>(null);
   const [touchEnd, setTouchEnd] = useState<{ x: number; y: number } | null>(null);
   const [isSwiping, setIsSwiping] = useState(false);
-  
-  // Handle touch start
-  const handleTouchStart = (e: React.TouchEvent) => {
-    // Check if touch started on a disabled element
-    if (shouldDisableSwipe(e.target as HTMLElement)) {
-      return;
+  const containerRef = useRef<HTMLDivElement>(null);
+
+  // Determine if swipe should be disabled
+  const shouldDisableSwipe = useCallback(() => {
+    if (disableSwipe) return true;
+    
+    // Check if any child element has a data-disable-swipe attribute
+    if (containerRef.current) {
+      const activeElement = document.activeElement;
+      if (
+        activeElement && 
+        containerRef.current.contains(activeElement) && 
+        activeElement.getAttribute("data-disable-swipe") === "true"
+      ) {
+        return true;
+      }
+      
+      // Check for input, textarea, select elements that are focused
+      if (
+        activeElement && 
+        containerRef.current.contains(activeElement) && 
+        (
+          activeElement.tagName === "INPUT" || 
+          activeElement.tagName === "TEXTAREA" || 
+          activeElement.tagName === "SELECT"
+        )
+      ) {
+        return true;
+      }
     }
     
-    const touchObj = e.targetTouches[0];
-    setTouchStart({
-      x: touchObj.clientX,
-      y: touchObj.clientY
-    });
+    return false;
+  }, [disableSwipe]);
+
+  const handleTouchStart = (e: React.TouchEvent) => {
+    if (shouldDisableSwipe()) return;
+    
     setTouchEnd(null);
+    setTouchStart({
+      x: e.targetTouches[0].clientX,
+      y: e.targetTouches[0].clientY
+    });
     setIsSwiping(true);
   };
-  
-  // Handle touch move
+
   const handleTouchMove = (e: React.TouchEvent) => {
-    if (!touchStart || !isSwiping) return;
+    if (!touchStart || shouldDisableSwipe()) return;
     
-    if (preventDefaultTouchmove) {
-      e.preventDefault();
-    }
-    
-    const touchObj = e.targetTouches[0];
     setTouchEnd({
-      x: touchObj.clientX,
-      y: touchObj.clientY
+      x: e.targetTouches[0].clientX,
+      y: e.targetTouches[0].clientY
     });
   };
-  
-  // Handle touch end
-  const handleTouchEnd = () => {
-    if (!touchStart || !touchEnd || !isSwiping) return;
+
+  const handleTouchEnd = useCallback(() => {
+    if (!touchStart || !touchEnd || shouldDisableSwipe()) return;
     
     const distanceX = touchEnd.x - touchStart.x;
     const distanceY = touchEnd.y - touchStart.y;
@@ -95,84 +104,34 @@ export default function SwipeableContainer({
       }
     }
     
-    // Reset state
+    setIsSwiping(false);
     setTouchStart(null);
     setTouchEnd(null);
-    setIsSwiping(false);
-  };
-  
-  // Check if swipe should be disabled on an element
-  const shouldDisableSwipe = (element: HTMLElement): boolean => {
-    return disableSwipeOnElements.some(selector => {
-      if (element.matches(selector)) {
-        return true;
-      }
-      
-      // Check if any parent matches the selector
-      let parent = element.parentElement;
-      while (parent) {
-        if (parent.matches(selector)) {
-          return true;
-        }
-        parent = parent.parentElement;
-      }
-      
-      return false;
-    });
-  };
-  
-  // Add passive touch event listeners for better performance
+  }, [touchStart, touchEnd, threshold, onSwipeRight, onSwipeLeft, onSwipeDown, onSwipeUp, shouldDisableSwipe]);
+
   useEffect(() => {
-    const container = containerRef.current;
-    if (!container) return;
-    
-    const touchStartHandler = (e: TouchEvent) => {
-      const target = e.target as HTMLElement;
-      if (shouldDisableSwipe(target)) return;
-      
-      const touchObj = e.targetTouches[0];
-      setTouchStart({
-        x: touchObj.clientX,
-        y: touchObj.clientY
-      });
-      setTouchEnd(null);
-      setIsSwiping(true);
+    // Add a handler for cases where the touch ends outside the component
+    const handleGlobalTouchEnd = () => {
+      if (isSwiping) {
+        handleTouchEnd();
+      }
     };
     
-    const touchMoveHandler = (e: TouchEvent) => {
-      if (!touchStart || !isSwiping) return;
-      
-      const touchObj = e.targetTouches[0];
-      setTouchEnd({
-        x: touchObj.clientX,
-        y: touchObj.clientY
-      });
-    };
-    
-    const touchEndHandler = () => {
-      handleTouchEnd();
-    };
-    
-    // Use a local variable to store the reference
-    const currentContainer = container;
-    
-    currentContainer.addEventListener("touchstart", touchStartHandler, { passive: !preventDefaultTouchmove });
-    currentContainer.addEventListener("touchmove", touchMoveHandler, { passive: !preventDefaultTouchmove });
-    currentContainer.addEventListener("touchend", touchEndHandler, { passive: true });
+    window.addEventListener("touchend", handleGlobalTouchEnd);
     
     return () => {
-      if (currentContainer) {
-        currentContainer.removeEventListener("touchstart", touchStartHandler);
-        currentContainer.removeEventListener("touchmove", touchMoveHandler);
-        currentContainer.removeEventListener("touchend", touchEndHandler);
-      }
+      window.removeEventListener("touchend", handleGlobalTouchEnd);
     };
-  }, [touchStart, isSwiping, preventDefaultTouchmove, threshold, onSwipeLeft, onSwipeRight, onSwipeUp, onSwipeDown]);
-  
+  }, [isSwiping, handleTouchEnd]);
+
   return (
     <div
       ref={containerRef}
-      className={`swipeable-container ${className}`}
+      className={className}
+      style={{
+        touchAction: shouldDisableSwipe() ? "auto" : "none",
+        ...style
+      }}
       onTouchStart={handleTouchStart}
       onTouchMove={handleTouchMove}
       onTouchEnd={handleTouchEnd}

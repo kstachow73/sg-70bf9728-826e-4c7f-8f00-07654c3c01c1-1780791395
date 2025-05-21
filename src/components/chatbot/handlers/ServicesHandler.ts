@@ -1,105 +1,83 @@
 
 import { ActionProviderInstance } from "../types/ActionProviderTypes";
 
-export function handleServices(this: ActionProviderInstance) {
-  const message = this.createChatBotMessage(
-    "Kevin specializes in treating mental health concerns. His services include:",
-    {
-      delay: 500,
-    }
-  );
-
-  const servicesMessage = this.createChatBotMessage(
-    "• Depression & Anxiety Treatment\n• Individual Therapy\n• Gender-Affirming Care\n• Telehealth Services\n\nWhich service would you like to learn more about?",
-    {
-      widget: "quickReplyOptions",
-      payload: {
-        options: [
-          { text: "Depression & Anxiety", value: "depression_info" },
-          { text: "Individual Therapy", value: "individual_info" },
-          { text: "Gender-Affirming Care", value: "transgender_info" },
-          { text: "Telehealth", value: "telehealth_info" }
-        ]
-      },
-      delay: 1000,
-    }
-  );
-
-  this.addMessageToState(message);
-  setTimeout(() => {
-    this.addMessageToState(servicesMessage);
-  }, 1000);
-}
-
-export function handleServiceInfo(this: ActionProviderInstance, service: string) {
-  let message;
+export default class ServicesHandler {
+  private actionProvider: ActionProviderInstance;
   
-  switch(service) {
-    case "depression_info":
-      message = this.createChatBotMessage(
-        "Kevin specializes in evidence-based approaches for depression and anxiety, including Cognitive Behavioral Therapy (CBT) and mindfulness techniques. He helps clients identify thought patterns, develop coping strategies, and build resilience. Many clients experience significant symptom reduction within 8-12 sessions.",
-        {
-          delay: 500,
-        }
-      );
-      break;
-    case "individual_info":
-      message = this.createChatBotMessage(
-        "Individual therapy provides one-on-one support tailored to your specific needs and goals. Kevin creates a safe, non-judgmental space where you can explore your concerns, gain insights, and develop practical skills for managing life's challenges. Sessions typically last 50 minutes and are scheduled weekly or bi-weekly.",
-        {
-          delay: 500,
-        }
-      );
-      break;
-    case "transgender_info":
-      message = this.createChatBotMessage(
-        "Kevin provides affirming therapy for individuals exploring gender identity or transitioning. Services include support during all stages of transition, letters for gender-affirming medical care following WPATH Standards of Care, and assistance navigating social and family aspects of transition. The practice is committed to LGBTQ+ affirming care.",
-        {
-          delay: 500,
-        }
-      );
-      break;
-    case "telehealth_info":
-      message = this.createChatBotMessage(
-        "Telehealth sessions offer the same quality care as in-person therapy but from the comfort of your home. Sessions are conducted through a secure, HIPAA-compliant platform that's easy to use. All you need is a private space, reliable internet connection, and a device with a camera and microphone.",
-        {
-          delay: 500,
-        }
-      );
-      break;
-    default:
-      message = this.createChatBotMessage(
-        "I don't have specific information about that service. Would you like to ask about another service or schedule an appointment to discuss your needs?",
-        {
-          widget: "quickReplyOptions",
-          payload: {
-            options: [
-              { text: "Schedule appointment", value: "schedule" },
-              { text: "Ask about another service", value: "services" }
-            ]
-          },
-          delay: 500,
-        }
-      );
+  constructor(actionProvider: ActionProviderInstance) {
+    this.actionProvider = actionProvider;
   }
-
-  const followUpMessage = this.createChatBotMessage(
-    "Would you like to schedule an appointment to discuss this service?",
-    {
-      widget: "quickReplyOptions",
-      payload: {
-        options: [
-          { text: "Yes, schedule now", value: "schedule_now" },
-          { text: "Provide contact info", value: "contact_info" },
-          { text: "Not right now", value: "more_info" }
-        ]
-      },
-      delay: 1500,
+  
+  handle(message: string) {
+    const lowerCaseMessage = message.toLowerCase();
+    
+    if (
+      lowerCaseMessage.includes("service") ||
+      lowerCaseMessage.includes("therapy") ||
+      lowerCaseMessage.includes("counseling") ||
+      lowerCaseMessage.includes("treatment") ||
+      lowerCaseMessage.includes("session") ||
+      lowerCaseMessage.includes("offer") ||
+      lowerCaseMessage.includes("provide") ||
+      lowerCaseMessage.includes("specialize") ||
+      lowerCaseMessage.includes("specialty")
+    ) {
+      this.handleServicesQuestion();
     }
-  );
-
-  this.addMessageToState(message);
-  setTimeout(() => {
-    this.addMessageToState(followUpMessage);
-  }, 1500);
+  }
+  
+  handleServicesQuestion() {
+    const message = "I offer a range of therapy services including:";
+    const servicesList = "• Individual therapy for adults\n• Depression and anxiety treatment\n• LGBTQ+ affirming care\n• Trauma-informed therapy\n• Stress management\n• Grief and loss counseling\n• Life transitions support";
+    
+    this.actionProvider.addMessageToState(
+      this.actionProvider.createChatBotMessage(message)
+    );
+    
+    setTimeout(() => {
+      this.actionProvider.addMessageToState(
+        this.actionProvider.createChatBotMessage(servicesList)
+      );
+      
+      setTimeout(() => {
+        const followUpMessage = "Is there a specific service you'd like to learn more about?";
+        
+        this.actionProvider.addMessageToState(
+          this.actionProvider.createChatBotMessage(followUpMessage, {
+            widget: "servicesOptions"
+          })
+        );
+      }, 1000);
+    }, 1000);
+  }
+  
+  handleSpecificService(service: string) {
+    let response = "";
+    
+    switch (service.toLowerCase()) {
+      case "depression":
+        response = "I provide evidence-based therapy for depression, including cognitive-behavioral therapy (CBT) and mindfulness-based approaches. We'll work together to identify negative thought patterns, develop coping strategies, and build resilience to help you manage symptoms and improve your quality of life.";
+        break;
+      case "anxiety":
+        response = "For anxiety treatment, I use a combination of cognitive-behavioral therapy (CBT), exposure therapy, and relaxation techniques. We'll identify triggers, challenge anxious thoughts, and develop practical skills to manage anxiety in your daily life.";
+        break;
+      case "lgbtq":
+        response = "My LGBTQ+ affirming care provides a safe, supportive environment to explore gender and sexuality concerns. I have specialized training in LGBTQ+ issues and can help with identity exploration, coming out, transition support, relationship challenges, and addressing minority stress.";
+        break;
+      case "trauma":
+        response = "I offer trauma-informed therapy using evidence-based approaches like EMDR (Eye Movement Desensitization and Reprocessing) and trauma-focused CBT. We'll work at your pace to process traumatic experiences, reduce symptoms, and develop healthy coping mechanisms.";
+        break;
+      case "grief":
+        response = "Grief counseling provides support through the complex emotions of loss. I'll help you navigate the grieving process, honor your relationship with what was lost, and gradually find ways to move forward while maintaining meaningful connections to the past.";
+        break;
+      default:
+        response = "I provide personalized therapy tailored to your unique needs and goals. Would you like to schedule an initial consultation to discuss how I can best support you?";
+    }
+    
+    this.actionProvider.addMessageToState(
+      this.actionProvider.createChatBotMessage(response, {
+        widget: "schedulingOptions"
+      })
+    );
+  }
 }
