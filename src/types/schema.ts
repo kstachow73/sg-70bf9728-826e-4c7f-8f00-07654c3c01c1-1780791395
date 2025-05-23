@@ -164,6 +164,17 @@ export interface BreadcrumbItemData {
   item: string;
 }
 
+export interface EventData {
+  "@type": "Event";
+  name: string;
+  startDate: string;
+  endDate?: string;
+  location: PostalAddressData | string;
+  description: string;
+  organizer?: OrganizationReferenceData;
+  url?: string;
+}
+
 export type SchemaData = 
   | LocalBusinessData 
   | WebSiteData 
@@ -172,7 +183,9 @@ export type SchemaData =
   | FAQData 
   | ServiceData 
   | OrganizationData
-  | BreadcrumbListData;
+  | BreadcrumbListData
+  | ReviewData
+  | EventData;
 
 export interface SchemaMarkupProps {
   type: keyof typeof schemaTypes;
@@ -187,7 +200,9 @@ const schemaTypes = {
   FAQPage: "FAQPage",
   Service: "Service",
   Organization: "Organization",
-  BreadcrumbList: "BreadcrumbList"
+  BreadcrumbList: "BreadcrumbList",
+  Review: "Review",
+  Event: "Event"
 } as const;
 
 // Blog post types for consistency

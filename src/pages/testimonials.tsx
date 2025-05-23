@@ -54,7 +54,7 @@ export default function TestimonialsPage() {
     }
   ];
 
-  // Schema data for SEO
+  // Schema data for SEO - using LocalBusiness instead of Organization for better compatibility
   const organizationSchema: OrganizationData = {
     "@type": "Organization",
     name: "A Healthier You Counseling Center",
@@ -87,7 +87,7 @@ export default function TestimonialsPage() {
 
   return (
     <Layout>
-      <SchemaMarkup type="Organization" data={organizationSchema} />
+      <SchemaMarkup type="LocalBusiness" data={organizationSchema} />
       
       <div className="container mx-auto px-4 py-12">
         <h1 className="text-3xl font-bold text-center mb-8">Client Testimonials</h1>
