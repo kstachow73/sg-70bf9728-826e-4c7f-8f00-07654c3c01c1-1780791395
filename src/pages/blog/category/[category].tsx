@@ -11,23 +11,25 @@ import BlogCategoryLinks from "@/components/blog/BlogCategoryLinks";
 import Head from "next/head";
 import { useState } from "react";
 import { Input } from "@/components/ui/input";
+import { BlogPostData } from "@/types/schema";
 
 // Sample blog post data - in a real app, this would come from a CMS or API
-const allBlogPosts = [
+const allBlogPosts: BlogPostData[] = [
   {
     id: "1",
     title: "Understanding and Managing Seasonal Depression in Michigan",
+    content: "Learn about the unique challenges of seasonal affective disorder (SAD) in Michigan and effective strategies for managing symptoms.",
     excerpt: "Learn about the unique challenges of seasonal affective disorder (SAD) in Michigan and effective strategies for managing symptoms.",
     slug: "managing-seasonal-depression-michigan",
-    featuredImage: "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4",
+    image: "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4",
     author: {
       name: "Kevin B. Stachowiak",
-      avatar: "/portrait-bottom-right-maspdqw7.png",
-      role: "MSW, LMSW, Therapist"
+      image: "/portrait-bottom-right-maspdqw7.png",
+      bio: "MSW, LMSW, Therapist"
     },
     date: new Date().toISOString(),
-    readTime: "6 min",
-    categories: ["Depression", "Seasonal"],
+    readingTime: "6 min",
+    category: "Depression",
     tags: ["depression", "michigan", "seasonal", "mental-health"],
     viewCount: 245,
     likeCount: 18,
@@ -37,17 +39,18 @@ const allBlogPosts = [
   {
     id: "2",
     title: "5 Evidence-Based Techniques for Managing Anxiety",
+    content: "Discover practical, research-backed strategies to reduce anxiety symptoms and regain control of your thoughts and emotions.",
     excerpt: "Discover practical, research-backed strategies to reduce anxiety symptoms and regain control of your thoughts and emotions.",
     slug: "evidence-based-anxiety-techniques",
-    featuredImage: "https://images.unsplash.com/photo-1499209974431-9dddcece7f88",
+    image: "https://images.unsplash.com/photo-1499209974431-9dddcece7f88",
     author: {
       name: "Kevin B. Stachowiak",
-      avatar: "/portrait-bottom-right-maspdqw7.png",
-      role: "MSW, LMSW, Therapist"
+      image: "/portrait-bottom-right-maspdqw7.png",
+      bio: "MSW, LMSW, Therapist"
     },
     date: new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString(),
-    readTime: "8 min",
-    categories: ["Anxiety"],
+    readingTime: "8 min",
+    category: "Anxiety",
     tags: ["anxiety", "coping-skills", "mental-health", "therapy-tips"],
     viewCount: 187,
     likeCount: 12,
@@ -56,17 +59,18 @@ const allBlogPosts = [
   {
     id: "3",
     title: "Supporting Your Transgender Child: A Guide for Parents",
+    content: "Practical advice and resources for parents looking to provide a supportive environment for their transgender or gender-questioning child.",
     excerpt: "Practical advice and resources for parents looking to provide a supportive environment for their transgender or gender-questioning child.",
     slug: "supporting-transgender-child-guide",
-    featuredImage: "https://images.unsplash.com/photo-1560807707-8cc77767d783",
+    image: "https://images.unsplash.com/photo-1560807707-8cc77767d783",
     author: {
       name: "Kevin B. Stachowiak",
-      avatar: "/portrait-bottom-right-maspdqw7.png",
-      role: "MSW, LMSW, Therapist"
+      image: "/portrait-bottom-right-maspdqw7.png",
+      bio: "MSW, LMSW, Therapist"
     },
     date: new Date(Date.now() - 14 * 24 * 60 * 60 * 1000).toISOString(),
-    readTime: "10 min",
-    categories: ["Gender Identity", "Parenting"],
+    readingTime: "10 min",
+    category: "Gender Identity",
     tags: ["transgender", "parenting", "support", "gender", "lgbtq"],
     viewCount: 156,
     likeCount: 24,
@@ -75,17 +79,18 @@ const allBlogPosts = [
   {
     id: "4",
     title: "Navigating Major Life Transitions: A Mental Health Perspective",
+    content: "How to maintain your mental health during significant life changes like career shifts, moves, relationship changes, or other major transitions.",
     excerpt: "How to maintain your mental health during significant life changes like career shifts, moves, relationship changes, or other major transitions.",
     slug: "navigating-life-transitions",
-    featuredImage: "https://images.unsplash.com/photo-1454789548928-9efd52dc4031",
+    image: "https://images.unsplash.com/photo-1454789548928-9efd52dc4031",
     author: {
       name: "Kevin B. Stachowiak",
-      avatar: "/portrait-bottom-right-maspdqw7.png",
-      role: "MSW, LMSW, Therapist"
+      image: "/portrait-bottom-right-maspdqw7.png",
+      bio: "MSW, LMSW, Therapist"
     },
     date: new Date(Date.now() - 21 * 24 * 60 * 60 * 1000).toISOString(),
-    readTime: "7 min",
-    categories: ["Life Transitions"],
+    readingTime: "7 min",
+    category: "Life Transitions",
     tags: ["transitions", "change", "stress", "coping-skills"],
     viewCount: 132,
     likeCount: 15,
@@ -94,17 +99,18 @@ const allBlogPosts = [
   {
     id: "5",
     title: "Michigan Winter Mental Health Guide: Thriving During the Cold Months",
+    content: "Practical strategies for maintaining mental wellness during Michigan's challenging winter season, with local resources and activities.",
     excerpt: "Practical strategies for maintaining mental wellness during Michigan's challenging winter season, with local resources and activities.",
     slug: "michigan-winter-mental-health-guide",
-    featuredImage: "https://images.unsplash.com/photo-1483664852095-d6cc6870702d",
+    image: "https://images.unsplash.com/photo-1483664852095-d6cc6870702d",
     author: {
       name: "Kevin B. Stachowiak",
-      avatar: "/portrait-bottom-right-maspdqw7.png",
-      role: "MSW, LMSW, Therapist"
+      image: "/portrait-bottom-right-maspdqw7.png",
+      bio: "MSW, LMSW, Therapist"
     },
     date: new Date(Date.now() - 3 * 24 * 60 * 60 * 1000).toISOString(),
-    readTime: "9 min",
-    categories: ["Self-Care", "Seasonal"],
+    readingTime: "9 min",
+    category: "Self-Care",
     tags: ["michigan", "winter", "mental-health", "self-care", "seasonal"],
     viewCount: 178,
     likeCount: 22,
@@ -113,17 +119,18 @@ const allBlogPosts = [
   {
     id: "6",
     title: "Mindfulness Techniques for Daily Life in Michigan",
+    content: "Learn how to incorporate mindfulness practices into your daily routine to reduce stress and increase well-being, with Michigan-specific applications.",
     excerpt: "Learn how to incorporate mindfulness practices into your daily routine to reduce stress and increase well-being, with Michigan-specific applications.",
     slug: "mindfulness-techniques-daily-life",
-    featuredImage: "https://images.unsplash.com/photo-1506126613408-eca07ce68773",
+    image: "https://images.unsplash.com/photo-1506126613408-eca07ce68773",
     author: {
       name: "Kevin B. Stachowiak",
-      avatar: "/portrait-bottom-right-maspdqw7.png",
-      role: "MSW, LMSW, Therapist"
+      image: "/portrait-bottom-right-maspdqw7.png",
+      bio: "MSW, LMSW, Therapist"
     },
     date: new Date(Date.now() - 28 * 24 * 60 * 60 * 1000).toISOString(),
-    readTime: "7 min",
-    categories: ["Mindfulness", "Self-Care"],
+    readingTime: "7 min",
+    category: "Mindfulness",
     tags: ["mindfulness", "meditation", "stress-reduction", "michigan", "daily-practice"],
     viewCount: 145,
     likeCount: 19,
@@ -132,7 +139,7 @@ const allBlogPosts = [
 ];
 
 // Get all unique categories and tags for filtering
-const allCategories = Array.from(new Set(allBlogPosts.flatMap(post => post.categories)));
+const allCategories = Array.from(new Set(allBlogPosts.map(post => post.category)));
 const allTags = Array.from(new Set(allBlogPosts.flatMap(post => post.tags)));
 
 export default function CategoryPage() {
@@ -157,10 +164,8 @@ export default function CategoryPage() {
   // Filter posts by the current category
   const categoryPosts = typeof category === "string"
     ? allBlogPosts.filter(post => 
-        post.categories.some(cat => 
-          cat.toLowerCase() === formattedCategory.toLowerCase() ||
-          cat.toLowerCase().replace(/\s+/g, "-") === category.toLowerCase()
-        )
+        post.category.toLowerCase() === formattedCategory.toLowerCase() ||
+        post.category.toLowerCase().replace(/\s+/g, "-") === category.toLowerCase()
       )
     : [];
   

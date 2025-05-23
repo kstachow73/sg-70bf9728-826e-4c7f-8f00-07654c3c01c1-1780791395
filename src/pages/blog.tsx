@@ -12,25 +12,26 @@ import BlogPost from "@/components/blog/BlogPost";
 import BlogFilter from "@/components/blog/BlogFilter";
 import BlogCategoryLinks from "@/components/blog/BlogCategoryLinks";
 import SchemaMarkup from "@/components/seo/SchemaMarkup";
-import { ArticleData } from "@/types/schema";
+import { ArticleData, BlogPostData } from "@/types/schema";
 import { Input } from "@/components/ui/input";
 
 // Sample blog post data for demonstration
-const blogPosts = [
+const blogPosts: BlogPostData[] = [
   {
     id: "1",
     title: "Understanding and Managing Seasonal Depression in Michigan",
+    content: "Learn about the unique challenges of seasonal affective disorder (SAD) in Michigan and effective strategies for managing symptoms.",
     excerpt: "Learn about the unique challenges of seasonal affective disorder (SAD) in Michigan and effective strategies for managing symptoms.",
     slug: "managing-seasonal-depression-michigan",
-    featuredImage: "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4",
+    image: "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4",
     author: {
       name: "Kevin B. Stachowiak",
-      avatar: "/portrait-bottom-right-maspdqw7.png",
-      role: "MSW, LMSW, Therapist"
+      image: "/portrait-bottom-right-maspdqw7.png",
+      bio: "MSW, LMSW, Therapist"
     },
     date: new Date().toISOString(),
-    readTime: "6 min",
-    categories: ["Depression", "Seasonal"],
+    readingTime: "6 min",
+    category: "Depression",
     tags: ["depression", "michigan", "seasonal", "mental-health"],
     viewCount: 245,
     likeCount: 18,
@@ -40,17 +41,18 @@ const blogPosts = [
   {
     id: "2",
     title: "5 Evidence-Based Techniques for Managing Anxiety",
+    content: "Discover practical, research-backed strategies to reduce anxiety symptoms and regain control of your thoughts and emotions.",
     excerpt: "Discover practical, research-backed strategies to reduce anxiety symptoms and regain control of your thoughts and emotions.",
     slug: "evidence-based-anxiety-techniques",
-    featuredImage: "https://images.unsplash.com/photo-1499209974431-9dddcece7f88",
+    image: "https://images.unsplash.com/photo-1499209974431-9dddcece7f88",
     author: {
       name: "Kevin B. Stachowiak",
-      avatar: "/portrait-bottom-right-maspdqw7.png",
-      role: "MSW, LMSW, Therapist"
+      image: "/portrait-bottom-right-maspdqw7.png",
+      bio: "MSW, LMSW, Therapist"
     },
     date: new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString(),
-    readTime: "8 min",
-    categories: ["Anxiety"],
+    readingTime: "8 min",
+    category: "Anxiety",
     tags: ["anxiety", "coping-skills", "mental-health", "therapy-tips"],
     viewCount: 187,
     likeCount: 12,
@@ -59,17 +61,18 @@ const blogPosts = [
   {
     id: "3",
     title: "Supporting Your Transgender Child: A Guide for Parents",
+    content: "Practical advice and resources for parents looking to provide a supportive environment for their transgender or gender-questioning child.",
     excerpt: "Practical advice and resources for parents looking to provide a supportive environment for their transgender or gender-questioning child.",
     slug: "supporting-transgender-child-guide",
-    featuredImage: "https://images.unsplash.com/photo-1560807707-8cc77767d783",
+    image: "https://images.unsplash.com/photo-1560807707-8cc77767d783",
     author: {
       name: "Kevin B. Stachowiak",
-      avatar: "/portrait-bottom-right-maspdqw7.png",
-      role: "MSW, LMSW, Therapist"
+      image: "/portrait-bottom-right-maspdqw7.png",
+      bio: "MSW, LMSW, Therapist"
     },
     date: new Date(Date.now() - 14 * 24 * 60 * 60 * 1000).toISOString(),
-    readTime: "10 min",
-    categories: ["Gender Identity", "Parenting"],
+    readingTime: "10 min",
+    category: "Gender Identity",
     tags: ["transgender", "parenting", "support", "gender", "lgbtq"],
     viewCount: 156,
     likeCount: 24,
@@ -78,17 +81,18 @@ const blogPosts = [
   {
     id: "4",
     title: "Navigating Major Life Transitions: A Mental Health Perspective",
+    content: "How to maintain your mental health during significant life changes like career shifts, moves, relationship changes, or other major transitions.",
     excerpt: "How to maintain your mental health during significant life changes like career shifts, moves, relationship changes, or other major transitions.",
     slug: "navigating-life-transitions",
-    featuredImage: "https://images.unsplash.com/photo-1454789548928-9efd52dc4031",
+    image: "https://images.unsplash.com/photo-1454789548928-9efd52dc4031",
     author: {
       name: "Kevin B. Stachowiak",
-      avatar: "/portrait-bottom-right-maspdqw7.png",
-      role: "MSW, LMSW, Therapist"
+      image: "/portrait-bottom-right-maspdqw7.png",
+      bio: "MSW, LMSW, Therapist"
     },
     date: new Date(Date.now() - 21 * 24 * 60 * 60 * 1000).toISOString(),
-    readTime: "7 min",
-    categories: ["Life Transitions"],
+    readingTime: "7 min",
+    category: "Life Transitions",
     tags: ["transitions", "change", "stress", "coping-skills"],
     viewCount: 132,
     likeCount: 15,
@@ -126,7 +130,7 @@ export default function BlogPage() {
         post.title.toLowerCase().includes(searchQuery.toLowerCase()) || 
         post.excerpt.toLowerCase().includes(searchQuery.toLowerCase()) ||
         post.tags.some(tag => tag.toLowerCase().includes(searchQuery.toLowerCase())) ||
-        post.categories.some(cat => cat.toLowerCase().includes(searchQuery.toLowerCase()))
+        post.category.toLowerCase().includes(searchQuery.toLowerCase())
       )
     : blogPosts;
 
