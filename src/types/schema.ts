@@ -189,3 +189,26 @@ const schemaTypes = {
   Organization: "Organization",
   BreadcrumbList: "BreadcrumbList"
 } as const;
+
+// Blog post types for consistency
+export interface BlogPostData {
+  id: string;
+  slug: string;
+  title: string;
+  content: string;
+  excerpt: string;
+  date: string;
+  author: {
+    name: string;
+    image: string;
+    bio?: string;
+  };
+  category: string;
+  tags: string[];
+  image: string;
+  readingTime?: string;
+  viewCount?: number;
+  likeCount?: number;
+  commentCount?: number;
+  isFeatured?: boolean;
+}

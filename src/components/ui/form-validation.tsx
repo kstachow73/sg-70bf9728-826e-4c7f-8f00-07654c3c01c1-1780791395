@@ -387,23 +387,9 @@ export function ValidatedForm({
     }).every(Boolean));
   };
 
-  // Clone children to inject validation props
-  const enhancedChildren = React.Children.map(children, child => {
-    if (!React.isValidElement(child)) return child;
-    
-    // If child is a ValidatedInput or ValidatedTextarea, inject validation handler
-    if (child.type === ValidatedInput || child.type === ValidatedTextarea) {
-      return React.cloneElement(child, {
-        onValidationChange: (isValid: boolean) => handleValidationChange(child.props.id, isValid)
-      });
-    }
-    
-    return child;
-  });
-
   return (
     <form {...props} onSubmit={handleSubmit} noValidate>
-      {enhancedChildren}
+      {children}
     </form>
   );
 }
