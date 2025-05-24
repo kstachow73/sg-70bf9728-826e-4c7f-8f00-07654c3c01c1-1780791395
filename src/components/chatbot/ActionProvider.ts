@@ -1,4 +1,3 @@
-
 import { createClientMessage, createChatBotMessage } from "react-chatbot-kit";
 import { ActionProviderInstance } from "./types/ActionProviderTypes";
 import GreetingHandler from "./handlers/GreetingHandler";
@@ -43,68 +42,4 @@ class ActionProvider implements ActionProviderInstance {
     setStateFunc: (setter: (prevState: any) => any) => void,
     createClientMessage: (message: string, options?: any) => any
   ) {
-    this.createChatBotMessage = createChatBotMessage;
-    this.setState = setStateFunc;
-    this.createClientMessage = createClientMessage;
-    
-    // Initialize handlers
-    this.greetingHandler = new GreetingHandler(this);
-    this.crisisHandler = new CrisisHandler(this);
-    this.schedulingHandler = new SchedulingHandler(this);
-    this.insuranceHandler = new InsuranceHandler(this);
-    this.concernHandler = new ConcernHandler(this);
-    this.contactHandler = new ContactHandler(this);
-    this.servicesHandler = new ServicesHandler(this);
-    this.locationHandler = new LocationHandler(this);
-    this.mentalHealthHandler = new MentalHealthHandler(this);
-    this.telehealthHandler = new TelehealthHandler(this);
-    this.therapistHandler = new TherapistHandler(this);
-    this.privacyHandler = new PrivacyHandler(this);
-    this.faqHandler = new FAQHandler(this);
-    this.followupHandler = new FollowupHandler(this);
-    this.generalHandler = new GeneralHandler(this);
-  }
-
-  addMessageToState = (message: any) => {
-    this.setState((prevState: any) => ({
-      ...prevState,
-      messages: [...prevState.messages, message],
-      lastInteraction: Date.now()
-    }));
-  };
-
-  setChatbotMessage = (message: string) => {
-    this.addMessageToState(this.createChatBotMessage(message));
-  };
-
-  addWidget = (widgetName: string, widgetData?: any) => {
-    const message = this.createChatBotMessage("", {
-      widget: widgetName,
-      widgetData
-    });
-    this.addMessageToState(message);
-  };
-
-  handleMessage = (message: string) => {
-    // Process message through all handlers
-    this.crisisHandler.handle(message);
-    this.greetingHandler.handle(message);
-    this.schedulingHandler.handle(message);
-    this.insuranceHandler.handle(message);
-    this.concernHandler.handle(message);
-    this.contactHandler.handle(message);
-    this.servicesHandler.handle(message);
-    this.locationHandler.handle(message);
-    this.mentalHealthHandler.handle(message);
-    this.telehealthHandler.handle(message);
-    this.therapistHandler.handle(message);
-    this.privacyHandler.handle(message);
-    this.faqHandler.handle(message);
-    this.followupHandler.handle(message);
-    
-    // General handler should be last as a fallback
-    this.generalHandler.handle(message);
-  };
-}
-
-export default ActionProvider;
+    this.createChatBotMessage = createCh
