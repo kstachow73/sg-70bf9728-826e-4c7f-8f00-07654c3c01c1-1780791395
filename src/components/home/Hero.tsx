@@ -1,9 +1,10 @@
+
 "use client";
 
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import { ArrowRight, MapPin, Calendar, Phone } from "lucide-react";
-import { ClientOnlyWithFallback } from "@/components/ClientOnly";
+import ClientOnlyWithFallback from "@/components/ClientOnlyWithFallback";
 import Image from "next/image";
 import { useState, useEffect, useCallback } from "react";
 
