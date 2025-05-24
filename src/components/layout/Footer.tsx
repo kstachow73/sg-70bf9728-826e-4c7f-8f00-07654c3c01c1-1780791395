@@ -1,14 +1,18 @@
-
 import Link from "next/link";
 import Image from "next/image";
 import { Facebook, Instagram, Twitter, Mail, Phone, MapPin } from "lucide-react";
 import ClientSideGoogleMap from "@/components/map/ClientSideGoogleMap";
 import { Button } from "@/components/ui/button";
+import { useEffect, useState } from "react";
 
 export default function Footer() {
-  const currentYear = new Date().getFullYear();
+  const [currentYear, setCurrentYear] = useState(2024);
   const address = "10751 S. Saginaw Street, Suite L, Grand Blanc, MI 48439";
   const googleMapsApiKey = process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY || "";
+
+  useEffect(() => {
+    setCurrentYear(new Date().getFullYear());
+  }, []);
 
   return (
     <footer className="bg-sage-50 border-t border-sage-200">
