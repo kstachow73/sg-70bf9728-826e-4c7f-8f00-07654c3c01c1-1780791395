@@ -3,12 +3,12 @@ import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Menu, X, Phone, Calendar } from 'lucide-react';
 import Logo from './Logo';
-import { useMobile } from '@/hooks/use-mobile';
+import { useIsMobile } from '@/hooks/use-mobile';
 
 export default function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
-  const isMobile = useMobile();
+  const isMobile = useIsMobile();
 
   useEffect(() => {
     const handleScroll = () => {
