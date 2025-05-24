@@ -1,3 +1,4 @@
+
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
@@ -11,13 +12,27 @@ export default function Header() {
   const isMobile = useIsMobile();
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 10);
-    };
+    if (typeof window !== 'undefined') {
+      const handleScroll = () => {
+        setIsScrolled(window.scrollY > 10);
+      };
 
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+      window.addEventListener('scroll', handleScroll);
+      return () => window.removeEventListener('scroll', handleScroll);
+    }
   }, []);
+
+  const handlePhoneClick = () => {
+    if (typeof window !== 'undefined') {
+      window.location.href = 'tel:8662272708';
+    }
+  };
+
+  const handleScheduleClick = () => {
+    if (typeof window !== 'undefined') {
+      window.open('https://ahealthieryoucounselingcenter.clientsecure.me', '_blank');
+    }
+  };
 
   const navigationItems = [
     { href: '/', label: 'Home' },
@@ -97,7 +112,7 @@ export default function Header() {
             <Button
               variant="outline"
               size="sm"
-              onClick={() => window.location.href = 'tel:8662272708'}
+              onClick={handlePhoneClick}
             >
               <Phone className="h-4 w-4 mr-2" />
               (866) 227-2708
@@ -105,7 +120,7 @@ export default function Header() {
             <Button
               size="sm"
               className="bg-sage-600 hover:bg-sage-700"
-              onClick={() => window.open('https://ahealthieryoucounselingcenter.clientsecure.me', '_blank')}
+              onClick={handleScheduleClick}
             >
               <Calendar className="h-4 w-4 mr-2" />
               Schedule
@@ -161,7 +176,7 @@ export default function Header() {
                   size="sm"
                   className="w-full"
                   onClick={() => {
-                    window.location.href = 'tel:8662272708';
+                    handlePhoneClick();
                     setIsMenuOpen(false);
                   }}
                 >
@@ -172,7 +187,7 @@ export default function Header() {
                   size="sm"
                   className="w-full bg-sage-600 hover:bg-sage-700"
                   onClick={() => {
-                    window.open('https://ahealthieryoucounselingcenter.clientsecure.me', '_blank');
+                    handleScheduleClick();
                     setIsMenuOpen(false);
                   }}
                 >
