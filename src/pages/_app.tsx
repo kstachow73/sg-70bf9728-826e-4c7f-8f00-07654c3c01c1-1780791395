@@ -1,20 +1,38 @@
 
-import "@/styles/globals.css";
-import "@/styles/unified-theme.css";
 import type { AppProps } from "next/app";
-import { ErrorBoundary } from "@/components/ErrorBoundary";
-import dynamic from "next/dynamic";
-
-// Dynamically import Analytics to avoid SSR issues
-const Analytics = dynamic(() => import("@/lib/analytics").then(mod => mod.Analytics), {
-  ssr: false
-});
+import "@/styles/globals.css";
+import { Toaster } from "@/components/ui/toaster";
+import { ErrorBoundaryWithReporting } from "@/components/monitoring/ErrorBoundaryWithReporting";
+import DevelopmentMonitor from "@/components/monitoring/DevelopmentMonitor";
+import { useEffect } from "react";
 
 export default function App({ Component, pageProps }: AppProps) {
+  useEffect(() => {
+    if (process.env.NODE_ENV === 'development') {
+      console.log('🛡️ SOFTGEN MONITORING SYSTEM ACTIVE');
+      console.log('✅ SSR Safety Guard: Enabled');
+      console.log('✅ Error Boundary: Active');
+      console.log('✅ Development Monitor: Running');
+    }
+  }, []);
+
   return (
-    <ErrorBoundary>
-      <Analytics />
+    <ErrorBoundaryWithReporting
+      onError={(error, errorInfo) => {
+        console.error('🚨 APPLICATION ERROR CAUGHT:', {
+          error: error.message,
+          componentStack: errorInfo.componentStack,
+          timestamp: new Date().toISOString()
+        });
+      }}
+    >
       <Component {...pageProps} />
-    </ErrorBoundary>
+      <Toaster />
+      
+      {/* Development-only monitoring tools */}
+      {process.env.NODE_ENV === 'development' && (
+        <DevelopmentMonitor />
+      )}
+    </ErrorBoundaryWithReporting>
   );
 }
