@@ -1,4 +1,3 @@
-
 import Link from "next/link";
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
@@ -6,6 +5,7 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 import { Badge } from "@/components/ui/badge";
 import { ErrorBoundary } from "@/components/ErrorBoundary";
 import { BlogImage } from "@/components/blog/BlogImage";
+import { ClientOnlyWithFallback } from "@/components/ClientOnly";
 
 interface BlogPost {
   slug: string;
@@ -93,7 +93,9 @@ export default function BlogPreview() {
                     <Badge variant="outline" className="bg-sage-100 text-sage-800 hover:bg-sage-200">
                       {post.category}
                     </Badge>
-                    <span className="text-sm text-sage-500">{new Date(post.date).toLocaleDateString()}</span>
+                    <ClientOnlyWithFallback fallback={<span className="text-sm text-sage-500">Loading...</span>}>
+                      <span className="text-sm text-sage-500">{new Date(post.date).toLocaleDateString()}</span>
+                    </ClientOnlyWithFallback>
                   </div>
                   <CardTitle className="text-xl text-sage-900 line-clamp-2">
                     <Link href={`/blog/${post.slug}`} className="hover:text-sage-700 transition-colors">
