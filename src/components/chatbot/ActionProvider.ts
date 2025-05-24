@@ -42,4 +42,6 @@ class ActionProvider implements ActionProviderInstance {
     setStateFunc: (setter: (prevState: any) => any) => void,
     createClientMessage: (message: string, options?: any) => any
   ) {
-    this.createChatBotMessage = createCh
+    this.createChatBotMessage = createChatBotMessage;
+    this.setState = setStateFunc;
+    this.createClient
