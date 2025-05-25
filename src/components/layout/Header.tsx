@@ -62,7 +62,7 @@ export default function Header() {
   return (
     <header className={`fixed left-0 right-0 z-40 transition-all duration-300 ${
       isScrolled ? 'bg-white/95 backdrop-blur-sm shadow-md' : 'bg-white'
-    }`} style={{ top: '72px' }}>
+    }`} style={{ top: '120px' }}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
           {/* Desktop Navigation */}
