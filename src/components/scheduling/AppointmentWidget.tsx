@@ -1,9 +1,15 @@
 
 import { Button } from "@/components/ui/button";
 import ClientOnlyWithFallback from "@/components/ClientOnlyWithFallback";
-import Link from "next/link";
+import { Calendar } from "lucide-react";
 
 export default function AppointmentWidget() {
+  const handleScheduleClick = () => {
+    if (typeof window !== "undefined") {
+      window.open("https://ahealthieryoucounselingcenter.clientsecure.me", "_blank", "noopener,noreferrer");
+    }
+  };
+
   return (
     <ClientOnlyWithFallback
       fallback={
@@ -13,16 +19,13 @@ export default function AppointmentWidget() {
       }
     >
       <div className="flex flex-col items-center">
-        <a 
-          href="https://monarch.health/therapist/kevin-stachowiak-grand-blanc-mi" 
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-block"
+        <Button 
+          className="bg-sage-600 hover:bg-sage-700 text-white"
+          onClick={handleScheduleClick}
         >
-          <Button className="bg-sage-600 hover:bg-sage-700 text-white">
-            Schedule Appointment
-          </Button>
-        </a>
+          <Calendar className="mr-2 h-4 w-4" />
+          Schedule Appointment
+        </Button>
       </div>
     </ClientOnlyWithFallback>
   );
