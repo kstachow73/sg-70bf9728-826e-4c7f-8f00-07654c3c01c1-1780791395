@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Frequently Asked Questions - A Healthier You Counseling Center | Grand Blanc, MI</title>
+    <meta name="description" content="Find answers to common questions about therapy services at A Healthier You Counseling Center. Learn about insurance, scheduling, telehealth, and what to expect from therapy in Grand Blanc, Michigan.">
+    <meta name="keywords" content="therapy FAQ Grand Blanc MI, mental health questions, therapy insurance, telehealth questions, counseling process, therapy expectations">
+    
+    <!-- Open Graph tags -->
+    <meta property="og:title" content="FAQ - A Healthier You Counseling Center">
+    <meta property="og:description" content="Find answers to common questions about therapy services, insurance, scheduling, and what to expect.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://ahycc.com/faq">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #ffffff;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        header {
+            background: #6d8a6d;
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            transition: opacity 0.3s;
+        }
+        
+        nav a:hover {
+            opacity: 0.8;
+        }
+        
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+            display: inline-block;
+            text-align: center;
+        }
+        
+        .btn-primary {
+            background: #8fbc8f;
+            color: white;
+        }
+        
+        .btn-outline {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+        
+        main {
+            padding: 2rem 0;
+        }
+        
+        .hero {
+            background: linear-gradient(135deg, #f0f8f0 0%, #e8f5e8 100%);
+            padding: 4rem 0;
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: #2d5a2d;
+        }
+        
+        .hero p {
+            font-size: 1.25rem;
+            color: #5a7a5a;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .faq-categories {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .category-card {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            overflow: hidden;
+            border-top: 4px solid #6d8a6d;
+        }
+        
+        .category-header {
+            background: #f8fdf8;
+            padding: 1.5rem;
+            border-bottom: 1px solid #e0f0e0;
+        }
+        
+        .category-header h2 {
+            color: #2d5a2d;
+            margin-bottom: 0.5rem;
+        }
+        
+        .category-header p {
+            color: #5a7a5a;
+            font-size: 0.9rem;
+        }
+        
+        .faq-list {
+            padding: 1rem;
+        }
+        
+        .faq-item {
+            border-bottom: 1px solid #e0f0e0;
+            padding: 1rem 0;
+        }
+        
+        .faq-item:last-child {
+            border-bottom: none;
+        }
+        
+        .faq-question {
+            font-weight: 600;
+            color: #2d5a2d;
+            margin-bottom: 0.5rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .faq-question:hover {
+            color: #6d8a6d;
+        }
+        
+        .faq-answer {
+            color: #555;
+            line-height: 1.6;
+            padding-left: 1rem;
+        }
+        
+        .expand-icon {
+            font-size: 1.2rem;
+            transition: transform 0.3s;
+        }
+        
+        .faq-item.expanded .expand-icon {
+            transform: rotate(45deg);
+        }
+        
+        .highlight-box {
+            background: linear-gradient(135deg, #6d8a6d 0%, #8fbc8f 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            text-align: center;
+            margin: 3rem 0;
+        }
+        
+        .highlight-box h3 {
+            margin-bottom: 1rem;
+        }
+        
+        .contact-info {
+            background: #f0f8f0;
+            padding: 2rem;
+            border-radius: 10px;
+            text-align: center;
+            margin: 3rem 0;
+        }
+        
+        .contact-info h3 {
+            color: #2d5a2d;
+            margin-bottom: 1rem;
+        }
+        
+        .contact-details {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin-top: 1rem;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        footer {
+            background: #2d5a2d;
+            color: white;
+            padding: 3rem 0 1rem;
+            margin-top: 4rem;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-section h4 {
+            margin-bottom: 1rem;
+            color: #8fbc8f;
+        }
+        
+        .footer-section ul {
+            list-style: none;
+        }
+        
+        .footer-section a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-section a:hover {
+            color: #8fbc8f;
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid #4a6a4a;
+            color: #ccc;
+        }
+        
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            nav ul {
+                justify-content: center;
+            }
+            
+            .faq-categories {
+                grid-template-columns: 1fr;
+            }
+            
+            .contact-details {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">A Healthier You Counseling Center</div>
+                <nav>
+                    <ul>
+                        <li><a href="/">Home</a></li>
+                        <li><a href="/about">About</a></li>
+                        <li><a href="/services">Services</a></li>
+                        <li><a href="/resources">Resources</a></li>
+                        <li><a href="/contact">Contact</a></li>
+                    </ul>
+                </nav>
+                <div class="cta-buttons">
+                    <a href="tel:8662272708" class="btn btn-outline">Call (866) 227-2708</a>
+                    <a href="https://ahealthieryoucounselingcenter.clientsecure.me" class="btn btn-primary" target="_blank">Schedule</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="container">
+                <h1>Frequently Asked Questions</h1>
+                <p>Find answers to common questions about therapy services, insurance, scheduling, and what to expect from your mental health journey.</p>
+            </div>
+        </section>
+
+        <section class="container">
+            <div class="faq-categories">
+                <div class="category-card">
+                    <div class="category-header">
+                        <h2>Getting Started</h2>
+                        <p>Questions about beginning therapy and what to expect</p>
+                    </div>
+                    <div class="faq-list">
+                        <div class="faq-item">
+                            <div class="faq-question">
+                                How do I know if therapy is right for me?
+                                <span class="expand-icon">+</span>
+                            </div>
+                            <div class="faq-answer">
+                                Therapy can benefit anyone looking to improve their mental health, work through challenges, or develop better coping strategies. If you're experiencing persistent sadness, anxiety, relationship difficulties, or simply want to grow personally, therapy can help.
+                            </div>
+                        </div>
+                        
+                        <div class="faq-item">
+                            <div class="faq-question">
+                                What should I expect in my first session?
+                                <span class="expand-icon">+</span>
+                            </div>
+                            <div class="faq-answer">
+                                Your first session will focus on getting to know you, understanding your concerns, and discussing your goals for therapy. I'll ask about your background, current challenges, and what you hope to achieve through our work together.
+                            </div>
+                        </div>
+                        
+                        <div class="faq-item">
+                            <div class="faq-question">
+                                How long does therapy typically take?
+                                <span class="expand-icon">+</span>
+                            </div>
+                            <div class="faq-answer">
+                                The length of therapy varies depending on your individual needs and goals. Some people benefit from short-term therapy (8-12 sessions), while others prefer longer-term support. We'll regularly assess your progress and adjust as needed.
+                            </div>
+                        </div>
+                        
+                        <div class="faq-item">
+                            <div class="faq-question">
+                                What if I don't feel comfortable with you as my therapist?
+                                <span class="expand-icon">+</span>
+                            </div>
+                            <div class="faq-answer">
+                                The therapeutic relationship is crucial for success. If you don't feel we're a good fit, I encourage you to discuss this with me. I can help you find another therapist who might be better suited to your needs.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="category-card">
+                    <div class="category-header">
+                        <h2>Insurance & Fees</h2>
+                        <p>Information about costs, insurance, and payment options</p>
+                    </div>
+                    <div class="faq-list">
+                        <div class="faq-item">
+                            <div class="faq-question">
+                                Do you accept insurance?
+                                <span class="expand-icon">+</span>
+                            </div>
+                            <div class="faq-answer">
+                                Yes, I accept most major insurance plans including Blue Cross Blue Shield, Aetna, Cigna, and others. I recommend contacting your insurance provider to verify your mental health benefits and any copay requirements.
+                            </div>
+                        </div>
+                        
+                        <div class="faq-item">
+                            <div class="faq-question">
+                                What are your fees for self-pay clients?
+                                <span class="expand-icon">+</span>
+                            </div>
+                            <div class="faq-answer">
+                                My standard session fee is $120 for a 50-minute session. I offer a sliding scale for those who qualify based on financial need. Please contact me to discuss payment options that work for your situation.
+                            </div>
+                        </div>
+                        
+                        <div class="faq-item">
+                            <div class="faq-question">
+                                What payment methods do you accept?
+                                <span class="expand-icon">+</span>
+                            </div>
+                            <div class="faq-answer">
+                                I accept cash, check, and credit/debit cards. Payment is typically due at the time of service unless other arrangements have been made in advance.
+                            </div>
+                        </div>
+                        
+                        <div class="faq-item">
+                            <div class="faq-question">
+                                What is your cancellation policy?
+                                <span class="expand-icon">+</span>
+                            </div>
+                            <div class="faq-answer">
+                                I require 24 hours notice for cancellations. Late cancellations or no-shows may result in a charge equal to your session fee, as this time cannot be offered to other clients.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="category-card">
+                    <div class="category-header">
+                        <h2>Scheduling & Logistics</h2>
+                        <p>Questions about appointments, location, and session format</p>
+                    </div>
+                    <div class="faq-list">
+                        <div class="faq-item">
+                            <div class="faq-question">
+                                How do I schedule an appointment?
+                                <span class="expand-icon">+</span>
+                            </div>
+                            <div class="faq-answer">
+                                You can schedule online through my secure patient portal, call me at (866) 227-2708, or send an email to help@ahycc.com. I typically respond within 24 hours.
+                            </div>
+                        </div>
+                        
+                        <div class="faq-item">
+                            <div class="faq-question">
+                                What are your office hours?
+                                <span class="expand-icon">+</span>
+                            </div>
+                            <div class="faq-answer">
+                                I offer appointments Monday through Friday, 9:00 AM to 5:00 PM. I also have some evening and weekend slots available for clients who need more flexible scheduling.
+                            </div>
+                        </div>
+                        
+                        <div class="faq-item">
+                            <div class="faq-question">
+                                Do you offer telehealth sessions?
+                                <span class="expand-icon">+</span>
+                            </div>
+                            <div class="faq-answer">
+                                Yes, I offer secure video therapy sessions for clients who prefer online therapy or cannot attend in-person sessions. Telehealth sessions are just as effective as in-person therapy for many concerns.
+                            </div>
+                        </div>
+                        
+                        <div class="faq-item">
+                            <div class="faq-question">
+                                Where is your office located?
+                                <span class="expand-icon">+</span>
+                            </div>
+                            <div class="faq-answer">
+                                My office is located at 10751 S. Saginaw Street, Suite L, Grand Blanc, MI 48439. The office is easily accessible with parking available on-site.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="category-card">
+                    <div class="category-header">
+                        <h2>Privacy & Confidentiality</h2>
+                        <p>Information about privacy, confidentiality, and your rights</p>
+                    </div>
+                    <div class="faq-list">
+                        <div class="faq-item">
+                            <div class="faq-question">
+                                Is everything I say in therapy confidential?
+                                <span class="expand-icon">+</span>
+                            </div>
+                            <div class="faq-answer">
+                                Yes, everything discussed in therapy is confidential with limited exceptions required by law: if there's imminent danger to yourself or others, suspected child or elder abuse, or if records are subpoenaed by a court.
+                            </div>
+                        </div>
+                        
+                        <div class="faq-item">
+                            <div class="faq-question">
+                                Can you share information with my family or doctor?
+                                <span class="expand-icon">+</span>
+                            </div>
+                            <div class="faq-answer">
+                                I can only share information with your written consent. If you'd like me to communicate with family members or other healthcare providers, we'll discuss this and you'll need to sign a release of information form.
+                            </div>
+                        </div>
+                        
+                        <div class="faq-item">
+                            <div class="faq-question">
+                                How do you protect my privacy in telehealth sessions?
+                                <span class="expand-icon">+</span>
+                            </div>
+                            <div class="faq-answer">
+                                I use HIPAA-compliant video platforms with end-to-end encryption. I recommend using a private space with a secure internet connection for your sessions to ensure maximum privacy.
+                            </div>
+                        </div>
+                        
+                        <div class="faq-item">
+                            <div class="faq-question">
+                                What happens to my records?
+                                <span class="expand-icon">+</span>
+                            </div>
+                            <div class="faq-answer">
+                                Your therapy records are kept secure and confidential. They're stored in a locked, HIPAA-compliant system and retained according to state and federal requirements, typically for 7 years after our last session.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="category-card">
+                    <div class="category-header">
+                        <h2>Specialized Services</h2>
+                        <p>Questions about specific therapy approaches and populations served</p>
+                    </div>
+                    <div class="faq-list">
+                        <div class="faq-item">
+                            <div class="faq-question">
+                                Do you provide LGBTQ+ affirming therapy?
+                                <span class="expand-icon">+</span>
+                            </div>
+                            <div class="faq-answer">
+                                Yes, I provide affirming, inclusive therapy for LGBTQ+ individuals. I understand the unique challenges faced by the LGBTQ+ community and create a safe, supportive environment for all clients.
+                            </div>
+                        </div>
+                        
+                        <div class="faq-item">
+                            <div class="faq-question">
+                                What therapeutic approaches do you use?
+                                <span class="expand-icon">+</span>
+                            </div>
+                            <div class="faq-answer">
+                                I use evidence-based approaches including Cognitive Behavioral Therapy (CBT), Dialectical Behavior Therapy (DBT) skills, mindfulness techniques, and person-centered therapy. I tailor my approach to your specific needs and preferences.
+                            </div>
+                        </div>
+                        
+                        <div class="faq-item">
+                            <div class="faq-question">
+                                Do you work with couples or families?
+                                <span class="expand-icon">+</span>
+                            </div>
+                            <div class="faq-answer">
+                                Currently, I focus on individual therapy. However, I can provide referrals to qualified couples and family therapists in the area if that's what you're looking for.
+                            </div>
+                        </div>
+                        
+                        <div class="faq-item">
+                            <div class="faq-question">
+                                Can you prescribe medication?
+                                <span class="expand-icon">+</span>
+                            </div>
+                            <div class="faq-answer">
+                                As a Licensed Masters Social Worker (LMSW), I cannot prescribe medication. However, I can provide referrals to psychiatrists or primary care physicians who can evaluate whether medication might be helpful for your situation.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="category-card">
+                    <div class="category-header">
+                        <h2>Crisis & Emergency</h2>
+                        <p>Information about crisis support and emergency resources</p>
+                    </div>
+                    <div class="faq-list">
+                        <div class="faq-item">
+                            <div class="faq-question">
+                                What should I do if I'm having a mental health crisis?
+                                <span class="expand-icon">+</span>
+                            </div>
+                            <div class="faq-answer">
+                                If you're experiencing a mental health emergency, please call 911, go to your nearest emergency room, or call the 988 Suicide & Crisis Lifeline. For non-emergency urgent situations, you can call me and I'll respond as soon as possible.
+                            </div>
+                        </div>
+                        
+                        <div class="faq-item">
+                            <div class="faq-question">
+                                Do you offer crisis intervention services?
+                                <span class="expand-icon">+</span>
+                            </div>
+                            <div class="faq-answer">
+                                While I provide support for clients experiencing difficult times, I'm not available 24/7 for crisis intervention. I'll work with you to develop a safety plan and connect you with appropriate crisis resources.
+                            </div>
+                        </div>
+                        
+                        <div class="faq-item">
+                            <div class="faq-question">
+                                What crisis resources are available in Michigan?
+                                <span class="expand-icon">+</span>
+                            </div>
+                            <div class="faq-answer">
+                                Michigan has several crisis resources including the 988 Suicide & Crisis Lifeline, Crisis Text Line (text HOME to 741741), and local crisis centers. I can provide you with a comprehensive list of local and national resources.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="highlight-box">
+            <div class="container">
+                <h3>Still Have Questions?</h3>
+                <p>Don't see your question answered here? I'm happy to discuss any concerns or questions you may have about therapy. Feel free to reach out for a brief consultation to see if we're a good fit.</p>
+            </div>
+        </div>
+
+        <div class="contact-info">
+            <div class="container">
+                <h3>Get Your Questions Answered</h3>
+                <p>I'm here to help you feel comfortable and informed about the therapy process.</p>
+                <div class="contact-details">
+                    <div class="contact-item">
+                        <span>📞</span>
+                        <span>(866) 227-2708</span>
+                    </div>
+                    <div class="contact-item">
+                        <span>📧</span>
+                        <span>help@ahycc.com</span>
+                    </div>
+                    <div class="contact-item">
+                        <span>📍</span>
+                        <span>Grand Blanc, MI</span>
+                    </div>
+                </div>
+                <div style="margin-top: 2rem;">
+                    <a href="https://ahealthieryoucounselingcenter.clientsecure.me" class="btn btn-primary" target="_blank">Schedule a Consultation</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>A Healthier You Counseling Center</h4>
+                    <p>Compassionate mental health therapy in Grand Blanc, Michigan. Specializing in depression, anxiety, and LGBTQ+ affirming care.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="/about">About Kevin</a></li>
+                        <li><a href="/services">Services</a></li>
+                        <li><a href="/telehealth">Telehealth</a></li>
+                        <li><a href="/resources">Resources</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact Info</h4>
+                    <p>Phone: (866) 227-2708<br>
+                    Email: help@ahycc.com<br>
+                    Location: Grand Blanc, MI</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 A Healthier You Counseling Center. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Simple FAQ accordion functionality
+        document.querySelectorAll('.faq-question').forEach(question => {
+            question.addEventListener('click', () => {
+                const faqItem = question.parentElement;
+                const answer = faqItem.querySelector('.faq-answer');
+                const icon = question.querySelector('.expand-icon');
+                
+                if (faqItem.classList.contains('expanded')) {
+                    faqItem.classList.remove('expanded');
+                    answer.style.display = 'none';
+                    icon.textContent = '+';
+                } else {
+                    faqItem.classList.add('expanded');
+                    answer.style.display = 'block';
+                    icon.textContent = '×';
+                }
+            });
+        });
+    </script>
+</body>
+</html>

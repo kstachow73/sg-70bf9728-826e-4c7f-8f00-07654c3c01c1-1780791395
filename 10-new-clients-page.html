@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Clients - A Healthier You Counseling Center | Grand Blanc, MI</title>
+    <meta name="description" content="Welcome new clients to A Healthier You Counseling Center. Learn about our intake process, what to expect in your first session, and how to prepare for therapy in Grand Blanc, Michigan.">
+    <meta name="keywords" content="new therapy clients Grand Blanc MI, first therapy session, therapy intake process, mental health counseling preparation, new patient information">
+    
+    <!-- Open Graph tags -->
+    <meta property="og:title" content="New Clients - A Healthier You Counseling Center">
+    <meta property="og:description" content="Welcome new clients. Learn about our intake process and what to expect in your first therapy session.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://ahycc.com/new-clients">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #ffffff;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        header {
+            background: #6d8a6d;
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            transition: opacity 0.3s;
+        }
+        
+        nav a:hover {
+            opacity: 0.8;
+        }
+        
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+            display: inline-block;
+            text-align: center;
+        }
+        
+        .btn-primary {
+            background: #8fbc8f;
+            color: white;
+        }
+        
+        .btn-outline {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+        
+        main {
+            padding: 2rem 0;
+        }
+        
+        .hero {
+            background: linear-gradient(135deg, #f0f8f0 0%, #e8f5e8 100%);
+            padding: 4rem 0;
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: #2d5a2d;
+        }
+        
+        .hero p {
+            font-size: 1.25rem;
+            color: #5a7a5a;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .content-section {
+            margin-bottom: 3rem;
+        }
+        
+        .section-title {
+            font-size: 2rem;
+            color: #2d5a2d;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+        
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .step-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            border-left: 4px solid #6d8a6d;
+        }
+        
+        .step-number {
+            background: #6d8a6d;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+        
+        .step-card h3 {
+            color: #2d5a2d;
+            margin-bottom: 1rem;
+        }
+        
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .info-card {
+            background: #f8fdf8;
+            padding: 2rem;
+            border-radius: 10px;
+            border: 1px solid #e0f0e0;
+        }
+        
+        .info-card h3 {
+            color: #2d5a2d;
+            margin-bottom: 1rem;
+        }
+        
+        .info-card ul {
+            list-style-type: none;
+            padding-left: 0;
+        }
+        
+        .info-card li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #e0f0e0;
+        }
+        
+        .info-card li:last-child {
+            border-bottom: none;
+        }
+        
+        .info-card li:before {
+            content: "✓";
+            color: #6d8a6d;
+            font-weight: bold;
+            margin-right: 0.5rem;
+        }
+        
+        .highlight-box {
+            background: linear-gradient(135deg, #6d8a6d 0%, #8fbc8f 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            text-align: center;
+            margin: 3rem 0;
+        }
+        
+        .highlight-box h3 {
+            margin-bottom: 1rem;
+        }
+        
+        .contact-info {
+            background: #f0f8f0;
+            padding: 2rem;
+            border-radius: 10px;
+            text-align: center;
+            margin: 3rem 0;
+        }
+        
+        .contact-info h3 {
+            color: #2d5a2d;
+            margin-bottom: 1rem;
+        }
+        
+        .contact-details {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin-top: 1rem;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        footer {
+            background: #2d5a2d;
+            color: white;
+            padding: 3rem 0 1rem;
+            margin-top: 4rem;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-section h4 {
+            margin-bottom: 1rem;
+            color: #8fbc8f;
+        }
+        
+        .footer-section ul {
+            list-style: none;
+        }
+        
+        .footer-section a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-section a:hover {
+            color: #8fbc8f;
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid #4a6a4a;
+            color: #ccc;
+        }
+        
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            nav ul {
+                justify-content: center;
+            }
+            
+            .steps-grid,
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .contact-details {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">A Healthier You Counseling Center</div>
+                <nav>
+                    <ul>
+                        <li><a href="/">Home</a></li>
+                        <li><a href="/about">About</a></li>
+                        <li><a href="/services">Services</a></li>
+                        <li><a href="/resources">Resources</a></li>
+                        <li><a href="/contact">Contact</a></li>
+                    </ul>
+                </nav>
+                <div class="cta-buttons">
+                    <a href="tel:8662272708" class="btn btn-outline">Call (866) 227-2708</a>
+                    <a href="https://ahealthieryoucounselingcenter.clientsecure.me" class="btn btn-primary" target="_blank">Schedule</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="container">
+                <h1>Welcome New Clients</h1>
+                <p>Taking the first step toward mental health support is courageous. I'm here to guide you through the process and help you feel comfortable from your very first session.</p>
+            </div>
+        </section>
+
+        <section class="content-section">
+            <div class="container">
+                <h2 class="section-title">Getting Started: Your Journey to Better Mental Health</h2>
+                
+                <div class="steps-grid">
+                    <div class="step-card">
+                        <div class="step-number">1</div>
+                        <h3>Initial Contact</h3>
+                        <p>Reach out via phone, email, or online scheduling. I'll respond within 24 hours to discuss your needs and answer any initial questions you may have.</p>
+                    </div>
+                    
+                    <div class="step-card">
+                        <div class="step-number">2</div>
+                        <h3>Brief Phone Consultation</h3>
+                        <p>We'll have a 10-15 minute conversation to ensure I'm the right fit for your needs and to address any immediate concerns or questions.</p>
+                    </div>
+                    
+                    <div class="step-card">
+                        <div class="step-number">3</div>
+                        <h3>Schedule Your First Session</h3>
+                        <p>Once we determine we're a good match, we'll schedule your initial appointment at a time that works best for your schedule.</p>
+                    </div>
+                    
+                    <div class="step-card">
+                        <div class="step-number">4</div>
+                        <h3>Complete Intake Forms</h3>
+                        <p>Prior to your first session, you'll receive secure intake forms to complete, which help me understand your background and goals.</p>
+                    </div>
+                    
+                    <div class="step-card">
+                        <div class="step-number">5</div>
+                        <h3>First Therapy Session</h3>
+                        <p>Your initial 50-minute session focuses on getting to know you, understanding your concerns, and beginning to develop a treatment plan.</p>
+                    </div>
+                    
+                    <div class="step-card">
+                        <div class="step-number">6</div>
+                        <h3>Ongoing Support</h3>
+                        <p>We'll work together to establish regular sessions and develop strategies that support your mental health and personal growth goals.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="content-section">
+            <div class="container">
+                <h2 class="section-title">What to Expect</h2>
+                
+                <div class="info-grid">
+                    <div class="info-card">
+                        <h3>Your First Session</h3>
+                        <ul>
+                            <li>Comprehensive assessment of your current situation</li>
+                            <li>Discussion of your therapy goals and expectations</li>
+                            <li>Review of your mental health history</li>
+                            <li>Explanation of my therapeutic approach</li>
+                            <li>Opportunity to ask questions about the process</li>
+                            <li>Development of initial treatment goals</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="info-card">
+                        <h3>What to Bring</h3>
+                        <ul>
+                            <li>Completed intake forms (sent prior to session)</li>
+                            <li>Insurance card and photo ID</li>
+                            <li>List of current medications (if applicable)</li>
+                            <li>Any relevant medical or psychiatric records</li>
+                            <li>Questions or concerns you'd like to discuss</li>
+                            <li>Open mind and willingness to engage</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="info-card">
+                        <h3>Session Environment</h3>
+                        <ul>
+                            <li>Comfortable, confidential office setting</li>
+                            <li>LGBTQ+ affirming and inclusive space</li>
+                            <li>Judgment-free, supportive atmosphere</li>
+                            <li>Telehealth options available</li>
+                            <li>Flexible scheduling to meet your needs</li>
+                            <li>HIPAA-compliant privacy protections</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="info-card">
+                        <h3>Therapy Approach</h3>
+                        <ul>
+                            <li>Evidence-based treatment methods</li>
+                            <li>Collaborative goal-setting process</li>
+                            <li>Personalized treatment planning</li>
+                            <li>Regular progress monitoring</li>
+                            <li>Flexible approach based on your needs</li>
+                            <li>Integration of various therapeutic modalities</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="highlight-box">
+            <div class="container">
+                <h3>Preparing for Success</h3>
+                <p>The most important thing you can bring to therapy is an open mind and willingness to engage in the process. Remember, seeking help is a sign of strength, not weakness. I'm here to support you every step of the way on your journey toward better mental health and personal growth.</p>
+            </div>
+        </div>
+
+        <section class="content-section">
+            <div class="container">
+                <h2 class="section-title">Frequently Asked Questions for New Clients</h2>
+                
+                <div class="info-grid">
+                    <div class="info-card">
+                        <h3>How long are therapy sessions?</h3>
+                        <p>Standard therapy sessions are 50 minutes long. Your first session may run slightly longer to allow time for comprehensive intake and assessment.</p>
+                    </div>
+                    
+                    <div class="info-card">
+                        <h3>How often will we meet?</h3>
+                        <p>Most clients benefit from weekly sessions initially. As you progress, we may adjust the frequency based on your needs and goals.</p>
+                    </div>
+                    
+                    <div class="info-card">
+                        <h3>Do you accept insurance?</h3>
+                        <p>I accept most major insurance plans. Please contact me to verify your specific coverage and discuss any out-of-pocket costs.</p>
+                    </div>
+                    
+                    <div class="info-card">
+                        <h3>What if I need to cancel?</h3>
+                        <p>Please provide at least 24 hours notice for cancellations. Late cancellations or no-shows may result in charges as outlined in our agreement.</p>
+                    </div>
+                    
+                    <div class="info-card">
+                        <h3>Is everything confidential?</h3>
+                        <p>Yes, all therapy sessions are confidential with limited exceptions as required by law (imminent danger to self or others, child/elder abuse).</p>
+                    </div>
+                    
+                    <div class="info-card">
+                        <h3>Can I do therapy online?</h3>
+                        <p>Yes, I offer secure telehealth sessions for clients who prefer online therapy or cannot attend in-person sessions.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="contact-info">
+            <div class="container">
+                <h3>Ready to Get Started?</h3>
+                <p>I'm here to answer any questions and help you begin your journey toward better mental health.</p>
+                <div class="contact-details">
+                    <div class="contact-item">
+                        <span>📞</span>
+                        <span>(866) 227-2708</span>
+                    </div>
+                    <div class="contact-item">
+                        <span>📧</span>
+                        <span>help@ahycc.com</span>
+                    </div>
+                    <div class="contact-item">
+                        <span>📍</span>
+                        <span>Grand Blanc, MI</span>
+                    </div>
+                </div>
+                <div style="margin-top: 2rem;">
+                    <a href="https://ahealthieryoucounselingcenter.clientsecure.me" class="btn btn-primary" target="_blank">Schedule Your First Session</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>A Healthier You Counseling Center</h4>
+                    <p>Compassionate mental health therapy in Grand Blanc, Michigan. Specializing in depression, anxiety, and LGBTQ+ affirming care.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="/about">About Kevin</a></li>
+                        <li><a href="/services">Services</a></li>
+                        <li><a href="/telehealth">Telehealth</a></li>
+                        <li><a href="/resources">Resources</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact Info</h4>
+                    <p>Phone: (866) 227-2708<br>
+                    Email: help@ahycc.com<br>
+                    Location: Grand Blanc, MI</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 A Healthier You Counseling Center. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
