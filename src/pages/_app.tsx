@@ -1,38 +1,34 @@
 
-import type { AppProps } from "next/app";
 import "@/styles/globals.css";
+import type { AppProps } from "next/app";
 import { Toaster } from "@/components/ui/toaster";
-import { ErrorBoundaryWithReporting } from "@/components/monitoring/ErrorBoundaryWithReporting";
-import DevelopmentMonitor from "@/components/monitoring/DevelopmentMonitor";
-import { useEffect } from "react";
+import ErrorBoundaryWrapper from "@/components/ErrorBoundaryWrapper";
+import BehavioralWatchdog from "@/components/monitoring/BehavioralWatchdog";
+import GoogleSearchConsoleVerification from "@/components/seo/GoogleSearchConsoleVerification";
+
+const protectedFiles = [
+  "/components/Logo.tsx",
+  "/components/Footer.tsx", 
+  "/components/home/Hero.tsx",
+  "/components/chatbot/config.tsx",
+  "/pages/_app.tsx",
+  "/pages/_document.tsx"
+];
 
 export default function App({ Component, pageProps }: AppProps) {
-  useEffect(() => {
-    if (process.env.NODE_ENV === 'development') {
-      console.log('🛡️ SOFTGEN MONITORING SYSTEM ACTIVE');
-      console.log('✅ SSR Safety Guard: Enabled');
-      console.log('✅ Error Boundary: Active');
-      console.log('✅ Development Monitor: Running');
-    }
-  }, []);
+  const handleWatchdogViolation = (file: string, action: string) => {
+    console.warn(`Watchdog Alert: ${action} detected in ${file}`);
+  };
 
   return (
-    <ErrorBoundaryWithReporting
-      onError={(error, errorInfo) => {
-        console.error('🚨 APPLICATION ERROR CAUGHT:', {
-          error: error.message,
-          componentStack: errorInfo.componentStack,
-          timestamp: new Date().toISOString()
-        });
-      }}
-    >
+    <ErrorBoundaryWrapper>
+      <GoogleSearchConsoleVerification />
+      <BehavioralWatchdog 
+        protectedFiles={protectedFiles}
+        onViolation={handleWatchdogViolation}
+      />
       <Component {...pageProps} />
       <Toaster />
-      
-      {/* Development-only monitoring tools */}
-      {process.env.NODE_ENV === 'development' && (
-        <DevelopmentMonitor />
-      )}
-    </ErrorBoundaryWithReporting>
+    </ErrorBoundaryWrapper>
   );
 }

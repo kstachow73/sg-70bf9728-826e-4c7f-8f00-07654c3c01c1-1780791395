@@ -211,6 +211,21 @@ export default function Home() {
   return (
     <Layout>
       <Head>
+        <title>A Healthier You Counseling Center | Mental Health Therapy in Grand Blanc, MI</title>
+        
+        {/* Enhanced meta description for voice search */}
+        <meta name="description" content="A Healthier You Counseling Center provides compassionate mental health therapy in Grand Blanc, MI. Kevin B. Stachowiak, LMSW specializes in depression therapy, anxiety treatment, and LGBTQ+ affirming care. Schedule your appointment today." />
+        
+        {/* Voice search optimized keywords */}
+        <meta name="keywords" content="therapist near me Grand Blanc MI, mental health counselor Grand Blanc, depression therapy Michigan, anxiety treatment near me, LGBTQ+ affirming therapist, therapy appointments Grand Blanc, mental health help near me, counseling services Michigan, licensed therapist Grand Blanc, therapy for depression and anxiety" />
+        
+        {/* Mobile optimization */}
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes" />
+        <meta name="format-detection" content="telephone=yes" />
+        <meta name="mobile-web-app-capable" content="yes" />
+        <meta name="apple-mobile-web-app-capable" content="yes" />
+        <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+        
         {/* Resource hints for performance optimization */}
         <link rel="preconnect" href="https://ahealthieryoucounselingcenter.clientsecure.me" />
         <link rel="preconnect" href="https://images.unsplash.com" />
@@ -220,15 +235,50 @@ export default function Home() {
         
         {/* Preload critical resources */}
         <link rel="preload" as="image" href="https://images.unsplash.com/photo-1573497620053-ea5300f94f21?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" />
+        <link rel="preload" as="font" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" crossOrigin="anonymous" />
         
-        {/* Meta tags for better SEO */}
-        <meta name="description" content="A Healthier You Counseling Center provides compassionate mental health therapy in Grand Blanc, MI. Specializing in depression, anxiety, and LGBTQ+ affirming care." />
+        {/* Enhanced Open Graph tags */}
         <meta property="og:title" content="A Healthier You Counseling Center | Mental Health Therapy in Grand Blanc, MI" />
-        <meta property="og:description" content="Compassionate mental health therapy specializing in depression, anxiety, and LGBTQ+ affirming care in Grand Blanc, Michigan." />
+        <meta property="og:description" content="Compassionate mental health therapy specializing in depression, anxiety, and LGBTQ+ affirming care in Grand Blanc, Michigan. Licensed therapist Kevin B. Stachowiak, LMSW." />
         <meta property="og:image" content="https://images.unsplash.com/photo-1573497620053-ea5300f94f21?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" />
         <meta property="og:url" content="https://ahycc.com" />
         <meta property="og:type" content="website" />
+        <meta property="og:site_name" content="A Healthier You Counseling Center" />
+        <meta property="og:locale" content="en_US" />
+        
+        {/* Enhanced Twitter Card tags */}
         <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="A Healthier You Counseling Center | Mental Health Therapy in Grand Blanc, MI" />
+        <meta name="twitter:description" content="Compassionate mental health therapy specializing in depression, anxiety, and LGBTQ+ affirming care." />
+        <meta name="twitter:image" content="https://images.unsplash.com/photo-1573497620053-ea5300f94f21?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" />
+        <meta name="twitter:site" content="@ahycc" />
+        <meta name="twitter:creator" content="@kevinstachowiak" />
+        
+        {/* Canonical URL */}
+        <link rel="canonical" href="https://ahycc.com" />
+        
+        {/* Author and publisher meta tags for E-E-A-T */}
+        <meta name="author" content="Kevin B. Stachowiak, MSW, LMSW" />
+        <link rel="author" href="https://ahycc.com/about" />
+        <link rel="publisher" href="https://ahycc.com" />
+        
+        {/* Voice search and local SEO optimization */}
+        <meta name="geo.region" content="US-MI" />
+        <meta name="geo.placename" content="Grand Blanc" />
+        <meta name="geo.position" content="42.927563;-83.628977" />
+        <meta name="ICBM" content="42.927563, -83.628977" />
+        
+        {/* Enhanced robots meta for better indexing */}
+        <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+        <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+        
+        {/* Performance optimization */}
+        <link rel="dns-prefetch" href="//fonts.googleapis.com" />
+        <link rel="dns-prefetch" href="//fonts.gstatic.com" />
+        
+        {/* HIPAA compliance notice */}
+        <meta name="privacy-policy" content="https://ahycc.com/privacy-policy" />
+        <meta name="terms-of-service" content="https://ahycc.com/terms-of-service" />
       </Head>
       
       {/* Schema markup for SEO */}
@@ -240,10 +290,12 @@ export default function Home() {
       <SiteMapGenerator {...siteMapData} />
       
       {/* Skip to content link for accessibility */}
-      <a href="#main-content" className="skip-to-content">Skip to content</a>
+      <a href="#main-content" className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 bg-sage-600 text-white px-4 py-2 rounded-md z-50">
+        Skip to content
+      </a>
       
       {/* Main content sections */}
-      <main id="main-content">
+      <main id="main-content" role="main">
         <Hero />
         <VideoIntroduction />
         <TrustBadges />
@@ -268,6 +320,15 @@ export default function Home() {
       
       {/* Mobile sticky CTA */}
       <MobileCTA />
+      
+      {/* HIPAA Compliance Notice - Hidden but accessible to screen readers */}
+      <div className="sr-only" aria-label="HIPAA Compliance Notice">
+        <p>
+          This website complies with HIPAA privacy regulations. No personal health information is collected through this website. 
+          All therapy communications occur through secure, HIPAA-compliant platforms. 
+          For more information, please review our Privacy Policy and Terms of Service.
+        </p>
+      </div>
     </Layout>
   );
 }
