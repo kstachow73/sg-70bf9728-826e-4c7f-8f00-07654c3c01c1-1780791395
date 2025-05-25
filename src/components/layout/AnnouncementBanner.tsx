@@ -28,7 +28,7 @@ const AnnouncementBannerComponent = () => {
               <h1 className="text-xl md:text-2xl lg:text-3xl font-extrabold text-sage-900 leading-tight tracking-wide drop-shadow-sm">
                 A Healthier You Counseling Center
               </h1>
-              <p className="text-base md:text-lg text-sage-700 font-medium italic leading-relaxed">
+              <p className="text-base md:text-lg text-sage-700 font-medium italic leading-relaxed text-center">
                 "helping you to thrive, not just survive"
               </p>
             </div>
