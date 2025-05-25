@@ -113,6 +113,7 @@ export interface ArticleData extends SchemaData {
   author?: {
     "@type": "Person";
     name: string;
+    url?: string;
   };
   publisher?: {
     "@type": "Organization";
@@ -124,6 +125,31 @@ export interface ArticleData extends SchemaData {
   };
   datePublished?: string;
   dateModified?: string;
+}
+
+export interface BlogPostData extends SchemaData {
+  "@type": "BlogPosting";
+  headline: string;
+  description?: string;
+  image?: string;
+  author?: {
+    "@type": "Person";
+    name: string;
+    url?: string;
+  };
+  publisher?: {
+    "@type": "Organization";
+    name: string;
+    logo?: {
+      "@type": "ImageObject";
+      url: string;
+    };
+  };
+  datePublished?: string;
+  dateModified?: string;
+  mainEntityOfPage?: string;
+  wordCount?: number;
+  keywords?: string[];
 }
 
 export interface WebSiteData extends SchemaData {
@@ -169,6 +195,41 @@ export interface ReviewData extends SchemaData {
   };
   reviewBody: string;
   datePublished: string;
+}
+
+export interface RatingData extends SchemaData {
+  "@type": "Rating";
+  ratingValue: number;
+  bestRating?: number;
+  worstRating?: number;
+}
+
+export interface PersonReferenceData extends SchemaData {
+  "@type": "Person";
+  name: string;
+  url?: string;
+}
+
+export interface OrganizationData extends SchemaData {
+  "@type": "Organization";
+  name: string;
+  url?: string;
+  logo?: string;
+  description?: string;
+  address?: {
+    "@type": "PostalAddress";
+    streetAddress: string;
+    addressLocality: string;
+    addressRegion: string;
+    postalCode: string;
+    addressCountry: string;
+  };
+  contactPoint?: {
+    "@type": "ContactPoint";
+    telephone: string;
+    contactType: string;
+    email?: string;
+  };
 }
 
 export interface BreadcrumbData extends SchemaData {
