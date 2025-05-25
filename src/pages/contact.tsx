@@ -120,6 +120,7 @@ export default function ContactPage() {
       
       {/* Schema markup for SEO */}
       <SchemaMarkup type="LocalBusiness" data={businessSchema} />
+      <SchemaMarkup type="WebSite" data={contactPageSchema} />
       
       <section className="py-16 bg-gradient-to-b from-sage-50 to-white">
         <div className="container mx-auto px-4 md:px-6 lg:px-8 max-w-[2000px]">
