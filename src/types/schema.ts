@@ -154,13 +154,23 @@ export interface BlogPostData extends SchemaData {
   mainEntityOfPage?: string;
   wordCount?: number;
   keywords?: string[];
+}
+
+// Separate interface for blog post data structure (not schema)
+export interface BlogPost {
   slug: string;
   title: string;
   content: string;
   excerpt: string;
   date: string;
+  author: {
+    name: string;
+    image: string;
+    bio?: string;
+  };
   category: string;
   tags: string[];
+  image: string;
   readingTime?: string;
 }
 
