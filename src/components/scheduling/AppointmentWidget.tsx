@@ -20,10 +20,10 @@ export default function AppointmentWidget() {
     >
       <div className="flex flex-col items-center">
         <Button 
-          className="bg-sage-600 hover:bg-sage-700 text-white"
+          className="bg-sage-600 hover:bg-sage-700 text-white h-12 px-6 font-medium transition-all duration-300 hover:shadow-lg"
           onClick={handleScheduleClick}
         >
-          <Calendar className="mr-2 h-4 w-4" />
+          <Calendar className="mr-2 h-5 w-5" />
           Schedule Appointment
         </Button>
       </div>

@@ -5,13 +5,13 @@ import Image from "next/image";
 
 export default function About() {
   return (
-    <section id="about" className="py-16 bg-white">
-      <div className="container mx-auto px-4 md:px-6 lg:px-8 max-w-[2000px]">
-        <div className="grid md:grid-cols-2 gap-12 items-center">
+    <section id="about" className="py-20 bg-white">
+      <div className="container mx-auto px-4 md:px-6 lg:px-8 max-w-[1400px]">
+        <div className="grid md:grid-cols-2 gap-16 items-center">
           <div>
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-6">About My Practice</h2>
+            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-8">About My Practice</h2>
             
-            <div className="space-y-4 text-gray-600">
+            <div className="space-y-6 text-gray-600 text-lg leading-relaxed">
               <p>
                 At A Healthier You Counseling Center, I believe in <span className="text-sage-600 font-semibold">empowering you to thrive, not just survive</span>. My approach to therapy is centered on helping you develop the skills and insights needed to overcome challenges and build a more fulfilling life.
               </p>
@@ -25,8 +25,8 @@ export default function About() {
               </p>
             </div>
             
-            <div className="mt-8">
-              <Button asChild variant="outline" className="border-sage-400 text-sage-700 hover:bg-sage-50">
+            <div className="mt-10">
+              <Button asChild variant="outline" className="border-sage-400 text-sage-700 hover:bg-sage-50 h-12 px-8 text-lg font-medium">
                 <Link href="/about">
                   Learn More About Me
                 </Link>
@@ -35,28 +35,28 @@ export default function About() {
           </div>
           
           <div className="relative">
-            <div className="bg-sage-50 p-8 rounded-lg border border-sage-200">
-              <div className="flex items-center mb-6">
-                <div className="w-20 h-20 rounded-full overflow-hidden mr-4">
+            <div className="bg-sage-50 p-8 rounded-xl border border-sage-200 shadow-sm">
+              <div className="flex items-center mb-8">
+                <div className="w-24 h-24 rounded-full overflow-hidden mr-6 border-2 border-sage-200">
                   <Image 
                     src="/portrait-bottom-right-maspdqw7.png"
                     alt="Kevin B. Stachowiak, MSW, LMSW"
-                    width={80}
-                    height={80}
-                    className="object-cover"
+                    width={96}
+                    height={96}
+                    className="object-cover w-full h-full"
                   />
                 </div>
                 <div>
-                  <h3 className="text-xl font-bold text-gray-900">Kevin B. Stachowiak, MSW, LMSW</h3>
-                  <p className="text-gray-600">Licensed Masters Social Worker</p>
+                  <h3 className="text-xl font-bold text-gray-900 mb-1">Kevin B. Stachowiak, MSW, LMSW</h3>
+                  <p className="text-gray-600 font-medium">Licensed Masters Social Worker</p>
                 </div>
               </div>
               
-              <blockquote className="text-gray-700 italic mb-6">
+              <blockquote className="text-gray-700 italic mb-8 text-lg leading-relaxed">
                 "My goal is to help you not only overcome your current challenges but to develop the resilience and skills that allow you to truly thrive in all aspects of your life."
               </blockquote>
               
-              <div className="space-y-3 text-gray-600">
+              <div className="space-y-4 text-gray-600 leading-relaxed">
                 <p>
                   I bring extensive experience in treating depression, anxiety, trauma, and relationship issues. My approach combines evidence-based techniques with compassionate, client-centered care.
                 </p>
@@ -66,8 +66,8 @@ export default function About() {
                 </p>
               </div>
               
-              <div className="mt-6">
-                <Button asChild size="sm" className="bg-sage-600 hover:bg-sage-700 text-white">
+              <div className="mt-8">
+                <Button asChild size="sm" className="bg-sage-600 hover:bg-sage-700 text-white h-11 px-6 font-medium">
                   <Link href="/about#therapist">
                     Read Full Bio
                   </Link>

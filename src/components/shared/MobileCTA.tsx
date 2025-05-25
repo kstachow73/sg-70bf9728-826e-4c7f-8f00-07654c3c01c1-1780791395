@@ -21,35 +21,35 @@ export default function MobileCTA() {
   };
 
   return (
-    <div className="md:hidden fixed bottom-4 right-4 z-30">
+    <div className="md:hidden fixed bottom-6 right-6 z-30">
       {showOptions && (
-        <div className="mb-4 space-y-2">
+        <div className="mb-4 space-y-3">
           <Button 
-            className="bg-sage-600 hover:bg-sage-700 text-white shadow-lg rounded-full h-12 w-12 flex items-center justify-center"
+            className="bg-sage-600 hover:bg-sage-700 text-white shadow-lg rounded-full h-14 w-14 flex items-center justify-center transition-all duration-300 hover:shadow-xl"
             onClick={handleScheduleClick}
             aria-label="Schedule an appointment"
           >
-            <Calendar className="h-5 w-5" />
+            <Calendar className="h-6 w-6" />
           </Button>
           <Button 
-            className="bg-blue-600 hover:bg-blue-700 text-white shadow-lg rounded-full h-12 w-12 flex items-center justify-center"
+            className="bg-blue-600 hover:bg-blue-700 text-white shadow-lg rounded-full h-14 w-14 flex items-center justify-center transition-all duration-300 hover:shadow-xl"
             onClick={handlePhoneClick}
             aria-label="Call us now"
           >
-            <Phone className="h-5 w-5" />
+            <Phone className="h-6 w-6" />
           </Button>
         </div>
       )}
       
       <Button 
-        className="bg-sage-600 hover:bg-sage-700 text-white shadow-lg rounded-full h-14 w-14 flex items-center justify-center"
+        className="bg-sage-600 hover:bg-sage-700 text-white shadow-lg rounded-full h-16 w-16 flex items-center justify-center transition-all duration-300 hover:shadow-xl"
         onClick={() => setShowOptions(!showOptions)}
         aria-label={showOptions ? "Close options" : "Contact options"}
       >
         {showOptions ? (
-          <span className="text-xl">×</span>
+          <span className="text-2xl font-light">×</span>
         ) : (
-          <Phone className="h-6 w-6" />
+          <Phone className="h-7 w-7" />
         )}
       </Button>
     </div>
