@@ -1,3 +1,4 @@
+
 export interface SchemaData {
   "@type": string;
   [key: string]: any;
@@ -156,8 +157,9 @@ export interface BlogPostData extends SchemaData {
   keywords?: string[];
 }
 
-// Separate interface for blog post data structure (not schema)
+// Separate interface for blog post data structure (not schema) - used for sample data
 export interface BlogPost {
+  id: string;
   slug: string;
   title: string;
   content: string;
@@ -172,6 +174,10 @@ export interface BlogPost {
   tags: string[];
   image: string;
   readingTime?: string;
+  viewCount?: number;
+  likeCount?: number;
+  commentCount?: number;
+  isFeatured?: boolean;
 }
 
 export interface WebSiteData extends SchemaData {

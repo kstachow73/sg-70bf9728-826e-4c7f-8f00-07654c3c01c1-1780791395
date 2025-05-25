@@ -12,11 +12,11 @@ import BlogPost from "@/components/blog/BlogPost";
 import BlogFilter from "@/components/blog/BlogFilter";
 import BlogCategoryLinks from "@/components/blog/BlogCategoryLinks";
 import SchemaMarkup from "@/components/seo/SchemaMarkup";
-import { ArticleData, BlogPostData } from "@/types/schema";
+import { ArticleData, BlogPost as BlogPostType } from "@/types/schema";
 import { Input } from "@/components/ui/input";
 
 // Sample blog post data for demonstration
-const blogPosts: BlogPostData[] = [
+const blogPosts: BlogPostType[] = [
   {
     id: "1",
     title: "Understanding and Managing Seasonal Depression in Michigan",
