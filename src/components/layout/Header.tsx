@@ -3,7 +3,6 @@ import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Menu, X, Phone, Calendar } from 'lucide-react';
-import Logo from './Logo';
 import { useIsMobile } from '@/hooks/use-mobile';
 
 export default function Header() {
@@ -58,14 +57,6 @@ export default function Header() {
     }`} style={{ top: '80px' }}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
-          <div className="flex items-center">
-            <Link href="/" className="flex items-center space-x-3">
-              <Logo className={`transition-all duration-300 ${
-                isScrolled ? 'h-8 w-8' : 'h-10 w-10'
-              }`} />
-            </Link>
-          </div>
-
           {/* Desktop Navigation */}
           <nav className="hidden lg:flex items-center space-x-8">
             {navigationItems.map((item) => (
