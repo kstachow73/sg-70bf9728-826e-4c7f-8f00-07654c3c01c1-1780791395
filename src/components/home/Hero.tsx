@@ -123,8 +123,8 @@ export default function Hero() {
                 {isClient && (
                   <div className="w-full h-full relative">
                     <Image
-                      src="https://images.unsplash.com/photo-1551836022-deb4988cc6c0?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80"
-                      alt="Professional therapy office environment in Grand Blanc, Michigan"
+                      src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80"
+                      alt="Professional therapy office environment with comfortable seating and calming atmosphere in Grand Blanc, Michigan"
                       fill
                       sizes="(max-width: 768px) 100vw, 50vw"
                       className="object-cover"
@@ -133,9 +133,9 @@ export default function Hero() {
                     <div className="absolute inset-0 bg-gradient-to-t from-sage-900/40 via-transparent to-transparent"></div>
                     <div className="absolute bottom-8 left-8 right-8">
                       <div className="bg-white/95 backdrop-blur-sm p-6 rounded-lg shadow-lg">
-                        <h3 className="text-xl font-bold text-gray-900 mb-2">Professional Therapy Environment</h3>
+                        <h3 className="text-xl font-bold text-gray-900 mb-2">Comfortable, Confidential Environment</h3>
                         <p className="text-gray-700 mb-3">
-                          A comfortable, confidential space designed to support your healing journey.
+                          A welcoming therapeutic space designed to support your healing and personal growth journey.
                         </p>
                         <div className="flex items-center text-sm text-gray-600">
                           <span className="font-medium">Located in Grand Blanc, MI</span>
