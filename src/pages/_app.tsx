@@ -2,7 +2,7 @@
 import "@/styles/globals.css";
 import type { AppProps } from "next/app";
 import { Toaster } from "@/components/ui/toaster";
-import ErrorBoundaryWrapper from "@/components/ErrorBoundaryWrapper";
+import { ErrorBoundaryWrapper } from "@/components/ErrorBoundaryWrapper";
 import BehavioralWatchdog from "@/components/monitoring/BehavioralWatchdog";
 import GoogleSearchConsoleVerification from "@/components/seo/GoogleSearchConsoleVerification";
 

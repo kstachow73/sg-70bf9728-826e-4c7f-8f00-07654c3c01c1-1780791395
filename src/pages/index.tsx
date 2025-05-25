@@ -235,7 +235,6 @@ export default function Home() {
         
         {/* Preload critical resources */}
         <link rel="preload" as="image" href="https://images.unsplash.com/photo-1573497620053-ea5300f94f21?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" />
-        <link rel="preload" as="font" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" crossOrigin="anonymous" />
         
         {/* Enhanced Open Graph tags */}
         <meta property="og:title" content="A Healthier You Counseling Center | Mental Health Therapy in Grand Blanc, MI" />
