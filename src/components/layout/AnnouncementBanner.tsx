@@ -29,7 +29,7 @@ const AnnouncementBannerComponent = () => {
                 A Healthier You Counseling Center
               </h1>
               <p className="text-base md:text-lg text-sage-700 font-medium italic leading-relaxed">
-                "Helping you to thrive, not just survive"
+                "helping you to thrive, not just survive"
               </p>
             </div>
           </div>
