@@ -53,9 +53,9 @@ export default function Header() {
   ];
 
   return (
-    <header className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+    <header className={`fixed left-0 right-0 z-40 transition-all duration-300 ${
       isScrolled ? 'bg-white/95 backdrop-blur-sm shadow-md' : 'bg-white'
-    }`}>
+    }`} style={{ top: '200px' }}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
           <div className="flex items-center">
@@ -63,9 +63,6 @@ export default function Header() {
               <Logo className={`transition-all duration-300 ${
                 isScrolled ? 'h-8 w-8' : 'h-10 w-10'
               }`} />
-              <div className="hidden sm:block">
-                <p className="text-sm text-sage-600">Kevin B. Stachowiak, LMSW</p>
-              </div>
             </Link>
           </div>
 
