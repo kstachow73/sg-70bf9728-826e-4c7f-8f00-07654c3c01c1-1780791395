@@ -23,7 +23,7 @@ export default function Layout({ children }: LayoutProps) {
       </a>
       <AnnouncementBanner />
       <Header />
-      <main id="main-content" className="flex-grow">
+      <main id="main-content" className="flex-grow pt-48">
         {children}
       </main>
       <Footer />
