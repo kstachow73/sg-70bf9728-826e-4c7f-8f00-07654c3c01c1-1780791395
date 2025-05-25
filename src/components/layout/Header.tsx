@@ -64,11 +64,6 @@ export default function Header() {
                 isScrolled ? 'h-8 w-8' : 'h-10 w-10'
               }`} />
               <div className="hidden sm:block">
-                <h1 className={`font-bold text-sage-900 transition-all duration-300 ${
-                  isScrolled ? 'text-lg' : 'text-xl'
-                }`}>
-                  A Healthier You Counseling Center
-                </h1>
                 <p className="text-sm text-sage-600">Kevin B. Stachowiak, LMSW</p>
               </div>
             </Link>
