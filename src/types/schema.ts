@@ -114,6 +114,7 @@ export interface ArticleData extends SchemaData {
     "@type": "Person";
     name: string;
     url?: string;
+    image?: string;
   };
   publisher?: {
     "@type": "Organization";
@@ -136,6 +137,7 @@ export interface BlogPostData extends SchemaData {
     "@type": "Person";
     name: string;
     url?: string;
+    image?: string;
   };
   publisher?: {
     "@type": "Organization";
@@ -150,6 +152,14 @@ export interface BlogPostData extends SchemaData {
   mainEntityOfPage?: string;
   wordCount?: number;
   keywords?: string[];
+  slug?: string;
+  title?: string;
+  content?: string;
+  excerpt?: string;
+  date?: string;
+  category?: string;
+  tags?: string[];
+  readingTime?: string;
 }
 
 export interface WebSiteData extends SchemaData {
@@ -208,6 +218,7 @@ export interface PersonReferenceData extends SchemaData {
   "@type": "Person";
   name: string;
   url?: string;
+  image?: string;
 }
 
 export interface OrganizationData extends SchemaData {
