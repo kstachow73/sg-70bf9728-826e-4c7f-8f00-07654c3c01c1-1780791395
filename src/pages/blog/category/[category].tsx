@@ -11,10 +11,10 @@ import BlogCategoryLinks from "@/components/blog/BlogCategoryLinks";
 import Head from "next/head";
 import { useState } from "react";
 import { Input } from "@/components/ui/input";
-import { BlogPostData } from "@/types/schema";
+import { BlogPost as BlogPostType } from "@/types/schema";
 
 // Sample blog post data - in a real app, this would come from a CMS or API
-const allBlogPosts: BlogPostData[] = [
+const allBlogPosts: BlogPostType[] = [
   {
     id: "1",
     title: "Understanding and Managing Seasonal Depression in Michigan",
