@@ -42,6 +42,7 @@ export default function Header() {
     { href: '/blog', label: 'Blog' },
     { href: '/faq', label: 'FAQ' },
     { href: '/new-clients', label: 'New Clients' },
+    { href: '/client-portal', label: 'Client Portal' },
     { href: '/#contact', label: 'Contact' }
   ];
 
@@ -50,7 +51,6 @@ export default function Header() {
     { href: '/reviews', label: 'Reviews' },
     { href: '/insurance-fees', label: 'Insurance & Fees' },
     { href: '/credentials', label: 'Credentials' },
-    { href: '/client-portal', label: 'Client Portal' },
     { href: '/privacy-policy', label: 'Privacy Policy' },
     { href: '/terms-of-service', label: 'Terms of Service' },
     { href: '/client-intake', label: 'Client Intake Form' },
