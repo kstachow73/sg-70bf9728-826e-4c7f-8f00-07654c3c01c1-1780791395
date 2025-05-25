@@ -12,6 +12,15 @@ const AnnouncementBannerComponent = () => {
   return (
     <div className="relative bg-gradient-to-r from-sage-50 via-sage-100 to-sage-50 py-6">
       <div className="container mx-auto px-4 md:px-6 lg:px-8">
+        <div className="flex flex-col items-center text-center mb-6">
+          <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 mb-2">
+            A Healthier You Counseling Center
+          </h1>
+          <p className="text-xl md:text-2xl text-sage-700">
+            Helping you to thrive, not just survive
+          </p>
+        </div>
+        
         <div className="flex flex-col md:flex-row items-center justify-between">
           <div className="flex items-center mb-4 md:mb-0">
             <div className="flex-shrink-0 mr-6">
@@ -23,15 +32,6 @@ const AnnouncementBannerComponent = () => {
                 className="object-contain"
                 priority
               />
-            </div>
-            
-            <div className="text-center md:text-left">
-              <h1 className="text-2xl md:text-3xl lg:text-4xl font-bold text-gray-900">
-                A Healthier You Counseling Center
-              </h1>
-              <p className="text-lg md:text-xl text-sage-700 mt-1">
-                Empowering you to thrive, not just survive
-              </p>
             </div>
           </div>
           
