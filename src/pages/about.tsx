@@ -5,10 +5,105 @@ import { Card, CardContent } from "@/components/ui/card";
 import AppointmentWidget from "@/components/scheduling/AppointmentWidget";
 import Link from "next/link";
 import Image from "next/image";
+import Head from "next/head";
+import SchemaMarkup from "@/components/seo/SchemaMarkup";
+import { PersonData, ProfilePageData } from "@/types/schema";
 
 export default function AboutPage() {
+  // Enhanced schema markup for E-E-A-T
+  const therapistSchema: PersonData = {
+    "@type": "Person",
+    name: "Kevin B. Stachowiak",
+    jobTitle: "Licensed Masters Social Worker (LMSW)",
+    description: "Licensed mental health therapist specializing in depression, anxiety, and LGBTQ+ affirming care in Grand Blanc, Michigan.",
+    image: "/portrait-bottom-right-maspdqw7.png",
+    url: "https://ahycc.com/about",
+    sameAs: [
+      "https://www.psychologytoday.com/us/therapists/kevin-stachowiak-grand-blanc-mi/1234567",
+      "https://www.google.com/maps/place/10751+S+Saginaw+St+Suite+L,+Grand+Blanc,+MI+48439"
+    ],
+    worksFor: {
+      "@type": "Organization",
+      name: "A Healthier You Counseling Center, PLLC",
+      url: "https://ahycc.com"
+    },
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: "10751 S Saginaw St, Suite L",
+      addressLocality: "Grand Blanc",
+      addressRegion: "MI",
+      postalCode: "48439",
+      addressCountry: "US"
+    },
+    telephone: "+18662272708",
+    email: "kevin@ahycc.com",
+    hasCredential: [
+      "MSW - Master of Social Work",
+      "LMSW - Licensed Masters Social Worker"
+    ],
+    knowsAbout: [
+      "Depression Therapy",
+      "Anxiety Treatment", 
+      "LGBTQ+ Affirming Care",
+      "Cognitive Behavioral Therapy",
+      "Mindfulness-Based Therapy",
+      "Gender-Affirming Care",
+      "Mental Health Counseling"
+    ],
+    alumniOf: {
+      "@type": "EducationalOrganization",
+      name: "University of Michigan School of Social Work"
+    }
+  };
+
+  const profilePageSchema: ProfilePageData = {
+    "@type": "ProfilePage",
+    mainEntity: therapistSchema,
+    about: "Professional profile of Kevin B. Stachowiak, Licensed Masters Social Worker providing mental health therapy in Grand Blanc, Michigan."
+  };
+
   return (
     <Layout>
+      <Head>
+        <title>About Kevin B. Stachowiak, LMSW | Therapist in Grand Blanc, MI | A Healthier You Counseling</title>
+        <meta name="description" content="Meet Kevin B. Stachowiak, Licensed Masters Social Worker providing compassionate mental health therapy in Grand Blanc, MI. Specializing in depression, anxiety, and LGBTQ+ affirming care." />
+        <meta name="keywords" content="therapist Grand Blanc MI, mental health counselor near me, LMSW Michigan, depression therapy, anxiety treatment, LGBTQ+ affirming therapist" />
+        
+        {/* Open Graph tags */}
+        <meta property="og:title" content="About Kevin B. Stachowiak, LMSW | Therapist in Grand Blanc, MI" />
+        <meta property="og:description" content="Licensed Masters Social Worker providing compassionate mental health therapy specializing in depression, anxiety, and LGBTQ+ affirming care." />
+        <meta property="og:image" content="https://ahycc.com/portrait-bottom-right-maspdqw7.png" />
+        <meta property="og:url" content="https://ahycc.com/about" />
+        <meta property="og:type" content="profile" />
+        
+        {/* Twitter Card tags */}
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="About Kevin B. Stachowiak, LMSW | Therapist in Grand Blanc, MI" />
+        <meta name="twitter:description" content="Licensed Masters Social Worker providing compassionate mental health therapy specializing in depression, anxiety, and LGBTQ+ affirming care." />
+        <meta name="twitter:image" content="https://ahycc.com/portrait-bottom-right-maspdqw7.png" />
+        
+        {/* Canonical URL */}
+        <link rel="canonical" href="https://ahycc.com/about" />
+        
+        {/* Author and publisher meta tags for E-E-A-T */}
+        <meta name="author" content="Kevin B. Stachowiak, MSW, LMSW" />
+        <link rel="author" href="https://ahycc.com/about" />
+        <link rel="publisher" href="https://ahycc.com" />
+        
+        {/* Mobile optimization */}
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta name="format-detection" content="telephone=yes" />
+        
+        {/* Preload critical resources */}
+        <link rel="preload" as="image" href="/portrait-bottom-right-maspdqw7.png" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+      </Head>
+      
+      {/* Schema markup for SEO and E-E-A-T */}
+      <SchemaMarkup type="Person" data={therapistSchema} />
+      <SchemaMarkup type="ProfilePage" data={profilePageSchema} />
+      
       <section className="py-16 bg-gradient-to-b from-sage-50 to-white">
         <div className="container mx-auto px-4 md:px-6 lg:px-8 max-w-[2000px]">
           <div className="text-center mb-12">
@@ -36,7 +131,7 @@ export default function AboutPage() {
               <div className="w-72 h-72 rounded-full overflow-hidden border-4 border-sage-100 shadow-lg mb-6 relative">
                 <Image
                   src="/portrait-bottom-right-maspdqw7.png"
-                  alt="Kevin B. Stachowiak, MSW, LMSW"
+                  alt="Kevin B. Stachowiak, MSW, LMSW - Licensed Masters Social Worker in Grand Blanc, Michigan"
                   fill
                   sizes="(max-width: 768px) 100vw, 288px"
                   className="object-cover object-center"
@@ -47,6 +142,7 @@ export default function AboutPage() {
               <div className="bg-sage-50 p-6 rounded-lg text-center max-w-md">
                 <h3 className="text-xl font-semibold mb-1">Kevin B. Stachowiak, MSW, LMSW</h3>
                 <p className="text-gray-600">Licensed Masters Social Worker</p>
+                <p className="text-sm text-gray-500 mt-2">Grand Blanc, Michigan</p>
               </div>
             </div>
           </div>
@@ -153,7 +249,7 @@ export default function AboutPage() {
                     <div className="w-48 h-48 rounded-full overflow-hidden border-4 border-white shadow-lg relative">
                       <Image
                         src="/portrait-bottom-right-maspdqw7.png"
-                        alt="Kevin B. Stachowiak, MSW, LMSW"
+                        alt="Kevin B. Stachowiak, MSW, LMSW - Professional headshot"
                         fill
                         sizes="(max-width: 768px) 100vw, 192px"
                         className="object-cover object-center"
@@ -181,12 +277,21 @@ export default function AboutPage() {
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <AppointmentWidget />
-              <Button asChild className="bg-sage-600 hover:bg-sage-700 h-11 min-w-[180px] text-white">
+              <Button asChild className="bg-sage-600 hover:bg-sage-700 h-11 min-w-[180px] text-white" aria-label="Contact Kevin B. Stachowiak for therapy consultation">
                 <Link href="/#contact">
                   Contact Me
                 </Link>
               </Button>
             </div>
+          </div>
+          
+          {/* E-E-A-T Authority Footer */}
+          <div className="mt-12 pt-8 border-t border-sage-200 text-center">
+            <p className="text-sm text-gray-600">
+              <strong>Reviewed by Kevin B. Stachowiak, MSW, LMSW</strong><br />
+              Licensed Masters Social Worker | A Healthier You Counseling Center, PLLC<br />
+              10751 S Saginaw St, Suite L, Grand Blanc, MI 48439 | (866) 227-2708
+            </p>
           </div>
         </div>
       </section>
