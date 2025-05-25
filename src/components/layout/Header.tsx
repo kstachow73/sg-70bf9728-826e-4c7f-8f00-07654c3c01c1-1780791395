@@ -50,12 +50,13 @@ export default function Header() {
     { href: '/insurance-fees', label: 'Insurance & Fees' },
     { href: '/credentials', label: 'Credentials' },
     { href: '/client-portal', label: 'Client Portal' },
-    { href: '/privacy-policy', label: 'Privacy Policy' }
+    { href: '/privacy-policy', label: 'Privacy Policy' },
+    { href: '/terms-of-service', label: 'Terms of Service' }
   ];
 
   const toolsItems = [
-    { href: '/client-intake', label: 'Client Intake' },
-    { href: '/insurance-verification', label: 'Insurance Check' },
+    { href: '/client-intake', label: 'Client Intake Form' },
+    { href: '/insurance-verification', label: 'Insurance Verification' },
     { href: '/mood-assessment', label: 'Mental Health Assessment' },
     { href: '/progress-tracker', label: 'Progress Tracker' }
   ];
@@ -83,7 +84,7 @@ export default function Header() {
               <button className="text-sage-700 hover:text-sage-900 font-medium transition-colors">
                 Patient Info
               </button>
-              <div className="absolute top-full left-0 mt-2 w-48 bg-white rounded-md shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200">
+              <div className="absolute top-full left-0 mt-2 w-52 bg-white rounded-md shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
                 <div className="py-2">
                   {patientInfoItems.map((item) => (
                     <Link
@@ -103,7 +104,7 @@ export default function Header() {
               <button className="text-sage-700 hover:text-sage-900 font-medium transition-colors">
                 Tools
               </button>
-              <div className="absolute top-full left-0 mt-2 w-48 bg-white rounded-md shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200">
+              <div className="absolute top-full left-0 mt-2 w-56 bg-white rounded-md shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
                 <div className="py-2">
                   {toolsItems.map((item) => (
                     <Link
@@ -132,13 +133,14 @@ export default function Header() {
               variant="outline"
               size="sm"
               onClick={handlePhoneClick}
+              className="border-sage-300 text-sage-700 hover:bg-sage-50"
             >
               <Phone className="h-4 w-4 mr-2" />
               (866) 227-2708
             </Button>
             <Button
               size="sm"
-              className="bg-sage-600 hover:bg-sage-700"
+              className="bg-sage-600 hover:bg-sage-700 text-white"
               onClick={handleScheduleClick}
             >
               <Calendar className="h-4 w-4 mr-2" />
@@ -198,7 +200,7 @@ export default function Header() {
               
               {/* Mobile Tools Section */}
               <div className="border-t pt-2 mt-2">
-                <p className="px-3 py-1 text-sm font-semibold text-sage-900">Tools</p>
+                <p className="px-3 py-1 text-sm font-semibold text-sage-900">Tools & Forms</p>
                 {toolsItems.map((item) => (
                   <Link
                     key={item.href}
@@ -216,7 +218,7 @@ export default function Header() {
                 <Button
                   variant="outline"
                   size="sm"
-                  className="w-full"
+                  className="w-full border-sage-300 text-sage-700 hover:bg-sage-50"
                   onClick={() => {
                     handlePhoneClick();
                     setIsMenuOpen(false);
@@ -227,7 +229,7 @@ export default function Header() {
                 </Button>
                 <Button
                   size="sm"
-                  className="w-full bg-sage-600 hover:bg-sage-700"
+                  className="w-full bg-sage-600 hover:bg-sage-700 text-white"
                   onClick={() => {
                     handleScheduleClick();
                     setIsMenuOpen(false);
