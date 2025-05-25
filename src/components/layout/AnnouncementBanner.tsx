@@ -44,20 +44,20 @@ const AnnouncementBannerComponent = () => {
                 className="object-cover w-full h-full"
               />
             </div>
-            <div className="text-center md:text-left min-w-0">
+            <div className="text-center md:text-left">
               <p className="text-sm md:text-base font-bold text-gray-900 whitespace-nowrap">
                 Kevin B. Stachowiak, LMSW
               </p>
-              <div className="flex items-center text-xs md:text-sm text-gray-600 flex-nowrap">
-                <span className="font-medium flex-shrink-0">Grand Blanc, MI</span>
-                <span className="mx-1 flex-shrink-0">•</span>
+              <p className="text-xs md:text-sm text-gray-600" style={{ whiteSpace: 'nowrap' }}>
+                <span className="font-medium">Grand Blanc, MI</span>
+                <span className="mx-1">•</span>
                 <a 
                   href="tel:+18662272708" 
-                  className="font-bold text-sage-600 hover:text-sage-700 transition-colors flex-shrink-0"
+                  className="font-bold text-sage-600 hover:text-sage-700 transition-colors"
                 >
                   (866) 227-2708
                 </a>
-              </div>
+              </p>
             </div>
           </div>
         </div>
