@@ -42,7 +42,7 @@ export default function Header() {
     { href: '/resources', label: 'Resources' },
     { href: '/blog', label: 'Blog' },
     { href: '/faq', label: 'FAQ' },
-    { href: '/contact', label: 'Contact' }
+    { href: '/#contact', label: 'Contact' }
   ];
 
   const patientInfoItems = [
