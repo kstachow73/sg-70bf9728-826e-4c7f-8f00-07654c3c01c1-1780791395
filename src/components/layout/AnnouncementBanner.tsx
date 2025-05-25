@@ -10,10 +10,10 @@ const AnnouncementBannerComponent = () => {
   if (!isVisible) return null;
 
   return (
-    <div className="fixed top-0 left-0 right-0 z-50 bg-gradient-to-r from-sage-50 via-sage-100 to-sage-50 py-2">
+    <div className="fixed top-0 left-0 right-0 z-50 bg-gradient-to-r from-sage-50 via-sage-100 to-sage-50 py-2 border-b border-sage-200">
       <div className="container mx-auto px-4 md:px-6 lg:px-8">
-        <div className="flex flex-col md:flex-row items-center justify-between">
-          <div className="flex items-center space-x-4 mb-2 md:mb-0">
+        <div className="flex flex-col md:flex-row items-center justify-between gap-3">
+          <div className="flex items-center space-x-3">
             <div className="flex-shrink-0">
               <Image 
                 src="/ahycc-transparent-logo-mar6gb1g.png"
@@ -25,7 +25,7 @@ const AnnouncementBannerComponent = () => {
               />
             </div>
             <div className="text-center md:text-left">
-              <h1 className="text-lg md:text-xl lg:text-2xl font-bold text-gray-900">
+              <h1 className="text-lg md:text-xl lg:text-2xl font-bold text-gray-900 leading-tight">
                 A Healthier You Counseling Center
               </h1>
               <p className="text-sm md:text-base text-sage-600 font-medium">
