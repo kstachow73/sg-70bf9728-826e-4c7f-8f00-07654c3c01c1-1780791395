@@ -44,7 +44,7 @@ export default function Hero() {
                 </span>
               </h1>
               
-              <p className="text-xl md:text-2xl text-sage-700 font-semibold mb-8">
+              <p className="text-xl md:text-2xl text-sage-700 font-semibold mb-8 text-center">
                 "helping you to thrive, not just survive"
               </p>
               
