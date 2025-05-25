@@ -7,7 +7,7 @@ import Link from "next/link";
 import Image from "next/image";
 import Head from "next/head";
 import SchemaMarkup from "@/components/seo/SchemaMarkup";
-import { PersonData, ProfilePageData } from "@/types/schema";
+import { PersonData } from "@/types/schema";
 
 export default function AboutPage() {
   // Enhanced schema markup for E-E-A-T
@@ -56,12 +56,6 @@ export default function AboutPage() {
     }
   };
 
-  const profilePageSchema: ProfilePageData = {
-    "@type": "ProfilePage",
-    mainEntity: therapistSchema,
-    about: "Professional profile of Kevin B. Stachowiak, Licensed Masters Social Worker providing mental health therapy in Grand Blanc, Michigan."
-  };
-
   return (
     <Layout>
       <Head>
@@ -102,7 +96,6 @@ export default function AboutPage() {
       
       {/* Schema markup for SEO and E-E-A-T */}
       <SchemaMarkup type="Person" data={therapistSchema} />
-      <SchemaMarkup type="ProfilePage" data={profilePageSchema} />
       
       <section className="py-16 bg-gradient-to-b from-sage-50 to-white">
         <div className="container mx-auto px-4 md:px-6 lg:px-8 max-w-[2000px]">

@@ -13,6 +13,8 @@ export interface LocalBusinessData {
   openingHours?: string;
   image?: string;
   sameAs?: string[];
+  email?: string;
+  hasOfferCatalog?: any;
 }
 
 export interface PostalAddressData {
@@ -82,6 +84,7 @@ export interface PersonReferenceData {
   "@type": "Person";
   name: string;
   url?: string;
+  jobTitle?: string;
 }
 
 export interface PublisherData {
@@ -124,6 +127,10 @@ export interface ServiceData {
   audience?: string;
   serviceType?: string;
   areaServed?: string;
+  availableChannel?: {
+    "@type": string;
+    serviceType: string;
+  };
 }
 
 export type ServiceProviderData = OrganizationReferenceData | PersonReferenceData;
@@ -175,6 +182,34 @@ export interface EventData {
   url?: string;
 }
 
+// Add PersonData interface for the about page
+export interface PersonData {
+  "@type": "Person";
+  name: string;
+  jobTitle: string;
+  description: string;
+  image?: string;
+  url?: string;
+  sameAs?: string[];
+  worksFor?: OrganizationReferenceData;
+  address?: PostalAddressData;
+  telephone?: string;
+  email?: string;
+  hasCredential?: string[];
+  knowsAbout?: string[];
+  alumniOf?: {
+    "@type": string;
+    name: string;
+  };
+}
+
+// Add ProfilePageData interface for the about page
+export interface ProfilePageData {
+  "@type": "ProfilePage";
+  mainEntity: PersonData;
+  about: string;
+}
+
 export type SchemaData = 
   | LocalBusinessData 
   | WebSiteData 
@@ -185,7 +220,9 @@ export type SchemaData =
   | OrganizationData
   | BreadcrumbListData
   | ReviewData
-  | EventData;
+  | EventData
+  | PersonData
+  | ProfilePageData;
 
 export interface SchemaMarkupProps {
   type: keyof typeof schemaTypes;
@@ -202,7 +239,8 @@ const schemaTypes = {
   Organization: "Organization",
   BreadcrumbList: "BreadcrumbList",
   Review: "Review",
-  Event: "Event"
+  Event: "Event",
+  ProfilePage: "ProfilePage"
 } as const;
 
 // Blog post types for consistency
