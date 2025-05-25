@@ -37,17 +37,17 @@ export default function Header() {
     { href: '/', label: 'Home' },
     { href: '/about', label: 'About' },
     { href: '/services', label: 'Services' },
+    { href: '/telehealth', label: 'Telehealth' },
     { href: '/resources', label: 'Resources' },
+    { href: '/blog', label: 'Blog' },
+    { href: '/faq', label: 'FAQ' },
+    { href: '/new-clients', label: 'New Clients' },
     { href: '/#contact', label: 'Contact' }
   ];
 
   const moreMenuItems = [
-    { href: '/telehealth', label: 'Telehealth' },
     { href: '/therapy-approaches', label: 'Therapy Approaches' },
-    { href: '/blog', label: 'Blog' },
-    { href: '/faq', label: 'FAQ' },
     { href: '/reviews', label: 'Reviews' },
-    { href: '/new-clients', label: 'New Clients' },
     { href: '/insurance-fees', label: 'Insurance & Fees' },
     { href: '/credentials', label: 'Credentials' },
     { href: '/client-portal', label: 'Client Portal' },
@@ -66,12 +66,12 @@ export default function Header() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
           {/* Desktop Navigation */}
-          <nav className="hidden lg:flex items-center space-x-8">
+          <nav className="hidden lg:flex items-center space-x-6">
             {mainNavigationItems.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
-                className="text-sage-700 hover:text-sage-900 font-medium transition-colors text-base"
+                className="text-sage-700 hover:text-sage-900 font-medium transition-colors text-sm whitespace-nowrap"
               >
                 {item.label}
               </Link>
@@ -79,7 +79,7 @@ export default function Header() {
             
             {/* More Dropdown */}
             <div className="relative group">
-              <button className="flex items-center text-sage-700 hover:text-sage-900 font-medium transition-colors text-base">
+              <button className="flex items-center text-sage-700 hover:text-sage-900 font-medium transition-colors text-sm">
                 More
                 <ChevronDown className="ml-1 h-4 w-4" />
               </button>
