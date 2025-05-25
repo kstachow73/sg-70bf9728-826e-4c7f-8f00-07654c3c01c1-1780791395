@@ -3,7 +3,7 @@
 
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
-import { ArrowRight, MapPin, Calendar, Phone } from "lucide-react";
+import { ArrowRight, Calendar, Phone } from "lucide-react";
 import ClientOnlyWithFallback from "@/components/ClientOnlyWithFallback";
 import Image from "next/image";
 import { useState, useEffect, useCallback } from "react";
@@ -121,27 +121,26 @@ export default function Hero() {
                 }
               >
                 {isClient && (
-                  <div className="w-full h-full bg-gradient-to-br from-sage-100 to-sage-200 flex items-center justify-center">
-                    <div className="text-center p-8">
-                      <div className="w-32 h-32 rounded-full overflow-hidden border-4 border-white shadow-lg mx-auto mb-6 relative">
-                        <Image
-                          src="/portrait-bottom-right-maspdqw7.png"
-                          alt="Kevin B. Stachowiak, MSW, LMSW"
-                          fill
-                          sizes="128px"
-                          className="object-cover object-center"
-                          priority
-                        />
-                      </div>
-                      <h3 className="text-2xl font-bold text-gray-900 mb-2">Kevin B. Stachowiak, LMSW</h3>
-                      <p className="text-lg text-sage-700 font-medium mb-4">Licensed Masters Social Worker</p>
-                      <div className="bg-white/90 backdrop-blur-sm p-4 rounded-lg shadow-md">
-                        <p className="text-gray-700 italic mb-2">
-                          "My goal is to help you develop the resilience and skills that allow you to truly thrive."
+                  <div className="w-full h-full relative">
+                    <Image
+                      src="https://images.unsplash.com/photo-1551836022-deb4988cc6c0?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80"
+                      alt="Professional therapy office environment in Grand Blanc, Michigan"
+                      fill
+                      sizes="(max-width: 768px) 100vw, 50vw"
+                      className="object-cover"
+                      priority
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-sage-900/40 via-transparent to-transparent"></div>
+                    <div className="absolute bottom-8 left-8 right-8">
+                      <div className="bg-white/95 backdrop-blur-sm p-6 rounded-lg shadow-lg">
+                        <h3 className="text-xl font-bold text-gray-900 mb-2">Professional Therapy Environment</h3>
+                        <p className="text-gray-700 mb-3">
+                          A comfortable, confidential space designed to support your healing journey.
                         </p>
-                        <div className="flex items-center justify-center text-sm text-gray-600">
-                          <MapPin className="h-4 w-4 mr-1" />
-                          <span>Grand Blanc, MI</span>
+                        <div className="flex items-center text-sm text-gray-600">
+                          <span className="font-medium">Located in Grand Blanc, MI</span>
+                          <span className="mx-2">•</span>
+                          <span>In-Person & Telehealth Available</span>
                         </div>
                       </div>
                     </div>
