@@ -45,7 +45,7 @@ export default function Hero() {
               </h1>
               
               <p className="text-xl md:text-2xl text-sage-700 font-semibold mb-8">
-                Empowering You to Thrive, Not Just Survive
+                "helping you to thrive, not just survive"
               </p>
               
               <p className="text-lg text-gray-700 mb-10 max-w-xl mx-auto md:mx-0 leading-relaxed">
