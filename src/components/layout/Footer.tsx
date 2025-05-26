@@ -1,3 +1,4 @@
+
 import Link from "next/link";
 import Image from "next/image";
 import { Facebook, Instagram, Twitter, Mail, Phone, MapPin } from "lucide-react";
@@ -7,7 +8,6 @@ import { useEffect, useState } from "react";
 
 export default function Footer() {
   const [currentYear, setCurrentYear] = useState(2024);
-  const address = "10751 S. Saginaw Street, Suite L, Grand Blanc, MI 48439";
   const googleMapsApiKey = process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY || "";
 
   useEffect(() => {
@@ -200,11 +200,18 @@ export default function Footer() {
         {/* Map */}
         <div className="mt-12 rounded-lg overflow-hidden shadow-md">
           <ClientSideGoogleMap 
-            address={address}
             height="300px"
-            width="100%"
+            center={{ lat: 42.927563, lng: -83.628977 }}
             zoom={15}
             apiKey={googleMapsApiKey}
+            showInfoWindow={true}
+            businessInfo={{
+              name: "A Healthier You Counseling Center",
+              address: "10751 S. Saginaw Street, Suite L, Grand Blanc, MI 48439",
+              phone: "(866) 227-2708",
+              hours: "Mon-Fri: 9:00 AM - 5:00 PM",
+              website: "https://3000-5255a4b4-406b-41bc-bd05-ccf103217ba7.h1100.daytona.work"
+            }}
           />
         </div>
         
