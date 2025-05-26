@@ -1,5 +1,5 @@
 
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, useCallback } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -95,28 +95,7 @@ export default function RiskPhraseDetection() {
   const [isMonitoring, setIsMonitoring] = useState(true);
   const alertShownRef = useRef(false);
 
-  useEffect(() => {
-    if (isMonitoring && inputText.trim()) {
-      analyzeText(inputText);
-    } else {
-      setDetectedRisks([]);
-      setHighestSeverity(null);
-    }
-  }, [inputText, isMonitoring]);
-
-  useEffect(() => {
-    if (highestSeverity === "high" && !alertShownRef.current) {
-      setShowCrisisIntervention(true);
-      alertShownRef.current = true;
-      
-      // Reset the alert flag after a delay to allow re-triggering
-      setTimeout(() => {
-        alertShownRef.current = false;
-      }, 5000);
-    }
-  }, [highestSeverity]);
-
-  const analyzeText = (text: string) => {
+  const analyzeText = useCallback((text: string) => {
     const lowerText = text.toLowerCase();
     const detected: RiskPhrase[] = [];
     let maxSeverity: "high" | "medium" | "low" | null = null;
@@ -134,7 +113,28 @@ export default function RiskPhraseDetection() {
 
     setDetectedRisks(detected);
     setHighestSeverity(maxSeverity);
-  };
+  }, []);
+
+  useEffect(() => {
+    if (isMonitoring && inputText.trim()) {
+      analyzeText(inputText);
+    } else {
+      setDetectedRisks([]);
+      setHighestSeverity(null);
+    }
+  }, [inputText, isMonitoring, analyzeText]);
+
+  useEffect(() => {
+    if (highestSeverity === "high" && !alertShownRef.current) {
+      setShowCrisisIntervention(true);
+      alertShownRef.current = true;
+      
+      // Reset the alert flag after a delay to allow re-triggering
+      setTimeout(() => {
+        alertShownRef.current = false;
+      }, 5000);
+    }
+  }, [highestSeverity]);
 
   const getSeverityWeight = (severity: "high" | "medium" | "low"): number => {
     switch (severity) {
