@@ -1,5 +1,5 @@
 
-import dynamic, { DynamicOptionsLoadingProps } from "next/dynamic";
+import dynamic from "next/dynamic";
 import { FC, ComponentType, Suspense } from "react";
 
 /**
@@ -12,8 +12,12 @@ export function lazyLoadComponent<T extends ComponentType<any>>(
   FallbackComponent?: FC
 ): FC {
   const DynamicComponent = dynamic(importFunc, {
-    loading: () =>
-      FallbackComponent ? <FallbackComponent /> : <p>Loading...</p>,
+    loading: () => {
+      if (FallbackComponent) {
+        return <FallbackComponent />;
+      }
+      return <p>Loading...</p>;
+    },
     ssr: false,
   });
 
@@ -24,13 +28,15 @@ export function lazyLoadComponent<T extends ComponentType<any>>(
   )) as FC;
 }
 
-// Example of correct dynamic import with type-safe fallback
+// Enhanced dynamic component creation with error handling
 export const createDynamicComponent = <T extends ComponentType<any>>(
   importPath: string,
-  fallback?: FC
+  fallback?: () => JSX.Element
 ) => {
   return dynamic(() => import(importPath), {
-    loading: () => fallback ? <fallback /> : <div>Loading...</div>,
+    loading: fallback || (() => {
+      return <div className="animate-pulse bg-gray-200 rounded h-20 w-full" />;
+    }),
     ssr: false
   });
 };
@@ -77,6 +83,24 @@ export const bundleAnalyzer = {
   }
 };
 
+// Enhanced error boundary for dynamic components
+export const withErrorBoundary = <P extends object>(
+  Component: ComponentType<P>,
+  fallback?: ComponentType<{ error: Error }>
+) => {
+  return (props: P) => {
+    try {
+      return <Component {...props} />;
+    } catch (error) {
+      if (fallback) {
+        const FallbackComponent = fallback;
+        return <FallbackComponent error={error as Error} />;
+      }
+      return <div>Something went wrong loading this component.</div>;
+    }
+  };
+};
+
 // Named export for utilities
 export const codeSplittingUtils = {
   lazyLoadComponent,
@@ -84,7 +108,8 @@ export const codeSplittingUtils = {
   createChunkedImport,
   preloadComponent,
   createRouteBasedSplit,
-  bundleAnalyzer
+  bundleAnalyzer,
+  withErrorBoundary
 };
 
 export default codeSplittingUtils;

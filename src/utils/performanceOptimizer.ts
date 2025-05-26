@@ -15,7 +15,7 @@ export const useThrottle = <T extends (...args: any[]) => any>(
   const lastRun = useRef(Date.now());
   const callbackRef = useRef(callback);
   
-  // Update the callback ref when callback changes
+  // Update callback ref when callback changes
   useEffect(() => {
     callbackRef.current = callback;
   }, [callback]);
@@ -27,7 +27,7 @@ export const useThrottle = <T extends (...args: any[]) => any>(
         lastRun.current = Date.now();
       }
     }) as T,
-    [delay] // Only depend on delay, callback is tracked via ref
+    [delay] // Only delay in dependencies, callback tracked via ref
   );
 };
 
@@ -38,7 +38,7 @@ export const useDebounce = <T extends (...args: any[]) => any>(
   const timeoutRef = useRef<NodeJS.Timeout>();
   const callbackRef = useRef(callback);
   
-  // Update the callback ref when callback changes
+  // Update callback ref when callback changes
   useEffect(() => {
     callbackRef.current = callback;
   }, [callback]);
@@ -50,7 +50,7 @@ export const useDebounce = <T extends (...args: any[]) => any>(
       }
       timeoutRef.current = setTimeout(() => callbackRef.current(...args), delay);
     }) as T,
-    [delay] // Only depend on delay, callback is tracked via ref
+    [delay] // Only delay in dependencies, callback tracked via ref
   );
 };
 
@@ -58,8 +58,8 @@ export const useMemoizedValue = <T>(
   factory: () => T,
   deps: React.DependencyList
 ): T => {
-  // Include factory in dependencies array to ensure it updates when factory changes
-  return useMemo(factory, [factory, ...deps]);
+  // Fixed: Include factory in dependencies to ensure updates
+  return useMemo(() => factory(), [factory, ...deps]);
 };
 
 export const useIntersectionObserver = (
@@ -67,6 +67,12 @@ export const useIntersectionObserver = (
   options: IntersectionObserverInit = {}
 ) => {
   const [isIntersecting, setIsIntersecting] = useState(false);
+  const optionsRef = useRef(options);
+  
+  // Update options ref when options change
+  useEffect(() => {
+    optionsRef.current = options;
+  }, [options]);
   
   useEffect(() => {
     const element = elementRef.current;
@@ -74,12 +80,12 @@ export const useIntersectionObserver = (
     
     const observer = new IntersectionObserver(
       ([entry]) => setIsIntersecting(entry.isIntersecting),
-      options
+      optionsRef.current
     );
     
     observer.observe(element);
     return () => observer.disconnect();
-  }, [elementRef, options]);
+  }, [elementRef]); // Only elementRef in dependencies, options tracked via ref
   
   return isIntersecting;
 };
@@ -105,12 +111,14 @@ export const useVirtualization = <T>(
     }));
   }, [items, itemHeight, containerHeight, scrollTop]);
   
+  const onScroll = useCallback((e: React.UIEvent<HTMLDivElement>) => {
+    setScrollTop(e.currentTarget.scrollTop);
+  }, []);
+  
   return {
     visibleItems,
     totalHeight: items.length * itemHeight,
-    onScroll: (e: React.UIEvent<HTMLDivElement>) => {
-      setScrollTop(e.currentTarget.scrollTop);
-    }
+    onScroll
   };
 };
 
