@@ -1,4 +1,5 @@
 
+// Bundle optimization utilities
 export const optimizeBundle = {
   // Tree shaking helpers
   importOnlyUsed: <T extends Record<string, any>>(
@@ -108,6 +109,7 @@ export const optimizeBundle = {
   }
 };
 
+// Performance optimization utilities
 export const performanceOptimizations = {
   // Debounce function calls
   debounce: <T extends (...args: any[]) => any>(
@@ -198,4 +200,6 @@ export const performanceOptimizations = {
   }
 };
 
-export default { optimizeBundle, performanceOptimizations };
+// Create a named export for the default export
+const codeOptimizer = { optimizeBundle, performanceOptimizations };
+export default codeOptimizer;

@@ -1,6 +1,9 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState, memo } from 'react';
 
+/**
+ * Hook to debounce a value
+ */
 export const useDebounce = <T>(value: T, delay: number): T => {
   const [debouncedValue, setDebouncedValue] = useState<T>(value);
 
@@ -17,23 +20,35 @@ export const useDebounce = <T>(value: T, delay: number): T => {
   return debouncedValue;
 };
 
+/**
+ * Hook to throttle a function
+ */
 export const useThrottle = <T extends (...args: any[]) => any>(
   callback: T,
   delay: number
 ): T => {
   const lastRun = useRef(Date.now());
+  const savedCallback = useRef(callback);
+
+  // Update the callback ref when it changes
+  useEffect(() => {
+    savedCallback.current = callback;
+  }, [callback]);
 
   return useCallback(
     ((...args) => {
       if (Date.now() - lastRun.current >= delay) {
-        callback(...args);
+        savedCallback.current(...args);
         lastRun.current = Date.now();
       }
     }) as T,
-    [callback, delay]
+    [delay]
   );
 };
 
+/**
+ * Hook to memoize a callback
+ */
 export const useMemoizedCallback = <T extends (...args: any[]) => any>(
   callback: T,
   deps: React.DependencyList
@@ -41,6 +56,9 @@ export const useMemoizedCallback = <T extends (...args: any[]) => any>(
   return useCallback(callback, deps);
 };
 
+/**
+ * Hook for optimized state updates
+ */
 export const useOptimizedState = <T>(initialValue: T) => {
   const [state, setState] = useState(initialValue);
   
@@ -54,6 +72,9 @@ export const useOptimizedState = <T>(initialValue: T) => {
   return [state, optimizedSetState] as const;
 };
 
+/**
+ * Hook to observe element intersection with viewport
+ */
 export const useIntersectionObserver = (
   elementRef: React.RefObject<Element>,
   options?: IntersectionObserverInit
@@ -76,6 +97,9 @@ export const useIntersectionObserver = (
   return isIntersecting;
 };
 
+/**
+ * Hook to preload images
+ */
 export const useImagePreloader = (imageSrcs: string[]) => {
   const [loadedImages, setLoadedImages] = useState<Set<string>>(new Set());
 
@@ -98,6 +122,9 @@ export const useImagePreloader = (imageSrcs: string[]) => {
   return loadedImages;
 };
 
+/**
+ * Utility to memoize a function with time-to-live
+ */
 export const memoizeWithTTL = <T extends (...args: any[]) => any>(
   fn: T,
   ttl: number = 5 * 60 * 1000
@@ -122,6 +149,9 @@ export const memoizeWithTTL = <T extends (...args: any[]) => any>(
   }) as T;
 };
 
+/**
+ * Utility to create an optimized component
+ */
 export const createOptimizedComponent = <P extends object>(
   Component: React.ComponentType<P>,
   areEqual?: (prevProps: P, nextProps: P) => boolean
@@ -129,6 +159,9 @@ export const createOptimizedComponent = <P extends object>(
   return memo(Component, areEqual);
 };
 
+/**
+ * Hook for virtualized lists
+ */
 export const useVirtualization = <T>(
   items: T[],
   itemHeight: number,
@@ -159,10 +192,15 @@ export const useVirtualization = <T>(
   return { visibleItems, handleScroll };
 };
 
+/**
+ * Hook to detect media queries
+ */
 export const useMediaQuery = (query: string): boolean => {
   const [matches, setMatches] = useState(false);
 
   useEffect(() => {
+    if (typeof window === 'undefined') return;
+    
     const media = window.matchMedia(query);
     if (media.matches !== matches) {
       setMatches(media.matches);
@@ -175,6 +213,9 @@ export const useMediaQuery = (query: string): boolean => {
   return matches;
 };
 
+/**
+ * Hook for localStorage with type safety
+ */
 export const useLocalStorage = <T>(key: string, initialValue: T) => {
   const [storedValue, setStoredValue] = useState<T>(() => {
     if (typeof window === 'undefined') {
@@ -204,6 +245,9 @@ export const useLocalStorage = <T>(key: string, initialValue: T) => {
   return [storedValue, setValue] as const;
 };
 
+/**
+ * Hook for sessionStorage with type safety
+ */
 export const useSessionStorage = <T>(key: string, initialValue: T) => {
   const [storedValue, setStoredValue] = useState<T>(() => {
     if (typeof window === 'undefined') {

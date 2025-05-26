@@ -8,22 +8,24 @@ interface LazyComponentWrapperProps {
   children: React.ReactNode;
 }
 
-const DefaultFallback = () => (
-  <div className="animate-pulse bg-gray-200 h-32 rounded-lg" />
-);
+const DefaultFallback = memo(function DefaultFallback() {
+  return <div className="animate-pulse bg-gray-200 h-32 rounded-lg" />;
+});
 
-const DefaultErrorFallback = ({ error, resetErrorBoundary }: any) => (
-  <div className="p-4 border border-red-200 rounded-lg bg-red-50">
-    <h3 className="text-red-800 font-semibold">Component failed to load</h3>
-    <p className="text-red-600 text-sm mt-1">{error.message}</p>
-    <button 
-      onClick={resetErrorBoundary}
-      className="mt-2 px-3 py-1 bg-red-600 text-white rounded text-sm hover:bg-red-700"
-    >
-      Retry
-    </button>
-  </div>
-);
+const DefaultErrorFallback = memo(function DefaultErrorFallback({ error, resetErrorBoundary }: any) {
+  return (
+    <div className="p-4 border border-red-200 rounded-lg bg-red-50">
+      <h3 className="text-red-800 font-semibold">Component failed to load</h3>
+      <p className="text-red-600 text-sm mt-1">{error.message}</p>
+      <button 
+        onClick={resetErrorBoundary}
+        className="mt-2 px-3 py-1 bg-red-600 text-white rounded text-sm hover:bg-red-700"
+      >
+        Retry
+      </button>
+    </div>
+  );
+});
 
 const LazyComponentWrapper = memo(function LazyComponentWrapper({
   fallback = <DefaultFallback />,
@@ -41,6 +43,26 @@ const LazyComponentWrapper = memo(function LazyComponentWrapper({
 
 export default LazyComponentWrapper;
 
+// Wrapper component with display name
+const OptimizedLazyComponent = memo(function OptimizedLazyComponent<P extends object>({
+  LazyComponent,
+  props,
+  options
+}: {
+  LazyComponent: ComponentType<P>;
+  props: P;
+  options?: {
+    fallback?: React.ReactNode;
+    errorFallback?: React.ComponentType<any>;
+  };
+}) {
+  return (
+    <LazyComponentWrapper {...options}>
+      <LazyComponent {...props} />
+    </LazyComponentWrapper>
+  );
+});
+
 // Utility function to create optimized lazy components
 export const createOptimizedLazyComponent = <P extends object>(
   importFn: () => Promise<{ default: ComponentType<P> }>,
@@ -51,12 +73,35 @@ export const createOptimizedLazyComponent = <P extends object>(
 ) => {
   const LazyComponent = lazy(importFn);
   
-  return memo((props: P) => (
-    <LazyComponentWrapper {...options}>
-      <LazyComponent {...props} />
-    </LazyComponentWrapper>
-  ));
+  const WrappedComponent = memo(function WrappedComponent(props: P) {
+    return (
+      <OptimizedLazyComponent
+        LazyComponent={LazyComponent}
+        props={props}
+        options={options}
+      />
+    );
+  });
+  
+  return WrappedComponent;
 };
+
+// Wrapper for performance optimization HOC
+const PerformanceOptimizedComponent = memo(function PerformanceOptimizedComponent<P extends object>({
+  Component,
+  props,
+  fallback
+}: {
+  Component: ComponentType<P>;
+  props: P;
+  fallback?: React.ReactNode;
+}) {
+  return (
+    <LazyComponentWrapper fallback={fallback}>
+      <Component {...props} />
+    </LazyComponentWrapper>
+  );
+});
 
 // HOC for performance optimization
 export const withPerformanceOptimization = <P extends object>(
@@ -76,11 +121,17 @@ export const withPerformanceOptimization = <P extends object>(
   }
   
   if (useLazy) {
-    return (props: P) => (
-      <LazyComponentWrapper fallback={fallback}>
-        <OptimizedComponent {...props} />
-      </LazyComponentWrapper>
-    );
+    const WrappedComponent = memo(function WrappedComponent(props: P) {
+      return (
+        <PerformanceOptimizedComponent
+          Component={OptimizedComponent}
+          props={props}
+          fallback={fallback}
+        />
+      );
+    });
+    
+    return WrappedComponent;
   }
   
   return OptimizedComponent;
