@@ -1,6 +1,6 @@
 
 // START: scroll-based-parallax-layers
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useMemo } from "react";
 import { motion, useScroll, useTransform, useSpring } from "framer-motion";
 
 interface ParallaxLayer {
@@ -42,16 +42,6 @@ export default function ScrollParallax({
     return () => window.removeEventListener("resize", onResize);
   }, []);
 
-  // Create smooth spring animations for each layer
-  const createParallaxTransform = (speed: number) => {
-    const y = useTransform(
-      scrollY,
-      [elementTop - clientHeight, elementTop + clientHeight],
-      [-clientHeight * speed, clientHeight * speed]
-    );
-    return useSpring(y, { stiffness: 100, damping: 30, restDelta: 0.001 });
-  };
-
   return (
     <div 
       ref={containerRef}
@@ -59,13 +49,20 @@ export default function ScrollParallax({
       style={{ height }}
     >
       {layers.map((layer) => {
-        const y = createParallaxTransform(layer.speed);
+        // Create transforms inside the component render for each layer
+        const y = useTransform(
+          scrollY,
+          [elementTop - clientHeight, elementTop + clientHeight],
+          [-clientHeight * layer.speed, clientHeight * layer.speed]
+        );
+        
+        const springY = useSpring(y, { stiffness: 100, damping: 30, restDelta: 0.001 });
         
         return (
           <motion.div
             key={layer.id}
             style={{ 
-              y,
+              y: springY,
               zIndex: layer.zIndex || 1
             }}
             className={`absolute inset-0 ${layer.className || ''}`}
