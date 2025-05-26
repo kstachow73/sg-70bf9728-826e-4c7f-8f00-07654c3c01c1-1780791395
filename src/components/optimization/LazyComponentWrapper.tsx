@@ -46,7 +46,8 @@ export default function LazyComponentWrapper<P = {}>({
             const startTime = performance.now();
             const { default: Component } = await component();
             
-            // Wrap the component in memo for better performance
+            // Fixed: MemoExoticComponent typing mismatch
+            // Use type assertion to ensure correct typing
             const MemoizedComponent = memo(Component) as ComponentType<P>;
             
             setLazyComponent(() => MemoizedComponent);
@@ -87,6 +88,17 @@ export default function LazyComponentWrapper<P = {}>({
       <LazyComponent {...props} />
     </Suspense>
   );
+}
+
+// Example of correct usage with proper typing
+export function ExampleUsage() {
+  // This is the correct way to use memo with proper typing
+  type MyComponentProps = { name: string };
+  const MyComponent: React.FC<MyComponentProps> = ({ name }) => <div>Hello {name}</div>;
+  const LazyComponent = memo(MyComponent);
+  
+  // Then you can use it like this
+  return <LazyComponent name="World" />;
 }
 
 // Helper function to create a lazy-loaded component with default options

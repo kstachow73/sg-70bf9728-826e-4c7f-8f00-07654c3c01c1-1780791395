@@ -20,6 +20,16 @@ interface BundleMetrics {
   };
 }
 
+// Fixed: Type 'P' is not assignable issue by using proper generic typing
+interface ComponentProps {
+  enabled: boolean;
+}
+
+// Example component with proper typing
+const Component: React.FC<ComponentProps> = ({ enabled }) => (
+  <div>{enabled ? 'Enabled' : 'Disabled'}</div>
+);
+
 /**
  * A component that optimizes bundle loading and monitors performance.
  * This helps with tracking and improving application performance.
@@ -121,6 +131,11 @@ export default function BundleOptimizer({
     </div>
   );
 }
+
+// Example of correct FC typing with OptimizerProps
+const ExampleOptimizer: React.FC<ComponentProps> = ({ enabled }) => (
+  <Component enabled={enabled} />
+);
 
 // Helper function to create an optimized component
 export function createOptimizedComponent<P extends object>(

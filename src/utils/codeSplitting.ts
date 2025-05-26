@@ -4,12 +4,12 @@ import dynamic from 'next/dynamic';
 import { DynamicOptionsLoadingProps } from 'next/dynamic';
 
 interface LazyComponentOptions {
-  loading?: (props: DynamicOptionsLoadingProps) => React.ReactNode;
+  loading?: ComponentType<DynamicOptionsLoadingProps>;
   ssr?: boolean;
 }
 
 // Loading spinner component
-const LoadingSpinner = () => (
+const LoadingSpinner: React.FC = () => (
   <div className="flex items-center justify-center p-4">
     <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-sage-600"></div>
   </div>
@@ -22,20 +22,30 @@ export const createLazyComponent = <T extends ComponentType<any>>(
   const { loading, ssr = true } = options;
   
   return dynamic(importFn, {
-    loading: loading || (() => <LoadingSpinner />),
+    loading: loading || LoadingSpinner,
     ssr
   });
 };
 
 export const lazyLoadComponent = <T extends ComponentType<any>>(
   importFn: () => Promise<{ default: T }>,
-  fallback?: (props: DynamicOptionsLoadingProps) => React.ReactNode
+  fallback?: ComponentType<DynamicOptionsLoadingProps>
 ) => {
-  const LoadingFallback = fallback || ((props: DynamicOptionsLoadingProps) => <LoadingSpinner />);
+  const LoadingFallback = fallback || LoadingSpinner;
   
   return dynamic(importFn, {
     loading: LoadingFallback,
     ssr: false
+  });
+};
+
+// Example of correct dynamic import with type-safe fallback
+export const createDynamicComponent = <T extends ComponentType<any>>(
+  importPath: string,
+  fallback?: ComponentType<DynamicOptionsLoadingProps>
+) => {
+  return dynamic(() => import(importPath), {
+    loading: fallback || LoadingSpinner
   });
 };
 
@@ -80,10 +90,11 @@ export const bundleAnalyzer = {
   }
 };
 
-// Fixed: Named export instead of anonymous default
+// Named export instead of anonymous default
 export const codeSplittingUtils = {
   createLazyComponent,
   lazyLoadComponent,
+  createDynamicComponent,
   createChunkedImport,
   preloadComponent,
   createRouteBasedSplit,
