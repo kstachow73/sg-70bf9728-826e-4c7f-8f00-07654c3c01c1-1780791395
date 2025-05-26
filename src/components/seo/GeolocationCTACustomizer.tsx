@@ -15,17 +15,19 @@ interface LocationData {
   isServiceArea: boolean;
 }
 
+interface CTAConditions {
+  maxDistance?: number;
+  serviceArea?: boolean;
+  timeOfDay?: string[];
+  dayOfWeek?: string[];
+}
+
 interface CTAVariation {
   id: string;
   text: string;
   action: string;
   priority: number;
-  conditions: {
-    maxDistance?: number;
-    serviceArea?: boolean;
-    timeOfDay?: string[];
-    dayOfWeek?: string[];
-  };
+  conditions: CTAConditions;
 }
 
 interface GeolocationCTACustomizerProps {
@@ -48,7 +50,8 @@ export default function GeolocationCTACustomizer({ onLocationDetected, onCTAClic
       conditions: {
         maxDistance: 25,
         serviceArea: true,
-        timeOfDay: ["09:00", "17:00"]
+        timeOfDay: ["09:00", "17:00"],
+        dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"]
       }
     },
     {
@@ -59,7 +62,8 @@ export default function GeolocationCTACustomizer({ onLocationDetected, onCTAClic
       conditions: {
         maxDistance: 15,
         serviceArea: true,
-        timeOfDay: ["09:00", "15:00"]
+        timeOfDay: ["09:00", "15:00"],
+        dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"]
       }
     },
     {
@@ -69,7 +73,8 @@ export default function GeolocationCTACustomizer({ onLocationDetected, onCTAClic
       priority: 3,
       conditions: {
         maxDistance: 50,
-        serviceArea: true
+        serviceArea: true,
+        dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"]
       }
     },
     {
@@ -78,7 +83,8 @@ export default function GeolocationCTACustomizer({ onLocationDetected, onCTAClic
       action: "telehealth",
       priority: 4,
       conditions: {
-        serviceArea: false
+        serviceArea: false,
+        dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"]
       }
     },
     {
@@ -87,7 +93,8 @@ export default function GeolocationCTACustomizer({ onLocationDetected, onCTAClic
       action: "callback",
       priority: 5,
       conditions: {
-        timeOfDay: ["17:01", "08:59"]
+        timeOfDay: ["17:01", "08:59"],
+        dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
       }
     }
   ], []);
