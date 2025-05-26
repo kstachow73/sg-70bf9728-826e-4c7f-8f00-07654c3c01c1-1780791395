@@ -1,7 +1,7 @@
 
 // START: scroll-based-parallax-layers
 import { useEffect, useRef, useState } from "react";
-import { motion, useScroll } from "framer-motion";
+import { motion, useScroll, useTransform, useSpring } from "framer-motion";
 
 interface ParallaxLayer {
   id: string;
@@ -18,7 +18,7 @@ interface ScrollParallaxProps {
 }
 
 // Individual layer component to properly scope React hooks
-const ParallaxLayerComponent = ({
+function ParallaxLayerComponent({
   layer,
   elementTop,
   clientHeight,
@@ -28,30 +28,20 @@ const ParallaxLayerComponent = ({
   elementTop: number;
   clientHeight: number;
   scrollY: any;
-}) => {
-  // Calculate the y position based on scroll
-  const calculateY = () => {
-    const scrollPosition = scrollY.get();
-    const fromY = -clientHeight * layer.speed;
-    const toY = clientHeight * layer.speed;
-    
-    // Map the scroll position to the y position
-    const inputRange = [elementTop - clientHeight, elementTop + clientHeight];
-    const outputRange = [fromY, toY];
-    
-    // Simple linear interpolation
-    const progress = (scrollPosition - inputRange[0]) / (inputRange[1] - inputRange[0]);
-    const clampedProgress = Math.min(Math.max(progress, 0), 1);
-    const y = fromY + (toY - fromY) * clampedProgress;
-    
-    return y;
-  };
+}) {
+  // Now we can safely use hooks at the top level of this component
+  const y = useTransform(
+    scrollY,
+    [elementTop - clientHeight, elementTop + clientHeight],
+    [-clientHeight * layer.speed, clientHeight * layer.speed]
+  );
+  
+  const springY = useSpring(y, { stiffness: 100, damping: 30, restDelta: 0.001 });
 
   return (
     <motion.div
-      key={layer.id}
       style={{ 
-        y: scrollY.get() !== null ? calculateY() : 0,
+        y: springY,
         zIndex: layer.zIndex || 1,
         position: "absolute",
         inset: 0
@@ -61,7 +51,7 @@ const ParallaxLayerComponent = ({
       {layer.content}
     </motion.div>
   );
-};
+}
 
 export default function ScrollParallax({ 
   layers, 
@@ -85,17 +75,8 @@ export default function ScrollParallax({
     onResize();
     window.addEventListener("resize", onResize);
     
-    // Set up scroll event listener to force re-render on scroll
-    const handleScroll = () => {
-      // This forces a re-render when scrolling
-      containerRef.current?.setAttribute('data-scroll', window.scrollY.toString());
-    };
-    
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    
     return () => {
       window.removeEventListener("resize", onResize);
-      window.removeEventListener("scroll", handleScroll);
     };
   }, []);
 
