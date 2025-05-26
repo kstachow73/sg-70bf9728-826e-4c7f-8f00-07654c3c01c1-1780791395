@@ -1,5 +1,5 @@
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -85,7 +85,7 @@ export default function MoodJournal({ onEntryAdd, onPatternDetected }: MoodJourn
     return option?.icon || <Meh className="h-5 w-5" />;
   };
 
-  const getWeeklyAverage = () => {
+  const getWeeklyAverage = useCallback(() => {
     const weekAgo = new Date();
     weekAgo.setDate(weekAgo.getDate() - 7);
     
@@ -98,9 +98,9 @@ export default function MoodJournal({ onEntryAdd, onPatternDetected }: MoodJourn
     const avgAnxiety = recentEntries.reduce((sum, entry) => sum + entry.anxiety, 0) / recentEntries.length;
 
     return { mood: avgMood, energy: avgEnergy, anxiety: avgAnxiety };
-  };
+  }, [entries]);
 
-  const detectPatterns = () => {
+  const detectPatterns = useCallback(() => {
     const weeklyAvg = getWeeklyAverage();
     if (!weeklyAvg) return [];
 
@@ -110,12 +110,12 @@ export default function MoodJournal({ onEntryAdd, onPatternDetected }: MoodJourn
     if (weeklyAvg.anxiety > 7) patterns.push("High anxiety levels");
     
     return patterns;
-  };
+  }, [getWeeklyAverage]);
 
   useEffect(() => {
     const patterns = detectPatterns();
     patterns.forEach(pattern => onPatternDetected?.(pattern));
-  }, [entries, onPatternDetected]);
+  }, [detectPatterns, onPatternDetected]);
 
   return (
     <div className="space-y-6">

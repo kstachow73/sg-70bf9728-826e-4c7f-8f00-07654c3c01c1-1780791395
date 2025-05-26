@@ -1,5 +1,5 @@
 
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, useCallback } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -85,34 +85,7 @@ export default function BreathingExercise({ onSessionComplete, onStressReduction
     }
   ];
 
-  const startExercise = (pattern: BreathingPattern) => {
-    setSelectedPattern(pattern);
-    setIsActive(true);
-    setCurrentPhase("inhale");
-    setPhaseTime(0);
-    setCurrentCycle(0);
-    setSessionTime(0);
-  };
-
-  const pauseExercise = () => {
-    setIsActive(false);
-    if (intervalRef.current) {
-      clearInterval(intervalRef.current);
-    }
-  };
-
-  const resetExercise = () => {
-    setIsActive(false);
-    setCurrentPhase("inhale");
-    setPhaseTime(0);
-    setCurrentCycle(0);
-    setSessionTime(0);
-    if (intervalRef.current) {
-      clearInterval(intervalRef.current);
-    }
-  };
-
-  const playBreathingSound = (phase: string) => {
+  const playBreathingSound = useCallback((phase: string) => {
     if (!isSoundEnabled) return;
     
     // Create audio context for breathing sounds
@@ -138,6 +111,33 @@ export default function BreathingExercise({ onSessionComplete, onStressReduction
       
       oscillator.start(audioContext.currentTime);
       oscillator.stop(audioContext.currentTime + 0.5);
+    }
+  }, [isSoundEnabled]);
+
+  const startExercise = (pattern: BreathingPattern) => {
+    setSelectedPattern(pattern);
+    setIsActive(true);
+    setCurrentPhase("inhale");
+    setPhaseTime(0);
+    setCurrentCycle(0);
+    setSessionTime(0);
+  };
+
+  const pauseExercise = () => {
+    setIsActive(false);
+    if (intervalRef.current) {
+      clearInterval(intervalRef.current);
+    }
+  };
+
+  const resetExercise = () => {
+    setIsActive(false);
+    setCurrentPhase("inhale");
+    setPhaseTime(0);
+    setCurrentCycle(0);
+    setSessionTime(0);
+    if (intervalRef.current) {
+      clearInterval(intervalRef.current);
     }
   };
 
@@ -194,7 +194,7 @@ export default function BreathingExercise({ onSessionComplete, onStressReduction
         playBreathingSound("inhale");
       }
     }
-  }, [phaseTime, currentPhase, selectedPattern, isActive, currentCycle, sessionTime, onSessionComplete, onStressReduction]);
+  }, [phaseTime, currentPhase, selectedPattern, isActive, currentCycle, sessionTime, onSessionComplete, onStressReduction, playBreathingSound]);
 
   const getPhaseProgress = () => {
     if (!selectedPattern) return 0;
