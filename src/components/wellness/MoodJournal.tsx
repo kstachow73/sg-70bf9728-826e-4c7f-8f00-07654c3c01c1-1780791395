@@ -1,5 +1,5 @@
 
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useMemo } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -33,6 +33,14 @@ interface MoodJournalProps {
   onPatternDetected?: (pattern: string) => void;
 }
 
+const MOOD_OPTIONS = [
+  { value: "very-happy", label: "Very Happy", icon: <Smile className="h-6 w-6" />, color: "text-green-600" },
+  { value: "happy", label: "Happy", icon: <Smile className="h-5 w-5" />, color: "text-green-500" },
+  { value: "neutral", label: "Neutral", icon: <Meh className="h-5 w-5" />, color: "text-yellow-500" },
+  { value: "sad", label: "Sad", icon: <Frown className="h-5 w-5" />, color: "text-orange-500" },
+  { value: "very-sad", label: "Very Sad", icon: <Frown className="h-6 w-6" />, color: "text-red-500" }
+];
+
 export default function MoodJournal({ onEntryAdd, onPatternDetected }: MoodJournalProps) {
   const [entries, setEntries] = useState<MoodEntry[]>([]);
   const [selectedDate, setSelectedDate] = useState<Date>(new Date());
@@ -43,15 +51,7 @@ export default function MoodJournal({ onEntryAdd, onPatternDetected }: MoodJourn
   const [tags, setTags] = useState("");
   const [viewMode, setViewMode] = useState<"entry" | "calendar" | "insights">("entry");
 
-  const moodOptions = [
-    { value: "very-happy", label: "Very Happy", icon: <Smile className="h-6 w-6" />, color: "text-green-600" },
-    { value: "happy", label: "Happy", icon: <Smile className="h-5 w-5" />, color: "text-green-500" },
-    { value: "neutral", label: "Neutral", icon: <Meh className="h-5 w-5" />, color: "text-yellow-500" },
-    { value: "sad", label: "Sad", icon: <Frown className="h-5 w-5" />, color: "text-orange-500" },
-    { value: "very-sad", label: "Very Sad", icon: <Frown className="h-6 w-6" />, color: "text-red-500" }
-  ];
-
-  const saveEntry = () => {
+  const saveEntry = useCallback(() => {
     if (!currentMood) return;
 
     const newEntry: MoodEntry = {
@@ -67,23 +67,22 @@ export default function MoodJournal({ onEntryAdd, onPatternDetected }: MoodJourn
     setEntries(prev => [...prev, newEntry]);
     onEntryAdd?.(newEntry);
 
-    // Reset form
     setCurrentMood(null);
     setEnergyLevel(5);
     setAnxietyLevel(5);
     setNotes("");
     setTags("");
-  };
+  }, [currentMood, selectedDate, energyLevel, anxietyLevel, notes, tags, onEntryAdd]);
 
-  const getMoodColor = (mood: MoodEntry["mood"]) => {
-    const option = moodOptions.find(opt => opt.value === mood);
+  const getMoodColor = useCallback((mood: MoodEntry["mood"]) => {
+    const option = MOOD_OPTIONS.find(opt => opt.value === mood);
     return option?.color || "text-gray-500";
-  };
+  }, []);
 
-  const getMoodIcon = (mood: MoodEntry["mood"]) => {
-    const option = moodOptions.find(opt => opt.value === mood);
+  const getMoodIcon = useCallback((mood: MoodEntry["mood"]) => {
+    const option = MOOD_OPTIONS.find(opt => opt.value === mood);
     return option?.icon || <Meh className="h-5 w-5" />;
-  };
+  }, []);
 
   const getWeeklyAverage = useCallback(() => {
     const weekAgo = new Date();
@@ -111,6 +110,25 @@ export default function MoodJournal({ onEntryAdd, onPatternDetected }: MoodJourn
     
     return patterns;
   }, [getWeeklyAverage]);
+
+  const tagCounts = useMemo(() => {
+    return entries.reduce((acc, entry) => {
+      entry.tags.forEach(tag => {
+        acc[tag] = (acc[tag] || 0) + 1;
+      });
+      return acc;
+    }, {} as Record<string, number>);
+  }, [entries]);
+
+  const sortedTags = useMemo(() => {
+    return Object.entries(tagCounts)
+      .sort(([,a], [,b]) => b - a)
+      .slice(0, 10);
+  }, [tagCounts]);
+
+  const recentEntries = useMemo(() => {
+    return entries.slice(-5).reverse();
+  }, [entries]);
 
   useEffect(() => {
     const patterns = detectPatterns();
@@ -158,7 +176,7 @@ export default function MoodJournal({ onEntryAdd, onPatternDetected }: MoodJourn
               <div>
                 <label className="text-sm font-medium mb-3 block">How are you feeling today?</label>
                 <div className="grid grid-cols-5 gap-2">
-                  {moodOptions.map((option) => (
+                  {MOOD_OPTIONS.map((option) => (
                     <Button
                       key={option.value}
                       variant={currentMood === option.value ? "default" : "outline"}
@@ -245,7 +263,7 @@ export default function MoodJournal({ onEntryAdd, onPatternDetected }: MoodJourn
               
               <div className="space-y-2">
                 <h3 className="font-medium">Recent Entries</h3>
-                {entries.slice(-5).reverse().map((entry) => (
+                {recentEntries.map((entry) => (
                   <div key={entry.id} className="flex items-center gap-3 p-3 bg-gray-50 rounded-lg">
                     <div className={getMoodColor(entry.mood)}>
                       {getMoodIcon(entry.mood)}
@@ -317,23 +335,11 @@ export default function MoodJournal({ onEntryAdd, onPatternDetected }: MoodJourn
               <div>
                 <h3 className="font-medium mb-3">Most Common Tags</h3>
                 <div className="flex flex-wrap gap-2">
-                  {(() => {
-                    const tagCounts = entries.reduce((acc, entry) => {
-                      entry.tags.forEach(tag => {
-                        acc[tag] = (acc[tag] || 0) + 1;
-                      });
-                      return acc;
-                    }, {} as Record<string, number>);
-
-                    return Object.entries(tagCounts)
-                      .sort(([,a], [,b]) => b - a)
-                      .slice(0, 10)
-                      .map(([tag, count]) => (
-                        <Badge key={tag} variant="secondary">
-                          {tag} ({count})
-                        </Badge>
-                      ));
-                  })()}
+                  {sortedTags.map(([tag, count]) => (
+                    <Badge key={tag} variant="secondary">
+                      {tag} ({count})
+                    </Badge>
+                  ))}
                 </div>
               </div>
             </div>

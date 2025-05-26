@@ -31,6 +31,49 @@ interface BreathingExerciseProps {
   onStressReduction?: (level: number) => void;
 }
 
+const BREATHING_PATTERNS: BreathingPattern[] = [
+  {
+    id: "4-7-8",
+    name: "4-7-8 Technique",
+    description: "Calming technique for anxiety and sleep",
+    inhale: 4,
+    hold: 7,
+    exhale: 8,
+    cycles: 4,
+    benefits: ["Reduces anxiety", "Improves sleep", "Lowers stress"]
+  },
+  {
+    id: "box",
+    name: "Box Breathing",
+    description: "Equal timing for focus and calm",
+    inhale: 4,
+    hold: 4,
+    exhale: 4,
+    cycles: 8,
+    benefits: ["Improves focus", "Reduces stress", "Enhances performance"]
+  },
+  {
+    id: "triangle",
+    name: "Triangle Breathing",
+    description: "Simple pattern for beginners",
+    inhale: 3,
+    hold: 3,
+    exhale: 3,
+    cycles: 10,
+    benefits: ["Easy to learn", "Quick stress relief", "Improves concentration"]
+  },
+  {
+    id: "coherent",
+    name: "Coherent Breathing",
+    description: "5-second rhythm for heart rate variability",
+    inhale: 5,
+    hold: 0,
+    exhale: 5,
+    cycles: 12,
+    benefits: ["Heart rate variability", "Emotional balance", "Nervous system regulation"]
+  }
+];
+
 export default function BreathingExercise({ onSessionComplete, onStressReduction }: BreathingExerciseProps) {
   const [selectedPattern, setSelectedPattern] = useState<BreathingPattern | null>(null);
   const [isActive, setIsActive] = useState(false);
@@ -42,53 +85,9 @@ export default function BreathingExercise({ onSessionComplete, onStressReduction
   const [heartRate, setHeartRate] = useState(72);
   const intervalRef = useRef<NodeJS.Timeout | null>(null);
 
-  const breathingPatterns: BreathingPattern[] = [
-    {
-      id: "4-7-8",
-      name: "4-7-8 Technique",
-      description: "Calming technique for anxiety and sleep",
-      inhale: 4,
-      hold: 7,
-      exhale: 8,
-      cycles: 4,
-      benefits: ["Reduces anxiety", "Improves sleep", "Lowers stress"]
-    },
-    {
-      id: "box",
-      name: "Box Breathing",
-      description: "Equal timing for focus and calm",
-      inhale: 4,
-      hold: 4,
-      exhale: 4,
-      cycles: 8,
-      benefits: ["Improves focus", "Reduces stress", "Enhances performance"]
-    },
-    {
-      id: "triangle",
-      name: "Triangle Breathing",
-      description: "Simple pattern for beginners",
-      inhale: 3,
-      hold: 3,
-      exhale: 3,
-      cycles: 10,
-      benefits: ["Easy to learn", "Quick stress relief", "Improves concentration"]
-    },
-    {
-      id: "coherent",
-      name: "Coherent Breathing",
-      description: "5-second rhythm for heart rate variability",
-      inhale: 5,
-      hold: 0,
-      exhale: 5,
-      cycles: 12,
-      benefits: ["Heart rate variability", "Emotional balance", "Nervous system regulation"]
-    }
-  ];
-
   const playBreathingSound = useCallback((phase: string) => {
     if (!isSoundEnabled) return;
     
-    // Create audio context for breathing sounds
     if (typeof window !== "undefined" && window.AudioContext) {
       const audioContext = new AudioContext();
       const oscillator = audioContext.createOscillator();
@@ -114,23 +113,23 @@ export default function BreathingExercise({ onSessionComplete, onStressReduction
     }
   }, [isSoundEnabled]);
 
-  const startExercise = (pattern: BreathingPattern) => {
+  const startExercise = useCallback((pattern: BreathingPattern) => {
     setSelectedPattern(pattern);
     setIsActive(true);
     setCurrentPhase("inhale");
     setPhaseTime(0);
     setCurrentCycle(0);
     setSessionTime(0);
-  };
+  }, []);
 
-  const pauseExercise = () => {
+  const pauseExercise = useCallback(() => {
     setIsActive(false);
     if (intervalRef.current) {
       clearInterval(intervalRef.current);
     }
-  };
+  }, []);
 
-  const resetExercise = () => {
+  const resetExercise = useCallback(() => {
     setIsActive(false);
     setCurrentPhase("inhale");
     setPhaseTime(0);
@@ -139,7 +138,34 @@ export default function BreathingExercise({ onSessionComplete, onStressReduction
     if (intervalRef.current) {
       clearInterval(intervalRef.current);
     }
-  };
+  }, []);
+
+  const getPhaseProgress = useCallback(() => {
+    if (!selectedPattern) return 0;
+    
+    const totalTime = selectedPattern.inhale + selectedPattern.hold + selectedPattern.exhale;
+    const currentTotal = currentPhase === "inhale" ? phaseTime :
+                        currentPhase === "hold" ? selectedPattern.inhale + phaseTime :
+                        selectedPattern.inhale + selectedPattern.hold + phaseTime;
+    
+    return (currentTotal / totalTime) * 100;
+  }, [selectedPattern, currentPhase, phaseTime]);
+
+  const getSessionProgress = useCallback(() => {
+    if (!selectedPattern) return 0;
+    return (currentCycle / selectedPattern.cycles) * 100;
+  }, [selectedPattern, currentCycle]);
+
+  const getBreathingCircleScale = useCallback(() => {
+    if (!selectedPattern) return 1;
+    
+    if (currentPhase === "inhale") {
+      return 1 + (phaseTime / selectedPattern.inhale) * 0.5;
+    } else if (currentPhase === "exhale") {
+      return 1.5 - (phaseTime / selectedPattern.exhale) * 0.5;
+    }
+    return 1.5;
+  }, [selectedPattern, currentPhase, phaseTime]);
 
   useEffect(() => {
     if (isActive && selectedPattern) {
@@ -147,7 +173,6 @@ export default function BreathingExercise({ onSessionComplete, onStressReduction
         setPhaseTime(prev => prev + 1);
         setSessionTime(prev => prev + 1);
         
-        // Simulate heart rate changes during breathing
         setHeartRate(prev => {
           if (currentPhase === "inhale") return Math.min(prev + 0.5, 80);
           if (currentPhase === "exhale") return Math.max(prev - 0.8, 60);
@@ -183,10 +208,9 @@ export default function BreathingExercise({ onSessionComplete, onStressReduction
     } else if (currentPhase === "exhale" && phaseTime >= exhale) {
       const nextCycle = currentCycle + 1;
       if (nextCycle >= selectedPattern.cycles) {
-        // Session complete
         setIsActive(false);
         onSessionComplete?.(sessionTime, selectedPattern.name);
-        onStressReduction?.(Math.floor(Math.random() * 30) + 20); // Simulate stress reduction
+        onStressReduction?.(Math.floor(Math.random() * 30) + 20);
       } else {
         setCurrentCycle(nextCycle);
         setCurrentPhase("inhale");
@@ -195,33 +219,6 @@ export default function BreathingExercise({ onSessionComplete, onStressReduction
       }
     }
   }, [phaseTime, currentPhase, selectedPattern, isActive, currentCycle, sessionTime, onSessionComplete, onStressReduction, playBreathingSound]);
-
-  const getPhaseProgress = () => {
-    if (!selectedPattern) return 0;
-    
-    const totalTime = selectedPattern.inhale + selectedPattern.hold + selectedPattern.exhale;
-    const currentTotal = currentPhase === "inhale" ? phaseTime :
-                        currentPhase === "hold" ? selectedPattern.inhale + phaseTime :
-                        selectedPattern.inhale + selectedPattern.hold + phaseTime;
-    
-    return (currentTotal / totalTime) * 100;
-  };
-
-  const getSessionProgress = () => {
-    if (!selectedPattern) return 0;
-    return (currentCycle / selectedPattern.cycles) * 100;
-  };
-
-  const getBreathingCircleScale = () => {
-    if (!selectedPattern) return 1;
-    
-    if (currentPhase === "inhale") {
-      return 1 + (phaseTime / selectedPattern.inhale) * 0.5;
-    } else if (currentPhase === "exhale") {
-      return 1.5 - (phaseTime / selectedPattern.exhale) * 0.5;
-    }
-    return 1.5; // hold phase
-  };
 
   return (
     <div className="space-y-6">
@@ -241,7 +238,7 @@ export default function BreathingExercise({ onSessionComplete, onStressReduction
               </p>
               
               <div className="grid gap-4 md:grid-cols-2">
-                {breathingPatterns.map((pattern) => (
+                {BREATHING_PATTERNS.map((pattern) => (
                   <Card key={pattern.id} className="cursor-pointer hover:shadow-md transition-shadow">
                     <CardContent className="p-4">
                       <h3 className="font-semibold mb-2">{pattern.name}</h3>
@@ -275,7 +272,6 @@ export default function BreathingExercise({ onSessionComplete, onStressReduction
             </div>
           ) : (
             <div className="space-y-6">
-              {/* Breathing Visualization */}
               <div className="flex flex-col items-center space-y-4">
                 <div 
                   className="w-32 h-32 rounded-full bg-gradient-to-br from-blue-400 to-blue-600 flex items-center justify-center transition-transform duration-1000 ease-in-out"
@@ -294,7 +290,6 @@ export default function BreathingExercise({ onSessionComplete, onStressReduction
                 </div>
               </div>
 
-              {/* Progress Indicators */}
               <div className="space-y-4">
                 <div>
                   <div className="flex justify-between text-sm mb-2">
@@ -313,7 +308,6 @@ export default function BreathingExercise({ onSessionComplete, onStressReduction
                 </div>
               </div>
 
-              {/* Stats */}
               <div className="grid grid-cols-3 gap-4 text-center">
                 <div>
                   <Timer className="h-5 w-5 mx-auto mb-1 text-gray-500" />
@@ -332,7 +326,6 @@ export default function BreathingExercise({ onSessionComplete, onStressReduction
                 </div>
               </div>
 
-              {/* Controls */}
               <div className="flex justify-center gap-3">
                 <Button
                   onClick={isActive ? pauseExercise : () => setIsActive(true)}
