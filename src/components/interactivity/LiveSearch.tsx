@@ -1,263 +1,348 @@
-// START: live-search-autosuggest-logic
-import { useState, useEffect, useRef } from "react";
-import { Search, X } from "lucide-react";
-import { motion, AnimatePresence } from "framer-motion";
+
+import { useState, useEffect, useCallback, useMemo } from 'react';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Input } from '@/components/ui/input';
+import { Button } from '@/components/ui/button';
+import { Badge } from '@/components/ui/badge';
+import { Search, X, Filter, Clock, TrendingUp } from 'lucide-react';
 
 interface SearchResult {
   id: string;
   title: string;
-  type: 'page' | 'blog' | 'resource' | 'symptom';
+  type: 'page' | 'service' | 'resource' | 'blog';
   url: string;
-  description?: string;
+  description: string;
+  tags: string[];
+  relevance: number;
 }
 
 interface LiveSearchProps {
+  onResultSelect?: (result: SearchResult) => void;
   placeholder?: string;
-  onResultClick?: (result: SearchResult) => void;
-  className?: string;
+  maxResults?: number;
 }
 
 export default function LiveSearch({ 
-  placeholder = "Search symptoms, resources, or topics...",
-  onResultClick,
-  className = ""
+  onResultSelect, 
+  placeholder = "Search...", 
+  maxResults = 10 
 }: LiveSearchProps) {
-  const [query, setQuery] = useState("");
+  const [query, setQuery] = useState('');
   const [results, setResults] = useState<SearchResult[]>([]);
+  const [isLoading, setIsLoading] = useState(false);
+  const [recentSearches, setRecentSearches] = useState<string[]>([]);
+  const [selectedFilter, setSelectedFilter] = useState<string>('all');
   const [isOpen, setIsOpen] = useState(false);
-  const [selectedIndex, setSelectedIndex] = useState(-1);
-  const searchRef = useRef<HTMLDivElement>(null);
-  const inputRef = useRef<HTMLInputElement>(null);
 
-  // Sample search data - in real app, this would come from API
-  const searchData: SearchResult[] = [
-    { id: '1', title: 'Anxiety Management', type: 'resource', url: '/resources/anxiety-toolkit', description: 'Tools and techniques for managing anxiety' },
-    { id: '2', title: 'Depression Recovery', type: 'resource', url: '/resources/depression-recovery', description: 'Support for depression recovery journey' },
-    { id: '3', title: 'Panic Attacks', type: 'symptom', url: '/resources/anxiety-toolkit#panic', description: 'Understanding and managing panic attacks' },
-    { id: '4', title: 'Sleep Problems', type: 'symptom', url: '/resources/self-care#sleep', description: 'Improving sleep hygiene and quality' },
-    { id: '5', title: 'Therapy Approaches', type: 'page', url: '/therapy-approaches', description: 'Learn about our therapeutic methods' },
-    { id: '6', title: 'LGBTQ+ Affirming Care', type: 'page', url: '/services/transgender-care', description: 'Specialized support for LGBTQ+ individuals' },
-    { id: '7', title: 'Telehealth Services', type: 'page', url: '/telehealth', description: 'Online therapy sessions' },
-    { id: '8', title: 'Mental Health in Michigan', type: 'blog', url: '/blog/mental-health-michigan', description: 'Local mental health resources and support' },
-    { id: '9', title: 'Stress Management', type: 'symptom', url: '/resources/self-care#stress', description: 'Techniques for managing daily stress' },
-    { id: '10', title: 'Relationship Issues', type: 'symptom', url: '/services#couples', description: 'Support for relationship challenges' }
-  ];
+  // Mock search data - in a real app, this would come from an API or search service
+  const searchData = useMemo(() => [
+    {
+      id: '1',
+      title: 'Depression & Anxiety Therapy',
+      type: 'service' as const,
+      url: '/services/depression-anxiety',
+      description: 'Professional therapy for depression and anxiety disorders',
+      tags: ['depression', 'anxiety', 'therapy', 'mental health'],
+      relevance: 0
+    },
+    {
+      id: '2',
+      title: 'LGBTQ+ Affirming Care',
+      type: 'service' as const,
+      url: '/services/transgender-care',
+      description: 'Supportive therapy for LGBTQ+ individuals',
+      tags: ['lgbtq', 'transgender', 'affirming', 'identity'],
+      relevance: 0
+    },
+    {
+      id: '3',
+      title: 'Telehealth Sessions',
+      type: 'service' as const,
+      url: '/telehealth',
+      description: 'Secure online therapy sessions from home',
+      tags: ['telehealth', 'online', 'remote', 'video'],
+      relevance: 0
+    },
+    {
+      id: '4',
+      title: 'Mental Health Resources',
+      type: 'resource' as const,
+      url: '/resources',
+      description: 'Helpful resources for mental health and wellness',
+      tags: ['resources', 'help', 'support', 'wellness'],
+      relevance: 0
+    },
+    {
+      id: '5',
+      title: 'About Kevin Stachowiak',
+      type: 'page' as const,
+      url: '/about',
+      description: 'Learn about your therapist and approach to care',
+      tags: ['about', 'therapist', 'credentials', 'experience'],
+      relevance: 0
+    },
+    {
+      id: '6',
+      title: 'Insurance & Fees',
+      type: 'page' as const,
+      url: '/insurance-fees',
+      description: 'Information about insurance coverage and therapy costs',
+      tags: ['insurance', 'fees', 'cost', 'payment'],
+      relevance: 0
+    }
+  ], []);
 
-  useEffect(() => {
-    if (query.length < 2) {
+  const performSearch = useCallback((searchQuery: string) => {
+    if (!searchQuery.trim()) {
       setResults([]);
-      setIsOpen(false);
       return;
     }
 
-    const filteredResults = searchData.filter(item =>
-      item.title.toLowerCase().includes(query.toLowerCase()) ||
-      item.description?.toLowerCase().includes(query.toLowerCase())
-    ).slice(0, 8);
+    setIsLoading(true);
+    
+    // Simulate API delay
+    setTimeout(() => {
+      const filtered = searchData
+        .map(item => ({
+          ...item,
+          relevance: calculateRelevance(item, searchQuery)
+        }))
+        .filter(item => item.relevance > 0)
+        .sort((a, b) => b.relevance - a.relevance)
+        .slice(0, maxResults);
 
-    setResults(filteredResults);
-    setIsOpen(filteredResults.length > 0);
-    setSelectedIndex(-1);
-  }, [query]);
-
-  useEffect(() => {
-    const handleClickOutside = (event: MouseEvent) => {
-      if (searchRef.current && !searchRef.current.contains(event.target as Node)) {
-        setIsOpen(false);
+      if (selectedFilter !== 'all') {
+        const typeFiltered = filtered.filter(item => item.type === selectedFilter);
+        setResults(typeFiltered);
+      } else {
+        setResults(filtered);
       }
-    };
+      
+      setIsLoading(false);
+    }, 300);
+  }, [searchData, selectedFilter, maxResults]);
 
-    document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
+  const calculateRelevance = useCallback((item: SearchResult, searchQuery: string): number => {
+    const query = searchQuery.toLowerCase();
+    let score = 0;
+
+    // Title match (highest weight)
+    if (item.title.toLowerCase().includes(query)) {
+      score += 10;
+    }
+
+    // Description match
+    if (item.description.toLowerCase().includes(query)) {
+      score += 5;
+    }
+
+    // Tag matches
+    item.tags.forEach(tag => {
+      if (tag.toLowerCase().includes(query)) {
+        score += 3;
+      }
+    });
+
+    // Exact matches get bonus points
+    if (item.title.toLowerCase() === query) {
+      score += 20;
+    }
+
+    return score;
   }, []);
 
-  const handleKeyDown = (e: React.KeyboardEvent) => {
-    if (!isOpen) return;
+  const handleResultClick = useCallback((result: SearchResult) => {
+    // Add to recent searches
+    setRecentSearches(prev => {
+      const updated = [query, ...prev.filter(s => s !== query)].slice(0, 5);
+      localStorage.setItem('recentSearches', JSON.stringify(updated));
+      return updated;
+    });
 
-    switch (e.key) {
-      case 'ArrowDown':
-        e.preventDefault();
-        setSelectedIndex(prev => (prev < results.length - 1 ? prev + 1 : prev));
-        break;
-      case 'ArrowUp':
-        e.preventDefault();
-        setSelectedIndex(prev => (prev > 0 ? prev - 1 : -1));
-        break;
-      case 'Enter':
-        e.preventDefault();
-        if (selectedIndex >= 0) {
-          handleResultClick(results[selectedIndex]);
-        }
-        break;
-      case 'Escape':
-        setIsOpen(false);
-        inputRef.current?.blur();
-        break;
-    }
-  };
-
-  const handleResultClick = (result: SearchResult) => {
-    // Track search result click
-    if (typeof window !== 'undefined' && window.gtag) {
-      window.gtag('event', 'search_result_click', {
-        event_category: 'search',
-        event_label: result.title,
-        search_term: query,
-        result_type: result.type
-      });
-    }
-
-    if (onResultClick) {
-      onResultClick(result);
-    } else {
-      window.location.href = result.url;
-    }
-    
+    onResultSelect?.(result);
     setIsOpen(false);
-    setQuery("");
-  };
+    setQuery('');
+  }, [query, onResultSelect]);
 
-  const clearSearch = () => {
-    setQuery("");
+  const clearSearch = useCallback(() => {
+    setQuery('');
     setResults([]);
     setIsOpen(false);
-    inputRef.current?.focus();
-  };
+  }, []);
 
-  const getTypeIcon = (type: string) => {
-    switch (type) {
-      case 'page': return '📄';
-      case 'blog': return '📝';
-      case 'resource': return '🛠️';
-      case 'symptom': return '🎯';
-      default: return '🔍';
-    }
-  };
+  const handleRecentSearchClick = useCallback((recentQuery: string) => {
+    setQuery(recentQuery);
+    performSearch(recentQuery);
+  }, [performSearch]);
 
-  const getTypeColor = (type: string) => {
-    switch (type) {
-      case 'page': return 'bg-blue-100 text-blue-800';
-      case 'blog': return 'bg-green-100 text-green-800';
-      case 'resource': return 'bg-purple-100 text-purple-800';
-      case 'symptom': return 'bg-orange-100 text-orange-800';
-      default: return 'bg-gray-100 text-gray-800';
+  // Load recent searches from localStorage
+  useEffect(() => {
+    const saved = localStorage.getItem('recentSearches');
+    if (saved) {
+      try {
+        setRecentSearches(JSON.parse(saved));
+      } catch (error) {
+        console.warn('Failed to parse recent searches:', error);
+      }
     }
-  };
+  }, []);
+
+  // Perform search when query changes
+  useEffect(() => {
+    performSearch(query);
+  }, [query, performSearch]);
+
+  const filterOptions = useMemo(() => [
+    { value: 'all', label: 'All Results' },
+    { value: 'service', label: 'Services' },
+    { value: 'page', label: 'Pages' },
+    { value: 'resource', label: 'Resources' },
+    { value: 'blog', label: 'Blog Posts' }
+  ], []);
 
   return (
-    <div ref={searchRef} className={`relative w-full max-w-md ${className}`}>
+    <div className="relative w-full max-w-md">
       <div className="relative">
-        <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-sage-400" />
-        <input
-          ref={inputRef}
+        <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400" />
+        <Input
           type="text"
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-          onKeyDown={handleKeyDown}
-          onFocus={() => query.length >= 2 && setIsOpen(true)}
           placeholder={placeholder}
-          className="w-full pl-10 pr-10 py-2 border border-sage-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-sage-500 focus:border-transparent"
+          value={query}
+          onChange={(e) => {
+            setQuery(e.target.value);
+            setIsOpen(true);
+          }}
+          onFocus={() => setIsOpen(true)}
+          className="pl-10 pr-10"
+          aria-label="Search"
+          aria-expanded={isOpen}
+          aria-haspopup="listbox"
         />
         {query && (
-          <button
+          <Button
+            variant="ghost"
+            size="sm"
             onClick={clearSearch}
-            className="absolute right-3 top-1/2 transform -translate-y-1/2 text-sage-400 hover:text-sage-600"
+            className="absolute right-1 top-1/2 transform -translate-y-1/2 h-6 w-6 p-0"
+            aria-label="Clear search"
           >
             <X className="h-4 w-4" />
-          </button>
+          </Button>
         )}
       </div>
 
-      <AnimatePresence>
-        {isOpen && (
-          <motion.div
-            initial={{ opacity: 0, y: -10 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -10 }}
-            transition={{ duration: 0.2 }}
-            className="absolute top-full left-0 right-0 mt-1 bg-white border border-sage-200 rounded-lg shadow-lg z-50 max-h-96 overflow-y-auto"
-          >
-            {results.map((result, index) => (
-              <motion.div
-                key={result.id}
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: index * 0.05 }}
-                className={`px-4 py-3 cursor-pointer border-b border-sage-100 last:border-b-0 ${
-                  index === selectedIndex ? 'bg-sage-50' : 'hover:bg-sage-50'
-                }`}
-                onClick={() => handleResultClick(result)}
-              >
-                <div className="flex items-start space-x-3">
-                  <span className="text-lg">{getTypeIcon(result.type)}</span>
-                  <div className="flex-1 min-w-0">
-                    <div className="flex items-center space-x-2">
-                      <h4 className="text-sm font-medium text-sage-900 truncate">
-                        {result.title}
-                      </h4>
-                      <span className={`px-2 py-1 text-xs rounded-full ${getTypeColor(result.type)}`}>
-                        {result.type}
-                      </span>
+      {isOpen && (
+        <Card className="absolute top-full left-0 right-0 mt-1 z-50 max-h-96 overflow-hidden">
+          <CardContent className="p-0">
+            {/* Filter Options */}
+            <div className="p-3 border-b bg-gray-50">
+              <div className="flex items-center gap-2 mb-2">
+                <Filter className="h-4 w-4 text-gray-500" />
+                <span className="text-sm font-medium">Filter by:</span>
+              </div>
+              <div className="flex flex-wrap gap-1">
+                {filterOptions.map((option) => (
+                  <Button
+                    key={option.value}
+                    variant={selectedFilter === option.value ? "default" : "outline"}
+                    size="sm"
+                    onClick={() => setSelectedFilter(option.value)}
+                    className="text-xs h-6"
+                  >
+                    {option.label}
+                  </Button>
+                ))}
+              </div>
+            </div>
+
+            {/* Search Results */}
+            <div className="max-h-64 overflow-y-auto">
+              {isLoading ? (
+                <div className="p-4 text-center">
+                  <div className="animate-spin rounded-full h-6 w-6 border-b-2 border-sage-600 mx-auto"></div>
+                  <p className="text-sm text-gray-500 mt-2">Searching...</p>
+                </div>
+              ) : results.length > 0 ? (
+                <div role="listbox" aria-label="Search results">
+                  {results.map((result) => (
+                    <div
+                      key={result.id}
+                      className="p-3 hover:bg-gray-50 cursor-pointer border-b last:border-b-0"
+                      onClick={() => handleResultClick(result)}
+                      role="option"
+                      tabIndex={0}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                          e.preventDefault();
+                          handleResultClick(result);
+                        }
+                      }}
+                    >
+                      <div className="flex items-start justify-between">
+                        <div className="flex-1">
+                          <h4 className="font-medium text-sm">{result.title}</h4>
+                          <p className="text-xs text-gray-600 mt-1">{result.description}</p>
+                          <div className="flex items-center gap-2 mt-2">
+                            <Badge variant="secondary" className="text-xs">
+                              {result.type}
+                            </Badge>
+                            <div className="flex gap-1">
+                              {result.tags.slice(0, 2).map((tag) => (
+                                <Badge key={tag} variant="outline" className="text-xs">
+                                  {tag}
+                                </Badge>
+                              ))}
+                            </div>
+                          </div>
+                        </div>
+                        <TrendingUp className="h-4 w-4 text-gray-400 ml-2" />
+                      </div>
                     </div>
-                    {result.description && (
-                      <p className="text-sm text-sage-600 mt-1 line-clamp-2">
-                        {result.description}
-                      </p>
-                    )}
+                  ))}
+                </div>
+              ) : query ? (
+                <div className="p-4 text-center">
+                  <p className="text-sm text-gray-500">No results found for "{query}"</p>
+                  <p className="text-xs text-gray-400 mt-1">Try different keywords or check spelling</p>
+                </div>
+              ) : recentSearches.length > 0 ? (
+                <div className="p-3">
+                  <div className="flex items-center gap-2 mb-2">
+                    <Clock className="h-4 w-4 text-gray-500" />
+                    <span className="text-sm font-medium">Recent Searches</span>
+                  </div>
+                  <div className="space-y-1">
+                    {recentSearches.map((recentQuery, index) => (
+                      <Button
+                        key={index}
+                        variant="ghost"
+                        size="sm"
+                        onClick={() => handleRecentSearchClick(recentQuery)}
+                        className="w-full justify-start text-xs h-6"
+                      >
+                        {recentQuery}
+                      </Button>
+                    ))}
                   </div>
                 </div>
-              </motion.div>
-            ))}
-            
-            {query.length >= 2 && results.length === 0 && (
-              <div className="px-4 py-6 text-center text-sage-500">
-                <Search className="h-8 w-8 mx-auto mb-2 opacity-50" />
-                <p>No results found for "{query}"</p>
-                <p className="text-sm mt-1">Try searching for symptoms, resources, or therapy topics</p>
-              </div>
-            )}
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </div>
-  );
-}
+              ) : (
+                <div className="p-4 text-center">
+                  <p className="text-sm text-gray-500">Start typing to search...</p>
+                </div>
+              )}
+            </div>
+          </CardContent>
+        </Card>
+      )}
 
-// Search suggestions component
-export function SearchSuggestions() {
-  const popularSearches = [
-    "Anxiety management",
-    "Depression support", 
-    "Panic attacks",
-    "Sleep problems",
-    "Stress relief",
-    "LGBTQ+ therapy",
-    "Telehealth",
-    "Couples counseling"
-  ];
-
-  return (
-    <div className="bg-sage-50 p-4 rounded-lg">
-      <h4 className="text-sm font-medium text-sage-800 mb-3">Popular searches:</h4>
-      <div className="flex flex-wrap gap-2">
-        {popularSearches.map((search, index) => (
-          <button
-            key={index}
-            className="px-3 py-1 text-sm bg-white text-sage-700 rounded-full border border-sage-200 hover:border-sage-300 hover:bg-sage-50 transition-colors"
-            onClick={() => {
-              // Trigger search with this term
-              const searchInput = document.querySelector('input[placeholder*="Search"]') as HTMLInputElement;
-              if (searchInput) {
-                searchInput.value = search;
-                searchInput.dispatchEvent(new Event('input', { bubbles: true }));
-                searchInput.focus();
-              }
-            }}
-          >
-            {search}
-          </button>
-        ))}
-      </div>
+      {/* Overlay to close search when clicking outside */}
+      {isOpen && (
+        <div
+          className="fixed inset-0 z-40"
+          onClick={() => setIsOpen(false)}
+          aria-hidden="true"
+        />
+      )}
     </div>
   );
 }
