@@ -1,425 +1,236 @@
 
-/**
- * Advanced optimization utilities for maximum performance
- */
+import { ComponentType, lazy } from 'react';
 
-// Advanced caching strategies
-export const cacheStrategies = {
-  // Cache with stale-while-revalidate pattern
-  staleWhileRevalidate: <T>(
-    key: string,
-    fetcher: () => Promise<T>,
-    maxAge: number = 5 * 60 * 1000 // 5 minutes
-  ) => {
-    const cache = new Map<string, { data: T; timestamp: number; promise?: Promise<T> }>();
-    
-    return async (): Promise<T> => {
-      const cached = cache.get(key);
-      const now = Date.now();
-      
-      // Return cached data if available and not too old
-      if (cached && now - cached.timestamp < maxAge) {
-        return cached.data;
-      }
-      
-      // If we have stale data, return it while fetching fresh data
-      if (cached && !cached.promise) {
-        cached.promise = fetcher().then(data => {
-          cache.set(key, { data, timestamp: now });
-          return data;
-        }).catch(() => cached.data); // Fallback to stale data on error
-        
-        // Return stale data immediately
-        return cached.data;
-      }
-      
-      // No cached data, fetch fresh
-      if (!cached?.promise) {
-        const promise = fetcher();
-        cache.set(key, { data: cached?.data as T, timestamp: 0, promise });
-        
-        const data = await promise;
-        cache.set(key, { data, timestamp: now });
-        return data;
-      }
-      
-      return cached.promise;
-    };
-  },
+interface OptimizationConfig {
+  enableCodeSplitting: boolean;
+  enableImageOptimization: boolean;
+  enableCaching: boolean;
+  enablePreloading: boolean;
+  bundleAnalysis: boolean;
+}
 
-  // LRU Cache implementation
-  createLRUCache: <K, V>(maxSize: number = 100) => {
-    const cache = new Map<K, V>();
-    
-    return {
-      get: (key: K): V | undefined => {
-        if (cache.has(key)) {
-          const value = cache.get(key)!;
-          cache.delete(key);
-          cache.set(key, value);
-          return value;
-        }
-        return undefined;
-      },
-      
-      set: (key: K, value: V): void => {
-        if (cache.has(key)) {
-          cache.delete(key);
-        } else if (cache.size >= maxSize) {
-          const firstKey = cache.keys().next().value;
-          cache.delete(firstKey);
-        }
-        cache.set(key, value);
-      },
-      
-      clear: (): void => cache.clear(),
-      size: (): number => cache.size
-    };
-  },
-
-  // Memory-aware caching
-  memoryAwareCache: <T>(maxMemoryMB: number = 50) => {
-    const cache = new Map<string, { data: T; size: number; timestamp: number }>();
-    let totalSize = 0;
-    
-    const estimateSize = (obj: any): number => {
-      return JSON.stringify(obj).length * 2; // Rough estimate in bytes
-    };
-    
-    const cleanup = () => {
-      const entries = Array.from(cache.entries())
-        .sort(([, a], [, b]) => a.timestamp - b.timestamp);
-      
-      while (totalSize > maxMemoryMB * 1024 * 1024 && entries.length > 0) {
-        const [key, entry] = entries.shift()!;
-        cache.delete(key);
-        totalSize -= entry.size;
-      }
-    };
-    
-    return {
-      set: (key: string, data: T) => {
-        const size = estimateSize(data);
-        const existing = cache.get(key);
-        
-        if (existing) {
-          totalSize -= existing.size;
-        }
-        
-        cache.set(key, { data, size, timestamp: Date.now() });
-        totalSize += size;
-        
-        if (totalSize > maxMemoryMB * 1024 * 1024) {
-          cleanup();
-        }
-      },
-      
-      get: (key: string): T | undefined => {
-        const entry = cache.get(key);
-        if (entry) {
-          entry.timestamp = Date.now();
-          return entry.data;
-        }
-        return undefined;
-      },
-      
-      getStats: () => ({
-        totalSize: totalSize / (1024 * 1024), // MB
-        entryCount: cache.size,
-        maxMemoryMB
-      })
-    };
-  }
+const defaultConfig: OptimizationConfig = {
+  enableCodeSplitting: true,
+  enableImageOptimization: true,
+  enableCaching: true,
+  enablePreloading: true,
+  bundleAnalysis: process.env.NODE_ENV === 'development'
 };
 
-// Advanced performance monitoring
-export const performanceMonitoring = {
-  // Resource timing analysis
-  analyzeResourceTiming: () => {
-    if (typeof performance === 'undefined') return null;
-    
-    const resources = performance.getEntriesByType('resource') as PerformanceResourceTiming[];
-    
-    const analysis = {
-      totalResources: resources.length,
-      totalSize: 0,
-      totalDuration: 0,
-      slowestResources: [] as Array<{ name: string; duration: number; size: number }>,
-      resourceTypes: {} as Record<string, { count: number; totalDuration: number; totalSize: number }>
-    };
-    
-    resources.forEach(resource => {
-      const duration = resource.responseEnd - resource.startTime;
-      const size = resource.transferSize || 0;
+export class PerformanceOptimizer {
+  private config: OptimizationConfig;
+  private loadedChunks: Set<string> = new Set();
+  private preloadedResources: Set<string> = new Set();
+
+  constructor(config: Partial<OptimizationConfig> = {}) {
+    this.config = { ...defaultConfig, ...config };
+  }
+
+  createLazyComponent<T extends ComponentType<any>>(
+    importFn: () => Promise<{ default: T }>,
+    chunkName?: string
+  ): ComponentType<any> {
+    if (!this.config.enableCodeSplitting) {
+      return lazy(importFn);
+    }
+
+    return lazy(async () => {
+      const startTime = performance.now();
       
-      analysis.totalDuration += duration;
-      analysis.totalSize += size;
+      try {
+        const module = await importFn();
+        
+        if (chunkName) {
+          this.loadedChunks.add(chunkName);
+          
+          if (this.config.bundleAnalysis) {
+            const loadTime = performance.now() - startTime;
+            console.log(`Chunk "${chunkName}" loaded in ${loadTime.toFixed(2)}ms`);
+          }
+        }
+        
+        return module;
+      } catch (error) {
+        console.error(`Failed to load chunk ${chunkName}:`, error);
+        throw error;
+      }
+    });
+  }
+
+  preloadResource(href: string, type: 'script' | 'style' | 'image' | 'font' = 'script'): void {
+    if (!this.config.enablePreloading || this.preloadedResources.has(href)) {
+      return;
+    }
+
+    if (typeof document === 'undefined') return;
+
+    const link = document.createElement('link');
+    link.rel = 'preload';
+    link.href = href;
+    
+    switch (type) {
+      case 'script':
+        link.as = 'script';
+        break;
+      case 'style':
+        link.as = 'style';
+        break;
+      case 'image':
+        link.as = 'image';
+        break;
+      case 'font':
+        link.as = 'font';
+        link.crossOrigin = 'anonymous';
+        break;
+    }
+
+    document.head.appendChild(link);
+    this.preloadedResources.add(href);
+  }
+
+  optimizeImage(src: string, options: {
+    width?: number;
+    height?: number;
+    quality?: number;
+    format?: 'webp' | 'avif' | 'auto';
+  } = {}): string {
+    if (!this.config.enableImageOptimization) {
+      return src;
+    }
+
+    const { width, height, quality = 80, format = 'auto' } = options;
+    
+    if (src.includes('unsplash.com')) {
+      let optimizedSrc = src;
       
-      // Categorize by resource type
-      const extension = resource.name.split('.').pop()?.toLowerCase() || 'other';
-      if (!analysis.resourceTypes[extension]) {
-        analysis.resourceTypes[extension] = { count: 0, totalDuration: 0, totalSize: 0 };
+      if (width || height) {
+        optimizedSrc += `&w=${width || ''}&h=${height || ''}`;
       }
       
-      analysis.resourceTypes[extension].count++;
-      analysis.resourceTypes[extension].totalDuration += duration;
-      analysis.resourceTypes[extension].totalSize += size;
+      optimizedSrc += `&q=${quality}`;
       
-      // Track slowest resources
-      analysis.slowestResources.push({
-        name: resource.name.split('/').pop() || resource.name,
-        duration,
-        size
-      });
-    });
-    
-    // Sort slowest resources
-    analysis.slowestResources.sort((a, b) => b.duration - a.duration);
-    analysis.slowestResources = analysis.slowestResources.slice(0, 10);
-    
-    return analysis;
-  },
+      if (format !== 'auto') {
+        optimizedSrc += `&fm=${format}`;
+      }
+      
+      return optimizedSrc;
+    }
 
-  // Memory usage monitoring
-  monitorMemoryUsage: () => {
-    if (typeof performance === 'undefined' || !('memory' in performance)) {
+    return src;
+  }
+
+  createCacheKey(data: any): string {
+    return btoa(JSON.stringify(data)).replace(/[^a-zA-Z0-9]/g, '');
+  }
+
+  memoizeFunction<T extends (...args: any[]) => any>(
+    fn: T,
+    keyGenerator?: (...args: Parameters<T>) => string
+  ): T {
+    if (!this.config.enableCaching) {
+      return fn;
+    }
+
+    const cache = new Map<string, ReturnType<T>>();
+
+    return ((...args: Parameters<T>): ReturnType<T> => {
+      const key = keyGenerator ? keyGenerator(...args) : this.createCacheKey(args);
+      
+      if (cache.has(key)) {
+        return cache.get(key)!;
+      }
+      
+      const result = fn(...args);
+      cache.set(key, result);
+      
+      return result;
+    }) as T;
+  }
+
+  measurePerformance<T>(
+    operation: () => T,
+    operationName: string
+  ): T {
+    if (!this.config.bundleAnalysis) {
+      return operation();
+    }
+
+    const startTime = performance.now();
+    const result = operation();
+    const endTime = performance.now();
+    
+    console.log(`${operationName} took ${(endTime - startTime).toFixed(2)}ms`);
+    
+    return result;
+  }
+
+  createIntersectionObserver(
+    callback: IntersectionObserverCallback,
+    options: IntersectionObserverInit = {}
+  ): IntersectionObserver | null {
+    if (typeof window === 'undefined' || !('IntersectionObserver' in window)) {
       return null;
     }
+
+    return new IntersectionObserver(callback, {
+      rootMargin: '50px',
+      threshold: 0.1,
+      ...options
+    });
+  }
+
+  debounce<T extends (...args: any[]) => any>(
+    func: T,
+    wait: number
+  ): (...args: Parameters<T>) => void {
+    let timeout: NodeJS.Timeout;
     
-    const memory = (performance as any).memory;
+    return (...args: Parameters<T>) => {
+      clearTimeout(timeout);
+      timeout = setTimeout(() => func(...args), wait);
+    };
+  }
+
+  throttle<T extends (...args: any[]) => any>(
+    func: T,
+    limit: number
+  ): (...args: Parameters<T>) => void {
+    let inThrottle: boolean;
+    
+    return (...args: Parameters<T>) => {
+      if (!inThrottle) {
+        func(...args);
+        inThrottle = true;
+        setTimeout(() => inThrottle = false, limit);
+      }
+    };
+  }
+
+  getLoadedChunks(): string[] {
+    return Array.from(this.loadedChunks);
+  }
+
+  getPreloadedResources(): string[] {
+    return Array.from(this.preloadedResources);
+  }
+
+  getPerformanceMetrics(): {
+    loadedChunks: number;
+    preloadedResources: number;
+    config: OptimizationConfig;
+  } {
     return {
-      usedJSHeapSize: memory.usedJSHeapSize / (1024 * 1024), // MB
-      totalJSHeapSize: memory.totalJSHeapSize / (1024 * 1024), // MB
-      jsHeapSizeLimit: memory.jsHeapSizeLimit / (1024 * 1024), // MB
-      memoryPressure: memory.usedJSHeapSize / memory.jsHeapSizeLimit
+      loadedChunks: this.loadedChunks.size,
+      preloadedResources: this.preloadedResources.size,
+      config: this.config
     };
-  },
-
-  // Frame rate monitoring
-  monitorFrameRate: (callback: (fps: number) => void, duration: number = 5000) => {
-    let frames = 0;
-    let lastTime = performance.now();
-    let animationId: number;
-    
-    const countFrame = (currentTime: number) => {
-      frames++;
-      
-      if (currentTime - lastTime >= 1000) {
-        const fps = Math.round((frames * 1000) / (currentTime - lastTime));
-        callback(fps);
-        frames = 0;
-        lastTime = currentTime;
-      }
-      
-      if (currentTime - lastTime < duration) {
-        animationId = requestAnimationFrame(countFrame);
-      }
-    };
-    
-    animationId = requestAnimationFrame(countFrame);
-    
-    return () => cancelAnimationFrame(animationId);
   }
+}
+
+export const createOptimizer = (config?: Partial<OptimizationConfig>) => {
+  return new PerformanceOptimizer(config);
 };
 
-// Advanced image optimization
-export const imageOptimizations = {
-  // WebP support detection
-  supportsWebP: (): Promise<boolean> => {
-    return new Promise(resolve => {
-      const webP = new Image();
-      webP.onload = webP.onerror = () => resolve(webP.height === 2);
-      webP.src = 'data:image/webp;base64,UklGRjoAAABXRUJQVlA4IC4AAACyAgCdASoCAAIALmk0mk0iIiIiIgBoSygABc6WWgAA/veff/0PP8bA//LwYAAA';
-    });
-  },
+export const globalOptimizer = new PerformanceOptimizer();
 
-  // AVIF support detection
-  supportsAVIF: (): Promise<boolean> => {
-    return new Promise(resolve => {
-      const avif = new Image();
-      avif.onload = avif.onerror = () => resolve(avif.height === 2);
-      avif.src = 'data:image/avif;base64,AAAAIGZ0eXBhdmlmAAAAAGF2aWZtaWYxbWlhZk1BMUIAAADybWV0YQAAAAAAAAAoaGRscgAAAAAAAAAAcGljdAAAAAAAAAAAAAAAAGxpYmF2aWYAAAAADnBpdG0AAAAAAAEAAAAeaWxvYwAAAABEAAABAAEAAAABAAABGgAAAB0AAAAoaWluZgAAAAAAAQAAABppbmZlAgAAAAABAABhdjAxQ29sb3IAAAAAamlwcnAAAABLaXBjbwAAABRpc3BlAAAAAAAAAAIAAAACAAAAEHBpeGkAAAAAAwgICAAAAAxhdjFDgQ0MAAAAABNjb2xybmNseAACAAIAAYAAAAAXaXBtYQAAAAAAAAABAAEEAQKDBAAAACVtZGF0EgAKCBgABogQEAwgMg8f8D///8WfhwB8+ErK42A=';
-    });
-  },
-
-  // Optimal format selection
-  getOptimalImageFormat: async (originalFormat: string): Promise<string> => {
-    if (originalFormat === 'svg') return 'svg';
-    
-    const [supportsWebP, supportsAVIF] = await Promise.all([
-      imageOptimizations.supportsWebP(),
-      imageOptimizations.supportsAVIF()
-    ]);
-    
-    if (supportsAVIF) return 'avif';
-    if (supportsWebP) return 'webp';
-    return originalFormat;
-  },
-
-  // Responsive image sizes calculation
-  calculateResponsiveSizes: (
-    containerWidth: number,
-    breakpoints: number[] = [640, 768, 1024, 1280, 1536]
-  ): string => {
-    const sizes = breakpoints.map((bp, index) => {
-      if (index === breakpoints.length - 1) {
-        return `${containerWidth}px`;
-      }
-      return `(max-width: ${bp}px) ${Math.min(containerWidth, bp)}px`;
-    });
-    
-    return sizes.join(', ');
-  }
-};
-
-// Network optimization
-export const networkOptimizations = {
-  // Connection quality detection
-  getConnectionQuality: (): 'slow' | 'medium' | 'fast' => {
-    if (typeof navigator === 'undefined' || !('connection' in navigator)) {
-      return 'medium';
-    }
-    
-    const connection = (navigator as any).connection;
-    const effectiveType = connection?.effectiveType;
-    
-    switch (effectiveType) {
-      case 'slow-2g':
-      case '2g':
-        return 'slow';
-      case '3g':
-        return 'medium';
-      case '4g':
-      default:
-        return 'fast';
-    }
-  },
-
-  // Adaptive loading based on connection
-  adaptiveLoad: <T>(
-    slowLoader: () => Promise<T>,
-    mediumLoader: () => Promise<T>,
-    fastLoader: () => Promise<T>
-  ): Promise<T> => {
-    const quality = networkOptimizations.getConnectionQuality();
-    
-    switch (quality) {
-      case 'slow':
-        return slowLoader();
-      case 'medium':
-        return mediumLoader();
-      case 'fast':
-      default:
-        return fastLoader();
-    }
-  },
-
-  // Preload critical resources based on connection
-  preloadCriticalResources: (resources: string[]) => {
-    const quality = networkOptimizations.getConnectionQuality();
-    
-    // Only preload on fast connections
-    if (quality !== 'fast') return;
-    
-    resources.forEach(url => {
-      const link = document.createElement('link');
-      link.rel = 'preload';
-      link.href = url;
-      
-      if (url.match(/\.(jpg|jpeg|png|webp|avif)$/i)) {
-        link.as = 'image';
-      } else if (url.match(/\.(js)$/i)) {
-        link.as = 'script';
-      } else if (url.match(/\.(css)$/i)) {
-        link.as = 'style';
-      }
-      
-      document.head.appendChild(link);
-    });
-  }
-};
-
-// Bundle optimization utilities
-export const bundleOptimizations = {
-  // Dynamic import with retry logic
-  dynamicImportWithRetry: async <T>(
-    importFn: () => Promise<T>,
-    maxRetries: number = 3,
-    delay: number = 1000
-  ): Promise<T> => {
-    let lastError: Error;
-    
-    for (let i = 0; i < maxRetries; i++) {
-      try {
-        return await importFn();
-      } catch (error) {
-        lastError = error as Error;
-        
-        if (i < maxRetries - 1) {
-          await new Promise(resolve => setTimeout(resolve, delay * Math.pow(2, i)));
-        }
-      }
-    }
-    
-    throw lastError!;
-  },
-
-  // Module federation helper
-  loadFederatedModule: async <T>(
-    remoteUrl: string,
-    moduleName: string
-  ): Promise<T> => {
-    const script = document.createElement('script');
-    script.src = remoteUrl;
-    script.type = 'text/javascript';
-    
-    return new Promise((resolve, reject) => {
-      script.onload = () => {
-        try {
-          const module = (window as any)[moduleName];
-          resolve(module);
-        } catch (error) {
-          reject(error);
-        }
-      };
-      
-      script.onerror = reject;
-      document.head.appendChild(script);
-    });
-  },
-
-  // Tree shaking analyzer
-  analyzeUnusedCode: () => {
-    if (typeof window === 'undefined') return null;
-    
-    const scripts = Array.from(document.scripts);
-    const analysis = {
-      totalScripts: scripts.length,
-      externalScripts: scripts.filter(s => s.src).length,
-      inlineScripts: scripts.filter(s => !s.src).length,
-      totalSize: 0,
-      recommendations: [] as string[]
-    };
-    
-    // Analyze script sizes (rough estimation)
-    scripts.forEach(script => {
-      if (script.src) {
-        // External script - would need actual size from network
-        analysis.recommendations.push(`Consider code splitting for: ${script.src}`);
-      } else {
-        // Inline script
-        analysis.totalSize += script.textContent?.length || 0;
-      }
-    });
-    
-    return analysis;
-  }
-};
-
-export default {
-  cacheStrategies,
-  performanceMonitoring,
-  imageOptimizations,
-  networkOptimizations,
-  bundleOptimizations
-};
+export default globalOptimizer;

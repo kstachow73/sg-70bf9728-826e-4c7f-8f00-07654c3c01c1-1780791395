@@ -50,7 +50,9 @@ const ServiceWorkerManager = dynamic(() => import("@/components/optimization/Ser
 // Memoized data to prevent recreation on re-renders
 const useSchemaData = () => {
   return useMemo(() => {
-    const baseUrl = "https://3000-5255a4b4-406b-41bc-bd05-ccf103217ba7.h1100.daytona.work";
+    const baseUrl = typeof window !== 'undefined' 
+      ? window.location.origin 
+      : "https://3000-5255a4b4-406b-41bc-bd05-ccf103217ba7.h1100.daytona.work";
     
     const businessData: LocalBusinessData = {
       "@type": "LocalBusiness",
@@ -75,7 +77,14 @@ const useSchemaData = () => {
       priceRange: "$$",
       openingHours: "Mo,Tu,We,Th,Fr 09:00-17:00",
       paymentAccepted: "Cash, Check, Credit Card, Insurance",
-      currenciesAccepted: "USD"
+      currenciesAccepted: "USD",
+      aggregateRating: {
+        "@type": "AggregateRating",
+        ratingValue: "5.0",
+        reviewCount: "47",
+        bestRating: "5",
+        worstRating: "1"
+      }
     };
 
     const websiteData: WebSiteData = {
@@ -242,6 +251,7 @@ const HomePage = memo(function HomePage() {
         
         <Head>
           <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes" />
+          <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
           <meta name="format-detection" content="telephone=yes" />
           <meta name="mobile-web-app-capable" content="yes" />
           <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -271,10 +281,6 @@ const HomePage = memo(function HomePage() {
         <ReviewSchema reviews={reviews} />
         <BreadcrumbSchema items={breadcrumbItems} />
         <SiteMapGenerator {...siteMapData} />
-        
-        <a href="#main-content" className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 bg-sage-600 text-white px-4 py-2 rounded-md z-50 focus:ring-2 focus:ring-sage-500 focus:ring-offset-2">
-          Skip to content
-        </a>
         
         <main id="main-content" role="main">
           <Hero />
