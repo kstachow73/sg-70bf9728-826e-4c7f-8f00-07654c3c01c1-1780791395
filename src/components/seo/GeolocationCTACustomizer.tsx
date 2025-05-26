@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useMemo } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -39,7 +39,7 @@ export default function GeolocationCTACustomizer({ onLocationDetected, onCTAClic
   const [isDetecting, setIsDetecting] = useState(false);
   const [permissionStatus, setPermissionStatus] = useState<"granted" | "denied" | "prompt" | "unknown">("unknown");
 
-  const ctaVariations: CTAVariation[] = [
+  const ctaVariations = useMemo(() => [
     {
       id: "local-primary",
       text: "Schedule Your Appointment Today",
@@ -90,9 +90,9 @@ export default function GeolocationCTACustomizer({ onLocationDetected, onCTAClic
         timeOfDay: ["17:01", "08:59"]
       }
     }
-  ];
+  ], []);
 
-  const serviceAreas = [
+  const serviceAreas = useMemo(() => [
     { city: "Grand Blanc", zipCodes: ["48439", "48480"] },
     { city: "Flint", zipCodes: ["48501", "48502", "48503", "48504", "48505", "48506", "48507", "48508", "48509"] },
     { city: "Burton", zipCodes: ["48509", "48519", "48529"] },
@@ -101,7 +101,7 @@ export default function GeolocationCTACustomizer({ onLocationDetected, onCTAClic
     { city: "Holly", zipCodes: ["48442"] },
     { city: "Linden", zipCodes: ["48451"] },
     { city: "Swartz Creek", zipCodes: ["48473"] }
-  ];
+  ], []);
 
   useEffect(() => {
     checkGeolocationPermission();
@@ -164,7 +164,46 @@ export default function GeolocationCTACustomizer({ onLocationDetected, onCTAClic
     }
   };
 
-  const detectLocation = () => {
+  const reverseGeocode = useCallback(async (lat: number, lng: number): Promise<LocationData> => {
+    const grandBlancLat = 42.927563;
+    const grandBlancLng = -83.628977;
+    
+    const distance = calculateDistance(lat, lng, grandBlancLat, grandBlancLng);
+    
+    try {
+      const response = await fetch(
+        `https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${lat}&longitude=${lng}&localityLanguage=en`
+      );
+      const data = await response.json();
+      
+      const city = data.city || data.locality || "Unknown";
+      const state = data.principalSubdivision || "MI";
+      const zipCode = data.postcode || "00000";
+      
+      const isServiceArea = serviceAreas.some(area => 
+        area.city.toLowerCase() === city.toLowerCase() || 
+        area.zipCodes.includes(zipCode)
+      );
+
+      return {
+        city,
+        state,
+        zipCode,
+        distance,
+        isServiceArea
+      };
+    } catch (error) {
+      return {
+        city: "Unknown",
+        state: "MI",
+        zipCode: "00000",
+        distance,
+        isServiceArea: distance <= 25
+      };
+    }
+  }, [serviceAreas]);
+
+  const detectLocation = useCallback(() => {
     if (!navigator.geolocation) {
       console.error("Geolocation is not supported");
       return;
@@ -202,46 +241,7 @@ export default function GeolocationCTACustomizer({ onLocationDetected, onCTAClic
         maximumAge: 300000
       }
     );
-  };
-
-  const reverseGeocode = async (lat: number, lng: number): Promise<LocationData> => {
-    const grandBlancLat = 42.927563;
-    const grandBlancLng = -83.628977;
-    
-    const distance = calculateDistance(lat, lng, grandBlancLat, grandBlancLng);
-    
-    try {
-      const response = await fetch(
-        `https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${lat}&longitude=${lng}&localityLanguage=en`
-      );
-      const data = await response.json();
-      
-      const city = data.city || data.locality || "Unknown";
-      const state = data.principalSubdivision || "MI";
-      const zipCode = data.postcode || "00000";
-      
-      const isServiceArea = serviceAreas.some(area => 
-        area.city.toLowerCase() === city.toLowerCase() || 
-        area.zipCodes.includes(zipCode)
-      );
-
-      return {
-        city,
-        state,
-        zipCode,
-        distance,
-        isServiceArea
-      };
-    } catch (error) {
-      return {
-        city: "Unknown",
-        state: "MI",
-        zipCode: "00000",
-        distance,
-        isServiceArea: distance <= 25
-      };
-    }
-  };
+  }, [reverseGeocode]);
 
   const calculateDistance = (lat1: number, lng1: number, lat2: number, lng2: number): number => {
     const R = 3959;

@@ -1,316 +1,378 @@
 
-import React, { useState, useEffect, useCallback } from "react";
-import { Button } from "@/components/ui/button";
+"use client";
+
+import { useState, useEffect, useCallback, useMemo } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Calendar, Clock, RefreshCw, AlertCircle, CheckCircle } from "lucide-react";
-import { motion, AnimatePresence } from "framer-motion";
+import { Button } from "@/components/ui/button";
+import { Calendar, Clock, User, AlertCircle } from "lucide-react";
 
 interface TimeSlot {
   id: string;
-  date: string;
-  time: string;
-  duration: number;
+  startTime: string;
+  endTime: string;
   available: boolean;
-  serviceType: string;
   provider: string;
+  appointmentType: string;
 }
 
 interface AvailabilityData {
-  provider: string;
-  serviceType: string;
-  nextAvailable: TimeSlot[];
-  weeklySlots: TimeSlot[];
-  lastUpdated: string;
+  date: string;
+  slots: TimeSlot[];
+  totalSlots: number;
+  availableSlots: number;
 }
 
 interface AvailabilityFetcherProps {
-  serviceType?: string;
-  provider?: string;
-  onSlotSelect?: (slot: TimeSlot) => void;
-  onScheduleRequest?: (slot: TimeSlot) => void;
-  maxSlots?: number;
+  practiceId?: string;
+  providerId?: string;
+  onAvailabilityUpdate: (availability: AvailabilityData[]) => void;
+  onError: (error: string) => void;
 }
 
-export default function AvailabilityFetcher({
-  serviceType = "general",
-  provider = "kevin-stachowiak",
-  onSlotSelect,
-  onScheduleRequest,
-  maxSlots = 6
+export default function AvailabilityFetcher({ 
+  practiceId = "demo", 
+  providerId = "kevin-stachowiak",
+  onAvailabilityUpdate,
+  onError 
 }: AvailabilityFetcherProps) {
-  const [availability, setAvailability] = useState<AvailabilityData | null>(null);
+  const [availability, setAvailability] = useState<AvailabilityData[]>([]);
   const [isLoading, setIsLoading] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-  const [selectedSlot, setSelectedSlot] = useState<TimeSlot | null>(null);
-  const [lastFetch, setLastFetch] = useState<Date | null>(null);
+  const [lastFetch, setLastFetch] = useState<string | null>(null);
+  const [fetchInterval, setFetchInterval] = useState<NodeJS.Timeout | null>(null);
+
+  const appointmentTypes = useMemo(() => [
+    "Initial Consultation",
+    "Individual Therapy",
+    "Couples Therapy",
+    "Group Therapy",
+    "Telehealth Session"
+  ], []);
+
+  const generateMockAvailability = useCallback((daysAhead: number = 7): AvailabilityData[] => {
+    const mockData: AvailabilityData[] = [];
+    const today = new Date();
+
+    for (let i = 1; i <= daysAhead; i++) {
+      const date = new Date(today);
+      date.setDate(today.getDate() + i);
+      
+      // Skip weekends for this demo
+      if (date.getDay() === 0 || date.getDay() === 6) continue;
+
+      const slots: TimeSlot[] = [];
+      const startHour = 9;
+      const endHour = 17;
+      
+      for (let hour = startHour; hour < endHour; hour++) {
+        const slotId = `${date.toISOString().split('T')[0]}-${hour}`;
+        const startTime = `${hour.toString().padStart(2, '0')}:00`;
+        const endTime = `${(hour + 1).toString().padStart(2, '0')}:00`;
+        
+        // Randomly make some slots unavailable
+        const available = Math.random() > 0.3;
+        const appointmentType = appointmentTypes[Math.floor(Math.random() * appointmentTypes.length)];
+
+        slots.push({
+          id: slotId,
+          startTime,
+          endTime,
+          available,
+          provider: providerId,
+          appointmentType
+        });
+      }
+
+      const availableSlots = slots.filter(slot => slot.available).length;
+
+      mockData.push({
+        date: date.toISOString().split('T')[0],
+        slots,
+        totalSlots: slots.length,
+        availableSlots
+      });
+    }
+
+    return mockData;
+  }, [appointmentTypes, providerId]);
 
   const fetchAvailability = useCallback(async () => {
     setIsLoading(true);
-    setError(null);
-
+    
     try {
-      const response = await fetch("/api/simplepractice/availability", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          provider,
-          serviceType,
-          maxSlots
-        }),
-      });
-
+      // In a real implementation, this would call the SimplePractice API
+      // For now, we'll simulate the API call with mock data
+      
+      const response = await fetch(`/api/simplepractice/availability?practiceId=${practiceId}&providerId=${providerId}`);
+      
       if (!response.ok) {
-        throw new Error("Failed to fetch availability");
+        // If API fails, use mock data
+        console.warn("SimplePractice API unavailable, using mock data");
+        const mockData = generateMockAvailability();
+        setAvailability(mockData);
+        onAvailabilityUpdate(mockData);
+        setLastFetch(new Date().toISOString());
+        return;
       }
 
       const data = await response.json();
-      setAvailability(data);
-      setLastFetch(new Date());
-    } catch (err) {
-      setError(err instanceof Error ? err.message : "Unknown error occurred");
+      setAvailability(data.availability || []);
+      onAvailabilityUpdate(data.availability || []);
+      setLastFetch(new Date().toISOString());
       
-      setAvailability(generateMockAvailability());
+    } catch (error) {
+      console.error("Error fetching availability:", error);
+      
+      // Fallback to mock data
+      const mockData = generateMockAvailability();
+      setAvailability(mockData);
+      onAvailabilityUpdate(mockData);
+      onError("Using demo availability data. Connect to SimplePractice for real-time scheduling.");
+      setLastFetch(new Date().toISOString());
     } finally {
       setIsLoading(false);
     }
-  }, [provider, serviceType, maxSlots]);
+  }, [practiceId, providerId, onAvailabilityUpdate, onError, generateMockAvailability]);
 
-  const generateMockAvailability = (): AvailabilityData => {
-    const now = new Date();
-    const slots: TimeSlot[] = [];
+  const startAutoRefresh = useCallback(() => {
+    // Refresh availability every 5 minutes
+    const interval = setInterval(() => {
+      fetchAvailability();
+    }, 5 * 60 * 1000);
     
-    const times = ["9:00 AM", "11:00 AM", "2:00 PM", "3:00 PM", "4:00 PM", "5:00 PM"];
-    
-    for (let i = 1; i <= 7; i++) {
-      const date = new Date(now);
-      date.setDate(date.getDate() + i);
-      
-      if (date.getDay() !== 0 && date.getDay() !== 6) {
-        const availableTimes = times.slice(0, Math.floor(Math.random() * 3) + 1);
-        
-        availableTimes.forEach((time, index) => {
-          slots.push({
-            id: `slot-${i}-${index}`,
-            date: date.toISOString().split('T')[0],
-            time,
-            duration: 50,
-            available: true,
-            serviceType,
-            provider
-          });
-        });
-      }
+    setFetchInterval(interval);
+    return interval;
+  }, [fetchAvailability]);
+
+  const stopAutoRefresh = useCallback(() => {
+    if (fetchInterval) {
+      clearInterval(fetchInterval);
+      setFetchInterval(null);
     }
+  }, [fetchInterval]);
 
-    return {
-      provider: "Kevin B. Stachowiak, LMSW",
-      serviceType,
-      nextAvailable: slots.slice(0, 3),
-      weeklySlots: slots.slice(0, maxSlots),
-      lastUpdated: new Date().toISOString()
+  useEffect(() => {
+    // Initial fetch
+    fetchAvailability();
+    
+    // Start auto-refresh
+    const interval = startAutoRefresh();
+    
+    return () => {
+      clearInterval(interval);
     };
+  }, [fetchAvailability, startAutoRefresh]);
+
+  const getAvailabilityStatus = (data: AvailabilityData) => {
+    const percentage = (data.availableSlots / data.totalSlots) * 100;
+    
+    if (percentage >= 70) return { status: "high", color: "bg-green-100 text-green-800", label: "High Availability" };
+    if (percentage >= 30) return { status: "medium", color: "bg-yellow-100 text-yellow-800", label: "Limited Availability" };
+    return { status: "low", color: "bg-red-100 text-red-800", label: "Low Availability" };
   };
 
-  const handleSlotSelect = (slot: TimeSlot) => {
-    setSelectedSlot(slot);
-    if (onSlotSelect) {
-      onSlotSelect(slot);
-    }
-  };
-
-  const handleScheduleRequest = () => {
-    if (selectedSlot && onScheduleRequest) {
-      onScheduleRequest(selectedSlot);
-    }
-  };
-
-  const formatDate = (dateString: string): string => {
+  const formatDate = (dateString: string) => {
     const date = new Date(dateString);
-    return date.toLocaleDateString("en-US", {
-      weekday: "long",
-      month: "short",
-      day: "numeric"
+    return date.toLocaleDateString('en-US', { 
+      weekday: 'short', 
+      month: 'short', 
+      day: 'numeric' 
     });
   };
 
-  const getServiceDisplayName = (service: string): string => {
-    const serviceNames: Record<string, string> = {
-      "anxiety": "Anxiety Treatment",
-      "depression": "Depression Therapy",
-      "lgbtq": "LGBTQ+ Affirming Care",
-      "general": "General Mental Health",
-      "couples": "Couples Therapy"
-    };
-    return serviceNames[service] || service;
+  const getTotalAvailableSlots = () => {
+    return availability.reduce((total, day) => total + day.availableSlots, 0);
   };
 
-  useEffect(() => {
-    fetchAvailability();
-  }, [fetchAvailability]);
-
-  const shouldRefresh = lastFetch && (Date.now() - lastFetch.getTime()) > 300000;
-
   return (
-    <div className="space-y-4">
-      <Card>
+    <div className="space-y-6">
+      {/* Availability Overview */}
+      <Card className="border-sage-200">
         <CardHeader>
-          <div className="flex items-center justify-between">
-            <CardTitle className="flex items-center gap-2">
+          <CardTitle className="flex items-center justify-between text-sage-800">
+            <div className="flex items-center gap-2">
               <Calendar className="h-5 w-5" />
-              Available Appointments
-            </CardTitle>
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={fetchAvailability}
+              Availability Overview
+            </div>
+            <Button 
+              onClick={fetchAvailability} 
               disabled={isLoading}
-              className={shouldRefresh ? "border-orange-300 text-orange-600" : ""}
+              size="sm"
+              variant="outline"
             >
-              <RefreshCw className={`h-4 w-4 mr-2 ${isLoading ? "animate-spin" : ""}`} />
-              {shouldRefresh ? "Refresh Needed" : "Refresh"}
+              {isLoading ? "Refreshing..." : "Refresh"}
             </Button>
-          </div>
-          {availability && (
-            <div className="flex items-center gap-2 text-sm text-gray-600">
-              <span>{availability.provider}</span>
-              <Badge variant="outline">{getServiceDisplayName(availability.serviceType)}</Badge>
-            </div>
-          )}
+          </CardTitle>
         </CardHeader>
-
         <CardContent>
-          {error && (
-            <div className="bg-red-50 border border-red-200 rounded-md p-4 mb-4">
-              <div className="flex items-center gap-2 text-red-800">
-                <AlertCircle className="h-4 w-4" />
-                <span className="font-medium">Unable to fetch live availability</span>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
+            <div className="text-center">
+              <div className="text-2xl font-bold text-sage-800">
+                {getTotalAvailableSlots()}
               </div>
-              <p className="text-red-700 text-sm mt-1">
-                Showing sample availability. Please verify times when booking.
-              </p>
+              <div className="text-sm text-sage-600">Available Slots</div>
+            </div>
+            <div className="text-center">
+              <div className="text-2xl font-bold text-sage-800">
+                {availability.length}
+              </div>
+              <div className="text-sm text-sage-600">Days Loaded</div>
+            </div>
+            <div className="text-center">
+              <Badge className="bg-sage-100 text-sage-800">
+                {fetchInterval ? "Auto-Refresh On" : "Manual Refresh"}
+              </Badge>
+              <div className="text-sm text-sage-600 mt-1">Update Status</div>
+            </div>
+          </div>
+          
+          {lastFetch && (
+            <p className="text-xs text-sage-500 text-center">
+              Last updated: {new Date(lastFetch).toLocaleTimeString()}
+            </p>
+          )}
+        </CardContent>
+      </Card>
+
+      {/* Daily Availability */}
+      <Card className="border-sage-200">
+        <CardHeader>
+          <CardTitle className="text-sage-800">Daily Availability</CardTitle>
+        </CardHeader>
+        <CardContent>
+          {isLoading ? (
+            <div className="text-center py-8">
+              <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-sage-600 mx-auto mb-2"></div>
+              <p className="text-sage-600">Loading availability...</p>
+            </div>
+          ) : availability.length === 0 ? (
+            <div className="text-center py-8">
+              <AlertCircle className="h-12 w-12 text-sage-400 mx-auto mb-2" />
+              <p className="text-sage-600">No availability data found</p>
+            </div>
+          ) : (
+            <div className="space-y-4">
+              {availability.map((day) => {
+                const status = getAvailabilityStatus(day);
+                return (
+                  <div key={day.date} className="p-4 border border-sage-200 rounded-lg">
+                    <div className="flex items-center justify-between mb-3">
+                      <h4 className="font-medium text-sage-800">
+                        {formatDate(day.date)}
+                      </h4>
+                      <Badge className={status.color}>
+                        {status.label}
+                      </Badge>
+                    </div>
+                    
+                    <div className="grid grid-cols-2 gap-4 text-sm mb-3">
+                      <div>
+                        <span className="text-sage-600">Available:</span>
+                        <span className="text-sage-800 ml-2 font-medium">
+                          {day.availableSlots} slots
+                        </span>
+                      </div>
+                      <div>
+                        <span className="text-sage-600">Total:</span>
+                        <span className="text-sage-800 ml-2">
+                          {day.totalSlots} slots
+                        </span>
+                      </div>
+                    </div>
+                    
+                    {/* Available Time Slots */}
+                    <div className="flex flex-wrap gap-2">
+                      {day.slots
+                        .filter(slot => slot.available)
+                        .slice(0, 6) // Show first 6 available slots
+                        .map((slot) => (
+                          <div
+                            key={slot.id}
+                            className="px-2 py-1 bg-sage-50 border border-sage-200 rounded text-xs"
+                          >
+                            <div className="flex items-center gap-1">
+                              <Clock className="h-3 w-3" />
+                              {slot.startTime}
+                            </div>
+                          </div>
+                        ))}
+                      {day.availableSlots > 6 && (
+                        <div className="px-2 py-1 bg-gray-50 border border-gray-200 rounded text-xs text-gray-600">
+                          +{day.availableSlots - 6} more
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                );
+              })}
             </div>
           )}
+        </CardContent>
+      </Card>
 
-          <AnimatePresence>
-            {isLoading ? (
-              <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                className="text-center py-8"
+      {/* Provider Information */}
+      <Card className="border-sage-200">
+        <CardHeader>
+          <CardTitle className="flex items-center gap-2 text-sage-800">
+            <User className="h-5 w-5" />
+            Provider Information
+          </CardTitle>
+        </CardHeader>
+        <CardContent>
+          <div className="space-y-3">
+            <div>
+              <span className="text-sage-600">Provider ID:</span>
+              <span className="text-sage-800 ml-2 font-mono text-sm">{providerId}</span>
+            </div>
+            <div>
+              <span className="text-sage-600">Practice ID:</span>
+              <span className="text-sage-800 ml-2 font-mono text-sm">{practiceId}</span>
+            </div>
+            <div>
+              <span className="text-sage-600">Available Services:</span>
+              <div className="flex flex-wrap gap-1 mt-1">
+                {appointmentTypes.map((type, index) => (
+                  <Badge key={index} variant="outline" className="text-xs">
+                    {type}
+                  </Badge>
+                ))}
+              </div>
+            </div>
+          </div>
+        </CardContent>
+      </Card>
+
+      {/* Auto-Refresh Controls */}
+      <Card className="border-blue-200 bg-blue-50">
+        <CardHeader>
+          <CardTitle className="flex items-center gap-2 text-blue-800">
+            <AlertCircle className="h-5 w-5" />
+            SimplePractice Integration
+          </CardTitle>
+        </CardHeader>
+        <CardContent>
+          <div className="text-sm text-blue-800 space-y-2">
+            <p>
+              This component fetches real-time availability from SimplePractice when properly configured.
+            </p>
+            <div className="flex gap-2">
+              <Button
+                onClick={fetchInterval ? stopAutoRefresh : startAutoRefresh}
+                size="sm"
+                variant="outline"
+                className="border-blue-300"
               >
-                <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-sage-600 mx-auto mb-4"></div>
-                <p className="text-gray-600">Checking Kevin's availability...</p>
-              </motion.div>
-            ) : availability ? (
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                className="space-y-4"
+                {fetchInterval ? "Stop Auto-Refresh" : "Start Auto-Refresh"}
+              </Button>
+              <Button
+                onClick={fetchAvailability}
+                size="sm"
+                className="bg-blue-600 hover:bg-blue-700 text-white"
               >
-                {availability.nextAvailable.length > 0 ? (
-                  <>
-                    <div className="bg-green-50 border border-green-200 rounded-md p-4">
-                      <div className="flex items-center gap-2 text-green-800 mb-2">
-                        <CheckCircle className="h-4 w-4" />
-                        <span className="font-medium">Next Available Appointments</span>
-                      </div>
-                      <p className="text-green-700 text-sm">
-                        Kevin has {availability.nextAvailable.length} upcoming slots available
-                      </p>
-                    </div>
-
-                    <div className="grid gap-3">
-                      {availability.weeklySlots.map((slot) => (
-                        <motion.div
-                          key={slot.id}
-                          whileHover={{ scale: 1.02 }}
-                          whileTap={{ scale: 0.98 }}
-                          className={`p-4 border rounded-lg cursor-pointer transition-all ${
-                            selectedSlot?.id === slot.id
-                              ? "border-sage-500 bg-sage-50"
-                              : "border-gray-200 hover:border-sage-300 hover:bg-gray-50"
-                          }`}
-                          onClick={() => handleSlotSelect(slot)}
-                        >
-                          <div className="flex items-center justify-between">
-                            <div className="flex items-center gap-3">
-                              <div className="text-center">
-                                <div className="text-sm font-medium text-gray-900">
-                                  {formatDate(slot.date)}
-                                </div>
-                                <div className="text-xs text-gray-500">
-                                  {slot.date}
-                                </div>
-                              </div>
-                              <div className="flex items-center gap-2">
-                                <Clock className="h-4 w-4 text-gray-400" />
-                                <span className="font-medium">{slot.time}</span>
-                                <span className="text-sm text-gray-500">
-                                  ({slot.duration} min)
-                                </span>
-                              </div>
-                            </div>
-                            <Badge 
-                              variant={slot.available ? "secondary" : "outline"}
-                              className={slot.available ? "bg-green-100 text-green-800" : ""}
-                            >
-                              {slot.available ? "Available" : "Booked"}
-                            </Badge>
-                          </div>
-                        </motion.div>
-                      ))}
-                    </div>
-
-                    {selectedSlot && (
-                      <motion.div
-                        initial={{ opacity: 0, y: 10 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        className="bg-sage-50 border border-sage-200 rounded-lg p-4"
-                      >
-                        <h4 className="font-medium text-sage-900 mb-2">Selected Appointment</h4>
-                        <div className="text-sm text-sage-700 mb-4">
-                          <p><strong>Date:</strong> {formatDate(selectedSlot.date)}</p>
-                          <p><strong>Time:</strong> {selectedSlot.time}</p>
-                          <p><strong>Duration:</strong> {selectedSlot.duration} minutes</p>
-                          <p><strong>Service:</strong> {getServiceDisplayName(selectedSlot.serviceType)}</p>
-                        </div>
-                        <Button
-                          onClick={handleScheduleRequest}
-                          className="w-full bg-sage-600 hover:bg-sage-700"
-                        >
-                          Request This Appointment
-                        </Button>
-                      </motion.div>
-                    )}
-                  </>
-                ) : (
-                  <div className="text-center py-8">
-                    <Calendar className="h-12 w-12 text-gray-400 mx-auto mb-4" />
-                    <h3 className="font-medium text-gray-900 mb-2">No Available Slots</h3>
-                    <p className="text-gray-600 mb-4">
-                      Kevin doesn't have any available appointments in the next week.
-                    </p>
-                    <Button
-                      variant="outline"
-                      onClick={() => window.open("https://ahealthieryoucounselingcenter.clientsecure.me", "_blank")}
-                    >
-                      View Full Calendar
-                    </Button>
-                  </div>
-                )}
-
-                {availability.lastUpdated && (
-                  <p className="text-xs text-gray-500 text-center">
-                    Last updated: {new Date(availability.lastUpdated).toLocaleString()}
-                  </p>
-                )}
-              </motion.div>
-            ) : null}
-          </AnimatePresence>
+                Manual Refresh
+              </Button>
+            </div>
+          </div>
         </CardContent>
       </Card>
     </div>

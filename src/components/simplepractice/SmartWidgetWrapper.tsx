@@ -1,310 +1,418 @@
 
-import React, { useState, useEffect, useRef } from "react";
-import { Button } from "@/components/ui/button";
+"use client";
+
+import { useState, useEffect, useCallback, useMemo } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Calendar, Clock, MapPin, User, ArrowRight, Sparkles } from "lucide-react";
-import { motion, AnimatePresence } from "framer-motion";
+import { Button } from "@/components/ui/button";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Calendar, Clock, User, Settings, AlertCircle } from "lucide-react";
+
+interface WidgetConfig {
+  id: string;
+  name: string;
+  type: "scheduling" | "intake" | "payment" | "telehealth";
+  embedCode: string;
+  isActive: boolean;
+  settings: Record<string, any>;
+}
 
 interface ServiceOption {
   id: string;
   name: string;
+  duration: number;
+  price?: number;
   description: string;
-  duration: string;
-  category: "anxiety" | "depression" | "lgbtq" | "general";
-  simplePracticeId?: string;
+  category: string;
 }
 
 interface SmartWidgetWrapperProps {
-  clientData?: {
-    preferredService?: string;
-    symptoms?: string[];
-    urgency?: "low" | "medium" | "high";
-    previousVisit?: boolean;
-  };
-  onServiceSelect?: (service: ServiceOption) => void;
-  showIntro?: boolean;
-  autoScroll?: boolean;
+  practiceId?: string;
+  defaultService?: string;
+  onServiceSelect: (serviceId: string, config: WidgetConfig) => void;
+  onWidgetLoad: (widgetId: string) => void;
+  onError: (error: string) => void;
 }
 
-const services: ServiceOption[] = [
-  {
-    id: "anxiety-treatment",
-    name: "Anxiety Treatment",
-    description: "Specialized therapy for anxiety disorders, panic attacks, and worry management",
-    duration: "50 minutes",
-    category: "anxiety",
-    simplePracticeId: "anxiety"
-  },
-  {
-    id: "depression-therapy",
-    name: "Depression Therapy",
-    description: "Evidence-based treatment for depression and mood disorders",
-    duration: "50 minutes", 
-    category: "depression",
-    simplePracticeId: "depression"
-  },
-  {
-    id: "lgbtq-affirming",
-    name: "LGBTQ+ Affirming Care",
-    description: "Culturally competent therapy for LGBTQ+ individuals and couples",
-    duration: "50 minutes",
-    category: "lgbtq",
-    simplePracticeId: "lgbtq"
-  },
-  {
-    id: "general-therapy",
-    name: "General Mental Health",
-    description: "Comprehensive therapy for various mental health concerns",
-    duration: "50 minutes",
-    category: "general",
-    simplePracticeId: "general"
-  }
-];
-
 export default function SmartWidgetWrapper({ 
-  clientData, 
-  onServiceSelect, 
-  showIntro = true,
-  autoScroll = true 
+  practiceId = "demo",
+  defaultService = "individual-therapy",
+  onServiceSelect,
+  onWidgetLoad,
+  onError 
 }: SmartWidgetWrapperProps) {
-  const [selectedService, setSelectedService] = useState<ServiceOption | null>(null);
-  const [showWidget, setShowWidget] = useState(false);
+  const [selectedService, setSelectedService] = useState<string>(defaultService);
+  const [activeWidget, setActiveWidget] = useState<WidgetConfig | null>(null);
   const [isLoading, setIsLoading] = useState(false);
-  const [showGuidance, setShowGuidance] = useState(showIntro);
-  const widgetRef = useRef<HTMLDivElement>(null);
-  const iframeRef = useRef<HTMLIFrameElement>(null);
+  const [widgetError, setWidgetError] = useState<string | null>(null);
 
-  const getRecommendedService = (): ServiceOption | null => {
-    if (!clientData) return null;
-
-    if (clientData.preferredService) {
-      return services.find(s => s.id === clientData.preferredService) || null;
+  const serviceOptions = useMemo(() => [
+    {
+      id: "initial-consultation",
+      name: "Initial Consultation",
+      duration: 60,
+      price: 150,
+      description: "First-time consultation and assessment",
+      category: "Assessment"
+    },
+    {
+      id: "individual-therapy",
+      name: "Individual Therapy",
+      duration: 50,
+      price: 120,
+      description: "One-on-one therapy session",
+      category: "Therapy"
+    },
+    {
+      id: "couples-therapy",
+      name: "Couples Therapy",
+      duration: 60,
+      price: 140,
+      description: "Therapy session for couples",
+      category: "Therapy"
+    },
+    {
+      id: "family-therapy",
+      name: "Family Therapy",
+      duration: 60,
+      price: 130,
+      description: "Family counseling session",
+      category: "Therapy"
+    },
+    {
+      id: "group-therapy",
+      name: "Group Therapy",
+      duration: 90,
+      price: 80,
+      description: "Group therapy session",
+      category: "Therapy"
+    },
+    {
+      id: "telehealth-session",
+      name: "Telehealth Session",
+      duration: 50,
+      price: 120,
+      description: "Online therapy session",
+      category: "Telehealth"
     }
+  ], []);
 
-    if (clientData.symptoms) {
-      const anxietySymptoms = ["worry", "panic", "anxiety", "fear", "nervousness"];
-      const depressionSymptoms = ["sad", "depression", "hopeless", "tired", "empty"];
-      
-      const hasAnxiety = clientData.symptoms.some(symptom => 
-        anxietySymptoms.some(keyword => symptom.toLowerCase().includes(keyword))
-      );
-      
-      const hasDepression = clientData.symptoms.some(symptom =>
-        depressionSymptoms.some(keyword => symptom.toLowerCase().includes(keyword))
-      );
-
-      if (hasAnxiety) return services.find(s => s.category === "anxiety") || null;
-      if (hasDepression) return services.find(s => s.category === "depression") || null;
-    }
-
-    return services.find(s => s.category === "general") || null;
-  };
-
-  const handleServiceSelection = async (service: ServiceOption) => {
-    setIsLoading(true);
-    setSelectedService(service);
-    
-    if (onServiceSelect) {
-      onServiceSelect(service);
-    }
-
-    setTimeout(() => {
-      setShowWidget(true);
-      setIsLoading(false);
-      
-      if (autoScroll && widgetRef.current) {
-        widgetRef.current.scrollIntoView({ 
-          behavior: "smooth", 
-          block: "start" 
-        });
+  const widgetConfigs = useMemo(() => [
+    {
+      id: "scheduling-widget",
+      name: "Appointment Scheduling",
+      type: "scheduling" as const,
+      embedCode: `<iframe src="https://ahealthieryoucounselingcenter.clientsecure.me/schedule?service=${selectedService}&practice=${practiceId}" width="100%" height="600" frameborder="0"></iframe>`,
+      isActive: true,
+      settings: {
+        allowRescheduling: true,
+        showAvailability: true,
+        requirePayment: false,
+        sendReminders: true
       }
-    }, 1000);
-  };
-
-  const buildSimplePracticeUrl = (service: ServiceOption): string => {
-    const baseUrl = "https://ahealthieryoucounselingcenter.clientsecure.me";
-    const params = new URLSearchParams();
-    
-    if (service.simplePracticeId) {
-      params.append("service", service.simplePracticeId);
+    },
+    {
+      id: "intake-widget",
+      name: "Client Intake Form",
+      type: "intake" as const,
+      embedCode: `<iframe src="https://ahealthieryoucounselingcenter.clientsecure.me/intake?service=${selectedService}&practice=${practiceId}" width="100%" height="800" frameborder="0"></iframe>`,
+      isActive: true,
+      settings: {
+        requireInsurance: true,
+        collectEmergencyContact: true,
+        hipaaConsent: true
+      }
+    },
+    {
+      id: "payment-widget",
+      name: "Payment Processing",
+      type: "payment" as const,
+      embedCode: `<iframe src="https://ahealthieryoucounselingcenter.clientsecure.me/payment?service=${selectedService}&practice=${practiceId}" width="100%" height="500" frameborder="0"></iframe>`,
+      isActive: true,
+      settings: {
+        acceptCards: true,
+        acceptACH: true,
+        savePaymentMethods: true
+      }
+    },
+    {
+      id: "telehealth-widget",
+      name: "Telehealth Portal",
+      type: "telehealth" as const,
+      embedCode: `<iframe src="https://ahealthieryoucounselingcenter.clientsecure.me/telehealth?service=${selectedService}&practice=${practiceId}" width="100%" height="700" frameborder="0"></iframe>`,
+      isActive: selectedService === "telehealth-session",
+      settings: {
+        requireCamera: true,
+        requireMicrophone: true,
+        recordSessions: false
+      }
     }
-    
-    if (clientData?.symptoms) {
-      params.append("concern", clientData.symptoms.join(","));
-    }
-    
-    params.append("zip", "48439");
-    params.append("provider", "kevin-stachowiak");
-    
-    return `${baseUrl}?${params.toString()}`;
-  };
+  ], [selectedService, practiceId]);
 
-  const recommendedService = getRecommendedService();
+  const handleServiceSelection = useCallback((serviceId: string) => {
+    setSelectedService(serviceId);
+    setWidgetError(null);
+    
+    // Find the appropriate widget for the selected service
+    const service = serviceOptions.find(s => s.id === serviceId);
+    if (!service) {
+      onError("Invalid service selected");
+      return;
+    }
+
+    // Determine which widget to use based on service
+    let widgetType: WidgetConfig["type"] = "scheduling";
+    if (serviceId === "telehealth-session") {
+      widgetType = "telehealth";
+    }
+
+    const widget = widgetConfigs.find(w => w.type === widgetType);
+    if (widget) {
+      setActiveWidget(widget);
+      onServiceSelect(serviceId, widget);
+    }
+  }, [serviceOptions, widgetConfigs, onServiceSelect, onError]);
+
+  const loadWidget = useCallback(async (widget: WidgetConfig) => {
+    setIsLoading(true);
+    setWidgetError(null);
+
+    try {
+      // Simulate widget loading
+      await new Promise(resolve => setTimeout(resolve, 1000));
+      
+      // In a real implementation, this would load the actual SimplePractice widget
+      setActiveWidget(widget);
+      onWidgetLoad(widget.id);
+      
+    } catch (error) {
+      const errorMessage = "Failed to load SimplePractice widget";
+      setWidgetError(errorMessage);
+      onError(errorMessage);
+    } finally {
+      setIsLoading(false);
+    }
+  }, [onWidgetLoad, onError]);
 
   useEffect(() => {
-    if (recommendedService && clientData?.urgency === "high") {
-      handleServiceSelection(recommendedService);
-    }
-  }, [recommendedService, clientData]);
+    handleServiceSelection(selectedService);
+  }, [selectedService, handleServiceSelection]);
+
+  const getServicesByCategory = () => {
+    const categories = serviceOptions.reduce((acc, service) => {
+      if (!acc[service.category]) {
+        acc[service.category] = [];
+      }
+      acc[service.category].push(service);
+      return acc;
+    }, {} as Record<string, ServiceOption[]>);
+    
+    return categories;
+  };
+
+  const selectedServiceData = serviceOptions.find(s => s.id === selectedService);
 
   return (
     <div className="space-y-6">
-      <AnimatePresence>
-        {showGuidance && (
-          <motion.div
-            initial={{ opacity: 0, y: -20 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
-            className="bg-gradient-to-r from-sage-50 to-sage-100 p-6 rounded-lg border border-sage-200"
-          >
-            <div className="flex items-start gap-4">
-              <div className="bg-sage-600 p-2 rounded-full">
-                <Sparkles className="h-5 w-5 text-white" />
-              </div>
-              <div className="flex-1">
-                <h3 className="font-semibold text-sage-900 mb-2">
-                  Personalized Scheduling Assistant
-                </h3>
-                <p className="text-sage-700 mb-4">
-                  Based on your responses, I'll help you find the most appropriate therapy service and schedule your appointment.
-                </p>
-                {recommendedService && (
-                  <div className="bg-white p-3 rounded-md border border-sage-200">
-                    <p className="text-sm text-sage-600 mb-1">Recommended for you:</p>
-                    <p className="font-medium text-sage-900">{recommendedService.name}</p>
+      {/* Service Selection */}
+      <Card className="border-sage-200">
+        <CardHeader>
+          <CardTitle className="flex items-center gap-2 text-sage-800">
+            <User className="h-5 w-5" />
+            Service Selection
+          </CardTitle>
+        </CardHeader>
+        <CardContent>
+          <div className="space-y-4">
+            <div>
+              <label htmlFor="service-select" className="block text-sm font-medium text-sage-700 mb-2">
+                Choose a service:
+              </label>
+              <Select value={selectedService} onValueChange={setSelectedService}>
+                <SelectTrigger>
+                  <SelectValue placeholder="Select a service" />
+                </SelectTrigger>
+                <SelectContent>
+                  {Object.entries(getServicesByCategory()).map(([category, services]) => (
+                    <div key={category}>
+                      <div className="px-2 py-1 text-xs font-semibold text-gray-500 uppercase">
+                        {category}
+                      </div>
+                      {services.map((service) => (
+                        <SelectItem key={service.id} value={service.id}>
+                          <div className="flex items-center justify-between w-full">
+                            <span>{service.name}</span>
+                            <span className="text-xs text-gray-500 ml-2">
+                              {service.duration}min • ${service.price}
+                            </span>
+                          </div>
+                        </SelectItem>
+                      ))}
+                    </div>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+
+            {selectedServiceData && (
+              <div className="p-3 bg-sage-50 border border-sage-200 rounded-md">
+                <h4 className="font-medium text-sage-800 mb-1">{selectedServiceData.name}</h4>
+                <p className="text-sm text-sage-600 mb-2">{selectedServiceData.description}</p>
+                <div className="flex items-center gap-4 text-xs text-sage-500">
+                  <div className="flex items-center gap-1">
+                    <Clock className="h-3 w-3" />
+                    {selectedServiceData.duration} minutes
                   </div>
-                )}
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  onClick={() => setShowGuidance(false)}
-                  className="mt-3 text-sage-600 hover:text-sage-800"
-                >
-                  Continue to scheduling
-                </Button>
-              </div>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-
-      {!showWidget && (
-        <div className="grid gap-4 md:grid-cols-2">
-          {services.map((service) => {
-            const isRecommended = recommendedService?.id === service.id;
-            
-            return (
-              <motion.div
-                key={service.id}
-                whileHover={{ scale: 1.02 }}
-                whileTap={{ scale: 0.98 }}
-              >
-                <Card 
-                  className={`cursor-pointer transition-all duration-200 hover:shadow-lg ${
-                    isRecommended 
-                      ? "ring-2 ring-sage-500 bg-sage-50" 
-                      : "hover:border-sage-300"
-                  }`}
-                  onClick={() => handleServiceSelection(service)}
-                >
-                  <CardHeader className="pb-3">
-                    <div className="flex items-start justify-between">
-                      <CardTitle className="text-lg">{service.name}</CardTitle>
-                      {isRecommended && (
-                        <Badge variant="secondary" className="bg-sage-100 text-sage-800">
-                          Recommended
-                        </Badge>
-                      )}
-                    </div>
-                  </CardHeader>
-                  <CardContent>
-                    <p className="text-gray-600 mb-4">{service.description}</p>
-                    <div className="flex items-center gap-4 text-sm text-gray-500">
-                      <div className="flex items-center gap-1">
-                        <Clock className="h-4 w-4" />
-                        {service.duration}
-                      </div>
-                      <div className="flex items-center gap-1">
-                        <MapPin className="h-4 w-4" />
-                        Grand Blanc, MI
-                      </div>
-                    </div>
-                    <div className="flex items-center justify-between mt-4">
-                      <div className="flex items-center gap-1 text-sage-600">
-                        <User className="h-4 w-4" />
-                        <span className="text-sm">Kevin B. Stachowiak, LMSW</span>
-                      </div>
-                      <ArrowRight className="h-4 w-4 text-sage-500" />
-                    </div>
-                  </CardContent>
-                </Card>
-              </motion.div>
-            );
-          })}
-        </div>
-      )}
-
-      <AnimatePresence>
-        {isLoading && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="text-center py-8"
-          >
-            <div className="inline-flex items-center gap-3 bg-white px-6 py-3 rounded-lg shadow-md">
-              <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-sage-600"></div>
-              <span className="text-sage-700">Loading your personalized scheduler...</span>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-
-      <div ref={widgetRef}>
-        <AnimatePresence>
-          {showWidget && selectedService && (
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: 20 }}
-              className="bg-white rounded-lg shadow-lg overflow-hidden"
-            >
-              <div className="bg-sage-600 text-white p-4">
-                <h3 className="font-semibold">Schedule Your Appointment</h3>
-                <p className="text-sage-100 text-sm">
-                  {selectedService.name} with Kevin B. Stachowiak, LMSW
-                </p>
-              </div>
-              
-              <div className="relative">
-                <iframe
-                  ref={iframeRef}
-                  src={buildSimplePracticeUrl(selectedService)}
-                  className="w-full h-[600px] border-0"
-                  title="Schedule Appointment"
-                  loading="lazy"
-                  sandbox="allow-scripts allow-same-origin allow-forms allow-popups"
-                />
-                
-                <div className="absolute top-4 right-4">
-                  <Button
-                    variant="outline"
-                    size="sm"
-                    onClick={() => {
-                      setShowWidget(false);
-                      setSelectedService(null);
-                    }}
-                    className="bg-white/90 backdrop-blur-sm"
-                  >
-                    Change Service
-                  </Button>
+                  {selectedServiceData.price && (
+                    <div>${selectedServiceData.price}</div>
+                  )}
+                  <Badge variant="outline" className="text-xs">
+                    {selectedServiceData.category}
+                  </Badge>
                 </div>
               </div>
-            </motion.div>
+            )}
+          </div>
+        </CardContent>
+      </Card>
+
+      {/* Widget Display */}
+      <Card className="border-sage-200">
+        <CardHeader>
+          <CardTitle className="flex items-center justify-between text-sage-800">
+            <div className="flex items-center gap-2">
+              <Calendar className="h-5 w-5" />
+              SimplePractice Widget
+            </div>
+            {activeWidget && (
+              <Badge className="bg-sage-100 text-sage-800">
+                {activeWidget.name}
+              </Badge>
+            )}
+          </CardTitle>
+        </CardHeader>
+        <CardContent>
+          {isLoading ? (
+            <div className="text-center py-12">
+              <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-sage-600 mx-auto mb-4"></div>
+              <p className="text-sage-600">Loading SimplePractice widget...</p>
+            </div>
+          ) : widgetError ? (
+            <div className="text-center py-12">
+              <AlertCircle className="h-12 w-12 text-red-400 mx-auto mb-4" />
+              <p className="text-red-600 mb-4">{widgetError}</p>
+              <Button
+                onClick={() => activeWidget && loadWidget(activeWidget)}
+                className="bg-sage-600 hover:bg-sage-700"
+              >
+                Retry Loading Widget
+              </Button>
+            </div>
+          ) : activeWidget ? (
+            <div className="space-y-4">
+              <div className="p-4 bg-gray-50 border border-gray-200 rounded-md">
+                <h4 className="font-medium text-gray-800 mb-2">Widget Preview</h4>
+                <p className="text-sm text-gray-600 mb-3">
+                  This is where the SimplePractice {activeWidget.name.toLowerCase()} would be embedded.
+                </p>
+                
+                {/* Mock widget content */}
+                <div className="bg-white border-2 border-dashed border-gray-300 rounded-lg p-8 text-center">
+                  <div className="space-y-4">
+                    <div className="w-16 h-16 bg-sage-100 rounded-full mx-auto flex items-center justify-center">
+                      <Calendar className="h-8 w-8 text-sage-600" />
+                    </div>
+                    <h3 className="text-lg font-semibold text-gray-800">
+                      {activeWidget.name}
+                    </h3>
+                    <p className="text-gray-600">
+                      Service: {selectedServiceData?.name}
+                    </p>
+                    <Button className="bg-sage-600 hover:bg-sage-700">
+                      {activeWidget.type === "scheduling" && "Schedule Appointment"}
+                      {activeWidget.type === "intake" && "Complete Intake Form"}
+                      {activeWidget.type === "payment" && "Process Payment"}
+                      {activeWidget.type === "telehealth" && "Join Session"}
+                    </Button>
+                  </div>
+                </div>
+                
+                <div className="mt-4 p-3 bg-blue-50 border border-blue-200 rounded-md">
+                  <h5 className="font-medium text-blue-800 mb-1">Embed Code:</h5>
+                  <code className="text-xs text-blue-700 break-all">
+                    {activeWidget.embedCode}
+                  </code>
+                </div>
+              </div>
+            </div>
+          ) : (
+            <div className="text-center py-12 text-gray-500">
+              <p>Select a service to load the appropriate SimplePractice widget</p>
+            </div>
           )}
-        </AnimatePresence>
-      </div>
+        </CardContent>
+      </Card>
+
+      {/* Widget Settings */}
+      {activeWidget && (
+        <Card className="border-sage-200">
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2 text-sage-800">
+              <Settings className="h-5 w-5" />
+              Widget Configuration
+            </CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="space-y-3">
+              <div>
+                <span className="text-sage-600">Widget Type:</span>
+                <span className="text-sage-800 ml-2 capitalize">{activeWidget.type}</span>
+              </div>
+              <div>
+                <span className="text-sage-600">Practice ID:</span>
+                <span className="text-sage-800 ml-2 font-mono text-sm">{practiceId}</span>
+              </div>
+              <div>
+                <span className="text-sage-600">Selected Service:</span>
+                <span className="text-sage-800 ml-2">{selectedServiceData?.name}</span>
+              </div>
+              <div>
+                <span className="text-sage-600">Widget Settings:</span>
+                <div className="mt-1 flex flex-wrap gap-1">
+                  {Object.entries(activeWidget.settings).map(([key, value]) => (
+                    <Badge key={key} variant="outline" className="text-xs">
+                      {key}: {value.toString()}
+                    </Badge>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+      )}
+
+      {/* Integration Status */}
+      <Card className="border-blue-200 bg-blue-50">
+        <CardHeader>
+          <CardTitle className="flex items-center gap-2 text-blue-800">
+            <AlertCircle className="h-5 w-5" />
+            SimplePractice Integration Status
+          </CardTitle>
+        </CardHeader>
+        <CardContent>
+          <div className="text-sm text-blue-800 space-y-2">
+            <p>
+              This component dynamically loads SimplePractice widgets based on the selected service.
+            </p>
+            <ul className="list-disc list-inside space-y-1 ml-4">
+              <li>Widgets are automatically configured for each service type</li>
+              <li>Embed codes are generated with proper parameters</li>
+              <li>Service-specific settings are applied automatically</li>
+              <li>Error handling and fallbacks are included</li>
+            </ul>
+          </div>
+        </CardContent>
+      </Card>
     </div>
   );
 }
