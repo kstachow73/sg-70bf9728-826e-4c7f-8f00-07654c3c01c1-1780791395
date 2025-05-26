@@ -1,6 +1,6 @@
 
 import dynamic from "next/dynamic";
-import { FC, ComponentType, Suspense } from "react";
+import { FC, ComponentType, ReactNode } from "react";
 
 /**
  * Dynamically load a component with fallback
@@ -14,18 +14,15 @@ export function lazyLoadComponent<T extends ComponentType<any>>(
   const DynamicComponent = dynamic(importFunc, {
     loading: () => {
       if (FallbackComponent) {
-        return FallbackComponent({});
+        return <FallbackComponent />;
       }
-      return null;
+      return <div className="animate-pulse bg-gray-200 rounded h-10 w-full" />;
     },
     ssr: false,
   });
 
   const WrappedComponent: FC = (props) => {
-    return Suspense({ 
-      fallback: null,
-      children: DynamicComponent(props)
-    });
+    return <DynamicComponent {...props} />;
   };
 
   return WrappedComponent;
@@ -38,13 +35,13 @@ export function lazyLoadComponent<T extends ComponentType<any>>(
  */
 export const createDynamicComponent = <T extends ComponentType<any>>(
   importPath: string,
-  fallback?: () => JSX.Element
+  fallback?: FC
 ) => {
   return dynamic(() => import(importPath).catch(error => {
     console.error(`Failed to load component from ${importPath}:`, error);
-    return { default: () => null };
+    return { default: () => <div>Failed to load component</div> };
   }), {
-    loading: fallback || (() => null),
+    loading: fallback || (() => <div className="animate-pulse bg-gray-200 rounded h-20 w-full" />),
     ssr: false
   });
 };
@@ -85,7 +82,7 @@ export const createRouteBasedSplit = (routes: Record<string, () => Promise<any>>
   
   Object.entries(routes).forEach(([route, importFn]) => {
     const DynamicComponent = dynamic(importFn, { 
-      loading: () => null,
+      loading: () => <div className="animate-pulse bg-gray-200 rounded h-20 w-full" />,
       ssr: false 
     });
     splitRoutes[route] = DynamicComponent;
@@ -112,6 +109,10 @@ export const bundleAnalyzer = {
   }
 };
 
+interface ErrorBoundaryProps {
+  error: Error;
+}
+
 /**
  * Higher-order component that adds error boundary to a component
  * @param Component - component to wrap with error boundary
@@ -119,17 +120,21 @@ export const bundleAnalyzer = {
  */
 export const withErrorBoundary = <P extends object>(
   Component: ComponentType<P>,
-  fallback?: ComponentType<{ error: Error }>
+  fallback?: ComponentType<ErrorBoundaryProps>
 ) => {
-  const ErrorBoundaryWrapper = (props: P) => {
+  const ErrorBoundaryWrapper: FC<P> = (props) => {
     try {
-      return Component(props);
+      return <Component {...props} />;
     } catch (error) {
       if (fallback) {
         const FallbackComponent = fallback;
-        return FallbackComponent({ error: error as Error });
+        return <FallbackComponent error={error as Error} />;
       }
-      return null;
+      return (
+        <div className="p-4 border border-red-300 bg-red-50 text-red-700 rounded">
+          Something went wrong loading this component.
+        </div>
+      );
     }
   };
   
