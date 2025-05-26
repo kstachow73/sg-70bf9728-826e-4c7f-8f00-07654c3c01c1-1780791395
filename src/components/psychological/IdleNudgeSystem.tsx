@@ -1,5 +1,6 @@
+
 // START: time-based-idle-nudges
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, useCallback, useMemo } from "react";
 import { Button } from "@/components/ui/button";
 import { X, Clock, ArrowDown } from "lucide-react";
 
@@ -23,7 +24,7 @@ export default function IdleNudgeSystem({
   const timeTrackerRef = useRef<NodeJS.Timeout>();
   const lastActivityRef = useRef<number>(Date.now());
 
-  const nudgeMessages = [
+  const nudgeMessages = useMemo(() => [
     {
       type: 'idle',
       title: "Still here?",
@@ -57,9 +58,9 @@ export default function IdleNudgeSystem({
         window.open('https://ahealthieryoucounselingcenter.clientsecure.me', '_blank');
       }
     }
-  ];
+  ], []);
 
-  const resetIdleTimer = () => {
+  const resetIdleTimer = useCallback(() => {
     lastActivityRef.current = Date.now();
     
     if (idleTimerRef.current) {
@@ -80,9 +81,9 @@ export default function IdleNudgeSystem({
         }
       }
     }, idleThreshold * 1000);
-  };
+  }, [enabled, showIdleNudge, idleThreshold, timeSpent]);
 
-  const handleScroll = () => {
+  const handleScroll = useCallback(() => {
     const scrollTop = window.pageYOffset;
     const docHeight = document.documentElement.scrollHeight - window.innerHeight;
     const scrollPercent = (scrollTop / docHeight) * 100;
@@ -103,11 +104,11 @@ export default function IdleNudgeSystem({
     }
     
     resetIdleTimer();
-  };
+  }, [scrollThreshold, showScrollNudge, enabled, resetIdleTimer]);
 
-  const handleActivity = () => {
+  const handleActivity = useCallback(() => {
     resetIdleTimer();
-  };
+  }, [resetIdleTimer]);
 
   useEffect(() => {
     if (!enabled) return;
@@ -143,9 +144,9 @@ export default function IdleNudgeSystem({
         }
       });
     };
-  }, [enabled, idleThreshold, scrollThreshold]);
+  }, [enabled, idleThreshold, scrollThreshold, handleActivity, handleScroll, resetIdleTimer]);
 
-  const dismissNudge = (type: 'idle' | 'scroll') => {
+  const dismissNudge = useCallback((type: 'idle' | 'scroll') => {
     if (type === 'idle') {
       setShowIdleNudge(false);
     } else {
@@ -160,9 +161,9 @@ export default function IdleNudgeSystem({
         time_spent: timeSpent
       });
     }
-  };
+  }, [timeSpent]);
 
-  const handleNudgeAction = (nudge: typeof nudgeMessages[0]) => {
+  const handleNudgeAction = useCallback((nudge: typeof nudgeMessages[0]) => {
     nudge.action();
     
     // Track nudge action
@@ -175,7 +176,7 @@ export default function IdleNudgeSystem({
     }
     
     dismissNudge(nudge.type as 'idle' | 'scroll');
-  };
+  }, [dismissNudge]);
 
   if (!enabled) return null;
 

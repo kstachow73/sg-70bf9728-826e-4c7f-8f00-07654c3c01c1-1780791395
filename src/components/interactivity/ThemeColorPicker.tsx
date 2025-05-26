@@ -1,5 +1,5 @@
-// START: theme-color-picker-generator
-import { useState, useEffect } from "react";
+
+import { useState, useEffect, useCallback, useMemo } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Palette, Check } from "lucide-react";
@@ -21,7 +21,7 @@ export default function ThemeColorPicker() {
   const [selectedTheme, setSelectedTheme] = useState("sage");
   const [isOpen, setIsOpen] = useState(false);
 
-  const themes: ThemeOption[] = [
+  const themes: ThemeOption[] = useMemo(() => [
     {
       id: "sage",
       name: "Sage Green",
@@ -107,18 +107,9 @@ export default function ThemeColorPicker() {
         "--color-background": "255 241 242"
       }
     }
-  ];
+  ], []);
 
-  useEffect(() => {
-    // Load saved theme from localStorage
-    const savedTheme = localStorage.getItem('selectedTheme');
-    if (savedTheme && themes.find(t => t.id === savedTheme)) {
-      setSelectedTheme(savedTheme);
-      applyTheme(savedTheme);
-    }
-  }, []);
-
-  const applyTheme = (themeId: string) => {
+  const applyTheme = useCallback((themeId: string) => {
     const theme = themes.find(t => t.id === themeId);
     if (!theme) return;
 
@@ -141,7 +132,16 @@ export default function ThemeColorPicker() {
     }
 
     setSelectedTheme(themeId);
-  };
+  }, [themes]);
+
+  useEffect(() => {
+    // Load saved theme from localStorage
+    const savedTheme = localStorage.getItem('selectedTheme');
+    if (savedTheme && themes.find(t => t.id === savedTheme)) {
+      setSelectedTheme(savedTheme);
+      applyTheme(savedTheme);
+    }
+  }, [themes, applyTheme]);
 
   const currentTheme = themes.find(t => t.id === selectedTheme);
 
@@ -237,10 +237,10 @@ export function useTheme() {
     }
   }, []);
 
-  const changeTheme = (themeId: string) => {
+  const changeTheme = useCallback((themeId: string) => {
     setCurrentTheme(themeId);
     localStorage.setItem('selectedTheme', themeId);
-  };
+  }, []);
 
   return { currentTheme, changeTheme };
 }

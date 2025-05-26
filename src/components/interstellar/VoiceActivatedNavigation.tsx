@@ -1,6 +1,6 @@
 
 // START: Voice-Activated Navigation / Search
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useMemo } from "react";
 
 interface VoiceCommand {
   command: string;
@@ -31,7 +31,17 @@ export default function VoiceActivatedNavigation({ children }: { children: React
   const [recognition, setRecognition] = useState<any>(null);
   const [showVoiceUI, setShowVoiceUI] = useState(false);
 
-  const commands: VoiceCommand[] = [
+  const announceAction = useCallback((message: string) => {
+    if ('speechSynthesis' in window) {
+      const utterance = new SpeechSynthesisUtterance(message);
+      utterance.rate = 0.8;
+      utterance.pitch = 1;
+      utterance.volume = 0.7;
+      speechSynthesis.speak(utterance);
+    }
+  }, []);
+
+  const commands: VoiceCommand[] = useMemo(() => [
     // Navigation Commands
     {
       command: "go home",
@@ -178,17 +188,38 @@ export default function VoiceActivatedNavigation({ children }: { children: React
       description: "Show voice commands help",
       category: "accessibility"
     }
-  ];
+  ], [announceAction]);
 
-  const announceAction = useCallback((message: string) => {
-    if ('speechSynthesis' in window) {
-      const utterance = new SpeechSynthesisUtterance(message);
-      utterance.rate = 0.8;
-      utterance.pitch = 1;
-      utterance.volume = 0.7;
-      speechSynthesis.speak(utterance);
+  const performVoiceSearch = useCallback((searchTerm: string) => {
+    // Search through page content
+    const searchableElements = document.querySelectorAll("h1, h2, h3, p, a, button");
+    const results: HTMLElement[] = [];
+
+    searchableElements.forEach(element => {
+      const text = (element as HTMLElement).textContent?.toLowerCase() || "";
+      if (text.includes(searchTerm.toLowerCase())) {
+        results.push(element as HTMLElement);
+      }
+    });
+
+    if (results.length > 0) {
+      // Highlight first result and scroll to it
+      const firstResult = results[0];
+      firstResult.scrollIntoView({ behavior: "smooth", block: "center" });
+      
+      // Add temporary highlight
+      firstResult.style.backgroundColor = "#fbbf24";
+      firstResult.style.transition = "background-color 0.3s ease";
+      
+      setTimeout(() => {
+        firstResult.style.backgroundColor = "";
+      }, 3000);
+
+      announceAction(`Found ${results.length} results for ${searchTerm}`);
+    } else {
+      announceAction(`No results found for ${searchTerm}`);
     }
-  }, []);
+  }, [announceAction]);
 
   const processVoiceCommand = useCallback((transcript: string) => {
     const normalizedTranscript = transcript.toLowerCase().trim();
@@ -247,38 +278,7 @@ export default function VoiceActivatedNavigation({ children }: { children: React
 
     // No match found
     announceAction("Command not recognized. Say 'help' to see available commands.");
-  }, [commands, announceAction]);
-
-  const performVoiceSearch = useCallback((searchTerm: string) => {
-    // Search through page content
-    const searchableElements = document.querySelectorAll("h1, h2, h3, p, a, button");
-    const results: HTMLElement[] = [];
-
-    searchableElements.forEach(element => {
-      const text = (element as HTMLElement).textContent?.toLowerCase() || "";
-      if (text.includes(searchTerm.toLowerCase())) {
-        results.push(element as HTMLElement);
-      }
-    });
-
-    if (results.length > 0) {
-      // Highlight first result and scroll to it
-      const firstResult = results[0];
-      firstResult.scrollIntoView({ behavior: "smooth", block: "center" });
-      
-      // Add temporary highlight
-      firstResult.style.backgroundColor = "#fbbf24";
-      firstResult.style.transition = "background-color 0.3s ease";
-      
-      setTimeout(() => {
-        firstResult.style.backgroundColor = "";
-      }, 3000);
-
-      announceAction(`Found ${results.length} results for ${searchTerm}`);
-    } else {
-      announceAction(`No results found for ${searchTerm}`);
-    }
-  }, [announceAction]);
+  }, [commands, announceAction, performVoiceSearch]);
 
   const startListening = useCallback(() => {
     if (!recognition) return;

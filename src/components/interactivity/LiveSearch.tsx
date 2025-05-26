@@ -92,36 +92,6 @@ export default function LiveSearch({
     }
   ], []);
 
-  const performSearch = useCallback((searchQuery: string) => {
-    if (!searchQuery.trim()) {
-      setResults([]);
-      return;
-    }
-
-    setIsLoading(true);
-    
-    // Simulate API delay
-    setTimeout(() => {
-      const filtered = searchData
-        .map(item => ({
-          ...item,
-          relevance: calculateRelevance(item, searchQuery)
-        }))
-        .filter(item => item.relevance > 0)
-        .sort((a, b) => b.relevance - a.relevance)
-        .slice(0, maxResults);
-
-      if (selectedFilter !== 'all') {
-        const typeFiltered = filtered.filter(item => item.type === selectedFilter);
-        setResults(typeFiltered);
-      } else {
-        setResults(filtered);
-      }
-      
-      setIsLoading(false);
-    }, 300);
-  }, [searchData, selectedFilter, maxResults]);
-
   const calculateRelevance = useCallback((item: SearchResult, searchQuery: string): number => {
     const query = searchQuery.toLowerCase();
     let score = 0;
@@ -150,6 +120,36 @@ export default function LiveSearch({
 
     return score;
   }, []);
+
+  const performSearch = useCallback((searchQuery: string) => {
+    if (!searchQuery.trim()) {
+      setResults([]);
+      return;
+    }
+
+    setIsLoading(true);
+    
+    // Simulate API delay
+    setTimeout(() => {
+      const filtered = searchData
+        .map(item => ({
+          ...item,
+          relevance: calculateRelevance(item, searchQuery)
+        }))
+        .filter(item => item.relevance > 0)
+        .sort((a, b) => b.relevance - a.relevance)
+        .slice(0, maxResults);
+
+      if (selectedFilter !== 'all') {
+        const typeFiltered = filtered.filter(item => item.type === selectedFilter);
+        setResults(typeFiltered);
+      } else {
+        setResults(filtered);
+      }
+      
+      setIsLoading(false);
+    }, 300);
+  }, [searchData, selectedFilter, maxResults, calculateRelevance]);
 
   const handleResultClick = useCallback((result: SearchResult) => {
     // Add to recent searches
@@ -270,6 +270,7 @@ export default function LiveSearch({
                       className="p-3 hover:bg-gray-50 cursor-pointer border-b last:border-b-0"
                       onClick={() => handleResultClick(result)}
                       role="option"
+                      aria-selected="false"
                       tabIndex={0}
                       onKeyDown={(e) => {
                         if (e.key === 'Enter' || e.key === ' ') {
