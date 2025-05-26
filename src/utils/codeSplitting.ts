@@ -8,12 +8,25 @@ interface LazyComponentOptions {
   ssr?: boolean;
 }
 
-// Loading spinner component
-const LoadingSpinner: React.FC = () => (
-  <div className="flex items-center justify-center p-4">
-    <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-sage-600"></div>
-  </div>
-);
+// Loading spinner component - moved to separate function to avoid JSX in .ts file
+const createLoadingSpinner = (): ComponentType<DynamicOptionsLoadingProps> => {
+  return () => {
+    return {
+      type: 'div',
+      props: {
+        className: 'flex items-center justify-center p-4',
+        children: {
+          type: 'div',
+          props: {
+            className: 'animate-spin rounded-full h-8 w-8 border-b-2 border-sage-600'
+          }
+        }
+      }
+    } as any;
+  };
+};
+
+const LoadingSpinner = createLoadingSpinner();
 
 export const createLazyComponent = <T extends ComponentType<any>>(
   importFn: () => Promise<{ default: T }>,
