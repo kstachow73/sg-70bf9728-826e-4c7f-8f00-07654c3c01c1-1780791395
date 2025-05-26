@@ -51,67 +51,6 @@ export default function HIPAAComplianceManager({ onConsentChange, onDataExpiry }
   const SESSION_TIMEOUT = 30 * 60 * 1000; // 30 minutes
   const DATA_EXPIRY_CHECK_INTERVAL = 60 * 1000; // 1 minute
 
-  const initializeCompliance = useCallback(() => {
-    const savedConsents = localStorage.getItem('hipaa_consents');
-    if (savedConsents) {
-      setConsents(JSON.parse(savedConsents));
-    }
-
-    const savedAuditLogs = sessionStorage.getItem('audit_logs');
-    if (savedAuditLogs) {
-      setAuditLogs(JSON.parse(savedAuditLogs));
-    }
-
-    setDataRetention([
-      {
-        dataType: "Assessment Responses",
-        retentionPeriod: 24 * 60 * 60 * 1000, // 24 hours
-        autoDelete: true,
-        lastCleanup: new Date().toISOString(),
-        recordCount: 0
-      },
-      {
-        dataType: "Session Data",
-        retentionPeriod: 30 * 60 * 1000, // 30 minutes
-        autoDelete: true,
-        lastCleanup: new Date().toISOString(),
-        recordCount: 0
-      },
-      {
-        dataType: "Form Drafts",
-        retentionPeriod: 60 * 60 * 1000, // 1 hour
-        autoDelete: true,
-        lastCleanup: new Date().toISOString(),
-        recordCount: 0
-      }
-    ]);
-
-    logAuditEvent("system_init", "HIPAA compliance manager initialized", "low");
-  }, []);
-
-  const startSessionTimer = useCallback(() => {
-    const interval = setInterval(() => {
-      setSessionTimer(prev => {
-        const newTime = prev + 1000;
-        if (newTime >= SESSION_TIMEOUT) {
-          handleSessionExpiry();
-          return 0;
-        }
-        return newTime;
-      });
-    }, 1000);
-
-    return () => clearInterval(interval);
-  }, [SESSION_TIMEOUT]);
-
-  const startDataExpiryCheck = useCallback(() => {
-    const interval = setInterval(() => {
-      checkAndExpireData();
-    }, DATA_EXPIRY_CHECK_INTERVAL);
-
-    return () => clearInterval(interval);
-  }, [DATA_EXPIRY_CHECK_INTERVAL]);
-
   const logAuditEvent = useCallback((action: string, details: string, riskLevel: AuditLogEntry["riskLevel"]) => {
     const logEntry: AuditLogEntry = {
       id: `audit_${Date.now()}`,
@@ -128,6 +67,24 @@ export default function HIPAAComplianceManager({ onConsentChange, onDataExpiry }
       return updatedLogs;
     });
   }, []);
+
+  const clearSessionData = useCallback(() => {
+    // Clear sensitive session data
+    Object.keys(sessionStorage).forEach(key => {
+      if (key.startsWith('temp_') || key.startsWith('session_') || key.startsWith('form_')) {
+        sessionStorage.removeItem(key);
+      }
+    });
+  }, []);
+
+  const handleSessionExpiry = useCallback(() => {
+    setIsSessionActive(false);
+    clearSessionData();
+    logAuditEvent("session_expiry", "Session expired due to inactivity", "medium");
+    
+    // Show session expiry modal or redirect
+    alert("Your session has expired for security reasons. Please refresh the page to continue.");
+  }, [logAuditEvent, clearSessionData]);
 
   const checkAndExpireData = useCallback(() => {
     const now = Date.now();
@@ -178,23 +135,66 @@ export default function HIPAAComplianceManager({ onConsentChange, onDataExpiry }
     }
   }, [onDataExpiry, logAuditEvent]);
 
-  const handleSessionExpiry = useCallback(() => {
-    setIsSessionActive(false);
-    clearSessionData();
-    logAuditEvent("session_expiry", "Session expired due to inactivity", "medium");
-    
-    // Show session expiry modal or redirect
-    alert("Your session has expired for security reasons. Please refresh the page to continue.");
+  const initializeCompliance = useCallback(() => {
+    const savedConsents = localStorage.getItem('hipaa_consents');
+    if (savedConsents) {
+      setConsents(JSON.parse(savedConsents));
+    }
+
+    const savedAuditLogs = sessionStorage.getItem('audit_logs');
+    if (savedAuditLogs) {
+      setAuditLogs(JSON.parse(savedAuditLogs));
+    }
+
+    setDataRetention([
+      {
+        dataType: "Assessment Responses",
+        retentionPeriod: 24 * 60 * 60 * 1000, // 24 hours
+        autoDelete: true,
+        lastCleanup: new Date().toISOString(),
+        recordCount: 0
+      },
+      {
+        dataType: "Session Data",
+        retentionPeriod: 30 * 60 * 1000, // 30 minutes
+        autoDelete: true,
+        lastCleanup: new Date().toISOString(),
+        recordCount: 0
+      },
+      {
+        dataType: "Form Drafts",
+        retentionPeriod: 60 * 60 * 1000, // 1 hour
+        autoDelete: true,
+        lastCleanup: new Date().toISOString(),
+        recordCount: 0
+      }
+    ]);
+
+    logAuditEvent("system_init", "HIPAA compliance manager initialized", "low");
   }, [logAuditEvent]);
 
-  const clearSessionData = useCallback(() => {
-    // Clear sensitive session data
-    Object.keys(sessionStorage).forEach(key => {
-      if (key.startsWith('temp_') || key.startsWith('session_') || key.startsWith('form_')) {
-        sessionStorage.removeItem(key);
-      }
-    });
-  }, []);
+  const startSessionTimer = useCallback(() => {
+    const interval = setInterval(() => {
+      setSessionTimer(prev => {
+        const newTime = prev + 1000;
+        if (newTime >= SESSION_TIMEOUT) {
+          handleSessionExpiry();
+          return 0;
+        }
+        return newTime;
+      });
+    }, 1000);
+
+    return () => clearInterval(interval);
+  }, [SESSION_TIMEOUT, handleSessionExpiry]);
+
+  const startDataExpiryCheck = useCallback(() => {
+    const interval = setInterval(() => {
+      checkAndExpireData();
+    }, DATA_EXPIRY_CHECK_INTERVAL);
+
+    return () => clearInterval(interval);
+  }, [DATA_EXPIRY_CHECK_INTERVAL, checkAndExpireData]);
 
   useEffect(() => {
     initializeCompliance();

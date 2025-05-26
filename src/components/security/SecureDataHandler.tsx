@@ -45,10 +45,38 @@ export default function SecureDataHandler({ onDataExpiry, onSecurityAlert }: Sec
     session: 30 * 60 * 1000 // 30 minutes
   };
 
-  useEffect(() => {
-    const interval = setInterval(checkDataExpiry, 60000); // Check every minute
-    return () => clearInterval(interval);
-  }, []);
+  const updateSecureDataList = useCallback(() => {
+    const allData: SecureDataItem[] = [];
+
+    // From memory
+    memoryStore.forEach(item => allData.push(item));
+
+    // From session storage
+    Object.keys(sessionStorage).forEach(key => {
+      if (key.startsWith('secure_')) {
+        try {
+          const item = JSON.parse(sessionStorage.getItem(key) || '{}');
+          allData.push(item);
+        } catch (e) {
+          sessionStorage.removeItem(key);
+        }
+      }
+    });
+
+    // From local storage
+    Object.keys(localStorage).forEach(key => {
+      if (key.startsWith('secure_')) {
+        try {
+          const item = JSON.parse(localStorage.getItem(key) || '{}');
+          allData.push(item);
+        } catch (e) {
+          localStorage.removeItem(key);
+        }
+      }
+    });
+
+    setSecureData(allData);
+  }, [memoryStore]);
 
   const checkDataExpiry = useCallback(() => {
     const now = Date.now();
@@ -98,7 +126,12 @@ export default function SecureDataHandler({ onDataExpiry, onSecurityAlert }: Sec
       onDataExpiry(expiredItems);
       updateSecureDataList();
     }
-  }, [memoryStore, onDataExpiry]);
+  }, [memoryStore, onDataExpiry, updateSecureDataList]);
+
+  useEffect(() => {
+    const interval = setInterval(checkDataExpiry, 60000); // Check every minute
+    return () => clearInterval(interval);
+  }, [checkDataExpiry]);
 
   const storeSecureData = (type: SecureDataItem["type"], data: any, id?: string) => {
     const itemId = id || `${type}_${Date.now()}`;
@@ -228,39 +261,6 @@ export default function SecureDataHandler({ onDataExpiry, onSecurityAlert }: Sec
       case "session": return dataConfig.sessionStorage;
       default: return "memory";
     }
-  };
-
-  const updateSecureDataList = () => {
-    const allData: SecureDataItem[] = [];
-
-    // From memory
-    memoryStore.forEach(item => allData.push(item));
-
-    // From session storage
-    Object.keys(sessionStorage).forEach(key => {
-      if (key.startsWith('secure_')) {
-        try {
-          const item = JSON.parse(sessionStorage.getItem(key) || '{}');
-          allData.push(item);
-        } catch (e) {
-          sessionStorage.removeItem(key);
-        }
-      }
-    });
-
-    // From local storage
-    Object.keys(localStorage).forEach(key => {
-      if (key.startsWith('secure_')) {
-        try {
-          const item = JSON.parse(localStorage.getItem(key) || '{}');
-          allData.push(item);
-        } catch (e) {
-          localStorage.removeItem(key);
-        }
-      }
-    });
-
-    setSecureData(allData);
   };
 
   const clearAllData = () => {

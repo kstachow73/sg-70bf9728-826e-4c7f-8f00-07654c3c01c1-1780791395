@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -107,13 +107,47 @@ export default function GeolocationCTACustomizer({ onLocationDetected, onCTAClic
     checkGeolocationPermission();
   }, []);
 
+  const selectBestCTA = useCallback((location: LocationData): CTAVariation => {
+    const currentTime = new Date();
+    const currentHour = currentTime.getHours();
+    const currentDay = currentTime.getDay();
+    const timeString = `${currentHour.toString().padStart(2, '0')}:00`;
+    const dayNames = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+    const currentDayName = dayNames[currentDay];
+
+    const eligibleCTAs = ctaVariations.filter(cta => {
+      if (cta.conditions.maxDistance && location.distance > cta.conditions.maxDistance) {
+        return false;
+      }
+      
+      if (cta.conditions.serviceArea !== undefined && cta.conditions.serviceArea !== location.isServiceArea) {
+        return false;
+      }
+      
+      if (cta.conditions.timeOfDay) {
+        const [startTime, endTime] = cta.conditions.timeOfDay;
+        if (timeString < startTime || timeString > endTime) {
+          return false;
+        }
+      }
+      
+      if (cta.conditions.dayOfWeek && !cta.conditions.dayOfWeek.includes(currentDayName)) {
+        return false;
+      }
+      
+      return true;
+    });
+
+    return eligibleCTAs.sort((a, b) => a.priority - b.priority)[0] || ctaVariations[0];
+  }, [ctaVariations]);
+
   useEffect(() => {
     if (userLocation) {
       const bestCTA = selectBestCTA(userLocation);
       setActiveCTA(bestCTA);
       onLocationDetected(userLocation);
     }
-  }, [userLocation, onLocationDetected]);
+  }, [userLocation, onLocationDetected, selectBestCTA]);
 
   const checkGeolocationPermission = async () => {
     if ("permissions" in navigator) {
@@ -218,40 +252,6 @@ export default function GeolocationCTACustomizer({ onLocationDetected, onCTAClic
               Math.sin(dLng / 2) * Math.sin(dLng / 2);
     const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
     return R * c;
-  };
-
-  const selectBestCTA = (location: LocationData): CTAVariation => {
-    const currentTime = new Date();
-    const currentHour = currentTime.getHours();
-    const currentDay = currentTime.getDay();
-    const timeString = `${currentHour.toString().padStart(2, '0')}:00`;
-    const dayNames = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
-    const currentDayName = dayNames[currentDay];
-
-    const eligibleCTAs = ctaVariations.filter(cta => {
-      if (cta.conditions.maxDistance && location.distance > cta.conditions.maxDistance) {
-        return false;
-      }
-      
-      if (cta.conditions.serviceArea !== undefined && cta.conditions.serviceArea !== location.isServiceArea) {
-        return false;
-      }
-      
-      if (cta.conditions.timeOfDay) {
-        const [startTime, endTime] = cta.conditions.timeOfDay;
-        if (timeString < startTime || timeString > endTime) {
-          return false;
-        }
-      }
-      
-      if (cta.conditions.dayOfWeek && !cta.conditions.dayOfWeek.includes(currentDayName)) {
-        return false;
-      }
-      
-      return true;
-    });
-
-    return eligibleCTAs.sort((a, b) => a.priority - b.priority)[0] || ctaVariations[0];
   };
 
   const handleCTAClick = () => {
