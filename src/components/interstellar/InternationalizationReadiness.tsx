@@ -1,6 +1,6 @@
 
 // START: Internationalization (i18n) Readiness
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useMemo } from "react";
 import { useLocalStorage } from "@/hooks/useLocalStorage";
 
 interface Translation {
@@ -34,7 +34,7 @@ export default function InternationalizationReadiness({ children }: { children: 
   const [currentLanguage, setCurrentLanguage] = useLocalStorage<string>("preferred_language", "en");
   const [translations, setTranslations] = useState<Record<string, Translation>>({});
 
-  const languageConfigs: Record<string, LanguageConfig> = {
+  const languageConfigs: Record<string, LanguageConfig> = useMemo(() => ({
     en: {
       code: "en",
       name: "English",
@@ -407,7 +407,7 @@ export default function InternationalizationReadiness({ children }: { children: 
         }
       }
     }
-  };
+  }), []);
 
   const t = useCallback((key: string, fallback?: string): string => {
     const keys = key.split('.');
@@ -434,39 +434,6 @@ export default function InternationalizationReadiness({ children }: { children: 
     
     return fallback || key;
   }, [translations, currentLanguage, i18nState.fallbackLanguage]);
-
-  const changeLanguage = useCallback(async (languageCode: string) => {
-    if (!languageConfigs[languageCode]) return;
-    
-    setI18nState(prev => ({ ...prev, isLoading: true }));
-    
-    try {
-      // Simulate loading time for dynamic translations
-      await new Promise(resolve => setTimeout(resolve, 500));
-      
-      setCurrentLanguage(languageCode);
-      setI18nState(prev => ({
-        ...prev,
-        currentLanguage: languageCode,
-        isLoading: false
-      }));
-      
-      // Apply RTL/LTR direction
-      const config = languageConfigs[languageCode];
-      document.documentElement.dir = config.rtl ? 'rtl' : 'ltr';
-      document.documentElement.lang = config.code;
-      
-      // Update page title and meta tags
-      updatePageMeta(languageCode);
-      
-      // Apply translations to existing elements
-      applyTranslations();
-      
-    } catch (error) {
-      console.error('Error changing language:', error);
-      setI18nState(prev => ({ ...prev, isLoading: false }));
-    }
-  }, [languageConfigs]);
 
   const updatePageMeta = useCallback((languageCode: string) => {
     const config = languageConfigs[languageCode];
@@ -515,6 +482,39 @@ export default function InternationalizationReadiness({ children }: { children: 
       }
     });
   }, [t]);
+
+  const changeLanguage = useCallback(async (languageCode: string) => {
+    if (!languageConfigs[languageCode]) return;
+    
+    setI18nState(prev => ({ ...prev, isLoading: true }));
+    
+    try {
+      // Simulate loading time for dynamic translations
+      await new Promise(resolve => setTimeout(resolve, 500));
+      
+      setCurrentLanguage(languageCode);
+      setI18nState(prev => ({
+        ...prev,
+        currentLanguage: languageCode,
+        isLoading: false
+      }));
+      
+      // Apply RTL/LTR direction
+      const config = languageConfigs[languageCode];
+      document.documentElement.dir = config.rtl ? 'rtl' : 'ltr';
+      document.documentElement.lang = config.code;
+      
+      // Update page title and meta tags
+      updatePageMeta(languageCode);
+      
+      // Apply translations to existing elements
+      applyTranslations();
+      
+    } catch (error) {
+      console.error('Error changing language:', error);
+      setI18nState(prev => ({ ...prev, isLoading: false }));
+    }
+  }, [languageConfigs, setCurrentLanguage, updatePageMeta, applyTranslations]);
 
   const createLanguageSelector = useCallback(() => {
     const selector = document.createElement('div');
