@@ -5,6 +5,11 @@ import { memo, useMemo } from "react";
 import Layout from "@/components/layout/Layout";
 import { LocalBusinessData, WebSiteData, TherapistProfileData } from "@/types/schema";
 
+// Security components
+import ContentSecurityPolicy from "@/components/security/ContentSecurityPolicy";
+import EnhancedAccessibility from "@/components/accessibility/EnhancedAccessibility";
+import EnhancedSEO from "@/components/seo/EnhancedSEO";
+
 // Critical above-the-fold components - load immediately
 import Hero from "@/components/home/Hero";
 import Services from "@/components/home/Services";
@@ -39,6 +44,9 @@ const SiteMapGenerator = dynamic(() => import("@/components/seo/SiteMapGenerator
 const Chatbot = dynamic(() => import("@/components/chatbot/Chatbot"), { ssr: false });
 const MobileCTA = dynamic(() => import("@/components/shared/MobileCTA"), { ssr: false });
 
+// Performance monitoring
+const ServiceWorkerManager = dynamic(() => import("@/components/optimization/ServiceWorkerManager"), { ssr: false });
+
 // Memoized data to prevent recreation on re-renders
 const useSchemaData = () => {
   return useMemo(() => {
@@ -47,7 +55,7 @@ const useSchemaData = () => {
     const businessData: LocalBusinessData = {
       "@type": "LocalBusiness",
       name: "A Healthier You Counseling Center",
-      description: "Mental health therapy services in Grand Blanc, Michigan specializing in depression, anxiety, and other mental health concerns.",
+      description: "Mental health therapy services in Grand Blanc, Michigan specializing in depression, anxiety, and LGBTQ+ affirming care.",
       url: baseUrl,
       address: {
         "@type": "PostalAddress",
@@ -63,15 +71,18 @@ const useSchemaData = () => {
         longitude: "-83.628977"
       },
       telephone: "+18662272708",
+      email: "help@ahycc.com",
       priceRange: "$$",
-      openingHours: "Mo,Tu,We,Th,Fr 09:00-17:00"
+      openingHours: "Mo,Tu,We,Th,Fr 09:00-17:00",
+      paymentAccepted: "Cash, Check, Credit Card, Insurance",
+      currenciesAccepted: "USD"
     };
 
     const websiteData: WebSiteData = {
       "@type": "WebSite",
       name: "A Healthier You Counseling Center",
       url: baseUrl,
-      description: "Mental health therapy services in Grand Blanc, Michigan specializing in depression, anxiety, and other mental health concerns.",
+      description: "Mental health therapy services in Grand Blanc, Michigan specializing in depression, anxiety, and LGBTQ+ affirming care.",
       potentialAction: {
         "@type": "SearchAction",
         target: `${baseUrl}/search?q={search_term_string}`,
@@ -94,7 +105,9 @@ const useSchemaData = () => {
         "Depression Therapy",
         "Anxiety Treatment",
         "LGBTQ+ Affirming Care",
-        "Mental Health Counseling"
+        "Mental Health Counseling",
+        "Telehealth Therapy",
+        "Individual Therapy"
       ],
       hasCredential: [
         "MSW - Master of Social Work",
@@ -213,108 +226,97 @@ const HomePage = memo(function HomePage() {
 
   const breadcrumbItems = useMemo(() => [{ name: "Home", path: "/" }], []);
 
+  const seoData = useMemo(() => ({
+    title: "A Healthier You Counseling Center | Mental Health Therapy in Grand Blanc, MI",
+    description: "A Healthier You Counseling Center provides compassionate mental health therapy in Grand Blanc, MI. Kevin B. Stachowiak, LMSW specializes in depression therapy, anxiety treatment, and LGBTQ+ affirming care. Schedule your appointment today.",
+    keywords: "therapist near me Grand Blanc MI, mental health counselor Grand Blanc, depression therapy Michigan, anxiety treatment near me, LGBTQ+ affirming therapist, therapy appointments Grand Blanc, mental health help near me, counseling services Michigan, licensed therapist Grand Blanc, therapy for depression and anxiety",
+    canonicalUrl: baseUrl,
+    ogImage: "https://images.unsplash.com/photo-1573497620053-ea5300f94f21?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80"
+  }), [baseUrl]);
+
   return (
-    <Layout>
-      <Head>
-        <title>A Healthier You Counseling Center | Mental Health Therapy in Grand Blanc, MI</title>
-        <meta name="description" content="A Healthier You Counseling Center provides compassionate mental health therapy in Grand Blanc, MI. Kevin B. Stachowiak, LMSW specializes in depression therapy, anxiety treatment, and LGBTQ+ affirming care. Schedule your appointment today." />
-        <meta name="keywords" content="therapist near me Grand Blanc MI, mental health counselor Grand Blanc, depression therapy Michigan, anxiety treatment near me, LGBTQ+ affirming therapist, therapy appointments Grand Blanc, mental health help near me, counseling services Michigan, licensed therapist Grand Blanc, therapy for depression and anxiety" />
+    <EnhancedAccessibility>
+      <Layout>
+        <ContentSecurityPolicy />
+        <EnhancedSEO {...seoData} />
         
-        <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes" />
-        <meta name="format-detection" content="telephone=yes" />
-        <meta name="mobile-web-app-capable" content="yes" />
-        <meta name="apple-mobile-web-app-capable" content="yes" />
-        <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+        <Head>
+          <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes" />
+          <meta name="format-detection" content="telephone=yes" />
+          <meta name="mobile-web-app-capable" content="yes" />
+          <meta name="apple-mobile-web-app-capable" content="yes" />
+          <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+          
+          <link rel="preconnect" href="https://ahealthieryoucounselingcenter.clientsecure.me" />
+          <link rel="preconnect" href="https://images.unsplash.com" />
+          <link rel="preconnect" href="https://maps.google.com" />
+          <link rel="dns-prefetch" href="https://ahealthieryoucounselingcenter.clientsecure.me" />
+          <link rel="dns-prefetch" href="https://images.unsplash.com" />
+          
+          <link rel="preload" as="image" href="https://images.unsplash.com/photo-1573497620053-ea5300f94f21?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" />
+          
+          <link rel="author" href={`${baseUrl}/about`} />
+          <link rel="publisher" href={baseUrl} />
+          
+          <link rel="dns-prefetch" href="//fonts.googleapis.com" />
+          <link rel="dns-prefetch" href="//fonts.gstatic.com" />
+          
+          <meta name="privacy-policy" content={`${baseUrl}/privacy-policy`} />
+          <meta name="terms-of-service" content={`${baseUrl}/terms-of-service`} />
+        </Head>
         
-        <link rel="preconnect" href="https://ahealthieryoucounselingcenter.clientsecure.me" />
-        <link rel="preconnect" href="https://images.unsplash.com" />
-        <link rel="preconnect" href="https://maps.google.com" />
-        <link rel="dns-prefetch" href="https://ahealthieryoucounselingcenter.clientsecure.me" />
-        <link rel="dns-prefetch" href="https://images.unsplash.com" />
+        <SchemaMarkup type="LocalBusiness" data={businessData} />
+        <SchemaMarkup type="WebSite" data={websiteData} />
+        <SchemaMarkup type="Person" data={therapistData} />
+        <ReviewSchema reviews={reviews} />
+        <BreadcrumbSchema items={breadcrumbItems} />
+        <SiteMapGenerator {...siteMapData} />
         
-        <link rel="preload" as="image" href="https://images.unsplash.com/photo-1573497620053-ea5300f94f21?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" />
+        <a href="#main-content" className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 bg-sage-600 text-white px-4 py-2 rounded-md z-50 focus:ring-2 focus:ring-sage-500 focus:ring-offset-2">
+          Skip to content
+        </a>
         
-        <meta property="og:title" content="A Healthier You Counseling Center | Mental Health Therapy in Grand Blanc, MI" />
-        <meta property="og:description" content="Compassionate mental health therapy specializing in depression, anxiety, and LGBTQ+ affirming care in Grand Blanc, Michigan. Licensed therapist Kevin B. Stachowiak, LMSW." />
-        <meta property="og:image" content="https://images.unsplash.com/photo-1573497620053-ea5300f94f21?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" />
-        <meta property="og:url" content={baseUrl} />
-        <meta property="og:type" content="website" />
-        <meta property="og:site_name" content="A Healthier You Counseling Center" />
-        <meta property="og:locale" content="en_US" />
+        <main id="main-content" role="main">
+          <Hero />
+          <VideoIntroduction />
+          <TrustBadges />
+          <Services />
+          <About />
+          
+          <ClientTestimonials testimonials={clientTestimonials} />
+          <VideoTestimonialSection testimonials={videoTestimonials} />
+          
+          <AssessmentSection />
+          <ClientJourney />
+          <TestimonialSection />
+          
+          <BlogPreview />
+          <FAQ />
+          <PersonalizedResourcesSection />
+          <ResourcesPreview />
+          <NewsletterSection />
+          <InsuranceSection />
+          <Contact />
+        </main>
         
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="A Healthier You Counseling Center | Mental Health Therapy in Grand Blanc, MI" />
-        <meta name="twitter:description" content="Compassionate mental health therapy specializing in depression, anxiety, and LGBTQ+ affirming care." />
-        <meta name="twitter:image" content="https://images.unsplash.com/photo-1573497620053-ea5300f94f21?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" />
-        <meta name="twitter:site" content="@ahycc" />
-        <meta name="twitter:creator" content="@kevinstachowiak" />
+        <Chatbot />
+        <MobileCTA />
+        <ServiceWorkerManager />
         
-        <link rel="canonical" href={baseUrl} />
-        
-        <meta name="author" content="Kevin B. Stachowiak, MSW, LMSW" />
-        <link rel="author" href={`${baseUrl}/about`} />
-        <link rel="publisher" href={baseUrl} />
-        
-        <meta name="geo.region" content="US-MI" />
-        <meta name="geo.placename" content="Grand Blanc" />
-        <meta name="geo.position" content="42.927563;-83.628977" />
-        <meta name="ICBM" content="42.927563, -83.628977" />
-        
-        <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
-        <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
-        
-        <link rel="dns-prefetch" href="//fonts.googleapis.com" />
-        <link rel="dns-prefetch" href="//fonts.gstatic.com" />
-        
-        <meta name="privacy-policy" content={`${baseUrl}/privacy-policy`} />
-        <meta name="terms-of-service" content={`${baseUrl}/terms-of-service`} />
-      </Head>
-      
-      <SchemaMarkup type="LocalBusiness" data={businessData} />
-      <SchemaMarkup type="WebSite" data={websiteData} />
-      <SchemaMarkup type="Person" data={therapistData} />
-      <ReviewSchema reviews={reviews} />
-      <BreadcrumbSchema items={breadcrumbItems} />
-      <SiteMapGenerator {...siteMapData} />
-      
-      <a href="#main-content" className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 bg-sage-600 text-white px-4 py-2 rounded-md z-50">
-        Skip to content
-      </a>
-      
-      <main id="main-content" role="main">
-        <Hero />
-        <VideoIntroduction />
-        <TrustBadges />
-        <Services />
-        <About />
-        
-        <ClientTestimonials testimonials={clientTestimonials} />
-        <VideoTestimonialSection testimonials={videoTestimonials} />
-        
-        <AssessmentSection />
-        <ClientJourney />
-        <TestimonialSection />
-        
-        <BlogPreview />
-        <FAQ />
-        <PersonalizedResourcesSection />
-        <ResourcesPreview />
-        <NewsletterSection />
-        <InsuranceSection />
-        <Contact />
-      </main>
-      
-      <Chatbot />
-      <MobileCTA />
-      
-      <div className="sr-only" aria-label="HIPAA Compliance Notice">
-        <p>
-          This website complies with HIPAA privacy regulations. No personal health information is collected through this website. 
-          All therapy communications occur through secure, HIPAA-compliant platforms. 
-          For more information, please review our Privacy Policy and Terms of Service.
-        </p>
-      </div>
-    </Layout>
+        <div className="sr-only" aria-label="HIPAA Compliance Notice" role="complementary">
+          <h2>Privacy and Security Notice</h2>
+          <p>
+            This website complies with HIPAA privacy regulations. No personal health information is collected through this website. 
+            All therapy communications occur through secure, HIPAA-compliant platforms. 
+            For more information, please review our Privacy Policy and Terms of Service.
+          </p>
+          <p>
+            If you are experiencing a mental health emergency, please call 911 or go to your nearest emergency room. 
+            For crisis support, contact the National Suicide Prevention Lifeline at 988.
+          </p>
+        </div>
+      </Layout>
+    </EnhancedAccessibility>
   );
 });
 

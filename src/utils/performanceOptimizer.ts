@@ -42,7 +42,7 @@ export const useThrottle = <T extends (...args: any[]) => any>(
         lastRun.current = Date.now();
       }
     }) as T,
-    [delay]
+    [delay, savedCallback]
   );
 };
 
