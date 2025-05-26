@@ -1,5 +1,5 @@
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Textarea } from "@/components/ui/textarea";
@@ -80,8 +80,7 @@ export default function JournalingTool() {
     localStorage.setItem("journal-entries", JSON.stringify(entries));
   }, [entries]);
 
-  const generateAIReflection = async (content: string): Promise<string> => {
-    // Simulate AI reflection generation
+  const generateAIReflection = useCallback(async (content: string): Promise<string> => {
     setIsGeneratingReflection(true);
     
     await new Promise(resolve => setTimeout(resolve, 2000));
@@ -99,9 +98,9 @@ export default function JournalingTool() {
     
     setIsGeneratingReflection(false);
     return reflections[Math.floor(Math.random() * reflections.length)];
-  };
+  }, []);
 
-  const saveEntry = async () => {
+  const saveEntry = useCallback(async () => {
     if (!currentEntry.content.trim()) return;
 
     let aiReflection;
@@ -128,13 +127,13 @@ export default function JournalingTool() {
       tagInput: ""
     });
     setSelectedPrompt("");
-  };
+  }, [currentEntry, aiReflectionEnabled, generateAIReflection]);
 
-  const deleteEntry = (id: string) => {
+  const deleteEntry = useCallback((id: string) => {
     setEntries(prev => prev.filter(entry => entry.id !== id));
-  };
+  }, []);
 
-  const addTag = () => {
+  const addTag = useCallback(() => {
     if (currentEntry.tagInput.trim() && !currentEntry.tags.includes(currentEntry.tagInput.trim())) {
       setCurrentEntry(prev => ({
         ...prev,
@@ -142,22 +141,22 @@ export default function JournalingTool() {
         tagInput: ""
       }));
     }
-  };
+  }, [currentEntry.tagInput, currentEntry.tags]);
 
-  const removeTag = (tagToRemove: string) => {
+  const removeTag = useCallback((tagToRemove: string) => {
     setCurrentEntry(prev => ({
       ...prev,
       tags: prev.tags.filter(tag => tag !== tagToRemove)
     }));
-  };
+  }, []);
 
-  const usePrompt = (prompt: string) => {
+  const handleUsePrompt = useCallback((prompt: string) => {
     setSelectedPrompt(prompt);
     setCurrentEntry(prev => ({
       ...prev,
       content: prev.content + (prev.content ? "\n\n" : "") + prompt + "\n\n"
     }));
-  };
+  }, []);
 
   const filteredEntries = entries.filter(entry =>
     entry.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
@@ -390,7 +389,7 @@ export default function JournalingTool() {
                       <div className="flex items-start justify-between">
                         <p className="text-sm text-gray-700 flex-1">{prompt}</p>
                         <Button
-                          onClick={() => usePrompt(prompt)}
+                          onClick={() => handleUsePrompt(prompt)}
                           size="sm"
                           variant="outline"
                           className="ml-3"
