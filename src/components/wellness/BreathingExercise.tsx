@@ -12,7 +12,8 @@ import {
   Heart,
   Timer,
   Volume2,
-  VolumeX
+  VolumeX,
+  AlertTriangle
 } from "lucide-react";
 
 interface BreathingPattern {
@@ -83,33 +84,47 @@ export default function BreathingExercise({ onSessionComplete, onStressReduction
   const [sessionTime, setSessionTime] = useState(0);
   const [isSoundEnabled, setIsSoundEnabled] = useState(true);
   const [heartRate, setHeartRate] = useState(72);
+  const [hasAgreed, setHasAgreed] = useState(false);
   const intervalRef = useRef<NodeJS.Timeout | null>(null);
 
   const playBreathingSound = useCallback((phase: string) => {
-    if (!isSoundEnabled) return;
+    if (!isSoundEnabled || typeof window === 'undefined') return;
     
-    if (typeof window !== "undefined" && window.AudioContext) {
-      const audioContext = new AudioContext();
-      const oscillator = audioContext.createOscillator();
-      const gainNode = audioContext.createGain();
-      
-      oscillator.connect(gainNode);
-      gainNode.connect(audioContext.destination);
-      
-      if (phase === "inhale") {
-        oscillator.frequency.setValueAtTime(220, audioContext.currentTime);
-        oscillator.frequency.exponentialRampToValueAtTime(440, audioContext.currentTime + 0.5);
-      } else if (phase === "exhale") {
-        oscillator.frequency.setValueAtTime(440, audioContext.currentTime);
-        oscillator.frequency.exponentialRampToValueAtTime(220, audioContext.currentTime + 0.5);
+    // Require user gesture for audio context
+    const playSound = () => {
+      try {
+        if (window.AudioContext || (window as any).webkitAudioContext) {
+          const AudioContextClass = window.AudioContext || (window as any).webkitAudioContext;
+          const audioContext = new AudioContextClass();
+          const oscillator = audioContext.createOscillator();
+          const gainNode = audioContext.createGain();
+          
+          oscillator.connect(gainNode);
+          gainNode.connect(audioContext.destination);
+          
+          if (phase === "inhale") {
+            oscillator.frequency.setValueAtTime(220, audioContext.currentTime);
+            oscillator.frequency.exponentialRampToValueAtTime(440, audioContext.currentTime + 0.5);
+          } else if (phase === "exhale") {
+            oscillator.frequency.setValueAtTime(440, audioContext.currentTime);
+            oscillator.frequency.exponentialRampToValueAtTime(220, audioContext.currentTime + 0.5);
+          }
+          
+          gainNode.gain.setValueAtTime(0, audioContext.currentTime);
+          gainNode.gain.linearRampToValueAtTime(0.1, audioContext.currentTime + 0.1);
+          gainNode.gain.linearRampToValueAtTime(0, audioContext.currentTime + 0.5);
+          
+          oscillator.start(audioContext.currentTime);
+          oscillator.stop(audioContext.currentTime + 0.5);
+        }
+      } catch (error) {
+        console.warn('Audio playback failed:', error);
       }
-      
-      gainNode.gain.setValueAtTime(0, audioContext.currentTime);
-      gainNode.gain.linearRampToValueAtTime(0.1, audioContext.currentTime + 0.1);
-      gainNode.gain.linearRampToValueAtTime(0, audioContext.currentTime + 0.5);
-      
-      oscillator.start(audioContext.currentTime);
-      oscillator.stop(audioContext.currentTime + 0.5);
+    };
+
+    // Only play if user has interacted with the page
+    if (document.visibilityState === 'visible') {
+      playSound();
     }
   }, [isSoundEnabled]);
 
@@ -219,6 +234,53 @@ export default function BreathingExercise({ onSessionComplete, onStressReduction
       }
     }
   }, [phaseTime, currentPhase, selectedPattern, isActive, currentCycle, sessionTime, onSessionComplete, onStressReduction, playBreathingSound]);
+
+  // Legal compliance disclaimer
+  if (!hasAgreed) {
+    return (
+      <div className="space-y-6">
+        <Card className="border-amber-200 bg-amber-50">
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2 text-amber-800">
+              <AlertTriangle className="h-5 w-5" />
+              Important Disclaimer
+            </CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <div className="text-sm text-amber-800 space-y-3">
+              <p><strong>This is not a substitute for professional medical advice, diagnosis, or treatment.</strong></p>
+              
+              <p>This breathing exercise tool is designed for educational and wellness purposes only. It should not be used as a replacement for professional mental health care.</p>
+              
+              <ul className="list-disc list-inside space-y-1 ml-4">
+                <li>If you are experiencing thoughts of self-harm or suicide, please contact emergency services (911) or the National Suicide Prevention Lifeline (988) immediately.</li>
+                <li>This tool does not provide medical advice or diagnosis</li>
+                <li>Stop immediately if you feel dizzy, lightheaded, or uncomfortable</li>
+                <li>Always consult with a qualified healthcare professional for personalized care</li>
+              </ul>
+              
+              <p>By clicking "I Understand and Agree," you acknowledge that you have read and understood this disclaimer.</p>
+            </div>
+            
+            <div className="flex gap-3">
+              <Button 
+                onClick={() => setHasAgreed(true)}
+                className="bg-sage-600 hover:bg-sage-700"
+              >
+                I Understand and Agree
+              </Button>
+              <Button 
+                variant="outline"
+                onClick={() => window.history.back()}
+              >
+                Go Back
+              </Button>
+            </div>
+          </CardContent>
+        </Card>
+      </div>
+    );
+  }
 
   return (
     <div className="space-y-6">
@@ -343,6 +405,7 @@ export default function BreathingExercise({ onSessionComplete, onStressReduction
                 <Button
                   onClick={() => setIsSoundEnabled(!isSoundEnabled)}
                   variant="ghost"
+                  aria-label={isSoundEnabled ? "Disable sound" : "Enable sound"}
                 >
                   {isSoundEnabled ? <Volume2 className="h-4 w-4" /> : <VolumeX className="h-4 w-4" />}
                 </Button>
