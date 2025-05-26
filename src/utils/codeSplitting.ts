@@ -1,6 +1,6 @@
 
 import dynamic from "next/dynamic";
-import { FC, ComponentType, ReactNode } from "react";
+import React, { FC, ComponentType, ReactNode } from "react";
 
 /**
  * Dynamically load a component with fallback
@@ -14,15 +14,17 @@ export function lazyLoadComponent<T extends ComponentType<any>>(
   const DynamicComponent = dynamic(importFunc, {
     loading: () => {
       if (FallbackComponent) {
-        return <FallbackComponent />;
+        return React.createElement(FallbackComponent);
       }
-      return <div className="animate-pulse bg-gray-200 rounded h-10 w-full" />;
+      return React.createElement("div", { 
+        className: "animate-pulse bg-gray-200 rounded h-10 w-full" 
+      });
     },
     ssr: false,
   });
 
   const WrappedComponent: FC = (props) => {
-    return <DynamicComponent {...props} />;
+    return React.createElement(DynamicComponent, props);
   };
 
   return WrappedComponent;
@@ -39,9 +41,13 @@ export const createDynamicComponent = <T extends ComponentType<any>>(
 ) => {
   return dynamic(() => import(importPath).catch(error => {
     console.error(`Failed to load component from ${importPath}:`, error);
-    return { default: () => <div>Failed to load component</div> };
+    return { 
+      default: () => React.createElement("div", null, "Failed to load component") 
+    };
   }), {
-    loading: fallback || (() => <div className="animate-pulse bg-gray-200 rounded h-20 w-full" />),
+    loading: fallback || (() => React.createElement("div", { 
+      className: "animate-pulse bg-gray-200 rounded h-20 w-full" 
+    })),
     ssr: false
   });
 };
@@ -82,7 +88,9 @@ export const createRouteBasedSplit = (routes: Record<string, () => Promise<any>>
   
   Object.entries(routes).forEach(([route, importFn]) => {
     const DynamicComponent = dynamic(importFn, { 
-      loading: () => <div className="animate-pulse bg-gray-200 rounded h-20 w-full" />,
+      loading: () => React.createElement("div", { 
+        className: "animate-pulse bg-gray-200 rounded h-20 w-full" 
+      }),
       ssr: false 
     });
     splitRoutes[route] = DynamicComponent;
@@ -124,16 +132,18 @@ export const withErrorBoundary = <P extends object>(
 ) => {
   const ErrorBoundaryWrapper: FC<P> = (props) => {
     try {
-      return <Component {...props} />;
+      return React.createElement(Component, props);
     } catch (error) {
       if (fallback) {
         const FallbackComponent = fallback;
-        return <FallbackComponent error={error as Error} />;
+        return React.createElement(FallbackComponent, { error: error as Error });
       }
-      return (
-        <div className="p-4 border border-red-300 bg-red-50 text-red-700 rounded">
-          Something went wrong loading this component.
-        </div>
+      return React.createElement(
+        "div", 
+        { 
+          className: "p-4 border border-red-300 bg-red-50 text-red-700 rounded" 
+        }, 
+        "Something went wrong loading this component."
       );
     }
   };
