@@ -4,7 +4,7 @@ import type { AppProps } from 'next/app';
 import { Analytics } from '@/components/analytics/Analytics';
 import ContentSecurityPolicy from '@/components/security/ContentSecurityPolicy';
 import ConsentManager from '@/components/legal/ConsentManager';
-import ErrorBoundary from '@/components/ErrorBoundary';
+import { ErrorBoundary } from '@/components/ErrorBoundary';
 import '@/styles/globals.css';
 import '@/styles/unified-theme.css';
 
