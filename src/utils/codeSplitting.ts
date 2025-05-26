@@ -1,64 +1,37 @@
 
-import { lazy, ComponentType } from 'react';
-import dynamic from 'next/dynamic';
-import { DynamicOptionsLoadingProps } from 'next/dynamic';
+import dynamic, { DynamicOptionsLoadingProps } from "next/dynamic";
+import { FC, ComponentType, Suspense } from "react";
 
-interface LazyComponentOptions {
-  loading?: ComponentType<DynamicOptionsLoadingProps>;
-  ssr?: boolean;
+/**
+ * Dynamically load a component with fallback
+ * @param importFunc - a dynamic import function
+ * @param FallbackComponent - optional fallback while loading
+ */
+export function lazyLoadComponent<T extends ComponentType<any>>(
+  importFunc: () => Promise<{ default: T }>,
+  FallbackComponent?: FC
+): FC {
+  const DynamicComponent = dynamic(importFunc, {
+    loading: () =>
+      FallbackComponent ? <FallbackComponent /> : <p>Loading...</p>,
+    ssr: false,
+  });
+
+  return (props => (
+    <Suspense fallback={<div>Loading...</div>}>
+      <DynamicComponent {...props} />
+    </Suspense>
+  )) as FC;
 }
-
-// Loading spinner component - moved to separate function to avoid JSX in .ts file
-const createLoadingSpinner = (): ComponentType<DynamicOptionsLoadingProps> => {
-  return () => {
-    return {
-      type: 'div',
-      props: {
-        className: 'flex items-center justify-center p-4',
-        children: {
-          type: 'div',
-          props: {
-            className: 'animate-spin rounded-full h-8 w-8 border-b-2 border-sage-600'
-          }
-        }
-      }
-    } as any;
-  };
-};
-
-const LoadingSpinner = createLoadingSpinner();
-
-export const createLazyComponent = <T extends ComponentType<any>>(
-  importFn: () => Promise<{ default: T }>,
-  options: LazyComponentOptions = {}
-) => {
-  const { loading, ssr = true } = options;
-  
-  return dynamic(importFn, {
-    loading: loading || LoadingSpinner,
-    ssr
-  });
-};
-
-export const lazyLoadComponent = <T extends ComponentType<any>>(
-  importFn: () => Promise<{ default: T }>,
-  fallback?: ComponentType<DynamicOptionsLoadingProps>
-) => {
-  const LoadingFallback = fallback || LoadingSpinner;
-  
-  return dynamic(importFn, {
-    loading: LoadingFallback,
-    ssr: false
-  });
-};
 
 // Example of correct dynamic import with type-safe fallback
 export const createDynamicComponent = <T extends ComponentType<any>>(
   importPath: string,
-  fallback?: ComponentType<DynamicOptionsLoadingProps>
+  fallback?: FC
 ) => {
   return dynamic(() => import(importPath), {
-    loading: fallback || LoadingSpinner
+    loading: () => fallback ? <fallback /> : <div>Loading...</div>,
+    ssr: false
   });
 };
 
@@ -82,7 +55,8 @@ export const createRouteBasedSplit = (routes: Record<string, () => Promise<any>>
   const splitRoutes: Record<string, ComponentType> = {};
   
   Object.entries(routes).forEach(([route, importFn]) => {
-    splitRoutes[route] = createLazyComponent(importFn, { ssr: false });
+    const DynamicComponent = dynamic(importFn, { ssr: false });
+    splitRoutes[route] = DynamicComponent;
   });
   
   return splitRoutes;
@@ -103,9 +77,8 @@ export const bundleAnalyzer = {
   }
 };
 
-// Named export instead of anonymous default
+// Named export for utilities
 export const codeSplittingUtils = {
-  createLazyComponent,
   lazyLoadComponent,
   createDynamicComponent,
   createChunkedImport,
