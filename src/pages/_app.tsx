@@ -6,7 +6,6 @@ import { ErrorBoundaryWrapper } from "@/components/ErrorBoundaryWrapper";
 import BehavioralWatchdog from "@/components/monitoring/BehavioralWatchdog";
 import GoogleSearchConsoleVerification from "@/components/seo/GoogleSearchConsoleVerification";
 import dynamic from "next/dynamic";
-import { ReactNode } from "react";
 
 // Dynamically import advanced components
 const AnalyticsProvider = dynamic(() => import("@/components/analytics/AnalyticsProvider"), { ssr: false });
@@ -26,16 +25,22 @@ const protectedFiles = [
   "/pages/_document.tsx"
 ];
 
-// Default page data for SEO
+// Default page data for SEO with all required properties
 const defaultPageData = {
   title: "A Healthier You Counseling Center | Mental Health Therapy in Grand Blanc, MI",
   description: "Compassionate mental health therapy specializing in depression, anxiety, and LGBTQ+ affirming care in Grand Blanc, Michigan.",
   keywords: "therapy, mental health, depression, anxiety, LGBTQ+, Grand Blanc, Michigan",
   canonicalUrl: "https://3000-5255a4b4-406b-41bc-bd05-ccf103217ba7.h1100.daytona.work",
-  ogImage: "https://images.unsplash.com/photo-1573497620053-ea5300f94f21?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80"
+  ogImage: "https://images.unsplash.com/photo-1573497620053-ea5300f94f21?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80",
+  h1: "Mental Health Therapy in Grand Blanc, MI",
+  h2: "Depression, Anxiety, and LGBTQ+ Affirming Care",
+  h3: "Licensed Masters Social Worker",
+  searchIntent: "local therapy services",
+  contentType: "service page",
+  targetAudience: "individuals seeking mental health therapy"
 };
 
-// Default cluster data for topical authority
+// Default cluster data for topical authority with all required properties
 const defaultClusterData = {
   mainTopic: "Mental Health Therapy",
   subtopics: [
@@ -49,6 +54,42 @@ const defaultClusterData = {
     "Therapy Approaches",
     "Mental Health Resources",
     "Insurance Coverage for Therapy"
+  ],
+  pillarPage: {
+    url: "/services",
+    title: "Mental Health Services",
+    description: "Comprehensive mental health therapy services"
+  },
+  clusterContent: [
+    {
+      url: "/services/depression-anxiety",
+      title: "Depression & Anxiety Treatment",
+      description: "Specialized therapy for depression and anxiety disorders"
+    },
+    {
+      url: "/services/transgender-care",
+      title: "Transgender Care",
+      description: "Affirming therapy for transgender individuals"
+    }
+  ],
+  semanticKeywords: [
+    "mental health counseling",
+    "therapy sessions",
+    "psychological support",
+    "emotional wellness",
+    "behavioral therapy"
+  ],
+  entityRelationships: [
+    {
+      entity: "Kevin B. Stachowiak",
+      relationship: "therapist",
+      context: "Licensed Masters Social Worker providing therapy services"
+    },
+    {
+      entity: "Grand Blanc, Michigan",
+      relationship: "location",
+      context: "Primary service area for therapy practice"
+    }
   ]
 };
 
