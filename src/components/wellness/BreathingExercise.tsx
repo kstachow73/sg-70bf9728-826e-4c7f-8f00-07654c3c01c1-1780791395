@@ -1,5 +1,5 @@
 
-import { useState, useEffect, useRef, useCallback } from "react";
+import { useState, useEffect, useRef, useCallback, useMemo } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -32,6 +32,7 @@ interface BreathingExerciseProps {
   onStressReduction?: (level: number) => void;
 }
 
+// Define patterns outside component to prevent recreation on each render
 const BREATHING_PATTERNS: BreathingPattern[] = [
   {
     id: "4-7-8",
@@ -84,63 +85,68 @@ export default function BreathingExercise({ onSessionComplete, onStressReduction
   const [sessionTime, setSessionTime] = useState(0);
   const [isSoundEnabled, setIsSoundEnabled] = useState(true);
   const [heartRate, setHeartRate] = useState(72);
+  const [hasUserInteracted, setHasUserInteracted] = useState(false);
   const [hasAgreed, setHasAgreed] = useState(false);
   const intervalRef = useRef<NodeJS.Timeout | null>(null);
+  const audioContextRef = useRef<AudioContext | null>(null);
+
+  // Initialize audio context on user interaction to comply with browser policies
+  const initAudioContext = useCallback(() => {
+    if (typeof window !== "undefined" && window.AudioContext && !audioContextRef.current) {
+      try {
+        audioContextRef.current = new AudioContext();
+        setHasUserInteracted(true);
+      } catch (error) {
+        console.warn("Could not initialize AudioContext:", error);
+      }
+    }
+  }, []);
 
   const playBreathingSound = useCallback((phase: string) => {
-    if (!isSoundEnabled || typeof window === 'undefined') return;
+    if (!isSoundEnabled || !hasUserInteracted || !audioContextRef.current) return;
     
-    // Require user gesture for audio context
-    const playSound = () => {
-      try {
-        if (window.AudioContext || (window as any).webkitAudioContext) {
-          const AudioContextClass = window.AudioContext || (window as any).webkitAudioContext;
-          const audioContext = new AudioContextClass();
-          const oscillator = audioContext.createOscillator();
-          const gainNode = audioContext.createGain();
-          
-          oscillator.connect(gainNode);
-          gainNode.connect(audioContext.destination);
-          
-          if (phase === "inhale") {
-            oscillator.frequency.setValueAtTime(220, audioContext.currentTime);
-            oscillator.frequency.exponentialRampToValueAtTime(440, audioContext.currentTime + 0.5);
-          } else if (phase === "exhale") {
-            oscillator.frequency.setValueAtTime(440, audioContext.currentTime);
-            oscillator.frequency.exponentialRampToValueAtTime(220, audioContext.currentTime + 0.5);
-          }
-          
-          gainNode.gain.setValueAtTime(0, audioContext.currentTime);
-          gainNode.gain.linearRampToValueAtTime(0.1, audioContext.currentTime + 0.1);
-          gainNode.gain.linearRampToValueAtTime(0, audioContext.currentTime + 0.5);
-          
-          oscillator.start(audioContext.currentTime);
-          oscillator.stop(audioContext.currentTime + 0.5);
-        }
-      } catch (error) {
-        console.warn('Audio playback failed:', error);
+    try {
+      const audioContext = audioContextRef.current;
+      const oscillator = audioContext.createOscillator();
+      const gainNode = audioContext.createGain();
+      
+      oscillator.connect(gainNode);
+      gainNode.connect(audioContext.destination);
+      
+      if (phase === "inhale") {
+        oscillator.frequency.setValueAtTime(220, audioContext.currentTime);
+        oscillator.frequency.exponentialRampToValueAtTime(440, audioContext.currentTime + 0.5);
+      } else if (phase === "exhale") {
+        oscillator.frequency.setValueAtTime(440, audioContext.currentTime);
+        oscillator.frequency.exponentialRampToValueAtTime(220, audioContext.currentTime + 0.5);
       }
-    };
-
-    // Only play if user has interacted with the page
-    if (document.visibilityState === 'visible') {
-      playSound();
+      
+      gainNode.gain.setValueAtTime(0, audioContext.currentTime);
+      gainNode.gain.linearRampToValueAtTime(0.1, audioContext.currentTime + 0.1);
+      gainNode.gain.linearRampToValueAtTime(0, audioContext.currentTime + 0.5);
+      
+      oscillator.start(audioContext.currentTime);
+      oscillator.stop(audioContext.currentTime + 0.5);
+    } catch (error) {
+      console.warn("Error playing sound:", error);
     }
-  }, [isSoundEnabled]);
+  }, [isSoundEnabled, hasUserInteracted]);
 
   const startExercise = useCallback((pattern: BreathingPattern) => {
+    initAudioContext();
     setSelectedPattern(pattern);
     setIsActive(true);
     setCurrentPhase("inhale");
     setPhaseTime(0);
     setCurrentCycle(0);
     setSessionTime(0);
-  }, []);
+  }, [initAudioContext]);
 
   const pauseExercise = useCallback(() => {
     setIsActive(false);
     if (intervalRef.current) {
       clearInterval(intervalRef.current);
+      intervalRef.current = null;
     }
   }, []);
 
@@ -152,6 +158,7 @@ export default function BreathingExercise({ onSessionComplete, onStressReduction
     setSessionTime(0);
     if (intervalRef.current) {
       clearInterval(intervalRef.current);
+      intervalRef.current = null;
     }
   }, []);
 
@@ -182,6 +189,21 @@ export default function BreathingExercise({ onSessionComplete, onStressReduction
     return 1.5;
   }, [selectedPattern, currentPhase, phaseTime]);
 
+  // Toggle sound with user interaction
+  const toggleSound = useCallback(() => {
+    if (!hasUserInteracted) {
+      initAudioContext();
+    }
+    setIsSoundEnabled(prev => !prev);
+  }, [hasUserInteracted, initAudioContext]);
+
+  // Resume audio context if suspended (browser policy)
+  const resumeAudioContext = useCallback(() => {
+    if (audioContextRef.current && audioContextRef.current.state === "suspended") {
+      audioContextRef.current.resume();
+    }
+  }, []);
+
   useEffect(() => {
     if (isActive && selectedPattern) {
       intervalRef.current = setInterval(() => {
@@ -194,15 +216,15 @@ export default function BreathingExercise({ onSessionComplete, onStressReduction
           return prev;
         });
       }, 1000);
-    } else {
-      if (intervalRef.current) {
-        clearInterval(intervalRef.current);
-      }
+    } else if (intervalRef.current) {
+      clearInterval(intervalRef.current);
+      intervalRef.current = null;
     }
 
     return () => {
       if (intervalRef.current) {
         clearInterval(intervalRef.current);
+        intervalRef.current = null;
       }
     };
   }, [isActive, currentPhase, selectedPattern]);
@@ -215,10 +237,14 @@ export default function BreathingExercise({ onSessionComplete, onStressReduction
     if (currentPhase === "inhale" && phaseTime >= inhale) {
       setCurrentPhase(hold > 0 ? "hold" : "exhale");
       setPhaseTime(0);
-      if (hold === 0) playBreathingSound("exhale");
+      if (hold === 0) {
+        resumeAudioContext();
+        playBreathingSound("exhale");
+      }
     } else if (currentPhase === "hold" && phaseTime >= hold) {
       setCurrentPhase("exhale");
       setPhaseTime(0);
+      resumeAudioContext();
       playBreathingSound("exhale");
     } else if (currentPhase === "exhale" && phaseTime >= exhale) {
       const nextCycle = currentCycle + 1;
@@ -230,10 +256,32 @@ export default function BreathingExercise({ onSessionComplete, onStressReduction
         setCurrentCycle(nextCycle);
         setCurrentPhase("inhale");
         setPhaseTime(0);
+        resumeAudioContext();
         playBreathingSound("inhale");
       }
     }
-  }, [phaseTime, currentPhase, selectedPattern, isActive, currentCycle, sessionTime, onSessionComplete, onStressReduction, playBreathingSound]);
+  }, [
+    phaseTime, 
+    currentPhase, 
+    selectedPattern, 
+    isActive, 
+    currentCycle, 
+    sessionTime, 
+    onSessionComplete, 
+    onStressReduction, 
+    playBreathingSound,
+    resumeAudioContext
+  ]);
+
+  // Clean up audio context on unmount
+  useEffect(() => {
+    return () => {
+      if (audioContextRef.current) {
+        audioContextRef.current.close();
+        audioContextRef.current = null;
+      }
+    };
+  }, []);
 
   // Legal compliance disclaimer
   if (!hasAgreed) {
@@ -250,10 +298,10 @@ export default function BreathingExercise({ onSessionComplete, onStressReduction
             <div className="text-sm text-amber-800 space-y-3">
               <p><strong>This is not a substitute for professional medical advice, diagnosis, or treatment.</strong></p>
               
-              <p>This breathing exercise tool is designed for educational and wellness purposes only. It should not be used as a replacement for professional mental health care.</p>
+              <p>This breathing exercise tool is designed for educational and self-awareness purposes only. It should not be used as a replacement for professional medical care.</p>
               
               <ul className="list-disc list-inside space-y-1 ml-4">
-                <li>If you are experiencing thoughts of self-harm or suicide, please contact emergency services (911) or the National Suicide Prevention Lifeline (988) immediately.</li>
+                <li>If you have respiratory conditions, heart problems, or other health concerns, please consult with a healthcare provider before using breathing exercises.</li>
                 <li>This tool does not provide medical advice or diagnosis</li>
                 <li>Stop immediately if you feel dizzy, lightheaded, or uncomfortable</li>
                 <li>Always consult with a qualified healthcare professional for personalized care</li>
@@ -264,7 +312,10 @@ export default function BreathingExercise({ onSessionComplete, onStressReduction
             
             <div className="flex gap-3">
               <Button 
-                onClick={() => setHasAgreed(true)}
+                onClick={() => {
+                  setHasAgreed(true);
+                  initAudioContext();
+                }}
                 className="bg-sage-600 hover:bg-sage-700"
               >
                 I Understand and Agree
@@ -321,8 +372,12 @@ export default function BreathingExercise({ onSessionComplete, onStressReduction
                       </div>
                       
                       <Button 
-                        onClick={() => startExercise(pattern)}
+                        onClick={() => {
+                          startExercise(pattern);
+                          resumeAudioContext();
+                        }}
                         className="w-full"
+                        aria-label={`Start ${pattern.name} breathing exercise`}
                       >
                         <Play className="h-4 w-4 mr-2" />
                         Start Exercise
@@ -338,6 +393,7 @@ export default function BreathingExercise({ onSessionComplete, onStressReduction
                 <div 
                   className="w-32 h-32 rounded-full bg-gradient-to-br from-blue-400 to-blue-600 flex items-center justify-center transition-transform duration-1000 ease-in-out"
                   style={{ transform: `scale(${getBreathingCircleScale()})` }}
+                  aria-label={`Breathing circle, currently in ${currentPhase} phase`}
                 >
                   <Wind className="h-8 w-8 text-white" />
                 </div>
@@ -358,7 +414,11 @@ export default function BreathingExercise({ onSessionComplete, onStressReduction
                     <span>Current Phase</span>
                     <span>{phaseTime}s</span>
                   </div>
-                  <Progress value={getPhaseProgress()} className="h-2" />
+                  <Progress 
+                    value={getPhaseProgress()} 
+                    className="h-2" 
+                    aria-label={`Phase progress: ${Math.round(getPhaseProgress())}%`}
+                  />
                 </div>
                 
                 <div>
@@ -366,7 +426,11 @@ export default function BreathingExercise({ onSessionComplete, onStressReduction
                     <span>Session Progress</span>
                     <span>{currentCycle}/{selectedPattern.cycles} cycles</span>
                   </div>
-                  <Progress value={getSessionProgress()} className="h-2" />
+                  <Progress 
+                    value={getSessionProgress()} 
+                    className="h-2" 
+                    aria-label={`Session progress: ${Math.round(getSessionProgress())}%`}
+                  />
                 </div>
               </div>
 
@@ -390,22 +454,30 @@ export default function BreathingExercise({ onSessionComplete, onStressReduction
 
               <div className="flex justify-center gap-3">
                 <Button
-                  onClick={isActive ? pauseExercise : () => setIsActive(true)}
+                  onClick={isActive ? pauseExercise : () => {
+                    setIsActive(true);
+                    resumeAudioContext();
+                  }}
                   variant={isActive ? "destructive" : "default"}
+                  aria-label={isActive ? "Pause breathing exercise" : "Resume breathing exercise"}
                 >
                   {isActive ? <Pause className="h-4 w-4 mr-2" /> : <Play className="h-4 w-4 mr-2" />}
                   {isActive ? "Pause" : "Resume"}
                 </Button>
                 
-                <Button onClick={resetExercise} variant="outline">
+                <Button 
+                  onClick={resetExercise} 
+                  variant="outline"
+                  aria-label="Reset breathing exercise"
+                >
                   <RotateCcw className="h-4 w-4 mr-2" />
                   Reset
                 </Button>
                 
                 <Button
-                  onClick={() => setIsSoundEnabled(!isSoundEnabled)}
+                  onClick={toggleSound}
                   variant="ghost"
-                  aria-label={isSoundEnabled ? "Disable sound" : "Enable sound"}
+                  aria-label={isSoundEnabled ? "Mute sound" : "Enable sound"}
                 >
                   {isSoundEnabled ? <Volume2 className="h-4 w-4" /> : <VolumeX className="h-4 w-4" />}
                 </Button>
@@ -415,6 +487,7 @@ export default function BreathingExercise({ onSessionComplete, onStressReduction
                 onClick={() => setSelectedPattern(null)}
                 variant="outline"
                 className="w-full"
+                aria-label="Choose a different breathing pattern"
               >
                 Choose Different Pattern
               </Button>

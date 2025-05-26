@@ -1,239 +1,172 @@
 
-"use client";
+import { useState, useEffect, useRef, useCallback, useMemo } from 'react';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Badge } from '@/components/ui/badge';
+import { 
+  MessageCircle, 
+  Send, 
+  User, 
+  Bot, 
+  Phone, 
+  Mail,
+  Clock,
+  CheckCircle,
+  AlertCircle,
+  Minimize2,
+  Maximize2
+} from 'lucide-react';
 
-import { useState, useEffect, useRef } from "react";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Badge } from "@/components/ui/badge";
-import { MessageCircle, Send, User, Bot, Phone, Calendar, AlertCircle } from "lucide-react";
-
-interface ChatMessage {
+interface Message {
   id: string;
-  type: "user" | "bot" | "agent";
   content: string;
-  timestamp: string;
-  metadata?: {
-    intent?: string;
-    confidence?: number;
-    escalated?: boolean;
-  };
-}
-
-interface AgentInfo {
-  id: string;
-  name: string;
-  status: "online" | "busy" | "offline";
-  specialties: string[];
-  responseTime: string;
+  sender: 'user' | 'bot' | 'agent';
+  timestamp: Date;
+  type?: 'text' | 'quick_reply' | 'appointment' | 'contact_info';
+  metadata?: Record<string, any>;
 }
 
 interface LiveChatSystemProps {
-  onEscalateToHuman: (chatHistory: ChatMessage[]) => void;
-  onScheduleAppointment: () => void;
-  onEmergencyDetected: (message: string) => void;
+  onAppointmentRequest?: (data: any) => void;
+  onContactSubmit?: (data: any) => void;
+  isMinimized?: boolean;
+  onToggleMinimize?: () => void;
 }
 
-export default function LiveChatSystem({ onEscalateToHuman, onScheduleAppointment, onEmergencyDetected }: LiveChatSystemProps) {
-  const [isOpen, setIsOpen] = useState(false);
-  const [messages, setMessages] = useState<ChatMessage[]>([]);
-  const [inputValue, setInputValue] = useState("");
+const QUICK_REPLIES = [
+  { id: 'services', text: 'What services do you offer?', category: 'services' },
+  { id: 'appointment', text: 'Schedule an appointment', category: 'booking' },
+  { id: 'insurance', text: 'Do you accept my insurance?', category: 'insurance' },
+  { id: 'telehealth', text: 'Telehealth options', category: 'telehealth' },
+  { id: 'crisis', text: 'I need immediate help', category: 'crisis' },
+  { id: 'contact', text: 'Contact information', category: 'contact' }
+];
+
+const BOT_RESPONSES = {
+  services: "I offer therapy for depression, anxiety, LGBTQ+ affirming care, and general mental health support. Would you like to know more about any specific service?",
+  appointment: "I'd be happy to help you schedule an appointment. You can book online through our scheduling system or call (866) 227-2708. What works better for you?",
+  insurance: "I accept most major insurance plans. For specific coverage verification, please call (866) 227-2708 or use our insurance verification tool. What insurance do you have?",
+  telehealth: "Yes, I offer secure telehealth sessions for your convenience. This allows you to receive therapy from the comfort of your home. Would you like to schedule a telehealth appointment?",
+  crisis: "If you're experiencing thoughts of self-harm or suicide, please contact emergency services (911) or the National Suicide Prevention Lifeline (988) immediately. For non-emergency support, I'm here to help.",
+  contact: "You can reach me at (866) 227-2708 or help@ahycc.com. My office is located at 10751 S. Saginaw Street, Suite L, Grand Blanc, MI 48439. How can I assist you today?",
+  default: "Thank you for your message. I'm here to help with any questions about therapy services, scheduling, or mental health resources. How can I assist you today?"
+};
+
+export default function LiveChatSystem({ 
+  onAppointmentRequest, 
+  onContactSubmit, 
+  isMinimized = false, 
+  onToggleMinimize 
+}: LiveChatSystemProps) {
+  const [messages, setMessages] = useState<Message[]>([]);
+  const [inputValue, setInputValue] = useState('');
   const [isTyping, setIsTyping] = useState(false);
-  const [chatMode, setChatMode] = useState<"ai" | "human">("ai");
-  const [waitingForAgent, setWaitingForAgent] = useState(false);
-  const [currentAgent, setCurrentAgent] = useState<AgentInfo | null>(null);
+  const [chatStatus, setChatStatus] = useState<'online' | 'offline' | 'busy'>('online');
+  const [showQuickReplies, setShowQuickReplies] = useState(true);
   const messagesEndRef = useRef<HTMLDivElement>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
 
-  const availableAgents: AgentInfo[] = [
-    {
-      id: "agent1",
-      name: "Sarah Johnson, LCSW",
-      status: "online",
-      specialties: ["Anxiety", "Depression", "Trauma"],
-      responseTime: "Usually responds in 2-3 minutes"
-    },
-    {
-      id: "agent2", 
-      name: "Dr. Michael Chen",
-      status: "busy",
-      specialties: ["LGBTQ+ Issues", "Relationship Counseling"],
-      responseTime: "Usually responds in 5-10 minutes"
-    }
-  ];
+  const scrollToBottom = useCallback(() => {
+    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+  }, []);
 
-  const emergencyKeywords = [
-    "suicide", "kill myself", "end it all", "hurt myself", "self harm",
-    "overdose", "emergency", "crisis", "can't go on", "want to die"
-  ];
-
-  const intentPatterns = {
-    appointment: ["schedule", "appointment", "book", "availability", "when can I"],
-    crisis: ["emergency", "crisis", "urgent", "help me", "desperate"],
-    information: ["what is", "how does", "tell me about", "explain"],
-    pricing: ["cost", "price", "insurance", "fee", "payment"],
-    services: ["therapy", "counseling", "treatment", "help with"]
-  };
-
-  useEffect(() => {
-    if (isOpen && messages.length === 0) {
-      addBotMessage("Hello! I'm here to help you with any questions about our therapy services. How can I assist you today?");
-    }
-  }, [isOpen]);
-
-  useEffect(() => {
-    scrollToBottom();
-  }, [messages]);
-
-  const scrollToBottom = () => {
-    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
-  };
-
-  const detectIntent = (message: string): { intent: string; confidence: number } => {
-    const lowerMessage = message.toLowerCase();
-    
-    for (const [intent, patterns] of Object.entries(intentPatterns)) {
-      for (const pattern of patterns) {
-        if (lowerMessage.includes(pattern)) {
-          return { intent, confidence: 0.8 };
-        }
-      }
-    }
-    
-    return { intent: "general", confidence: 0.5 };
-  };
-
-  const checkForEmergency = (message: string): boolean => {
-    const lowerMessage = message.toLowerCase();
-    return emergencyKeywords.some(keyword => lowerMessage.includes(keyword));
-  };
-
-  const generateBotResponse = (userMessage: string, intent: string): string => {
-    const responses = {
-      appointment: "I'd be happy to help you schedule an appointment! Let me connect you with our scheduling system. You can also call us directly at (866) 227-2708.",
-      crisis: "I understand you're going through a difficult time. If this is an emergency, please call 911 or the National Suicide Prevention Lifeline at 988. Would you like me to connect you with one of our therapists right away?",
-      information: "I can provide information about our therapy services. We offer individual therapy for depression, anxiety, LGBTQ+ issues, and more. What specific area would you like to know about?",
-      pricing: "Our therapy sessions are covered by most major insurance plans. We also offer sliding scale fees for those without insurance. Would you like me to help you verify your insurance coverage?",
-      services: "We provide comprehensive mental health services including individual therapy, telehealth sessions, and specialized care for various concerns. What type of support are you looking for?",
-      general: "Thank you for your message. I'm here to help with any questions about our therapy services. You can also speak with one of our licensed therapists if you'd prefer human assistance."
-    };
-
-    return responses[intent as keyof typeof responses] || responses.general;
-  };
-
-  const addMessage = (type: "user" | "bot" | "agent", content: string, metadata?: any) => {
-    const newMessage: ChatMessage = {
-      id: `msg_${Date.now()}`,
-      type,
+  const addBotMessage = useCallback((content: string, type: Message['type'] = 'text', metadata?: Record<string, any>) => {
+    const botMessage: Message = {
+      id: Date.now().toString(),
       content,
-      timestamp: new Date().toISOString(),
+      sender: 'bot',
+      timestamp: new Date(),
+      type,
       metadata
     };
+    setMessages(prev => [...prev, botMessage]);
+  }, []);
 
-    setMessages(prev => [...prev, newMessage]);
-    return newMessage;
-  };
+  const addUserMessage = useCallback((content: string) => {
+    const userMessage: Message = {
+      id: Date.now().toString(),
+      content,
+      sender: 'user',
+      timestamp: new Date(),
+      type: 'text'
+    };
+    setMessages(prev => [...prev, userMessage]);
+  }, []);
 
-  const addBotMessage = (content: string, metadata?: any) => {
+  const handleQuickReply = useCallback((replyId: string) => {
+    const reply = QUICK_REPLIES.find(r => r.id === replyId);
+    if (!reply) return;
+
+    addUserMessage(reply.text);
+    setShowQuickReplies(false);
     setIsTyping(true);
-    setTimeout(() => {
-      addMessage("bot", content, metadata);
-      setIsTyping(false);
-    }, 1000 + Math.random() * 1000);
-  };
 
-  const handleSendMessage = () => {
+    setTimeout(() => {
+      setIsTyping(false);
+      const response = BOT_RESPONSES[replyId as keyof typeof BOT_RESPONSES] || BOT_RESPONSES.default;
+      addBotMessage(response);
+      
+      if (replyId === 'crisis') {
+        setTimeout(() => {
+          addBotMessage(
+            "I want to make sure you get the support you need. Would you like me to provide some immediate coping resources or help you connect with emergency services?",
+            'quick_reply',
+            { options: ['Coping Resources', 'Emergency Services', 'Schedule Urgent Appointment'] }
+          );
+        }, 1000);
+      }
+    }, 1500);
+  }, [addUserMessage, addBotMessage]);
+
+  const handleSendMessage = useCallback(() => {
     if (!inputValue.trim()) return;
 
-    const userMessage = addMessage("user", inputValue);
-    const messageContent = inputValue;
-    setInputValue("");
+    addUserMessage(inputValue);
+    setInputValue('');
+    setIsTyping(true);
 
-    // Check for emergency keywords
-    if (checkForEmergency(messageContent)) {
-      onEmergencyDetected(messageContent);
-      addBotMessage(
-        "I notice you may be in crisis. Please reach out for immediate help: Call 911 for emergencies or 988 for the Suicide & Crisis Lifeline. I'm also connecting you with our crisis support team.",
-        { escalated: true }
-      );
-      setTimeout(() => escalateToHuman(), 2000);
-      return;
-    }
-
-    if (chatMode === "ai") {
-      const { intent, confidence } = detectIntent(messageContent);
-      
-      if (intent === "appointment") {
-        addBotMessage("I can help you schedule an appointment. Let me get our booking system ready for you.");
-        setTimeout(() => {
-          onScheduleAppointment();
-        }, 1500);
-      } else {
-        const response = generateBotResponse(messageContent, intent);
-        addBotMessage(response, { intent, confidence });
-        
-        // Suggest human handoff for complex queries
-        if (confidence < 0.7) {
-          setTimeout(() => {
-            addBotMessage("Would you like to speak with one of our licensed therapists for more personalized assistance?");
-          }, 2000);
-        }
-      }
-    } else {
-      // Human agent mode - simulate agent response
-      setTimeout(() => {
-        addMessage("agent", "Thank you for your message. I'm reviewing your question and will respond shortly.");
-      }, 1000 + Math.random() * 2000);
-    }
-  };
-
-  const escalateToHuman = () => {
-    setWaitingForAgent(true);
-    setChatMode("human");
-    
-    // Simulate finding available agent
     setTimeout(() => {
-      const availableAgent = availableAgents.find(agent => agent.status === "online");
-      if (availableAgent) {
-        setCurrentAgent(availableAgent);
-        setWaitingForAgent(false);
-        addMessage("agent", `Hi, I'm ${availableAgent.name}. I've reviewed your conversation and I'm here to help. How can I best support you today?`);
-      } else {
-        addBotMessage("All our therapists are currently with other clients. You're #2 in queue. Estimated wait time: 5-8 minutes. Would you like to leave a message or schedule a callback?");
-      }
-      
-      onEscalateToHuman(messages);
-    }, 3000);
-  };
+      setIsTyping(false);
+      addBotMessage(BOT_RESPONSES.default);
+    }, 1500);
+  }, [inputValue, addUserMessage, addBotMessage]);
 
-  const handleKeyPress = (e: React.KeyboardEvent) => {
-    if (e.key === "Enter" && !e.shiftKey) {
+  const handleKeyPress = useCallback((e: React.KeyboardEvent) => {
+    if (e.key === 'Enter' && !e.shiftKey) {
       e.preventDefault();
       handleSendMessage();
     }
-  };
+  }, [handleSendMessage]);
 
-  const getMessageIcon = (type: string) => {
-    switch (type) {
-      case "user": return <User className="h-4 w-4" />;
-      case "agent": return <User className="h-4 w-4 text-green-600" />;
-      default: return <Bot className="h-4 w-4 text-blue-600" />;
+  // Initialize chat with welcome message
+  useEffect(() => {
+    if (messages.length === 0) {
+      addBotMessage(
+        "Hello! I'm here to help you with any questions about therapy services, scheduling, or mental health resources. How can I assist you today?",
+        'text'
+      );
     }
-  };
+  }, [messages.length, addBotMessage]);
 
-  const getStatusColor = (status: string) => {
-    switch (status) {
-      case "online": return "bg-green-100 text-green-800";
-      case "busy": return "bg-yellow-100 text-yellow-800";
-      default: return "bg-gray-100 text-gray-800";
-    }
-  };
+  // Scroll to bottom when new messages are added
+  useEffect(() => {
+    scrollToBottom();
+  }, [messages, scrollToBottom]);
 
-  if (!isOpen) {
+  const formatTime = useMemo(() => {
+    return (date: Date) => {
+      return date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    };
+  }, []);
+
+  if (isMinimized) {
     return (
-      <div className="fixed bottom-6 right-6 z-50">
+      <div className="fixed bottom-4 right-4 z-50">
         <Button
-          onClick={() => setIsOpen(true)}
-          className="bg-sage-600 hover:bg-sage-700 rounded-full w-14 h-14 shadow-lg"
+          onClick={onToggleMinimize}
+          className="rounded-full w-14 h-14 bg-sage-600 hover:bg-sage-700 shadow-lg"
+          aria-label="Open chat"
         >
           <MessageCircle className="h-6 w-6" />
         </Button>
@@ -242,139 +175,117 @@ export default function LiveChatSystem({ onEscalateToHuman, onScheduleAppointmen
   }
 
   return (
-    <div className="fixed bottom-6 right-6 z-50 w-96 h-[500px] flex flex-col">
-      <Card className="border-sage-200 shadow-xl h-full flex flex-col">
-        <CardHeader className="pb-3">
+    <div className="fixed bottom-4 right-4 z-50 w-80 h-96 max-w-[calc(100vw-2rem)]">
+      <Card className="h-full flex flex-col shadow-xl">
+        <CardHeader className="pb-2">
           <div className="flex items-center justify-between">
-            <CardTitle className="text-lg text-sage-800 flex items-center gap-2">
-              <MessageCircle className="h-5 w-5" />
-              Live Support
+            <CardTitle className="flex items-center gap-2 text-sm">
+              <MessageCircle className="h-4 w-4" />
+              Live Chat Support
             </CardTitle>
-            <Button
-              onClick={() => setIsOpen(false)}
-              variant="ghost"
-              size="sm"
-              className="h-8 w-8 p-0"
-            >
-              ×
-            </Button>
-          </div>
-          
-          {chatMode === "human" && currentAgent && (
-            <div className="flex items-center gap-2 text-sm">
-              <Badge className={getStatusColor(currentAgent.status)}>
-                {currentAgent.status}
+            <div className="flex items-center gap-2">
+              <Badge 
+                variant={chatStatus === 'online' ? 'default' : 'secondary'}
+                className="text-xs"
+              >
+                <div className={`w-2 h-2 rounded-full mr-1 ${
+                  chatStatus === 'online' ? 'bg-green-500' : 'bg-gray-400'
+                }`} />
+                {chatStatus}
               </Badge>
-              <span className="text-sage-600">{currentAgent.name}</span>
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={onToggleMinimize}
+                aria-label="Minimize chat"
+              >
+                <Minimize2 className="h-4 w-4" />
+              </Button>
             </div>
-          )}
-          
-          {waitingForAgent && (
-            <div className="flex items-center gap-2 text-sm text-yellow-600">
-              <AlertCircle className="h-4 w-4" />
-              <span>Connecting you with a therapist...</span>
-            </div>
-          )}
+          </div>
         </CardHeader>
-        
+
         <CardContent className="flex-1 flex flex-col p-0">
-          <div className="flex-1 overflow-y-auto p-4 space-y-4">
+          <div className="flex-1 overflow-y-auto p-4 space-y-3">
             {messages.map((message) => (
               <div
                 key={message.id}
-                className={`flex gap-2 ${message.type === "user" ? "justify-end" : "justify-start"}`}
+                className={`flex ${message.sender === 'user' ? 'justify-end' : 'justify-start'}`}
               >
-                {message.type !== "user" && (
-                  <div className="flex-shrink-0 w-8 h-8 rounded-full bg-sage-100 flex items-center justify-center">
-                    {getMessageIcon(message.type)}
+                <div className={`max-w-[80%] ${
+                  message.sender === 'user' 
+                    ? 'bg-sage-600 text-white' 
+                    : 'bg-gray-100 text-gray-900'
+                } rounded-lg p-3`}>
+                  <div className="flex items-start gap-2">
+                    {message.sender === 'bot' && <Bot className="h-4 w-4 mt-0.5 flex-shrink-0" />}
+                    {message.sender === 'user' && <User className="h-4 w-4 mt-0.5 flex-shrink-0" />}
+                    <div className="flex-1">
+                      <p className="text-sm">{message.content}</p>
+                      <p className={`text-xs mt-1 ${
+                        message.sender === 'user' ? 'text-sage-100' : 'text-gray-500'
+                      }`}>
+                        {formatTime(message.timestamp)}
+                      </p>
+                    </div>
                   </div>
-                )}
-                
-                <div
-                  className={`max-w-[80%] p-3 rounded-lg ${
-                    message.type === "user"
-                      ? "bg-sage-600 text-white"
-                      : "bg-gray-100 text-gray-800"
-                  }`}
-                >
-                  <p className="text-sm">{message.content}</p>
-                  <p className="text-xs opacity-70 mt-1">
-                    {new Date(message.timestamp).toLocaleTimeString()}
-                  </p>
                 </div>
-                
-                {message.type === "user" && (
-                  <div className="flex-shrink-0 w-8 h-8 rounded-full bg-sage-600 flex items-center justify-center">
-                    <User className="h-4 w-4 text-white" />
-                  </div>
-                )}
               </div>
             ))}
-            
+
             {isTyping && (
-              <div className="flex gap-2 justify-start">
-                <div className="flex-shrink-0 w-8 h-8 rounded-full bg-sage-100 flex items-center justify-center">
-                  <Bot className="h-4 w-4 text-blue-600" />
-                </div>
-                <div className="bg-gray-100 p-3 rounded-lg">
-                  <div className="flex gap-1">
-                    <div className="w-2 h-2 bg-gray-400 rounded-full animate-bounce"></div>
-                    <div className="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style={{ animationDelay: "0.1s" }}></div>
-                    <div className="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style={{ animationDelay: "0.2s" }}></div>
+              <div className="flex justify-start">
+                <div className="bg-gray-100 rounded-lg p-3">
+                  <div className="flex items-center gap-2">
+                    <Bot className="h-4 w-4" />
+                    <div className="flex space-x-1">
+                      <div className="w-2 h-2 bg-gray-400 rounded-full animate-bounce" />
+                      <div className="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style={{ animationDelay: '0.1s' }} />
+                      <div className="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style={{ animationDelay: '0.2s' }} />
+                    </div>
                   </div>
                 </div>
               </div>
             )}
-            
+
             <div ref={messagesEndRef} />
           </div>
-          
-          <div className="p-4 border-t border-sage-200">
-            {chatMode === "ai" && (
-              <div className="flex gap-2 mb-3">
-                <Button
-                  onClick={escalateToHuman}
-                  size="sm"
-                  variant="outline"
-                  className="text-xs"
-                >
-                  <User className="h-3 w-3 mr-1" />
-                  Talk to Therapist
-                </Button>
-                <Button
-                  onClick={onScheduleAppointment}
-                  size="sm"
-                  variant="outline"
-                  className="text-xs"
-                >
-                  <Calendar className="h-3 w-3 mr-1" />
-                  Schedule
-                </Button>
-                <Button
-                  onClick={() => window.open("tel:+18662272708")}
-                  size="sm"
-                  variant="outline"
-                  className="text-xs"
-                >
-                  <Phone className="h-3 w-3 mr-1" />
-                  Call
-                </Button>
+
+          {showQuickReplies && (
+            <div className="p-4 border-t bg-gray-50">
+              <p className="text-xs text-gray-600 mb-2">Quick replies:</p>
+              <div className="grid grid-cols-2 gap-1">
+                {QUICK_REPLIES.slice(0, 4).map((reply) => (
+                  <Button
+                    key={reply.id}
+                    variant="outline"
+                    size="sm"
+                    onClick={() => handleQuickReply(reply.id)}
+                    className="text-xs h-8 justify-start"
+                  >
+                    {reply.text}
+                  </Button>
+                ))}
               </div>
-            )}
-            
+            </div>
+          )}
+
+          <div className="p-4 border-t">
             <div className="flex gap-2">
               <Input
+                ref={inputRef}
                 value={inputValue}
                 onChange={(e) => setInputValue(e.target.value)}
                 onKeyPress={handleKeyPress}
                 placeholder="Type your message..."
                 className="flex-1"
-                disabled={waitingForAgent}
+                maxLength={500}
               />
-              <Button
+              <Button 
                 onClick={handleSendMessage}
-                disabled={!inputValue.trim() || waitingForAgent}
-                className="bg-sage-600 hover:bg-sage-700"
+                disabled={!inputValue.trim()}
+                size="sm"
+                aria-label="Send message"
               >
                 <Send className="h-4 w-4" />
               </Button>

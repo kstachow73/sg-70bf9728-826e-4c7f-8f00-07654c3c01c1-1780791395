@@ -1,6 +1,22 @@
 
 import { useEffect } from 'react';
 
+// Define global types for analytics libraries
+interface AnalyticsWindow extends Window {
+  gtag: (command: string, action: string, params?: any) => void;
+  fbq: (command: string, event: string, params?: any) => void;
+  dataLayer: any[];
+}
+
+declare global {
+  // Use interface merging instead of redefining properties
+  interface Window {
+    gtag: (command: string, action: string, params?: any) => void;
+    fbq: (command: string, event: string, params?: any) => void;
+    dataLayer: any[];
+  }
+}
+
 const initGA = () => {
   if (typeof window === 'undefined') return;
   
@@ -15,7 +31,7 @@ const initGA = () => {
   }
 
   try {
-    if (!(window as any).gtag) {
+    if (!window.gtag) {
       const script = document.createElement('script');
       script.async = true;
       script.src = `https://www.googletagmanager.com/gtag/js?id=${GA_TRACKING_ID}`;
@@ -26,13 +42,13 @@ const initGA = () => {
       };
       document.head.appendChild(script);
 
-      (window as any).dataLayer = (window as any).dataLayer || [];
-      (window as any).gtag = function gtag() {
-        (window as any).dataLayer.push(arguments);
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function gtag(command, action, params) {
+        window.dataLayer.push(arguments);
       };
       
-      (window as any).gtag('js', new Date().toISOString());
-      (window as any).gtag('config', GA_TRACKING_ID, {
+      window.gtag('js', new Date().toISOString());
+      window.gtag('config', GA_TRACKING_ID, {
         page_title: document.title,
         page_location: window.location.href,
         // Privacy-focused settings
@@ -62,7 +78,7 @@ const initFBPixel = () => {
   }
 
   try {
-    if (!(window as any).fbq) {
+    if (!window.fbq) {
       const script = document.createElement('script');
       script.innerHTML = `
         !function(f,b,e,v,n,t,s)
@@ -81,8 +97,8 @@ const initFBPixel = () => {
       };
       document.head.appendChild(script);
 
-      (window as any).fbq('init', FB_PIXEL_ID);
-      (window as any).fbq('track', 'PageView');
+      window.fbq('init', FB_PIXEL_ID);
+      window.fbq('track', 'PageView');
     }
   } catch (error) {
     if (process.env.NODE_ENV === 'development') {
@@ -94,11 +110,13 @@ const initFBPixel = () => {
 export function Analytics() {
   useEffect(() => {
     // Only initialize analytics if user has consented (GDPR/CCPA compliance)
-    const hasConsent = localStorage.getItem('analytics-consent') === 'true';
-    
-    if (hasConsent) {
-      initGA();
-      initFBPixel();
+    if (typeof window !== 'undefined') {
+      const hasConsent = localStorage.getItem('analytics-consent') === 'true';
+      
+      if (hasConsent) {
+        initGA();
+        initFBPixel();
+      }
     }
   }, []);
 
@@ -111,8 +129,8 @@ export const trackEvent = (eventName: string, parameters?: Record<string, any>) 
   
   try {
     // Google Analytics
-    if ((window as any).gtag) {
-      (window as any).gtag('event', eventName, {
+    if (window.gtag) {
+      window.gtag('event', eventName, {
         ...parameters,
         // Ensure no PII is tracked
         anonymize_ip: true
@@ -120,8 +138,8 @@ export const trackEvent = (eventName: string, parameters?: Record<string, any>) 
     }
     
     // Facebook Pixel
-    if ((window as any).fbq) {
-      (window as any).fbq('track', eventName, parameters);
+    if (window.fbq) {
+      window.fbq('track', eventName, parameters);
     }
   } catch (error) {
     if (process.env.NODE_ENV === 'development') {

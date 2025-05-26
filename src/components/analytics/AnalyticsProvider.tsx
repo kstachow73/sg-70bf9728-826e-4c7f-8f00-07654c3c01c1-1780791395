@@ -1,23 +1,16 @@
 
-"use client";
-
-import { useEffect } from "react";
-import analytics from "@/lib/analytics";
+import { ReactNode } from 'react';
+import { Analytics } from './Analytics';
 
 interface AnalyticsProviderProps {
-  children: React.ReactNode;
+  children: ReactNode;
 }
 
 export default function AnalyticsProvider({ children }: AnalyticsProviderProps) {
-  useEffect(() => {
-    // Initialize analytics on mount
-    const { Analytics } = analytics;
-    const analyticsComponent = Analytics();
-    
-    return () => {
-      // Cleanup if needed
-    };
-  }, []);
-
-  return <>{children}</>;
+  return (
+    <>
+      {children}
+      <Analytics />
+    </>
+  );
 }
