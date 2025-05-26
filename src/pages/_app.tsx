@@ -6,6 +6,7 @@ import { ErrorBoundaryWrapper } from "@/components/ErrorBoundaryWrapper";
 import BehavioralWatchdog from "@/components/monitoring/BehavioralWatchdog";
 import GoogleSearchConsoleVerification from "@/components/seo/GoogleSearchConsoleVerification";
 import dynamic from "next/dynamic";
+import { ReactNode } from "react";
 
 // Dynamically import advanced components
 const AnalyticsProvider = dynamic(() => import("@/components/analytics/AnalyticsProvider"), { ssr: false });
@@ -25,6 +26,32 @@ const protectedFiles = [
   "/pages/_document.tsx"
 ];
 
+// Default page data for SEO
+const defaultPageData = {
+  title: "A Healthier You Counseling Center | Mental Health Therapy in Grand Blanc, MI",
+  description: "Compassionate mental health therapy specializing in depression, anxiety, and LGBTQ+ affirming care in Grand Blanc, Michigan.",
+  keywords: "therapy, mental health, depression, anxiety, LGBTQ+, Grand Blanc, Michigan",
+  canonicalUrl: "https://3000-5255a4b4-406b-41bc-bd05-ccf103217ba7.h1100.daytona.work",
+  ogImage: "https://images.unsplash.com/photo-1573497620053-ea5300f94f21?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80"
+};
+
+// Default cluster data for topical authority
+const defaultClusterData = {
+  mainTopic: "Mental Health Therapy",
+  subtopics: [
+    "Depression Treatment",
+    "Anxiety Management",
+    "LGBTQ+ Affirming Care",
+    "Telehealth Therapy",
+    "Transgender Care"
+  ],
+  relatedTopics: [
+    "Therapy Approaches",
+    "Mental Health Resources",
+    "Insurance Coverage for Therapy"
+  ]
+};
+
 export default function App({ Component, pageProps }: AppProps) {
   const handleWatchdogViolation = (file: string, action: string) => {
     console.warn(`Watchdog Alert: ${action} detected in ${file}`);
@@ -40,11 +67,12 @@ export default function App({ Component, pageProps }: AppProps) {
             onViolation={handleWatchdogViolation}
           />
           <DevelopmentMonitor />
-          <AdvancedSEOOptimizer />
-          <TopicalAuthorityCluster />
+          <AdvancedSEOOptimizer pageData={defaultPageData} />
+          <TopicalAuthorityCluster cluster={defaultClusterData} />
           <SocialMediaIntegration />
-          <OfflineDisasterRecovery />
-          <Component {...pageProps} />
+          <OfflineDisasterRecovery>
+            <Component {...pageProps} />
+          </OfflineDisasterRecovery>
           <Toaster />
         </AnalyticsProvider>
       </ErrorBoundaryWithReporting>
