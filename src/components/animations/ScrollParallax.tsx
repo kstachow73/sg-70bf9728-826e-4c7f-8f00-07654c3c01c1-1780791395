@@ -1,7 +1,7 @@
 
 // START: scroll-based-parallax-layers
-import { useEffect, useRef, useState, useMemo } from "react";
-import { motion, useScroll, useTransform, useSpring } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
+import { motion, useScroll } from "framer-motion";
 
 interface ParallaxLayer {
   id: string;
@@ -18,7 +18,7 @@ interface ScrollParallaxProps {
 }
 
 // Individual layer component to properly scope React hooks
-function ParallaxLayerComponent({
+const ParallaxLayerComponent = ({
   layer,
   elementTop,
   clientHeight,
@@ -28,29 +28,40 @@ function ParallaxLayerComponent({
   elementTop: number;
   clientHeight: number;
   scrollY: any;
-}) {
-  // Each hook is now called in its own component instance
-  const y = useTransform(
-    scrollY,
-    [elementTop - clientHeight, elementTop + clientHeight],
-    [-clientHeight * layer.speed, clientHeight * layer.speed]
-  );
-  
-  const springY = useSpring(y, { stiffness: 100, damping: 30, restDelta: 0.001 });
-  
+}) => {
+  // Calculate the y position based on scroll
+  const calculateY = () => {
+    const scrollPosition = scrollY.get();
+    const fromY = -clientHeight * layer.speed;
+    const toY = clientHeight * layer.speed;
+    
+    // Map the scroll position to the y position
+    const inputRange = [elementTop - clientHeight, elementTop + clientHeight];
+    const outputRange = [fromY, toY];
+    
+    // Simple linear interpolation
+    const progress = (scrollPosition - inputRange[0]) / (inputRange[1] - inputRange[0]);
+    const clampedProgress = Math.min(Math.max(progress, 0), 1);
+    const y = fromY + (toY - fromY) * clampedProgress;
+    
+    return y;
+  };
+
   return (
     <motion.div
       key={layer.id}
       style={{ 
-        y: springY,
-        zIndex: layer.zIndex || 1
+        y: scrollY.get() !== null ? calculateY() : 0,
+        zIndex: layer.zIndex || 1,
+        position: "absolute",
+        inset: 0
       }}
-      className={`absolute inset-0 ${layer.className || ''}`}
+      className={layer.className || ''}
     >
       {layer.content}
     </motion.div>
   );
-}
+};
 
 export default function ScrollParallax({ 
   layers, 
@@ -60,7 +71,6 @@ export default function ScrollParallax({
   const containerRef = useRef<HTMLDivElement>(null);
   const [elementTop, setElementTop] = useState(0);
   const [clientHeight, setClientHeight] = useState(0);
-
   const { scrollY } = useScroll();
 
   useEffect(() => {
@@ -74,7 +84,19 @@ export default function ScrollParallax({
 
     onResize();
     window.addEventListener("resize", onResize);
-    return () => window.removeEventListener("resize", onResize);
+    
+    // Set up scroll event listener to force re-render on scroll
+    const handleScroll = () => {
+      // This forces a re-render when scrolling
+      containerRef.current?.setAttribute('data-scroll', window.scrollY.toString());
+    };
+    
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    
+    return () => {
+      window.removeEventListener("resize", onResize);
+      window.removeEventListener("scroll", handleScroll);
+    };
   }, []);
 
   return (
