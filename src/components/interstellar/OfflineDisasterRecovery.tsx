@@ -1,6 +1,6 @@
 
 // START: Offline/Disaster Recovery Fallback UI
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useMemo } from "react";
 
 interface ConnectionState {
   isOnline: boolean;
@@ -36,7 +36,7 @@ export default function OfflineDisasterRecovery({ children }: { children: React.
   const [offlineMode, setOfflineMode] = useState(false);
   const [showOfflineUI, setShowOfflineUI] = useState(false);
 
-  const offlineContent: OfflineContent = {
+  const offlineContent: OfflineContent = useMemo(() => ({
     essentialPages: {
       "/": "A Healthier You Counseling Center - Mental Health Support",
       "/contact": "Contact: (866) 227-2708 | help@ahycc.com | 10751 S. Saginaw Street, Suite L, Grand Blanc, MI 48439",
@@ -87,7 +87,7 @@ export default function OfflineDisasterRecovery({ children }: { children: React.
         type: "coping"
       }
     ]
-  };
+  }), []);
 
   const updateConnectionState = useCallback(() => {
     const connection = (navigator as any).connection || (navigator as any).mozConnection || (navigator as any).webkitConnection;
@@ -99,32 +99,6 @@ export default function OfflineDisasterRecovery({ children }: { children: React.
       downlink: connection?.downlink || 10,
       rtt: connection?.rtt || 100
     });
-  }, []);
-
-  const enableOfflineMode = useCallback(() => {
-    setOfflineMode(true);
-    setShowOfflineUI(true);
-    
-    // Cache essential content
-    if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.ready.then(registration => {
-        registration.active?.postMessage({
-          type: 'CACHE_ESSENTIAL_CONTENT',
-          content: offlineContent
-        });
-      });
-    }
-    
-    // Show offline notification
-    showOfflineNotification();
-  }, [offlineContent]);
-
-  const disableOfflineMode = useCallback(() => {
-    setOfflineMode(false);
-    setShowOfflineUI(false);
-    
-    // Show online notification
-    showOnlineNotification();
   }, []);
 
   const showOfflineNotification = useCallback(() => {
@@ -188,6 +162,32 @@ export default function OfflineDisasterRecovery({ children }: { children: React.
       }
     }, 5000);
   }, []);
+
+  const enableOfflineMode = useCallback(() => {
+    setOfflineMode(true);
+    setShowOfflineUI(true);
+    
+    // Cache essential content
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.ready.then(registration => {
+        registration.active?.postMessage({
+          type: 'CACHE_ESSENTIAL_CONTENT',
+          content: offlineContent
+        });
+      });
+    }
+    
+    // Show offline notification
+    showOfflineNotification();
+  }, [offlineContent, showOfflineNotification]);
+
+  const disableOfflineMode = useCallback(() => {
+    setOfflineMode(false);
+    setShowOfflineUI(false);
+    
+    // Show online notification
+    showOnlineNotification();
+  }, [showOnlineNotification]);
 
   const createOfflineResourcesPanel = useCallback(() => {
     const panel = document.createElement("div");
