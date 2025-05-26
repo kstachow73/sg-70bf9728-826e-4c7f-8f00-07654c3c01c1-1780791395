@@ -13,15 +13,21 @@ export const useThrottle = <T extends (...args: any[]) => any>(
   delay: number
 ): T => {
   const lastRun = useRef(Date.now());
+  const callbackRef = useRef(callback);
+  
+  // Update the callback ref when callback changes
+  useEffect(() => {
+    callbackRef.current = callback;
+  }, [callback]);
   
   return useCallback(
     ((...args: Parameters<T>) => {
       if (Date.now() - lastRun.current >= delay) {
-        callback(...args);
+        callbackRef.current(...args);
         lastRun.current = Date.now();
       }
     }) as T,
-    [callback, delay]
+    [delay] // Only depend on delay, callback is tracked via ref
   );
 };
 
@@ -30,15 +36,21 @@ export const useDebounce = <T extends (...args: any[]) => any>(
   delay: number
 ): T => {
   const timeoutRef = useRef<NodeJS.Timeout>();
+  const callbackRef = useRef(callback);
+  
+  // Update the callback ref when callback changes
+  useEffect(() => {
+    callbackRef.current = callback;
+  }, [callback]);
   
   return useCallback(
     ((...args: Parameters<T>) => {
       if (timeoutRef.current) {
         clearTimeout(timeoutRef.current);
       }
-      timeoutRef.current = setTimeout(() => callback(...args), delay);
+      timeoutRef.current = setTimeout(() => callbackRef.current(...args), delay);
     }) as T,
-    [callback, delay]
+    [delay] // Only depend on delay, callback is tracked via ref
   );
 };
 
@@ -46,7 +58,7 @@ export const useMemoizedValue = <T>(
   factory: () => T,
   deps: React.DependencyList
 ): T => {
-  // Fixed: Include factory in dependencies
+  // Include factory in dependencies array to ensure it updates when factory changes
   return useMemo(factory, [factory, ...deps]);
 };
 
@@ -203,7 +215,7 @@ export const usePerformanceMonitor = () => {
   return metrics;
 };
 
-// Fixed: Add missing functions
+// Add missing functions
 export const monitorPerformance = () => {
   if (typeof window !== 'undefined') {
     const navEntry = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming;
@@ -249,7 +261,7 @@ export const performanceUtils = {
   usePerformanceMonitor
 };
 
-// Fixed: Export object before default
+// Export object before default
 const perfExports = {
   monitorPerformance,
   optimizeLoadTime,
