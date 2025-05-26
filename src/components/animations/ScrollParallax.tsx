@@ -1,3 +1,4 @@
+
 // START: scroll-based-parallax-layers
 import { useEffect, useRef, useState } from "react";
 import { motion, useScroll, useTransform, useSpring } from "framer-motion";
@@ -86,7 +87,7 @@ export function ParallaxHeroSection() {
       zIndex: 1,
       content: (
         <div className="w-full h-full bg-gradient-to-br from-sage-100 via-sage-50 to-white">
-          <div className="absolute inset-0 bg-[url('data:image/svg+xml,%3Csvg width="60" height="60" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg"%3E%3Cg fill="none" fill-rule="evenodd"%3E%3Cg fill="%23059669" fill-opacity="0.05"%3E%3Ccircle cx="30" cy="30" r="2"/%3E%3C/g%3E%3C/g%3E%3C/svg%3E')] opacity-30" />
+          <div className="absolute inset-0 bg-[url('data:image/svg+xml,%3Csvg width=\"60\" height=\"60\" viewBox=\"0 0 60 60\" xmlns=\"http://www.w3.org/2000/svg\"%3E%3Cg fill=\"none\" fill-rule=\"evenodd\"%3E%3Cg fill=\"%23059669\" fill-opacity=\"0.05\"%3E%3Ccircle cx=\"30\" cy=\"30\" r=\"2\"/%3E%3C/g%3E%3C/g%3E%3C/svg%3E')] opacity-30" />
         </div>
       )
     },
@@ -141,16 +142,16 @@ export function ParallaxHeroSection() {
               key={i}
               initial={{ 
                 opacity: 0,
-                x: Math.random() * window.innerWidth,
-                y: Math.random() * window.innerHeight
+                x: typeof window !== 'undefined' ? Math.random() * window.innerWidth : 0,
+                y: typeof window !== 'undefined' ? Math.random() * window.innerHeight : 0
               }}
               animate={{ 
                 opacity: [0, 0.6, 0],
-                y: [window.innerHeight, -100],
-                x: [
+                y: typeof window !== 'undefined' ? [window.innerHeight, -100] : [0, -100],
+                x: typeof window !== 'undefined' ? [
                   Math.random() * window.innerWidth,
                   Math.random() * window.innerWidth
-                ]
+                ] : [0, 0]
               }}
               transition={{
                 duration: 8 + Math.random() * 4,

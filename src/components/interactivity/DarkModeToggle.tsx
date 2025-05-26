@@ -1,3 +1,4 @@
+
 // START: dark-light-mode-toggle-transitions
 import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
@@ -34,8 +35,8 @@ export default function DarkModeToggle() {
     localStorage.setItem('theme', newTheme);
     
     // Track theme change
-    if (typeof window !== 'undefined' && window.gtag) {
-      window.gtag('event', 'theme_mode_changed', {
+    if (typeof window !== 'undefined' && (window as any).gtag) {
+      (window as any).gtag('event', 'theme_mode_changed', {
         event_category: 'customization',
         event_label: newTheme,
         is_dark: newTheme === 'dark' || (newTheme === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches)
@@ -150,9 +151,10 @@ export function DarkModeDropdown() {
         onClick={() => setIsOpen(!isOpen)}
         className="w-9 h-9 p-0"
       >
-        {themes.find(t => t.id === theme)?.icon && (
-          <themes.find(t => t.id === theme)!.icon className="h-4 w-4" />
-        )}
+        {(() => {
+          const currentTheme = themes.find(t => t.id === theme);
+          return currentTheme ? <currentTheme.icon className="h-4 w-4" /> : null;
+        })()}
       </Button>
 
       <AnimatePresence>
