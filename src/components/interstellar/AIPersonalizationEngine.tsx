@@ -1,6 +1,6 @@
 
 // START: AI-Like Personalization Engine
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useMemo } from "react";
 import { useLocalStorage } from "@/hooks/useLocalStorage";
 
 interface UserBehavior {
@@ -40,7 +40,7 @@ export default function AIPersonalizationEngine({ children }: { children: React.
   const [personalizedContent, setPersonalizedContent] = useState<any>({});
   const [isReturningUser, setIsReturningUser] = useState(false);
 
-  const config: PersonalizationConfig = {
+  const config: PersonalizationConfig = useMemo(() => ({
     headlines: {
       new_user: [
         "Welcome to Your Mental Health Journey",
@@ -82,7 +82,7 @@ export default function AIPersonalizationEngine({ children }: { children: React.
       night: { primary: "#1e293b", secondary: "#475569" }
     },
     articles: []
-  };
+  }), []);
 
   const trackBehavior = useCallback((action: string, page: string, duration?: number) => {
     setUserBehavior(prev => ({
@@ -111,30 +111,7 @@ export default function AIPersonalizationEngine({ children }: { children: React.
     if (totalSessions < 3) return "returning_user";
     if (totalInteractions > 10) return "frequent_visitor";
     return "returning_user";
-  }, [userBehavior]);
-
-  const getPersonalizedContent = useCallback(() => {
-    const segment = getUserSegment();
-    const timeOfDay = new Date().getHours();
-    
-    let timeSegment = "morning";
-    if (timeOfDay >= 12 && timeOfDay < 17) timeSegment = "afternoon";
-    else if (timeOfDay >= 17 && timeOfDay < 21) timeSegment = "evening";
-    else if (timeOfDay >= 21 || timeOfDay < 6) timeSegment = "night";
-
-    const headlines = config.headlines[segment] || config.headlines.new_user;
-    const ctas = config.ctas[segment] || config.ctas.new_user;
-    const theme = config.themes[timeSegment];
-
-    return {
-      headline: headlines[Math.floor(Math.random() * headlines.length)],
-      cta: ctas[Math.floor(Math.random() * ctas.length)],
-      theme,
-      segment,
-      timeSegment,
-      recommendations: getContentRecommendations()
-    };
-  }, [getUserSegment, userBehavior]);
+  }, [userBehavior.sessionCount, userBehavior.interactions]);
 
   const getContentRecommendations = useCallback(() => {
     const mostViewedPages = Object.entries(userBehavior.pageViews)
@@ -172,7 +149,30 @@ export default function AIPersonalizationEngine({ children }: { children: React.
     }
 
     return recommendations.sort((a, b) => a.priority - b.priority);
-  }, [userBehavior]);
+  }, [userBehavior.pageViews, userBehavior.sessionCount]);
+
+  const getPersonalizedContent = useCallback(() => {
+    const segment = getUserSegment();
+    const timeOfDay = new Date().getHours();
+    
+    let timeSegment = "morning";
+    if (timeOfDay >= 12 && timeOfDay < 17) timeSegment = "afternoon";
+    else if (timeOfDay >= 17 && timeOfDay < 21) timeSegment = "evening";
+    else if (timeOfDay >= 21 || timeOfDay < 6) timeSegment = "night";
+
+    const headlines = config.headlines[segment] || config.headlines.new_user;
+    const ctas = config.ctas[segment] || config.ctas.new_user;
+    const theme = config.themes[timeSegment];
+
+    return {
+      headline: headlines[Math.floor(Math.random() * headlines.length)],
+      cta: ctas[Math.floor(Math.random() * ctas.length)],
+      theme,
+      segment,
+      timeSegment,
+      recommendations: getContentRecommendations()
+    };
+  }, [getUserSegment, config.headlines, config.ctas, config.themes, getContentRecommendations]);
 
   useEffect(() => {
     const lastVisit = new Date(userBehavior.lastVisit);
@@ -194,7 +194,7 @@ export default function AIPersonalizationEngine({ children }: { children: React.
       document.documentElement.style.setProperty("--personalized-primary", content.theme.primary);
       document.documentElement.style.setProperty("--personalized-secondary", content.theme.secondary);
     }
-  }, []);
+  }, [getPersonalizedContent, setUserBehavior, userBehavior.lastVisit, userBehavior.sessionCount]);
 
   useEffect(() => {
     const handlePageView = () => {
