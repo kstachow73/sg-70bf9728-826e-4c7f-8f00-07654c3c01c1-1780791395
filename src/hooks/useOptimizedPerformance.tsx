@@ -1,102 +1,97 @@
 
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { useDebounce, useThrottle, useIntersectionObserver } from '@/utils/performanceOptimizer';
+import { useCallback, useEffect, useState } from "react";
+import { performanceUtils } from "@/utils/performanceOptimizer";
 
-export const useOptimizedPerformance = () => {
-  const [isVisible, setIsVisible] = useState(false);
-  const [isLoading, setIsLoading] = useState(false);
-  const elementRef = useRef<HTMLDivElement>(null);
+interface PerformanceMetrics {
+  fcp: number;
+  lcp: number;
+  fid: number;
+  cls: number;
+  ttfb: number;
+}
 
-  // Intersection observer for lazy loading
-  const isIntersecting = useIntersectionObserver(elementRef, {
-    threshold: 0.1,
-    rootMargin: '50px'
+interface OptimizedPerformanceHook {
+  metrics: PerformanceMetrics;
+  trackEvent: (eventName: string, eventData?: Record<string, any>) => void;
+  preloadResource: (href: string, as: string) => void;
+  optimizeCallback: <T extends (...args: any[]) => any>(callback: T, delay: number) => T;
+}
+
+export const useOptimizedPerformance = (): OptimizedPerformanceHook => {
+  const [metrics, setMetrics] = useState<PerformanceMetrics>({
+    fcp: 0,
+    lcp: 0,
+    fid: 0,
+    cls: 0,
+    ttfb: 0
   });
 
-  // Debounced search handler
-  const debouncedSearch = useDebounce('', 300);
+  const { preloadResource } = performanceUtils.useResourcePreloader();
 
-  // Throttled scroll handler
-  const throttledScroll = useThrottle((e: Event) => {
-    // Handle scroll events
-  }, 100);
+  // Track custom events with performance timing
+  const trackEvent = useCallback((eventName: string, eventData?: Record<string, any>) => {
+    if (typeof window === 'undefined') return;
 
-  // Optimized state updates
-  const updateVisibility = useCallback((visible: boolean) => {
-    setIsVisible(visible);
-  }, []);
-
-  // Memoized expensive calculations
-  const expensiveCalculation = useMemo(() => {
-    // Perform expensive operations here
-    return { result: 'calculated' };
-  }, []);
-
-  // Effect for intersection observer
-  useEffect(() => {
-    if (isIntersecting) {
-      updateVisibility(true);
+    const timing = performance.now();
+    
+    // Log to console in development
+    if (process.env.NODE_ENV === 'development') {
+      console.log(`[Performance] ${eventName}:`, { timing, ...eventData });
     }
-  }, [isIntersecting, updateVisibility]);
 
-  // Cleanup effect
-  useEffect(() => {
-    return () => {
-      // Cleanup any subscriptions or timers
-    };
+    // Here you could send to an analytics service
+    // analytics.trackEvent(eventName, { timing, ...eventData });
   }, []);
 
-  return {
-    elementRef,
-    isVisible,
-    isLoading,
-    setIsLoading,
-    debouncedSearch,
-    throttledScroll,
-    expensiveCalculation,
-    isIntersecting
-  };
-};
+  // Optimize callbacks with debounce
+  const optimizeCallback = useCallback(<T extends (...args: any[]) => any>(
+    callback: T,
+    delay: number
+  ): T => {
+    return performanceUtils.useDebounce(callback, delay);
+  }, []);
 
-export const usePerformanceOptimizedComponent = <T extends object>(
-  Component: React.ComponentType<T>
-) => {
-  return useCallback((props: T) => {
-    return <Component {...props} />;
-  }, [Component]);
-};
-
-export const useResourcePreloader = (resources: string[]) => {
-  const [loadedResources, setLoadedResources] = useState<Set<string>>(new Set());
-
+  // Measure core web vitals
   useEffect(() => {
-    const preloadResource = async (url: string) => {
-      try {
-        if (url.match(/\.(jpg|jpeg|png|gif|webp)$/i)) {
-          // Preload image
-          const img = new Image();
-          img.onload = () => {
-            setLoadedResources(prev => new Set(prev).add(url));
-          };
-          img.src = url;
-        } else if (url.match(/\.(js|css)$/i)) {
-          // Preload script or stylesheet
-          const link = document.createElement('link');
-          link.rel = 'preload';
-          link.href = url;
-          link.as = url.endsWith('.js') ? 'script' : 'style';
-          link.onload = () => {
-            setLoadedResources(prev => new Set(prev).add(url));
-          };
-          document.head.appendChild(link);
-        }
-      } catch (error) {
-        console.warn(`Failed to preload resource: ${url}`, error);
+    if (typeof window === 'undefined') return;
+
+    // Get TTFB from navigation timing API
+    const getTTFB = () => {
+      const navigation = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming;
+      if (navigation) {
+        setMetrics(prev => ({
+          ...prev,
+          ttfb: navigation.responseStart - navigation.requestStart
+        }));
       }
     };
 
-    resources.forEach(preloadResource);
-  }, [resources]);
+    // Try to get TTFB immediately
+    getTTFB();
 
-  return loadedResources;
+    // Use the performance monitor hook to track other metrics
+    const performanceMonitor = performanceUtils.usePerformanceMonitor();
+    
+    // Update metrics when performance monitor updates
+    const intervalId = setInterval(() => {
+      setMetrics(prev => ({
+        ...prev,
+        fcp: performanceMonitor.fcp || prev.fcp,
+        lcp: performanceMonitor.lcp || prev.lcp,
+        fid: performanceMonitor.fid || prev.fid,
+        cls: performanceMonitor.cls || prev.cls
+      }));
+    }, 1000);
+
+    return () => clearInterval(intervalId);
+  }, []);
+
+  return {
+    metrics,
+    trackEvent,
+    preloadResource,
+    optimizeCallback
+  };
 };
+
+export default useOptimizedPerformance;

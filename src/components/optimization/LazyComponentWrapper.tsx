@@ -1,138 +1,106 @@
 
-import { memo, Suspense, lazy, ComponentType } from 'react';
-import { ErrorBoundary } from 'react-error-boundary';
+import React, { ComponentType, Suspense, useState, useEffect, memo } from 'react';
+import { useInView } from 'react-intersection-observer';
 
-interface LazyComponentWrapperProps {
+interface LazyComponentWrapperProps<P = {}> {
+  component: () => Promise<{ default: ComponentType<P> }>;
   fallback?: React.ReactNode;
-  errorFallback?: React.ComponentType<any>;
-  children: React.ReactNode;
+  threshold?: number;
+  rootMargin?: string;
+  triggerOnce?: boolean;
+  delay?: number;
+  placeholder?: React.ReactNode;
+  onLoad?: () => void;
+  props?: P;
 }
 
-const DefaultFallback = memo(function DefaultFallback() {
-  return <div className="animate-pulse bg-gray-200 h-32 rounded-lg" />;
-});
+/**
+ * A wrapper component that lazily loads a component when it comes into view.
+ * This helps with performance by only loading components when they are needed.
+ */
+export default function LazyComponentWrapper<P = {}>({
+  component,
+  fallback = <div className="h-40 w-full animate-pulse bg-gray-200 rounded-md" />,
+  threshold = 0.1,
+  rootMargin = '200px',
+  triggerOnce = true,
+  delay = 0,
+  placeholder,
+  onLoad,
+  props = {} as P
+}: LazyComponentWrapperProps<P>): JSX.Element {
+  const [loaded, setLoaded] = useState(false);
+  const [LazyComponent, setLazyComponent] = useState<ComponentType<P> | null>(null);
+  const { ref, inView } = useInView({
+    threshold,
+    rootMargin,
+    triggerOnce
+  });
 
-const DefaultErrorFallback = memo(function DefaultErrorFallback({ error, resetErrorBoundary }: any) {
-  return (
-    <div className="p-4 border border-red-200 rounded-lg bg-red-50">
-      <h3 className="text-red-800 font-semibold">Component failed to load</h3>
-      <p className="text-red-600 text-sm mt-1">{error.message}</p>
-      <button 
-        onClick={resetErrorBoundary}
-        className="mt-2 px-3 py-1 bg-red-600 text-white rounded text-sm hover:bg-red-700"
-      >
-        Retry
-      </button>
-    </div>
-  );
-});
+  useEffect(() => {
+    // If component is in view, load it after the specified delay
+    if (inView && !loaded) {
+      const timer = setTimeout(() => {
+        const loadComponent = async () => {
+          try {
+            const startTime = performance.now();
+            const { default: Component } = await component();
+            
+            // Wrap the component in memo for better performance
+            const MemoizedComponent = memo(Component) as ComponentType<P>;
+            
+            setLazyComponent(() => MemoizedComponent);
+            setLoaded(true);
+            
+            if (onLoad) {
+              onLoad();
+            }
+            
+            if (process.env.NODE_ENV === 'development') {
+              const loadTime = performance.now() - startTime;
+              console.log(`Component loaded in ${loadTime.toFixed(2)}ms`);
+            }
+          } catch (error) {
+            console.error('Failed to load component:', error);
+          }
+        };
+        
+        loadComponent();
+      }, delay);
+      
+      return () => clearTimeout(timer);
+    }
+  }, [inView, loaded, component, delay, onLoad]);
 
-const LazyComponentWrapper = memo(function LazyComponentWrapper({
-  fallback = <DefaultFallback />,
-  errorFallback = DefaultErrorFallback,
-  children
-}: LazyComponentWrapperProps) {
-  return (
-    <ErrorBoundary FallbackComponent={errorFallback}>
-      <Suspense fallback={fallback}>
-        {children}
-      </Suspense>
-    </ErrorBoundary>
-  );
-});
-
-export default LazyComponentWrapper;
-
-// Wrapper component with display name
-const OptimizedLazyComponent = memo(function OptimizedLazyComponent<P extends object>({
-  LazyComponent,
-  props,
-  options
-}: {
-  LazyComponent: ComponentType<P>;
-  props: P;
-  options?: {
-    fallback?: React.ReactNode;
-    errorFallback?: React.ComponentType<any>;
-  };
-}) {
-  return (
-    <LazyComponentWrapper {...options}>
-      <LazyComponent {...props} />
-    </LazyComponentWrapper>
-  );
-});
-
-// Utility function to create optimized lazy components
-export const createOptimizedLazyComponent = <P extends object>(
-  importFn: () => Promise<{ default: ComponentType<P> }>,
-  options?: {
-    fallback?: React.ReactNode;
-    errorFallback?: React.ComponentType<any>;
-  }
-) => {
-  const LazyComponent = lazy(importFn);
-  
-  const WrappedComponent = memo(function WrappedComponent(props: P) {
+  // If the component is not yet loaded, show the placeholder or fallback
+  if (!loaded || !LazyComponent) {
     return (
-      <OptimizedLazyComponent
-        LazyComponent={LazyComponent}
+      <div ref={ref} className="lazy-component-wrapper">
+        {placeholder || fallback}
+      </div>
+    );
+  }
+
+  // Once loaded, render the component with Suspense for any nested lazy components
+  return (
+    <Suspense fallback={fallback}>
+      <LazyComponent {...props} />
+    </Suspense>
+  );
+}
+
+// Helper function to create a lazy-loaded component with default options
+export function createLazyComponent<P = {}>(
+  component: () => Promise<{ default: ComponentType<P> }>,
+  options: Omit<LazyComponentWrapperProps<P>, 'component'> = {}
+) {
+  return function LazyLoadedComponent(props: P) {
+    return (
+      <LazyComponentWrapper
+        component={component}
         props={props}
-        options={options}
+        {...options}
       />
     );
-  });
-  
-  return WrappedComponent;
-};
-
-// Wrapper for performance optimization HOC
-const PerformanceOptimizedComponent = memo(function PerformanceOptimizedComponent<P extends object>({
-  Component,
-  props,
-  fallback
-}: {
-  Component: ComponentType<P>;
-  props: P;
-  fallback?: React.ReactNode;
-}) {
-  return (
-    <LazyComponentWrapper fallback={fallback}>
-      <Component {...props} />
-    </LazyComponentWrapper>
-  );
-});
-
-// HOC for performance optimization
-export const withPerformanceOptimization = <P extends object>(
-  Component: ComponentType<P>,
-  options?: {
-    memo?: boolean;
-    lazy?: boolean;
-    fallback?: React.ReactNode;
-  }
-) => {
-  const { memo: useMemo = true, lazy: useLazy = false, fallback } = options || {};
-  
-  let OptimizedComponent = Component;
-  
-  if (useMemo) {
-    OptimizedComponent = memo(OptimizedComponent);
-  }
-  
-  if (useLazy) {
-    const WrappedComponent = memo(function WrappedComponent(props: P) {
-      return (
-        <PerformanceOptimizedComponent
-          Component={OptimizedComponent}
-          props={props}
-          fallback={fallback}
-        />
-      );
-    });
-    
-    return WrappedComponent;
-  }
-  
-  return OptimizedComponent;
-};
+  };
+}

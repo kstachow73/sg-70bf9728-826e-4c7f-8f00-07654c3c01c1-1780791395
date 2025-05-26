@@ -1,100 +1,151 @@
 
-import { memo, ReactNode, Suspense, lazy } from 'react';
-import { ErrorBoundary } from 'react-error-boundary';
+import React, { useEffect, useState, ComponentType, ReactNode } from 'react';
+import dynamic from 'next/dynamic';
 
 interface BundleOptimizerProps {
   children: ReactNode;
-  fallback?: ReactNode;
-  errorFallback?: React.ComponentType<any>;
-  chunkName?: string;
+  enableCodeSplitting?: boolean;
+  enablePreloading?: boolean;
+  enablePrefetching?: boolean;
+  monitorPerformance?: boolean;
 }
 
-const DefaultErrorFallback = memo(function DefaultErrorFallback({ error, resetErrorBoundary }: any) {
+interface BundleMetrics {
+  loadedComponents: number;
+  totalLoadTime: number;
+  averageLoadTime: number;
+  largestComponent: {
+    name: string;
+    size: number;
+  };
+}
+
+/**
+ * A component that optimizes bundle loading and monitors performance.
+ * This helps with tracking and improving application performance.
+ */
+export default function BundleOptimizer({
+  children,
+  enableCodeSplitting = true,
+  enablePreloading = true,
+  enablePrefetching = true,
+  monitorPerformance = process.env.NODE_ENV === 'development'
+}: BundleOptimizerProps): JSX.Element {
+  const [metrics, setMetrics] = useState<BundleMetrics>({
+    loadedComponents: 0,
+    totalLoadTime: 0,
+    averageLoadTime: 0,
+    largestComponent: {
+      name: 'None',
+      size: 0
+    }
+  });
+
+  // Track component load
+  const trackComponentLoad = (name: string, loadTime: number, size: number) => {
+    if (!monitorPerformance) return;
+
+    setMetrics(prev => {
+      const newLoadedComponents = prev.loadedComponents + 1;
+      const newTotalLoadTime = prev.totalLoadTime + loadTime;
+      
+      return {
+        loadedComponents: newLoadedComponents,
+        totalLoadTime: newTotalLoadTime,
+        averageLoadTime: newTotalLoadTime / newLoadedComponents,
+        largestComponent: size > prev.largestComponent.size
+          ? { name, size }
+          : prev.largestComponent
+      };
+    });
+  };
+
+  // Create optimized dynamic import
+  const createOptimizedComponent = <P extends object>(
+    importFn: () => Promise<{ default: ComponentType<P> }>,
+    options: {
+      name: string;
+      loading?: ComponentType;
+      ssr?: boolean;
+      estimatedSize?: number;
+    }
+  ) => {
+    if (!enableCodeSplitting) {
+      return dynamic(importFn, { ssr: options.ssr });
+    }
+
+    return dynamic(() => {
+      const startTime = performance.now();
+      
+      return importFn().then(module => {
+        const loadTime = performance.now() - startTime;
+        trackComponentLoad(options.name, loadTime, options.estimatedSize || 0);
+        return module;
+      });
+    }, {
+      loading: options.loading,
+      ssr: options.ssr
+    });
+  };
+
+  // Log performance metrics in development
+  useEffect(() => {
+    if (monitorPerformance) {
+      const intervalId = setInterval(() => {
+        console.log('[Bundle Metrics]', metrics);
+      }, 5000);
+      
+      return () => clearInterval(intervalId);
+    }
+  }, [metrics, monitorPerformance]);
+
+  // Provide context for child components
+  const contextValue = {
+    createOptimizedComponent,
+    metrics,
+    enablePreloading,
+    enablePrefetching
+  };
+
   return (
-    <div className="p-4 border border-red-200 rounded-lg bg-red-50">
-      <h3 className="text-red-800 font-semibold">Something went wrong</h3>
-      <p className="text-red-600 text-sm mt-1">{error.message}</p>
-      <button 
-        onClick={resetErrorBoundary}
-        className="mt-2 px-3 py-1 bg-red-600 text-white rounded text-sm hover:bg-red-700"
-      >
-        Try again
-      </button>
+    <div className="bundle-optimizer">
+      {children}
+      
+      {monitorPerformance && (
+        <div className="fixed bottom-0 right-0 bg-black/80 text-white p-2 text-xs z-50 font-mono">
+          <div>Components: {metrics.loadedComponents}</div>
+          <div>Avg Load: {metrics.averageLoadTime.toFixed(2)}ms</div>
+          <div>Largest: {metrics.largestComponent.name} ({metrics.largestComponent.size}KB)</div>
+        </div>
+      )}
     </div>
   );
-});
+}
 
-const BundleOptimizer = memo(function BundleOptimizer({
-  children,
-  fallback = <div className="animate-pulse bg-gray-200 h-32 rounded-lg" />,
-  errorFallback = DefaultErrorFallback,
-  chunkName
-}: BundleOptimizerProps) {
-  return (
-    <ErrorBoundary
-      FallbackComponent={errorFallback}
-      onReset={() => window.location.reload()}
-    >
-      <Suspense fallback={fallback}>
-        {children}
-      </Suspense>
-    </ErrorBoundary>
-  );
-});
-
-export default BundleOptimizer;
-
-// Named wrapper component for display name
-const LazyComponentWrapper = memo(function LazyComponentWrapper<P extends object>({
-  Component,
-  props,
-  ...rest
-}: {
-  Component: React.ComponentType<P>;
-  props: P;
-  [key: string]: any;
-}) {
-  return (
-    <BundleOptimizer {...rest}>
-      <Component {...props} />
-    </BundleOptimizer>
-  );
-});
-
-export const createLazyComponent = <P extends object>(
-  importFn: () => Promise<{ default: React.ComponentType<P> }>,
-  chunkName?: string
-) => {
-  const LazyComponent = lazy(importFn);
-  
-  const WrappedComponent = memo(function WrappedComponent(props: P) {
-    return (
-      <BundleOptimizer chunkName={chunkName}>
-        <LazyComponent {...props} />
-      </BundleOptimizer>
-    );
-  });
-  
-  return WrappedComponent;
-};
-
-export const withBundleOptimization = <P extends object>(
-  Component: React.ComponentType<P>,
-  options?: {
-    fallback?: ReactNode;
-    errorFallback?: React.ComponentType<any>;
-    chunkName?: string;
+// Helper function to create an optimized component
+export function createOptimizedComponent<P extends object>(
+  importFn: () => Promise<{ default: ComponentType<P> }>,
+  options: {
+    name: string;
+    loading?: ComponentType;
+    ssr?: boolean;
+    estimatedSize?: number;
   }
-) => {
-  const WrappedComponent = memo(function WrappedComponent(props: P) {
-    return (
-      <LazyComponentWrapper
-        Component={Component}
-        props={props}
-        {...options}
-      />
-    );
+): ComponentType<P> {
+  return dynamic(() => {
+    const startTime = performance.now();
+    
+    return importFn().then(module => {
+      const loadTime = performance.now() - startTime;
+      
+      if (process.env.NODE_ENV === 'development') {
+        console.log(`[Bundle] ${options.name} loaded in ${loadTime.toFixed(2)}ms`);
+      }
+      
+      return module;
+    });
+  }, {
+    loading: options.loading,
+    ssr: options.ssr
   });
-  
-  return WrappedComponent;
-};
+}
