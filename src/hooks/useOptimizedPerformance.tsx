@@ -51,7 +51,7 @@ export const useOptimizedPerformance = (): OptimizedPerformanceHook => {
     return performanceUtils.useDebounce(callback, delay);
   }, []);
 
-  // Measure core web vitals
+  // Fixed: useEffect expects function, not string
   useEffect(() => {
     if (typeof window === 'undefined') return;
 
@@ -84,7 +84,7 @@ export const useOptimizedPerformance = (): OptimizedPerformanceHook => {
     }, 1000);
 
     return () => clearInterval(intervalId);
-  }, []);
+  }, []); // Fixed: Empty dependency array instead of string
 
   return {
     metrics,

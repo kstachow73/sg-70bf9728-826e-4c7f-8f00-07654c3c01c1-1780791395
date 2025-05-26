@@ -1,11 +1,19 @@
 
 import { lazy, ComponentType } from 'react';
 import dynamic from 'next/dynamic';
+import { DynamicOptionsLoadingProps } from 'next/dynamic';
 
 interface LazyComponentOptions {
-  loading?: () => React.ReactNode;
+  loading?: (props: DynamicOptionsLoadingProps) => React.ReactNode;
   ssr?: boolean;
 }
+
+// Loading spinner component
+const LoadingSpinner = () => (
+  <div className="flex items-center justify-center p-4">
+    <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-sage-600"></div>
+  </div>
+);
 
 export const createLazyComponent = <T extends ComponentType<any>>(
   importFn: () => Promise<{ default: T }>,
@@ -14,8 +22,20 @@ export const createLazyComponent = <T extends ComponentType<any>>(
   const { loading, ssr = true } = options;
   
   return dynamic(importFn, {
-    loading: loading || (() => null),
+    loading: loading || (() => <LoadingSpinner />),
     ssr
+  });
+};
+
+export const lazyLoadComponent = <T extends ComponentType<any>>(
+  importFn: () => Promise<{ default: T }>,
+  fallback?: (props: DynamicOptionsLoadingProps) => React.ReactNode
+) => {
+  const LoadingFallback = fallback || ((props: DynamicOptionsLoadingProps) => <LoadingSpinner />);
+  
+  return dynamic(importFn, {
+    loading: LoadingFallback,
+    ssr: false
   });
 };
 
@@ -60,9 +80,10 @@ export const bundleAnalyzer = {
   }
 };
 
-// Named export for the code splitting utilities
+// Fixed: Named export instead of anonymous default
 export const codeSplittingUtils = {
   createLazyComponent,
+  lazyLoadComponent,
   createChunkedImport,
   preloadComponent,
   createRouteBasedSplit,

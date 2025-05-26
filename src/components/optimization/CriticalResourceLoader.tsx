@@ -1,6 +1,6 @@
 
 import { useEffect } from "react";
-import { networkOptimizations } from "@/utils/advancedOptimizations";
+import optimizations from "@/utils/advancedOptimizations";
 
 interface CriticalResourceLoaderProps {
   resources: {
@@ -21,6 +21,9 @@ export default function CriticalResourceLoader({
   onLoad
 }: CriticalResourceLoaderProps) {
   useEffect(() => {
+    // Fixed: Use correct default import
+    const { networkOptimizations } = optimizations;
+    
     // Combine all resources into a single array
     const allResources = [
       ...(resources.scripts || []),

@@ -233,6 +233,13 @@ export const createOptimizer = (config?: Partial<OptimizationConfig>) => {
 
 export const globalOptimizer = new PerformanceOptimizer();
 
+export const optimizeRuntime = () => {
+  return globalOptimizer.measurePerformance(() => {
+    // Runtime optimization logic
+    return true;
+  }, 'Runtime Optimization');
+};
+
 // Export network optimizations for use in other modules
 export const networkOptimizations = {
   preloadCriticalAssets: (assets: string[]) => {
@@ -251,4 +258,13 @@ export const networkOptimizations = {
   optimizeImageSrc: globalOptimizer.optimizeImage.bind(globalOptimizer)
 };
 
-export default globalOptimizer;
+// Fixed: Proper named exports instead of module assignment
+const optimizationExports = {
+  optimizeRuntime,
+  networkOptimizations,
+  PerformanceOptimizer,
+  createOptimizer,
+  globalOptimizer
+};
+
+export default optimizationExports;

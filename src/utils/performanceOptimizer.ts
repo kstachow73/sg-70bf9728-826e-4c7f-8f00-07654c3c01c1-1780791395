@@ -46,7 +46,8 @@ export const useMemoizedValue = <T>(
   factory: () => T,
   deps: React.DependencyList
 ): T => {
-  return useMemo(factory, deps);
+  // Fixed: Include factory in dependencies
+  return useMemo(factory, [factory, ...deps]);
 };
 
 export const useIntersectionObserver = (
@@ -202,6 +203,39 @@ export const usePerformanceMonitor = () => {
   return metrics;
 };
 
+// Fixed: Add missing functions
+export const monitorPerformance = () => {
+  if (typeof window !== 'undefined') {
+    const navEntry = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming;
+    if (navEntry) {
+      console.log('Processing Start:', navEntry.responseStart);
+      console.log('Duration:', navEntry.duration);
+      console.log('Load Complete:', navEntry.loadEventEnd);
+    }
+  }
+};
+
+export const optimizeLoadTime = () => {
+  if (typeof window !== 'undefined') {
+    // Optimize critical resources
+    const criticalResources = [
+      '/styles/globals.css',
+      '/fonts/inter.woff2'
+    ];
+    
+    criticalResources.forEach(resource => {
+      const link = document.createElement('link');
+      link.rel = 'preload';
+      link.href = resource;
+      link.as = resource.endsWith('.css') ? 'style' : 'font';
+      if (resource.endsWith('.woff2')) {
+        link.crossOrigin = 'anonymous';
+      }
+      document.head.appendChild(link);
+    });
+  }
+};
+
 // Named export for the utilities object
 export const performanceUtils = {
   useThrottle,
@@ -215,4 +249,20 @@ export const performanceUtils = {
   usePerformanceMonitor
 };
 
-export default performanceUtils;
+// Fixed: Export object before default
+const perfExports = {
+  monitorPerformance,
+  optimizeLoadTime,
+  performanceUtils,
+  useThrottle,
+  useDebounce,
+  useMemoizedValue,
+  useIntersectionObserver,
+  useVirtualization,
+  useImagePreloader,
+  useResourcePreloader,
+  useBundleOptimization,
+  usePerformanceMonitor
+};
+
+export default perfExports;
