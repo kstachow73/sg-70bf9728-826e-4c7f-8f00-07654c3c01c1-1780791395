@@ -1,0 +1,345 @@
+
+import { useState, useEffect } from "react";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { Badge } from "@/components/ui/badge";
+import { Calendar } from "@/components/ui/calendar";
+import { 
+  Heart, 
+  Smile, 
+  Frown, 
+  Meh, 
+  TrendingUp,
+  Calendar as CalendarIcon,
+  Save,
+  Eye,
+  BarChart3
+} from "lucide-react";
+
+interface MoodEntry {
+  id: string;
+  date: Date;
+  mood: "very-happy" | "happy" | "neutral" | "sad" | "very-sad";
+  energy: number;
+  anxiety: number;
+  notes: string;
+  tags: string[];
+}
+
+interface MoodJournalProps {
+  onEntryAdd?: (entry: MoodEntry) => void;
+  onPatternDetected?: (pattern: string) => void;
+}
+
+export default function MoodJournal({ onEntryAdd, onPatternDetected }: MoodJournalProps) {
+  const [entries, setEntries] = useState<MoodEntry[]>([]);
+  const [selectedDate, setSelectedDate] = useState<Date>(new Date());
+  const [currentMood, setCurrentMood] = useState<MoodEntry["mood"] | null>(null);
+  const [energyLevel, setEnergyLevel] = useState(5);
+  const [anxietyLevel, setAnxietyLevel] = useState(5);
+  const [notes, setNotes] = useState("");
+  const [tags, setTags] = useState("");
+  const [viewMode, setViewMode] = useState<"entry" | "calendar" | "insights">("entry");
+
+  const moodOptions = [
+    { value: "very-happy", label: "Very Happy", icon: <Smile className="h-6 w-6" />, color: "text-green-600" },
+    { value: "happy", label: "Happy", icon: <Smile className="h-5 w-5" />, color: "text-green-500" },
+    { value: "neutral", label: "Neutral", icon: <Meh className="h-5 w-5" />, color: "text-yellow-500" },
+    { value: "sad", label: "Sad", icon: <Frown className="h-5 w-5" />, color: "text-orange-500" },
+    { value: "very-sad", label: "Very Sad", icon: <Frown className="h-6 w-6" />, color: "text-red-500" }
+  ];
+
+  const saveEntry = () => {
+    if (!currentMood) return;
+
+    const newEntry: MoodEntry = {
+      id: Date.now().toString(),
+      date: selectedDate,
+      mood: currentMood,
+      energy: energyLevel,
+      anxiety: anxietyLevel,
+      notes,
+      tags: tags.split(",").map(tag => tag.trim()).filter(Boolean)
+    };
+
+    setEntries(prev => [...prev, newEntry]);
+    onEntryAdd?.(newEntry);
+
+    // Reset form
+    setCurrentMood(null);
+    setEnergyLevel(5);
+    setAnxietyLevel(5);
+    setNotes("");
+    setTags("");
+  };
+
+  const getMoodColor = (mood: MoodEntry["mood"]) => {
+    const option = moodOptions.find(opt => opt.value === mood);
+    return option?.color || "text-gray-500";
+  };
+
+  const getMoodIcon = (mood: MoodEntry["mood"]) => {
+    const option = moodOptions.find(opt => opt.value === mood);
+    return option?.icon || <Meh className="h-5 w-5" />;
+  };
+
+  const getWeeklyAverage = () => {
+    const weekAgo = new Date();
+    weekAgo.setDate(weekAgo.getDate() - 7);
+    
+    const recentEntries = entries.filter(entry => entry.date >= weekAgo);
+    if (recentEntries.length === 0) return null;
+
+    const moodValues = { "very-sad": 1, "sad": 2, "neutral": 3, "happy": 4, "very-happy": 5 };
+    const avgMood = recentEntries.reduce((sum, entry) => sum + moodValues[entry.mood], 0) / recentEntries.length;
+    const avgEnergy = recentEntries.reduce((sum, entry) => sum + entry.energy, 0) / recentEntries.length;
+    const avgAnxiety = recentEntries.reduce((sum, entry) => sum + entry.anxiety, 0) / recentEntries.length;
+
+    return { mood: avgMood, energy: avgEnergy, anxiety: avgAnxiety };
+  };
+
+  const detectPatterns = () => {
+    const weeklyAvg = getWeeklyAverage();
+    if (!weeklyAvg) return [];
+
+    const patterns = [];
+    if (weeklyAvg.mood < 2.5) patterns.push("Low mood trend detected");
+    if (weeklyAvg.energy < 3) patterns.push("Low energy pattern");
+    if (weeklyAvg.anxiety > 7) patterns.push("High anxiety levels");
+    
+    return patterns;
+  };
+
+  useEffect(() => {
+    const patterns = detectPatterns();
+    patterns.forEach(pattern => onPatternDetected?.(pattern));
+  }, [entries, onPatternDetected]);
+
+  return (
+    <div className="space-y-6">
+      <Card>
+        <CardHeader>
+          <CardTitle className="flex items-center gap-2">
+            <Heart className="h-5 w-5 text-red-500" />
+            Mood Journal
+          </CardTitle>
+          <div className="flex gap-2">
+            <Button
+              variant={viewMode === "entry" ? "default" : "outline"}
+              size="sm"
+              onClick={() => setViewMode("entry")}
+            >
+              New Entry
+            </Button>
+            <Button
+              variant={viewMode === "calendar" ? "default" : "outline"}
+              size="sm"
+              onClick={() => setViewMode("calendar")}
+            >
+              <CalendarIcon className="h-4 w-4 mr-1" />
+              Calendar
+            </Button>
+            <Button
+              variant={viewMode === "insights" ? "default" : "outline"}
+              size="sm"
+              onClick={() => setViewMode("insights")}
+            >
+              <BarChart3 className="h-4 w-4 mr-1" />
+              Insights
+            </Button>
+          </div>
+        </CardHeader>
+
+        <CardContent>
+          {viewMode === "entry" && (
+            <div className="space-y-6">
+              <div>
+                <label className="text-sm font-medium mb-3 block">How are you feeling today?</label>
+                <div className="grid grid-cols-5 gap-2">
+                  {moodOptions.map((option) => (
+                    <Button
+                      key={option.value}
+                      variant={currentMood === option.value ? "default" : "outline"}
+                      className="h-16 flex flex-col items-center gap-1"
+                      onClick={() => setCurrentMood(option.value as MoodEntry["mood"])}
+                    >
+                      <div className={option.color}>
+                        {option.icon}
+                      </div>
+                      <span className="text-xs">{option.label}</span>
+                    </Button>
+                  ))}
+                </div>
+              </div>
+
+              <div className="grid md:grid-cols-2 gap-4">
+                <div>
+                  <label className="text-sm font-medium mb-2 block">
+                    Energy Level: {energyLevel}/10
+                  </label>
+                  <input
+                    type="range"
+                    min="1"
+                    max="10"
+                    value={energyLevel}
+                    onChange={(e) => setEnergyLevel(Number(e.target.value))}
+                    className="w-full"
+                  />
+                </div>
+
+                <div>
+                  <label className="text-sm font-medium mb-2 block">
+                    Anxiety Level: {anxietyLevel}/10
+                  </label>
+                  <input
+                    type="range"
+                    min="1"
+                    max="10"
+                    value={anxietyLevel}
+                    onChange={(e) => setAnxietyLevel(Number(e.target.value))}
+                    className="w-full"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label className="text-sm font-medium mb-2 block">Notes</label>
+                <Textarea
+                  placeholder="How was your day? What influenced your mood?"
+                  value={notes}
+                  onChange={(e) => setNotes(e.target.value)}
+                  rows={3}
+                />
+              </div>
+
+              <div>
+                <label className="text-sm font-medium mb-2 block">Tags (comma separated)</label>
+                <Input
+                  placeholder="work, family, exercise, sleep"
+                  value={tags}
+                  onChange={(e) => setTags(e.target.value)}
+                />
+              </div>
+
+              <Button 
+                onClick={saveEntry} 
+                disabled={!currentMood}
+                className="w-full"
+              >
+                <Save className="h-4 w-4 mr-2" />
+                Save Entry
+              </Button>
+            </div>
+          )}
+
+          {viewMode === "calendar" && (
+            <div className="space-y-4">
+              <Calendar
+                mode="single"
+                selected={selectedDate}
+                onSelect={(date) => date && setSelectedDate(date)}
+                className="rounded-md border"
+              />
+              
+              <div className="space-y-2">
+                <h3 className="font-medium">Recent Entries</h3>
+                {entries.slice(-5).reverse().map((entry) => (
+                  <div key={entry.id} className="flex items-center gap-3 p-3 bg-gray-50 rounded-lg">
+                    <div className={getMoodColor(entry.mood)}>
+                      {getMoodIcon(entry.mood)}
+                    </div>
+                    <div className="flex-1">
+                      <p className="text-sm font-medium">
+                        {entry.date.toLocaleDateString()}
+                      </p>
+                      <p className="text-xs text-gray-600">
+                        Energy: {entry.energy}/10 | Anxiety: {entry.anxiety}/10
+                      </p>
+                    </div>
+                    <Button variant="ghost" size="sm">
+                      <Eye className="h-4 w-4" />
+                    </Button>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {viewMode === "insights" && (
+            <div className="space-y-6">
+              <div className="grid md:grid-cols-3 gap-4">
+                {(() => {
+                  const weeklyAvg = getWeeklyAverage();
+                  if (!weeklyAvg) return <p className="text-gray-500">No data available yet</p>;
+                  
+                  return (
+                    <>
+                      <Card>
+                        <CardContent className="p-4 text-center">
+                          <p className="text-sm text-gray-600">Average Mood</p>
+                          <p className="text-2xl font-bold">{weeklyAvg.mood.toFixed(1)}/5</p>
+                        </CardContent>
+                      </Card>
+                      <Card>
+                        <CardContent className="p-4 text-center">
+                          <p className="text-sm text-gray-600">Average Energy</p>
+                          <p className="text-2xl font-bold">{weeklyAvg.energy.toFixed(1)}/10</p>
+                        </CardContent>
+                      </Card>
+                      <Card>
+                        <CardContent className="p-4 text-center">
+                          <p className="text-sm text-gray-600">Average Anxiety</p>
+                          <p className="text-2xl font-bold">{weeklyAvg.anxiety.toFixed(1)}/10</p>
+                        </CardContent>
+                      </Card>
+                    </>
+                  );
+                })()}
+              </div>
+
+              <div>
+                <h3 className="font-medium mb-3">Detected Patterns</h3>
+                <div className="space-y-2">
+                  {detectPatterns().map((pattern, index) => (
+                    <Badge key={index} variant="outline" className="mr-2">
+                      <TrendingUp className="h-3 w-3 mr-1" />
+                      {pattern}
+                    </Badge>
+                  ))}
+                  {detectPatterns().length === 0 && (
+                    <p className="text-gray-500 text-sm">No significant patterns detected</p>
+                  )}
+                </div>
+              </div>
+
+              <div>
+                <h3 className="font-medium mb-3">Most Common Tags</h3>
+                <div className="flex flex-wrap gap-2">
+                  {(() => {
+                    const tagCounts = entries.reduce((acc, entry) => {
+                      entry.tags.forEach(tag => {
+                        acc[tag] = (acc[tag] || 0) + 1;
+                      });
+                      return acc;
+                    }, {} as Record<string, number>);
+
+                    return Object.entries(tagCounts)
+                      .sort(([,a], [,b]) => b - a)
+                      .slice(0, 10)
+                      .map(([tag, count]) => (
+                        <Badge key={tag} variant="secondary">
+                          {tag} ({count})
+                        </Badge>
+                      ));
+                  })()}
+                </div>
+              </div>
+            </div>
+          )}
+        </CardContent>
+      </Card>
+    </div>
+  );
+}
