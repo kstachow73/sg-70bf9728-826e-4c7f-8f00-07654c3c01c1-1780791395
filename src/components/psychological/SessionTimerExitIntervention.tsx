@@ -1,5 +1,6 @@
+
 // START: session-timer-exit-intervention
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, useCallback, useMemo } from "react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Heart, Clock, Phone, MessageCircle } from "lucide-react";
@@ -22,7 +23,7 @@ export default function SessionTimerExitIntervention({
   const timerRef = useRef<NodeJS.Timeout>();
   const exitIntentListenerRef = useRef<boolean>(false);
 
-  const interventionMessages = [
+  const interventionMessages = useMemo(() => [
     {
       title: "Before you go...",
       message: "It looks like you're interested in mental health support. Would you like to take a quick step forward?",
@@ -95,9 +96,9 @@ export default function SessionTimerExitIntervention({
         }
       ]
     }
-  ];
+  ], []);
 
-  const handleExitIntent = (e: MouseEvent) => {
+  const handleExitIntent = useCallback((e: MouseEvent) => {
     // Detect mouse leaving viewport at top
     if (e.clientY <= 0 && !hasShownIntervention && sessionTime >= sessionThreshold * 60) {
       setExitAttempts(prev => prev + 1);
@@ -114,9 +115,9 @@ export default function SessionTimerExitIntervention({
         });
       }
     }
-  };
+  }, [hasShownIntervention, sessionTime, sessionThreshold, exitAttempts]);
 
-  const handleBeforeUnload = (e: BeforeUnloadEvent) => {
+  const handleBeforeUnload = useCallback((e: BeforeUnloadEvent) => {
     if (sessionTime >= sessionThreshold * 60 && !hasShownIntervention) {
       const message = "Are you sure you want to leave? We're here to help with your mental health journey.";
       e.preventDefault();
@@ -133,9 +134,9 @@ export default function SessionTimerExitIntervention({
       
       return message;
     }
-  };
+  }, [sessionTime, sessionThreshold, hasShownIntervention]);
 
-  const handleVisibilityChange = () => {
+  const handleVisibilityChange = useCallback(() => {
     if (document.hidden && sessionTime >= sessionThreshold * 60 && !hasShownIntervention) {
       // Track tab switch/minimize
       if (typeof window !== 'undefined' && window.gtag) {
@@ -146,7 +147,7 @@ export default function SessionTimerExitIntervention({
         });
       }
     }
-  };
+  }, [sessionTime, sessionThreshold, hasShownIntervention]);
 
   useEffect(() => {
     if (!enabled) return;
@@ -175,9 +176,9 @@ export default function SessionTimerExitIntervention({
       document.removeEventListener('visibilitychange', handleVisibilityChange);
       exitIntentListenerRef.current = false;
     };
-  }, [enabled, sessionThreshold, sessionTime, hasShownIntervention, exitAttempts]);
+  }, [enabled, sessionThreshold, sessionTime, hasShownIntervention, exitAttempts, handleExitIntent, handleBeforeUnload, handleVisibilityChange]);
 
-  const handleModalAction = (action: () => void, label: string) => {
+  const handleModalAction = useCallback((action: () => void, label: string) => {
     // Track intervention action
     if (typeof window !== 'undefined' && window.gtag) {
       window.gtag('event', 'exit_intervention_action', {
@@ -188,9 +189,9 @@ export default function SessionTimerExitIntervention({
     }
     
     action();
-  };
+  }, [sessionTime]);
 
-  const handleModalDismiss = () => {
+  const handleModalDismiss = useCallback(() => {
     setShowExitModal(false);
     
     // Track intervention dismissal
@@ -201,7 +202,7 @@ export default function SessionTimerExitIntervention({
         session_time: sessionTime
       });
     }
-  };
+  }, [sessionTime]);
 
   // Select intervention message based on exit attempts
   const currentMessage = interventionMessages[Math.min(exitAttempts, interventionMessages.length - 1)];

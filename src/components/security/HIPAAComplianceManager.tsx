@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -51,17 +51,7 @@ export default function HIPAAComplianceManager({ onConsentChange, onDataExpiry }
   const SESSION_TIMEOUT = 30 * 60 * 1000; // 30 minutes
   const DATA_EXPIRY_CHECK_INTERVAL = 60 * 1000; // 1 minute
 
-  useEffect(() => {
-    initializeCompliance();
-    startSessionTimer();
-    startDataExpiryCheck();
-    
-    return () => {
-      clearSessionData();
-    };
-  }, []);
-
-  const initializeCompliance = () => {
+  const initializeCompliance = useCallback(() => {
     const savedConsents = localStorage.getItem('hipaa_consents');
     if (savedConsents) {
       setConsents(JSON.parse(savedConsents));
@@ -97,9 +87,9 @@ export default function HIPAAComplianceManager({ onConsentChange, onDataExpiry }
     ]);
 
     logAuditEvent("system_init", "HIPAA compliance manager initialized", "low");
-  };
+  }, []);
 
-  const startSessionTimer = () => {
+  const startSessionTimer = useCallback(() => {
     const interval = setInterval(() => {
       setSessionTimer(prev => {
         const newTime = prev + 1000;
@@ -112,36 +102,17 @@ export default function HIPAAComplianceManager({ onConsentChange, onDataExpiry }
     }, 1000);
 
     return () => clearInterval(interval);
-  };
+  }, [SESSION_TIMEOUT]);
 
-  const startDataExpiryCheck = () => {
+  const startDataExpiryCheck = useCallback(() => {
     const interval = setInterval(() => {
       checkAndExpireData();
     }, DATA_EXPIRY_CHECK_INTERVAL);
 
     return () => clearInterval(interval);
-  };
+  }, [DATA_EXPIRY_CHECK_INTERVAL]);
 
-  const handleConsentChange = (type: ConsentRecord["type"], granted: boolean) => {
-    const newConsent: ConsentRecord = {
-      id: `consent_${Date.now()}`,
-      type,
-      granted,
-      timestamp: new Date().toISOString(),
-      ipAddress: "masked", // IP masking for privacy
-      userAgent: navigator.userAgent.substring(0, 50) + "...", // Truncated UA
-      expiryDate: new Date(Date.now() + 365 * 24 * 60 * 60 * 1000).toISOString() // 1 year
-    };
-
-    const updatedConsents = [...consents.filter(c => c.type !== type), newConsent];
-    setConsents(updatedConsents);
-    localStorage.setItem('hipaa_consents', JSON.stringify(updatedConsents));
-    
-    onConsentChange(updatedConsents);
-    logAuditEvent("consent_change", `Consent ${granted ? 'granted' : 'revoked'} for ${type}`, "medium");
-  };
-
-  const logAuditEvent = (action: string, details: string, riskLevel: AuditLogEntry["riskLevel"]) => {
+  const logAuditEvent = useCallback((action: string, details: string, riskLevel: AuditLogEntry["riskLevel"]) => {
     const logEntry: AuditLogEntry = {
       id: `audit_${Date.now()}`,
       action,
@@ -151,12 +122,14 @@ export default function HIPAAComplianceManager({ onConsentChange, onDataExpiry }
       riskLevel
     };
 
-    const updatedLogs = [...auditLogs, logEntry].slice(-100); // Keep last 100 entries
-    setAuditLogs(updatedLogs);
-    sessionStorage.setItem('audit_logs', JSON.stringify(updatedLogs));
-  };
+    setAuditLogs(prev => {
+      const updatedLogs = [...prev, logEntry].slice(-100); // Keep last 100 entries
+      sessionStorage.setItem('audit_logs', JSON.stringify(updatedLogs));
+      return updatedLogs;
+    });
+  }, []);
 
-  const checkAndExpireData = () => {
+  const checkAndExpireData = useCallback(() => {
     const now = Date.now();
     const expiredData: string[] = [];
 
@@ -203,33 +176,64 @@ export default function HIPAAComplianceManager({ onConsentChange, onDataExpiry }
       onDataExpiry(expiredData);
       logAuditEvent("data_expiry", `Expired ${expiredData.length} data items`, "low");
     }
-  };
+  }, [onDataExpiry, logAuditEvent]);
 
-  const handleSessionExpiry = () => {
+  const handleSessionExpiry = useCallback(() => {
     setIsSessionActive(false);
     clearSessionData();
     logAuditEvent("session_expiry", "Session expired due to inactivity", "medium");
     
     // Show session expiry modal or redirect
     alert("Your session has expired for security reasons. Please refresh the page to continue.");
-  };
+  }, [logAuditEvent]);
 
-  const clearSessionData = () => {
+  const clearSessionData = useCallback(() => {
     // Clear sensitive session data
     Object.keys(sessionStorage).forEach(key => {
       if (key.startsWith('temp_') || key.startsWith('session_') || key.startsWith('form_')) {
         sessionStorage.removeItem(key);
       }
     });
-  };
+  }, []);
 
-  const resetSession = () => {
+  useEffect(() => {
+    initializeCompliance();
+    startSessionTimer();
+    startDataExpiryCheck();
+    
+    return () => {
+      clearSessionData();
+    };
+  }, [initializeCompliance, startSessionTimer, startDataExpiryCheck, clearSessionData]);
+
+  const handleConsentChange = useCallback((type: ConsentRecord["type"], granted: boolean) => {
+    const newConsent: ConsentRecord = {
+      id: `consent_${Date.now()}`,
+      type,
+      granted,
+      timestamp: new Date().toISOString(),
+      ipAddress: "masked", // IP masking for privacy
+      userAgent: navigator.userAgent.substring(0, 50) + "...", // Truncated UA
+      expiryDate: new Date(Date.now() + 365 * 24 * 60 * 60 * 1000).toISOString() // 1 year
+    };
+
+    setConsents(prev => {
+      const updatedConsents = [...prev.filter(c => c.type !== type), newConsent];
+      localStorage.setItem('hipaa_consents', JSON.stringify(updatedConsents));
+      onConsentChange(updatedConsents);
+      return updatedConsents;
+    });
+    
+    logAuditEvent("consent_change", `Consent ${granted ? 'granted' : 'revoked'} for ${type}`, "medium");
+  }, [onConsentChange, logAuditEvent]);
+
+  const resetSession = useCallback(() => {
     setSessionTimer(0);
     setIsSessionActive(true);
     logAuditEvent("session_reset", "Session manually reset", "low");
-  };
+  }, [logAuditEvent]);
 
-  const exportAuditLog = () => {
+  const exportAuditLog = useCallback(() => {
     const auditData = {
       exportDate: new Date().toISOString(),
       logs: auditLogs,
@@ -248,27 +252,27 @@ export default function HIPAAComplianceManager({ onConsentChange, onDataExpiry }
     URL.revokeObjectURL(url);
 
     logAuditEvent("audit_export", "Audit log exported", "medium");
-  };
+  }, [auditLogs, consents, dataRetention, logAuditEvent]);
 
-  const getConsentStatus = (type: ConsentRecord["type"]) => {
+  const getConsentStatus = useCallback((type: ConsentRecord["type"]) => {
     const consent = consents.find(c => c.type === type);
     return consent?.granted || false;
-  };
+  }, [consents]);
 
-  const formatTime = (ms: number) => {
+  const formatTime = useCallback((ms: number) => {
     const minutes = Math.floor(ms / 60000);
     const seconds = Math.floor((ms % 60000) / 1000);
     return `${minutes}:${seconds.toString().padStart(2, '0')}`;
-  };
+  }, []);
 
-  const getRiskLevelColor = (level: string) => {
+  const getRiskLevelColor = useCallback((level: string) => {
     switch (level) {
       case "high": return "bg-red-100 text-red-800";
       case "medium": return "bg-yellow-100 text-yellow-800";
       case "low": return "bg-green-100 text-green-800";
       default: return "bg-gray-100 text-gray-800";
     }
-  };
+  }, []);
 
   return (
     <div className="space-y-6">
