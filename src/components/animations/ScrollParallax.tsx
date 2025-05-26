@@ -1,6 +1,6 @@
 
 // START: scroll-based-parallax-layers
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useMemo } from "react";
 import { motion, useScroll, useTransform, useSpring } from "framer-motion";
 
 interface ParallaxLayer {
@@ -15,6 +15,41 @@ interface ScrollParallaxProps {
   layers: ParallaxLayer[];
   height?: string;
   className?: string;
+}
+
+// Individual layer component to properly scope React hooks
+function ParallaxLayerComponent({
+  layer,
+  elementTop,
+  clientHeight,
+  scrollY
+}: {
+  layer: ParallaxLayer;
+  elementTop: number;
+  clientHeight: number;
+  scrollY: any;
+}) {
+  // Each hook is now called in its own component instance
+  const y = useTransform(
+    scrollY,
+    [elementTop - clientHeight, elementTop + clientHeight],
+    [-clientHeight * layer.speed, clientHeight * layer.speed]
+  );
+  
+  const springY = useSpring(y, { stiffness: 100, damping: 30, restDelta: 0.001 });
+  
+  return (
+    <motion.div
+      key={layer.id}
+      style={{ 
+        y: springY,
+        zIndex: layer.zIndex || 1
+      }}
+      className={`absolute inset-0 ${layer.className || ''}`}
+    >
+      {layer.content}
+    </motion.div>
+  );
 }
 
 export default function ScrollParallax({ 
@@ -48,30 +83,15 @@ export default function ScrollParallax({
       className={`relative overflow-hidden ${className}`}
       style={{ height }}
     >
-      {layers.map((layer) => {
-        // Create transforms for each layer directly in the render function
-        // This is allowed by React's Rules of Hooks because it's at the top level of the render
-        const y = useTransform(
-          scrollY,
-          [elementTop - clientHeight, elementTop + clientHeight],
-          [-clientHeight * layer.speed, clientHeight * layer.speed]
-        );
-        
-        const springY = useSpring(y, { stiffness: 100, damping: 30, restDelta: 0.001 });
-        
-        return (
-          <motion.div
-            key={layer.id}
-            style={{ 
-              y: springY,
-              zIndex: layer.zIndex || 1
-            }}
-            className={`absolute inset-0 ${layer.className || ''}`}
-          >
-            {layer.content}
-          </motion.div>
-        );
-      })}
+      {layers.map((layer) => (
+        <ParallaxLayerComponent
+          key={layer.id}
+          layer={layer}
+          elementTop={elementTop}
+          clientHeight={clientHeight}
+          scrollY={scrollY}
+        />
+      ))}
     </div>
   );
 }
