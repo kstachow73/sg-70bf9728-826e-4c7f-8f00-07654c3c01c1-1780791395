@@ -4,13 +4,13 @@ import Head from 'next/head';
 export default function ContentSecurityPolicy() {
   const cspPolicy = [
     "default-src 'self'",
-    "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://connect.facebook.net https://ahealthieryoucounselingcenter.clientsecure.me",
+    "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://connect.facebook.net https://ahealthieryoucounselingcenter.clientsecure.me https://maps.googleapis.com",
     "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
     "font-src 'self' https://fonts.gstatic.com",
     "img-src 'self' data: https: blob:",
     "media-src 'self' data: blob:",
-    "connect-src 'self' https://www.google-analytics.com https://analytics.google.com https://ahealthieryoucounselingcenter.clientsecure.me wss:",
-    "frame-src 'self' https://ahealthieryoucounselingcenter.clientsecure.me https://maps.google.com",
+    "connect-src 'self' https://www.google-analytics.com https://analytics.google.com https://ahealthieryoucounselingcenter.clientsecure.me https://maps.googleapis.com wss:",
+    "frame-src 'self' https://ahealthieryoucounselingcenter.clientsecure.me https://maps.google.com https://www.google.com",
     "object-src 'none'",
     "base-uri 'self'",
     "form-action 'self' https://ahealthieryoucounselingcenter.clientsecure.me",
