@@ -25,6 +25,18 @@
     --input: 120 15% 90%;
     --ring: 120 20% 48%;
     --radius: 0.5rem;
+    
+    /* Sage color palette */
+    --sage-50: 120 15% 98%;
+    --sage-100: 120 15% 95%;
+    --sage-200: 120 15% 90%;
+    --sage-300: 120 15% 80%;
+    --sage-400: 120 15% 65%;
+    --sage-500: 120 20% 48%;
+    --sage-600: 120 25% 40%;
+    --sage-700: 120 30% 32%;
+    --sage-800: 120 35% 24%;
+    --sage-900: 120 40% 16%;
   }
 
   .dark {
@@ -60,6 +72,7 @@
     text-size-adjust: 100%;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    font-display: swap;
   }
   
   body {
@@ -67,11 +80,14 @@
     font-feature-settings: "rlig" 1, "calt" 1;
     font-display: swap;
     line-height: 1.6;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   }
   
   h1, h2, h3, h4, h5, h6 {
     scroll-margin-top: 100px;
     font-display: swap;
+    line-height: 1.2;
+    font-weight: 600;
   }
   
   img {
@@ -82,6 +98,18 @@
   
   button, input, select, textarea {
     font-family: inherit;
+    font-size: inherit;
+  }
+  
+  /* Focus styles for accessibility */
+  *:focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
+  }
+  
+  /* Remove focus outline for mouse users */
+  *:focus:not(:focus-visible) {
+    outline: none;
   }
   
   @media (prefers-reduced-motion: reduce) {
@@ -89,6 +117,7 @@
       animation-duration: 0.01ms !important;
       animation-iteration-count: 1 !important;
       transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
     }
   }
 }
@@ -128,6 +157,35 @@
   .contain-strict {
     contain: strict;
   }
+  
+  /* Fluid typography */
+  .text-fluid-sm {
+    font-size: clamp(0.875rem, 0.8rem + 0.375vw, 1rem);
+  }
+  
+  .text-fluid-base {
+    font-size: clamp(1rem, 0.9rem + 0.5vw, 1.125rem);
+  }
+  
+  .text-fluid-lg {
+    font-size: clamp(1.125rem, 1rem + 0.625vw, 1.25rem);
+  }
+  
+  .text-fluid-xl {
+    font-size: clamp(1.25rem, 1.1rem + 0.75vw, 1.5rem);
+  }
+  
+  .text-fluid-2xl {
+    font-size: clamp(1.5rem, 1.3rem + 1vw, 2rem);
+  }
+  
+  .text-fluid-3xl {
+    font-size: clamp(1.875rem, 1.5rem + 1.875vw, 3rem);
+  }
+  
+  .text-fluid-4xl {
+    font-size: clamp(2.25rem, 1.8rem + 2.25vw, 3.75rem);
+  }
 }
 
 /* Accessibility Improvements */
@@ -141,7 +199,7 @@
   }
   
   .a11y-link {
-    @apply text-decoration-thickness-1 underline-offset-2;
+    @apply underline decoration-2 underline-offset-2 hover:decoration-4;
   }
   
   .a11y-touch-target {
@@ -159,26 +217,46 @@
     white-space: nowrap !important;
     border: 0 !important;
   }
+  
+  /* High contrast mode support */
+  .high-contrast {
+    filter: contrast(150%);
+  }
+  
+  .high-contrast .btn-primary {
+    @apply border-2 border-black;
+  }
+  
+  .high-contrast .card-standard {
+    @apply border-2 border-gray-800;
+  }
+  
+  /* Reduced motion support */
+  .reduced-motion * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
 /* Component Styles */
 @layer components {
   /* Button Variants */
   .btn-primary {
-    @apply bg-sage-600 hover:bg-sage-700 text-white h-12 px-6 text-base font-medium shadow-md transition-all duration-300 will-change-transform;
+    @apply bg-sage-600 hover:bg-sage-700 focus:bg-sage-700 text-white h-12 px-6 text-base font-medium shadow-md transition-all duration-300 will-change-transform a11y-touch-target focus:ring-2 focus:ring-sage-500 focus:ring-offset-2;
   }
   
   .btn-secondary {
-    @apply border-sage-400 text-sage-700 hover:bg-sage-50 h-12 px-6 text-base font-medium transition-colors duration-200;
+    @apply border-2 border-sage-400 text-sage-700 hover:bg-sage-50 focus:bg-sage-50 h-12 px-6 text-base font-medium transition-colors duration-200 a11y-touch-target focus:ring-2 focus:ring-sage-500 focus:ring-offset-2;
   }
   
   .btn-outline {
-    @apply bg-white border-sage-400 text-sage-700 hover:bg-sage-50 h-12 px-6 text-base font-medium transition-colors duration-200;
+    @apply bg-transparent border-2 border-sage-400 text-sage-700 hover:bg-sage-50 focus:bg-sage-50 h-12 px-6 text-base font-medium transition-colors duration-200 a11y-touch-target focus:ring-2 focus:ring-sage-500 focus:ring-offset-2;
   }
   
   /* Card Styles */
   .card-standard {
-    @apply border-sage-200 hover:shadow-md transition-shadow duration-300 flex flex-col contain-layout;
+    @apply border-sage-200 hover:shadow-md focus-within:shadow-md transition-shadow duration-300 flex flex-col contain-layout;
   }
   
   .card-content-standard {
@@ -196,35 +274,48 @@
   
   /* Typography Styles */
   .heading-1 {
-    @apply text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-gray-900 leading-tight;
+    @apply text-fluid-4xl font-bold tracking-tight text-gray-900 leading-tight;
     font-display: swap;
   }
   
   .heading-2 {
-    @apply text-3xl md:text-4xl font-bold text-gray-900;
+    @apply text-fluid-3xl font-bold text-gray-900;
     font-display: swap;
   }
   
   .heading-3 {
-    @apply text-2xl font-bold text-gray-900;
+    @apply text-fluid-2xl font-bold text-gray-900;
     font-display: swap;
   }
   
   .heading-4 {
-    @apply text-xl font-bold text-gray-900;
+    @apply text-fluid-xl font-bold text-gray-900;
     font-display: swap;
   }
   
   .text-standard {
-    @apply text-base text-gray-700 leading-relaxed;
+    @apply text-fluid-base text-gray-700 leading-relaxed max-w-[65ch];
   }
   
   .text-large {
-    @apply text-lg text-gray-700 leading-relaxed;
+    @apply text-fluid-lg text-gray-700 leading-relaxed max-w-[60ch];
   }
   
   .text-small {
-    @apply text-sm text-gray-600;
+    @apply text-fluid-sm text-gray-600 max-w-[70ch];
+  }
+  
+  /* Form Styles */
+  .form-input {
+    @apply w-full px-3 py-2 border border-sage-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-sage-500 focus:border-sage-500 transition-colors duration-200;
+  }
+  
+  .form-label {
+    @apply block text-sm font-medium text-gray-700 mb-1;
+  }
+  
+  .form-error {
+    @apply text-sm text-red-600 mt-1;
   }
   
   /* Loading States */
@@ -310,10 +401,13 @@
   body {
     font-size: 12pt;
     line-height: 1.4;
+    color: black !important;
+    background: white !important;
   }
   
   h1, h2, h3, h4, h5, h6 {
     page-break-after: avoid;
+    color: black !important;
   }
   
   p, blockquote {
@@ -333,12 +427,28 @@
 
 /* High Contrast Mode Support */
 @media (prefers-contrast: high) {
-  .btn-primary {
-    @apply border-2 border-black;
+  body {
+    color: black !important;
+    background: white !important;
   }
   
-  .card-standard {
-    @apply border-2 border-gray-800;
+  a {
+    color: #0000EE !important;
+    text-decoration: underline !important;
+  }
+  
+  button, .btn-primary, .btn-secondary, .btn-outline {
+    border: 2px solid black !important;
+    color: black !important;
+    background: white !important;
+  }
+  
+  .card-standard, input, select, textarea {
+    border: 2px solid black !important;
+  }
+  
+  img {
+    filter: contrast(120%);
   }
 }
 
@@ -367,6 +477,10 @@
   .section-padding {
     @apply py-12;
   }
+  
+  .a11y-touch-target {
+    @apply min-h-[48px] min-w-[48px];
+  }
 }
 
 /* Reduced Motion Support */
@@ -376,13 +490,73 @@
   .fade-in,
   .slide-up,
   .scale-in {
-    animation: none;
+    animation: none !important;
   }
   
   .transition-all,
   .transition-colors,
   .transition-shadow,
   .transition-opacity {
-    transition: none;
+    transition: none !important;
   }
+  
+  html {
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Rainbow divider animation */
+.rainbow-divider {
+  height: 3px;
+  background: linear-gradient(
+    90deg,
+    #ff0000 0%,
+    #ff9900 10%,
+    #ffff00 20%,
+    #33cc33 30%,
+    #3399ff 40%,
+    #9933ff 50%,
+    #ff0000 60%,
+    #ff9900 70%,
+    #ffff00 80%,
+    #33cc33 90%,
+    #3399ff 100%
+  );
+  background-size: 200% 100%;
+  animation: rainbow-animation 6s linear infinite;
+}
+
+@keyframes rainbow-animation {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+
+/* Accessibility classes for screen readers */
+.sr-only-focusable:not(:focus):not(:focus-within) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+/* HIPAA compliance notice styling */
+.hipaa-notice {
+  @apply bg-blue-50 border border-blue-200 rounded-md p-4 my-4 text-sm text-blue-800;
+}
+
+/* Crisis resources styling */
+.crisis-resources {
+  @apply bg-red-50 border border-red-200 rounded-md p-4 my-4 text-sm text-red-800;
+}
+
+/* Optimal line length constraints */
+.optimal-reading-width {
+  max-width: 70ch;
+  margin-left: auto;
+  margin-right: auto;
 }

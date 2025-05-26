@@ -89,11 +89,15 @@ const OptimizedImage = memo(function OptimizedImage({
 
   if (hasError) {
     return (
-      <div className={cn(
-        'flex items-center justify-center bg-gray-200 text-gray-500',
-        fill && 'aspect-video',
-        className
-      )}>
+      <div 
+        className={cn(
+          'flex items-center justify-center bg-gray-200 text-gray-500',
+          fill && 'aspect-video',
+          className
+        )}
+        role="img"
+        aria-label={`Image failed to load: ${alt}`}
+      >
         <span className="text-sm">Image failed to load</span>
       </div>
     );
@@ -102,7 +106,10 @@ const OptimizedImage = memo(function OptimizedImage({
   return (
     <div className={cn('relative overflow-hidden', className)}>
       {isLoading && (
-        <div className="absolute inset-0 bg-gray-200 animate-pulse" />
+        <div 
+          className="absolute inset-0 bg-gray-200 animate-pulse" 
+          aria-hidden="true"
+        />
       )}
       <Image
         src={optimizedSrc}
