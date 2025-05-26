@@ -65,7 +65,7 @@ export default function BundleOptimizer({
     importFn: () => Promise<{ default: ComponentType<P> }>,
     options: {
       name: string;
-      loading?: ComponentType;
+      loading?: () => React.ReactNode;
       ssr?: boolean;
       estimatedSize?: number;
     }
@@ -127,7 +127,7 @@ export function createOptimizedComponent<P extends object>(
   importFn: () => Promise<{ default: ComponentType<P> }>,
   options: {
     name: string;
-    loading?: ComponentType;
+    loading?: () => React.ReactNode;
     ssr?: boolean;
     estimatedSize?: number;
   }

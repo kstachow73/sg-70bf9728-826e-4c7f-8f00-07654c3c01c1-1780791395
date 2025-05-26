@@ -3,7 +3,7 @@ import { lazy, ComponentType } from 'react';
 import dynamic from 'next/dynamic';
 
 interface LazyComponentOptions {
-  loading?: ComponentType<any>;
+  loading?: () => React.ReactNode;
   ssr?: boolean;
 }
 

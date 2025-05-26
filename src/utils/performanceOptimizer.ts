@@ -46,7 +46,7 @@ export const useMemoizedValue = <T>(
   factory: () => T,
   deps: React.DependencyList
 ): T => {
-  return useMemo(() => factory(), [...deps, factory]);
+  return useMemo(factory, deps);
 };
 
 export const useIntersectionObserver = (
