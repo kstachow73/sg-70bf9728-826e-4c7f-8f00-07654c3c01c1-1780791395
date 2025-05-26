@@ -1,49 +1,36 @@
 
-import { useEffect } from 'react';
-import type { AppProps } from 'next/app';
-import { Analytics } from '@/components/analytics/Analytics';
-import ContentSecurityPolicy from '@/components/security/ContentSecurityPolicy';
-import ConsentManager from '@/components/legal/ConsentManager';
-import { ErrorBoundary } from '@/components/ErrorBoundary';
-import '@/styles/globals.css';
-import '@/styles/unified-theme.css';
+import { AppProps } from "next/app";
+import { memo } from "react";
+import dynamic from "next/dynamic";
+import "@/styles/globals.css";
 
-// Import any additional CSS files here
+// Critical components - load immediately
+import { Toaster } from "@/components/ui/toaster";
 
-export default function App({ Component, pageProps }: AppProps) {
-  // Initialize consent state
-  useEffect(() => {
-    // Check if consent has been given before
-    if (typeof window !== 'undefined') {
-      const hasConsent = localStorage.getItem('analytics-consent');
-      
-      // If no consent decision has been made yet, we'll show the consent manager
-      if (hasConsent === null) {
-        // Initialize with default (false) values
-        localStorage.setItem('analytics-consent', 'false');
-      }
-    }
-  }, []);
+// Performance monitoring - load in development
+const PerformanceMonitor = dynamic(() => import("@/components/optimization/PerformanceMonitor"), {
+  ssr: false
+});
 
-  const handleConsentChange = (consents: { analytics: boolean; marketing: boolean; functional: boolean; necessary: boolean }) => {
-    if (typeof window !== 'undefined') {
-      localStorage.setItem('analytics-consent', consents.analytics.toString());
-    }
-  };
+// Analytics - load asynchronously
+const Analytics = dynamic(() => import("@/components/analytics/Analytics"), {
+  ssr: false
+});
 
+// Error boundary - load with priority
+const ErrorBoundaryWrapper = dynamic(() => import("@/components/ErrorBoundaryWrapper"), {
+  ssr: false
+});
+
+const MyApp = memo(function MyApp({ Component, pageProps }: AppProps) {
   return (
-    <ErrorBoundary>
-      {/* Apply Content Security Policy */}
-      <ContentSecurityPolicy />
-      
-      {/* Main application */}
+    <ErrorBoundaryWrapper>
       <Component {...pageProps} />
-      
-      {/* Analytics (only loads if consent is given) */}
+      <Toaster />
+      {process.env.NODE_ENV === 'development' && <PerformanceMonitor />}
       <Analytics />
-      
-      {/* Consent Manager */}
-      <ConsentManager onConsentChange={handleConsentChange} />
-    </ErrorBoundary>
+    </ErrorBoundaryWrapper>
   );
-}
+});
+
+export default MyApp;
