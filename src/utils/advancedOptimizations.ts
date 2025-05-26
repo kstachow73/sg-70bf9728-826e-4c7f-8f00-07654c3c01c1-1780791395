@@ -38,7 +38,7 @@ export class PerformanceOptimizer {
       const startTime = performance.now();
       
       try {
-        const module = await importFn();
+        const result = await importFn();
         
         if (chunkName) {
           this.loadedChunks.add(chunkName);
@@ -49,7 +49,7 @@ export class PerformanceOptimizer {
           }
         }
         
-        return module;
+        return result;
       } catch (error) {
         console.error(`Failed to load chunk ${chunkName}:`, error);
         throw error;
@@ -232,5 +232,23 @@ export const createOptimizer = (config?: Partial<OptimizationConfig>) => {
 };
 
 export const globalOptimizer = new PerformanceOptimizer();
+
+// Export network optimizations for use in other modules
+export const networkOptimizations = {
+  preloadCriticalAssets: (assets: string[]) => {
+    assets.forEach(asset => {
+      const fileType = asset.split('.').pop();
+      let asType: 'script' | 'style' | 'image' | 'font' = 'script';
+      
+      if (fileType === 'css') asType = 'style';
+      else if (['jpg', 'jpeg', 'png', 'webp', 'avif', 'gif', 'svg'].includes(fileType || '')) asType = 'image';
+      else if (['woff', 'woff2', 'ttf', 'otf'].includes(fileType || '')) asType = 'font';
+      
+      globalOptimizer.preloadResource(asset, asType);
+    });
+  },
+  
+  optimizeImageSrc: globalOptimizer.optimizeImage.bind(globalOptimizer)
+};
 
 export default globalOptimizer;

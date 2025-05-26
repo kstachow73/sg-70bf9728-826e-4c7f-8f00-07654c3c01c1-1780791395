@@ -1,6 +1,13 @@
 
 import { useCallback, useMemo, useRef, useEffect, useState } from 'react';
 
+// Type augmentation for PerformanceEntry
+interface EnhancedPerformanceEntry extends PerformanceEntry {
+  processingStart?: number;
+  hadRecentInput?: boolean;
+  value?: number;
+}
+
 export const useThrottle = <T extends (...args: any[]) => any>(
   callback: T,
   delay: number
@@ -39,7 +46,7 @@ export const useMemoizedValue = <T>(
   factory: () => T,
   deps: React.DependencyList
 ): T => {
-  return useMemo(factory, deps);
+  return useMemo(() => factory(), [...deps, factory]);
 };
 
 export const useIntersectionObserver = (
@@ -163,17 +170,25 @@ export const usePerformanceMonitor = () => {
     if (typeof window !== 'undefined' && 'PerformanceObserver' in window) {
       const observer = new PerformanceObserver((list) => {
         for (const entry of list.getEntries()) {
+          const enhancedEntry = entry as EnhancedPerformanceEntry;
+          
           if (entry.entryType === 'paint' && entry.name === 'first-contentful-paint') {
             setMetrics(prev => ({ ...prev, fcp: entry.startTime }));
           }
           if (entry.entryType === 'largest-contentful-paint') {
             setMetrics(prev => ({ ...prev, lcp: entry.startTime }));
           }
-          if (entry.entryType === 'first-input') {
-            setMetrics(prev => ({ ...prev, fid: entry.processingStart - entry.startTime }));
+          if (entry.entryType === 'first-input' && enhancedEntry.processingStart !== undefined) {
+            setMetrics(prev => ({ 
+              ...prev, 
+              fid: enhancedEntry.processingStart! - entry.startTime 
+            }));
           }
-          if (entry.entryType === 'layout-shift' && !entry.hadRecentInput) {
-            setMetrics(prev => ({ ...prev, cls: prev.cls + entry.value }));
+          if (entry.entryType === 'layout-shift' && 
+              enhancedEntry.hadRecentInput !== undefined && 
+              enhancedEntry.value !== undefined && 
+              !enhancedEntry.hadRecentInput) {
+            setMetrics(prev => ({ ...prev, cls: prev.cls + enhancedEntry.value! }));
           }
         }
       });
@@ -187,7 +202,8 @@ export const usePerformanceMonitor = () => {
   return metrics;
 };
 
-export default {
+// Named export for the utilities object
+export const performanceUtils = {
   useThrottle,
   useDebounce,
   useMemoizedValue,
@@ -198,3 +214,5 @@ export default {
   useBundleOptimization,
   usePerformanceMonitor
 };
+
+export default performanceUtils;

@@ -3,7 +3,7 @@ import { lazy, ComponentType } from 'react';
 import dynamic from 'next/dynamic';
 
 interface LazyComponentOptions {
-  loading?: ComponentType;
+  loading?: ComponentType<any>;
   ssr?: boolean;
 }
 
@@ -60,10 +60,13 @@ export const bundleAnalyzer = {
   }
 };
 
-export default {
+// Named export for the code splitting utilities
+export const codeSplittingUtils = {
   createLazyComponent,
   createChunkedImport,
   preloadComponent,
   createRouteBasedSplit,
   bundleAnalyzer
 };
+
+export default codeSplittingUtils;
