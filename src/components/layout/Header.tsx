@@ -43,6 +43,7 @@ export default function Header() {
     { href: '/faq', label: 'FAQ' },
     { href: '/new-clients', label: 'New Clients' },
     { href: '/client-portal', label: 'Client Portal' },
+    { href: '/wellness-dashboard', label: 'Wellness Dashboard' },
     { href: '/#contact', label: 'Contact' }
   ];
 
