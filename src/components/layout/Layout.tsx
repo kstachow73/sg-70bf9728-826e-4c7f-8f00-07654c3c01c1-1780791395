@@ -11,6 +11,14 @@ const AccessibilityMenu = dynamic(() => import("@/components/accessibility/Acces
   loading: () => null
 });
 
+// Advanced Layout Components
+const ScreenReaderAnnouncement = dynamic(() => import("@/components/accessibility/ScreenReaderAnnouncement"), { ssr: false });
+const ARIALiveRegions = dynamic(() => import("@/components/accessibility/ARIALiveRegions"), { ssr: false });
+const SkipToContent = dynamic(() => import("@/components/accessibility/SkipToContent"), { ssr: false });
+const MobileUXOptimizer = dynamic(() => import("@/components/mobile/MobileUXOptimizer"), { ssr: false });
+const SwipeableContainer = dynamic(() => import("@/components/mobile/SwipeableContainer"), { ssr: false });
+const BottomSheet = dynamic(() => import("@/components/mobile/BottomSheet"), { ssr: false });
+
 interface LayoutProps {
   children: ReactNode;
 }
@@ -18,16 +26,28 @@ interface LayoutProps {
 export default function Layout({ children }: LayoutProps) {
   return (
     <div className="min-h-screen flex flex-col">
+      <SkipToContent />
+      <ScreenReaderAnnouncement />
+      <ARIALiveRegions />
+      
       <a href="#main-content" className="skip-to-content sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:p-4 focus:bg-white focus:text-sage-700 focus:outline-none focus:ring-2 focus:ring-sage-500">
         Skip to content
       </a>
+      
       <AnnouncementBanner />
       <Header />
-      <main id="main-content" className="flex-grow pt-40">
-        {children}
-      </main>
+      
+      <SwipeableContainer>
+        <MobileUXOptimizer>
+          <main id="main-content" className="flex-grow pt-40">
+            {children}
+          </main>
+        </MobileUXOptimizer>
+      </SwipeableContainer>
+      
       <Footer />
       <AccessibilityMenu />
+      <BottomSheet />
     </div>
   );
 }
