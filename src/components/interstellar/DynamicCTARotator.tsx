@@ -1,6 +1,6 @@
 
 // START: Dynamic CTA / Copy Rotator
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useMemo } from "react";
 import { useLocalStorage } from "@/hooks/useLocalStorage";
 
 interface CTAVariant {
@@ -28,7 +28,7 @@ export default function DynamicCTARotator({ children }: { children: React.ReactN
   const [performanceData, setPerformanceData] = useLocalStorage<Record<string, any>>("cta_performance", {});
   const [testingActive, setTestingActive] = useState(true);
 
-  const config: RotatorConfig = {
+  const config: RotatorConfig = useMemo(() => ({
     ctas: {
       "appointment-button": [
         {
@@ -175,7 +175,7 @@ export default function DynamicCTARotator({ children }: { children: React.ReactN
         }
       ]
     }
-  };
+  }), []);
 
   const selectVariant = useCallback((elementType: string, context: string[] = []) => {
     const variants = config[elementType as keyof RotatorConfig]?.[elementType];

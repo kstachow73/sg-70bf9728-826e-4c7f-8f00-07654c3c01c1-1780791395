@@ -63,6 +63,30 @@ export default function AmbientAdaptiveUI({ children }: { children: React.ReactN
     });
   }, []);
 
+  const showIdleReminder = useCallback(() => {
+    const reminder = document.createElement("div");
+    reminder.className = "fixed bottom-4 left-4 bg-sage-600/80 text-white p-3 rounded-lg shadow-lg z-50 animate-fade-in";
+    reminder.innerHTML = `
+      <div class="flex items-center space-x-2">
+        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+          <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clip-rule="evenodd"/>
+        </svg>
+        <p class="text-sm">Take a moment to breathe and relax</p>
+        <button onclick="this.parentElement.parentElement.remove()" class="ml-2 text-white/70 hover:text-white">
+          <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 20 20">
+            <path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"/>
+          </svg>
+        </button>
+      </div>
+    `;
+    
+    document.body.appendChild(reminder);
+    
+    setTimeout(() => {
+      reminder.remove();
+    }, 8000);
+  }, []);
+
   const adaptToSessionLength = useCallback(() => {
     const duration = Date.now() - sessionStartTime;
     const minutes = duration / (1000 * 60);
@@ -117,31 +141,7 @@ export default function AmbientAdaptiveUI({ children }: { children: React.ReactN
     if (idleMinutes > 10) {
       showIdleReminder();
     }
-  }, [lastActivity, adaptiveState.brightness, updateBrightness]);
-
-  const showIdleReminder = useCallback(() => {
-    const reminder = document.createElement("div");
-    reminder.className = "fixed bottom-4 left-4 bg-sage-600/80 text-white p-3 rounded-lg shadow-lg z-50 animate-fade-in";
-    reminder.innerHTML = `
-      <div class="flex items-center space-x-2">
-        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
-          <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clip-rule="evenodd"/>
-        </svg>
-        <p class="text-sm">Take a moment to breathe and relax</p>
-        <button onclick="this.parentElement.parentElement.remove()" class="ml-2 text-white/70 hover:text-white">
-          <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 20 20">
-            <path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"/>
-          </svg>
-        </button>
-      </div>
-    `;
-    
-    document.body.appendChild(reminder);
-    
-    setTimeout(() => {
-      reminder.remove();
-    }, 8000);
-  }, []);
+  }, [lastActivity, adaptiveState.brightness, updateBrightness, showIdleReminder]);
 
   useEffect(() => {
     // Track user activity
