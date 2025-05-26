@@ -14,18 +14,19 @@ export function lazyLoadComponent<T extends ComponentType<any>>(
   const DynamicComponent = dynamic(importFunc, {
     loading: () => {
       if (FallbackComponent) {
-        return <FallbackComponent />;
+        return FallbackComponent({});
       }
-      return <div className="animate-pulse bg-gray-200 rounded h-10 w-full">Loading...</div>;
+      return null;
     },
     ssr: false,
   });
 
-  const WrappedComponent: FC = (props) => (
-    <Suspense fallback={<div className="animate-pulse bg-gray-200 rounded h-10 w-full">Loading...</div>}>
-      <DynamicComponent {...props} />
-    </Suspense>
-  );
+  const WrappedComponent: FC = (props) => {
+    return Suspense({ 
+      fallback: null,
+      children: DynamicComponent(props)
+    });
+  };
 
   return WrappedComponent;
 }
@@ -41,9 +42,9 @@ export const createDynamicComponent = <T extends ComponentType<any>>(
 ) => {
   return dynamic(() => import(importPath).catch(error => {
     console.error(`Failed to load component from ${importPath}:`, error);
-    return { default: () => <div>Failed to load component</div> };
+    return { default: () => null };
   }), {
-    loading: fallback || (() => <div className="animate-pulse bg-gray-200 rounded h-20 w-full" />),
+    loading: fallback || (() => null),
     ssr: false
   });
 };
@@ -84,7 +85,7 @@ export const createRouteBasedSplit = (routes: Record<string, () => Promise<any>>
   
   Object.entries(routes).forEach(([route, importFn]) => {
     const DynamicComponent = dynamic(importFn, { 
-      loading: () => <div className="animate-pulse bg-gray-200 rounded h-20 w-full" />,
+      loading: () => null,
       ssr: false 
     });
     splitRoutes[route] = DynamicComponent;
@@ -122,15 +123,13 @@ export const withErrorBoundary = <P extends object>(
 ) => {
   const ErrorBoundaryWrapper = (props: P) => {
     try {
-      return <Component {...props} />;
+      return Component(props);
     } catch (error) {
       if (fallback) {
         const FallbackComponent = fallback;
-        return <FallbackComponent error={error as Error} />;
+        return FallbackComponent({ error: error as Error });
       }
-      return <div className="p-4 border border-red-300 bg-red-50 text-red-700 rounded">
-        Something went wrong loading this component.
-      </div>;
+      return null;
     }
   };
   
