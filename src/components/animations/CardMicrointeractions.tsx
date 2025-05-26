@@ -1,222 +1,314 @@
-// START: card-button-microinteractions
-import { motion } from "framer-motion";
-import { ReactNode } from "react";
 
-interface InteractiveCardProps {
-  children: ReactNode;
-  className?: string;
-  onClick?: () => void;
-  hoverScale?: number;
-  tapScale?: number;
+import { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import { 
+  Heart, 
+  Share2, 
+  Bookmark, 
+  MessageCircle, 
+  Star,
+  ChevronRight,
+  Eye,
+  ThumbsUp
+} from "lucide-react";
+
+interface CardData {
+  id: string;
+  title: string;
+  description: string;
+  category: string;
+  image?: string;
+  likes: number;
+  comments: number;
+  views: number;
+  isBookmarked: boolean;
+  rating: number;
 }
 
-export function InteractiveCard({ 
-  children, 
-  className = "", 
-  onClick,
-  hoverScale = 1.02,
-  tapScale = 0.98
-}: InteractiveCardProps) {
-  return (
-    <motion.div
-      className={`cursor-pointer ${className}`}
-      whileHover={{ 
-        scale: hoverScale,
-        y: -4,
-        boxShadow: "0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04)"
-      }}
-      whileTap={{ scale: tapScale }}
-      transition={{ type: "spring", stiffness: 300, damping: 20 }}
-      onClick={onClick}
-    >
-      {children}
-    </motion.div>
-  );
+interface CardMicrointeractionsProps {
+  cards: CardData[];
+  onCardClick?: (card: CardData) => void;
+  onLike?: (cardId: string) => void;
+  onBookmark?: (cardId: string) => void;
+  onShare?: (cardId: string) => void;
 }
 
-interface InteractiveButtonProps {
-  children: ReactNode;
-  className?: string;
-  onClick?: () => void;
-  variant?: "primary" | "secondary" | "ghost";
-  size?: "sm" | "md" | "lg";
-}
+export default function CardMicrointeractions({ 
+  cards, 
+  onCardClick, 
+  onLike, 
+  onBookmark, 
+  onShare 
+}: CardMicrointeractionsProps) {
+  const [hoveredCard, setHoveredCard] = useState<string | null>(null);
+  const [likedCards, setLikedCards] = useState<Set<string>>(new Set());
+  const [bookmarkedCards, setBookmarkedCards] = useState<Set<string>>(new Set());
 
-export function InteractiveButton({ 
-  children, 
-  className = "", 
-  onClick,
-  variant = "primary",
-  size = "md"
-}: InteractiveButtonProps) {
-  const baseClasses = "inline-flex items-center justify-center font-medium rounded-lg transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2";
-  
-  const variantClasses = {
-    primary: "bg-sage-600 text-white hover:bg-sage-700 focus:ring-sage-500",
-    secondary: "bg-sage-100 text-sage-900 hover:bg-sage-200 focus:ring-sage-500",
-    ghost: "text-sage-600 hover:bg-sage-100 focus:ring-sage-500"
+  const handleLike = (cardId: string, event: React.MouseEvent) => {
+    event.stopPropagation();
+    const newLikedCards = new Set(likedCards);
+    if (likedCards.has(cardId)) {
+      newLikedCards.delete(cardId);
+    } else {
+      newLikedCards.add(cardId);
+    }
+    setLikedCards(newLikedCards);
+    onLike?.(cardId);
   };
 
-  const sizeClasses = {
-    sm: "px-3 py-2 text-sm",
-    md: "px-4 py-2 text-base",
-    lg: "px-6 py-3 text-lg"
+  const handleBookmark = (cardId: string, event: React.MouseEvent) => {
+    event.stopPropagation();
+    const newBookmarkedCards = new Set(bookmarkedCards);
+    if (bookmarkedCards.has(cardId)) {
+      newBookmarkedCards.delete(cardId);
+    } else {
+      newBookmarkedCards.add(cardId);
+    }
+    setBookmarkedCards(newBookmarkedCards);
+    onBookmark?.(cardId);
+  };
+
+  const handleShare = (cardId: string, event: React.MouseEvent) => {
+    event.stopPropagation();
+    onShare?.(cardId);
+  };
+
+  const cardVariants = {
+    initial: { 
+      scale: 1, 
+      y: 0,
+      boxShadow: "0 1px 3px rgba(0, 0, 0, 0.1)"
+    },
+    hover: { 
+      scale: 1.02, 
+      y: -4,
+      boxShadow: "0 10px 25px rgba(0, 0, 0, 0.15)",
+      transition: {
+        type: "spring",
+        stiffness: 300,
+        damping: 20
+      }
+    },
+    tap: { 
+      scale: 0.98,
+      transition: {
+        type: "spring",
+        stiffness: 400,
+        damping: 25
+      }
+    }
+  };
+
+  const iconVariants = {
+    initial: { scale: 1, rotate: 0 },
+    hover: { scale: 1.1, rotate: 5 },
+    tap: { scale: 0.9, rotate: -5 }
+  };
+
+  const likeVariants = {
+    initial: { scale: 1 },
+    liked: { 
+      scale: [1, 1.3, 1],
+      transition: {
+        duration: 0.3,
+        ease: "easeInOut"
+      }
+    }
+  };
+
+  const bookmarkVariants = {
+    initial: { y: 0, rotate: 0 },
+    bookmarked: { 
+      y: [-2, 0],
+      rotate: [0, 10, 0],
+      transition: {
+        duration: 0.4,
+        ease: "easeInOut"
+      }
+    }
   };
 
   return (
-    <motion.button
-      className={`${baseClasses} ${variantClasses[variant]} ${sizeClasses[size]} ${className}`}
-      whileHover={{ 
-        scale: 1.05,
-        boxShadow: "0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05)"
-      }}
-      whileTap={{ scale: 0.95 }}
-      transition={{ type: "spring", stiffness: 400, damping: 17 }}
-      onClick={onClick}
-    >
-      <motion.span
-        initial={{ opacity: 1 }}
-        whileHover={{ opacity: 0.9 }}
-        transition={{ duration: 0.2 }}
-      >
-        {children}
-      </motion.span>
-    </motion.button>
-  );
-}
+    <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      <AnimatePresence>
+        {cards.map((card) => (
+          <motion.div
+            key={card.id}
+            variants={cardVariants}
+            initial="initial"
+            whileHover="hover"
+            whileTap="tap"
+            onHoverStart={() => setHoveredCard(card.id)}
+            onHoverEnd={() => setHoveredCard(null)}
+            onClick={() => onCardClick?.(card)}
+            className="cursor-pointer"
+          >
+            <Card className="h-full overflow-hidden border-0 bg-white shadow-sm">
+              {card.image && (
+                <div className="relative h-48 overflow-hidden">
+                  <motion.img
+                    src={card.image}
+                    alt={card.title}
+                    className="w-full h-full object-cover"
+                    whileHover={{ scale: 1.05 }}
+                    transition={{ duration: 0.3 }}
+                  />
+                  <motion.div
+                    className="absolute top-2 right-2"
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: hoveredCard === card.id ? 1 : 0 }}
+                    transition={{ duration: 0.2 }}
+                  >
+                    <Badge variant="secondary" className="bg-white/90 text-gray-700">
+                      <Eye className="h-3 w-3 mr-1" />
+                      {card.views}
+                    </Badge>
+                  </motion.div>
+                </div>
+              )}
 
-interface FloatingActionButtonProps {
-  children: ReactNode;
-  className?: string;
-  onClick?: () => void;
-}
+              <CardHeader className="pb-3">
+                <div className="flex items-start justify-between">
+                  <div className="flex-1">
+                    <Badge variant="outline" className="mb-2 text-xs">
+                      {card.category}
+                    </Badge>
+                    <CardTitle className="text-lg leading-tight">
+                      {card.title}
+                    </CardTitle>
+                  </div>
+                  <motion.div
+                    className="flex items-center ml-2"
+                    initial={{ opacity: 0, x: 10 }}
+                    animate={{ 
+                      opacity: hoveredCard === card.id ? 1 : 0,
+                      x: hoveredCard === card.id ? 0 : 10
+                    }}
+                    transition={{ duration: 0.2 }}
+                  >
+                    <ChevronRight className="h-4 w-4 text-sage-600" />
+                  </motion.div>
+                </div>
+              </CardHeader>
 
-export function FloatingActionButton({ 
-  children, 
-  className = "", 
-  onClick 
-}: FloatingActionButtonProps) {
-  return (
-    <motion.button
-      className={`fixed bottom-6 right-6 w-14 h-14 bg-sage-600 text-white rounded-full shadow-lg flex items-center justify-center z-50 ${className}`}
-      whileHover={{ 
-        scale: 1.1,
-        rotate: 5,
-        boxShadow: "0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04)"
-      }}
-      whileTap={{ scale: 0.9, rotate: -5 }}
-      transition={{ type: "spring", stiffness: 300, damping: 20 }}
-      onClick={onClick}
-    >
-      {children}
-    </motion.button>
-  );
-}
+              <CardContent className="pt-0">
+                <p className="text-sm text-gray-600 mb-4 line-clamp-3">
+                  {card.description}
+                </p>
 
-interface PulsingBadgeProps {
-  children: ReactNode;
-  className?: string;
-  pulseColor?: string;
-}
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center space-x-1">
+                    {[...Array(5)].map((_, i) => (
+                      <Star
+                        key={i}
+                        className={`h-3 w-3 ${
+                          i < card.rating 
+                            ? "text-yellow-400 fill-current" 
+                            : "text-gray-300"
+                        }`}
+                      />
+                    ))}
+                    <span className="text-xs text-gray-500 ml-1">
+                      ({card.rating})
+                    </span>
+                  </div>
 
-export function PulsingBadge({ 
-  children, 
-  className = "", 
-  pulseColor = "bg-sage-400" 
-}: PulsingBadgeProps) {
-  return (
-    <motion.div className={`relative inline-flex ${className}`}>
-      <span className="flex h-3 w-3 absolute -top-1 -right-1">
-        <motion.span 
-          className={`animate-ping absolute inline-flex h-full w-full rounded-full ${pulseColor} opacity-75`}
-          animate={{ scale: [1, 2, 1], opacity: [0.75, 0, 0.75] }}
-          transition={{ duration: 1.5, repeat: Infinity }}
-        />
-        <motion.span 
-          className={`relative inline-flex rounded-full h-3 w-3 ${pulseColor}`}
-          animate={{ scale: [1, 1.1, 1] }}
-          transition={{ duration: 2, repeat: Infinity }}
-        />
-      </span>
-      {children}
-    </motion.div>
-  );
-}
+                  <div className="flex items-center space-x-2">
+                    <motion.button
+                      variants={iconVariants}
+                      whileHover="hover"
+                      whileTap="tap"
+                      onClick={(e) => handleLike(card.id, e)}
+                      className="p-1 rounded-full hover:bg-red-50 transition-colors"
+                    >
+                      <motion.div
+                        variants={likeVariants}
+                        animate={likedCards.has(card.id) ? "liked" : "initial"}
+                      >
+                        <Heart 
+                          className={`h-4 w-4 ${
+                            likedCards.has(card.id) 
+                              ? "text-red-500 fill-current" 
+                              : "text-gray-400"
+                          }`}
+                        />
+                      </motion.div>
+                    </motion.button>
 
-interface HoverRevealCardProps {
-  children: ReactNode;
-  hoverContent: ReactNode;
-  className?: string;
-}
+                    <motion.button
+                      variants={iconVariants}
+                      whileHover="hover"
+                      whileTap="tap"
+                      onClick={(e) => handleBookmark(card.id, e)}
+                      className="p-1 rounded-full hover:bg-blue-50 transition-colors"
+                    >
+                      <motion.div
+                        variants={bookmarkVariants}
+                        animate={bookmarkedCards.has(card.id) ? "bookmarked" : "initial"}
+                      >
+                        <Bookmark 
+                          className={`h-4 w-4 ${
+                            bookmarkedCards.has(card.id) 
+                              ? "text-blue-500 fill-current" 
+                              : "text-gray-400"
+                          }`}
+                        />
+                      </motion.div>
+                    </motion.button>
 
-export function HoverRevealCard({ 
-  children, 
-  hoverContent, 
-  className = "" 
-}: HoverRevealCardProps) {
-  return (
-    <motion.div 
-      className={`relative overflow-hidden ${className}`}
-      whileHover="hover"
-      initial="rest"
-    >
-      <motion.div
-        variants={{
-          rest: { y: 0 },
-          hover: { y: -20 }
-        }}
-        transition={{ duration: 0.3 }}
-      >
-        {children}
-      </motion.div>
-      
-      <motion.div
-        className="absolute inset-x-0 bottom-0"
-        variants={{
-          rest: { y: "100%" },
-          hover: { y: 0 }
-        }}
-        transition={{ duration: 0.3 }}
-      >
-        {hoverContent}
-      </motion.div>
-    </motion.div>
-  );
-}
+                    <motion.button
+                      variants={iconVariants}
+                      whileHover="hover"
+                      whileTap="tap"
+                      onClick={(e) => handleShare(card.id, e)}
+                      className="p-1 rounded-full hover:bg-green-50 transition-colors"
+                    >
+                      <Share2 className="h-4 w-4 text-gray-400 hover:text-green-500" />
+                    </motion.button>
+                  </div>
+                </div>
 
-interface MagneticButtonProps {
-  children: ReactNode;
-  className?: string;
-  onClick?: () => void;
-  magnetStrength?: number;
-}
+                <motion.div
+                  className="flex items-center justify-between mt-3 pt-3 border-t border-gray-100"
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ 
+                    opacity: hoveredCard === card.id ? 1 : 0.7,
+                    y: hoveredCard === card.id ? 0 : 10
+                  }}
+                  transition={{ duration: 0.2 }}
+                >
+                  <div className="flex items-center space-x-3 text-xs text-gray-500">
+                    <span className="flex items-center">
+                      <ThumbsUp className="h-3 w-3 mr-1" />
+                      {card.likes + (likedCards.has(card.id) ? 1 : 0)}
+                    </span>
+                    <span className="flex items-center">
+                      <MessageCircle className="h-3 w-3 mr-1" />
+                      {card.comments}
+                    </span>
+                  </div>
 
-export function MagneticButton({ 
-  children, 
-  className = "", 
-  onClick,
-  magnetStrength = 0.3
-}: MagneticButtonProps) {
-  return (
-    <motion.button
-      className={className}
-      whileHover={(_, info) => {
-        const { point, target } = info;
-        const rect = (target as Element).getBoundingClientRect();
-        const centerX = rect.left + rect.width / 2;
-        const centerY = rect.top + rect.height / 2;
-        
-        return {
-          x: (point.x - centerX) * magnetStrength,
-          y: (point.y - centerY) * magnetStrength,
-          scale: 1.05
-        };
-      }}
-      whileTap={{ scale: 0.95 }}
-      transition={{ type: "spring", stiffness: 300, damping: 20 }}
-      onClick={onClick}
-    >
-      {children}
-    </motion.button>
+                  <motion.div
+                    initial={{ opacity: 0, scale: 0.8 }}
+                    animate={{ 
+                      opacity: hoveredCard === card.id ? 1 : 0,
+                      scale: hoveredCard === card.id ? 1 : 0.8
+                    }}
+                    transition={{ duration: 0.2 }}
+                  >
+                    <Button size="sm" variant="ghost" className="h-6 px-2 text-xs">
+                      Read More
+                    </Button>
+                  </motion.div>
+                </motion.div>
+              </CardContent>
+            </Card>
+          </motion.div>
+        ))}
+      </AnimatePresence>
+    </div>
   );
 }

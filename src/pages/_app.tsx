@@ -37,7 +37,25 @@ const defaultPageData = {
   h3: "Licensed Masters Social Worker",
   searchIntent: "local therapy services",
   contentType: "service page",
-  targetAudience: "individuals seeking mental health therapy"
+  targetAudience: "individuals seeking mental health therapy",
+  voiceSearchPhrases: [
+    "therapist near me Grand Blanc MI",
+    "mental health counselor Grand Blanc",
+    "depression therapy Michigan",
+    "anxiety treatment near me",
+    "LGBTQ+ affirming therapist"
+  ],
+  localKeywords: [
+    "Grand Blanc therapy",
+    "Michigan mental health",
+    "Genesee County counseling"
+  ],
+  serviceCluster: [
+    "Depression Therapy",
+    "Anxiety Treatment",
+    "LGBTQ+ Affirming Care",
+    "Telehealth Therapy"
+  ]
 };
 
 // Default cluster data for topical authority with all required properties
@@ -56,8 +74,8 @@ const defaultClusterData = {
     "Insurance Coverage for Therapy"
   ],
   pillarPage: {
-    url: "/services",
     title: "Mental Health Services",
+    slug: "services",
     description: "Comprehensive mental health therapy services"
   },
   clusterContent: [
