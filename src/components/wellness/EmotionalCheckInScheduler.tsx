@@ -1,5 +1,5 @@
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -91,42 +91,17 @@ export default function EmotionalCheckInScheduler() {
     days: [] as number[]
   });
 
-  useEffect(() => {
-    const savedReminders = localStorage.getItem("checkin-reminders");
-    if (savedReminders) {
-      setReminders(JSON.parse(savedReminders));
-    }
-
-    const savedEntries = localStorage.getItem("checkin-entries");
-    if (savedEntries) {
-      const parsed = JSON.parse(savedEntries);
-      setCheckInEntries(parsed.map((entry: any) => ({
-        ...entry,
-        date: new Date(entry.date)
-      })));
-    }
-
-    // Request notification permission
-    if ("Notification" in window) {
-      Notification.requestPermission().then(permission => {
-        setNotificationsEnabled(permission === "granted");
+  const showNotification = useCallback((reminder: CheckInReminder) => {
+    if ("Notification" in window && Notification.permission === "granted") {
+      new Notification("Emotional Check-In Reminder", {
+        body: reminder.message,
+        icon: "/favicon.ico",
+        tag: reminder.id
       });
     }
-
-    // Set up reminder checking
-    const interval = setInterval(checkReminders, 60000); // Check every minute
-    return () => clearInterval(interval);
   }, []);
 
-  useEffect(() => {
-    localStorage.setItem("checkin-reminders", JSON.stringify(reminders));
-  }, [reminders]);
-
-  useEffect(() => {
-    localStorage.setItem("checkin-entries", JSON.stringify(checkInEntries));
-  }, [checkInEntries]);
-
-  const checkReminders = () => {
+  const checkReminders = useCallback(() => {
     if (!notificationsEnabled) return;
 
     const now = new Date();
@@ -157,17 +132,42 @@ export default function EmotionalCheckInScheduler() {
         showNotification(reminder);
       }
     });
-  };
+  }, [notificationsEnabled, reminders, showNotification]);
 
-  const showNotification = (reminder: CheckInReminder) => {
-    if ("Notification" in window && Notification.permission === "granted") {
-      new Notification("Emotional Check-In Reminder", {
-        body: reminder.message,
-        icon: "/favicon.ico",
-        tag: reminder.id
+  useEffect(() => {
+    const savedReminders = localStorage.getItem("checkin-reminders");
+    if (savedReminders) {
+      setReminders(JSON.parse(savedReminders));
+    }
+
+    const savedEntries = localStorage.getItem("checkin-entries");
+    if (savedEntries) {
+      const parsed = JSON.parse(savedEntries);
+      setCheckInEntries(parsed.map((entry: any) => ({
+        ...entry,
+        date: new Date(entry.date)
+      })));
+    }
+
+    // Request notification permission
+    if ("Notification" in window) {
+      Notification.requestPermission().then(permission => {
+        setNotificationsEnabled(permission === "granted");
       });
     }
-  };
+
+    // Set up reminder checking
+    const interval = setInterval(checkReminders, 60000); // Check every minute
+    return () => clearInterval(interval);
+  }, [checkReminders]);
+
+  useEffect(() => {
+    localStorage.setItem("checkin-reminders", JSON.stringify(reminders));
+  }, [reminders]);
+
+  useEffect(() => {
+    localStorage.setItem("checkin-entries", JSON.stringify(checkInEntries));
+  }, [checkInEntries]);
 
   const addReminder = () => {
     if (!newReminder.name || !newReminder.message) return;
