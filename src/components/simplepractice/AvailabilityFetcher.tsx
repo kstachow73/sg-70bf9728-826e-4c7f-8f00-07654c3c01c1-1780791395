@@ -1,5 +1,5 @@
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useCallback } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -45,7 +45,7 @@ export default function AvailabilityFetcher({
   const [selectedSlot, setSelectedSlot] = useState<TimeSlot | null>(null);
   const [lastFetch, setLastFetch] = useState<Date | null>(null);
 
-  const fetchAvailability = async () => {
+  const fetchAvailability = useCallback(async () => {
     setIsLoading(true);
     setError(null);
 
@@ -76,7 +76,7 @@ export default function AvailabilityFetcher({
     } finally {
       setIsLoading(false);
     }
-  };
+  }, [provider, serviceType, maxSlots]);
 
   const generateMockAvailability = (): AvailabilityData => {
     const now = new Date();
@@ -149,7 +149,7 @@ export default function AvailabilityFetcher({
 
   useEffect(() => {
     fetchAvailability();
-  }, [serviceType, provider]);
+  }, [fetchAvailability]);
 
   const shouldRefresh = lastFetch && (Date.now() - lastFetch.getTime()) > 300000;
 

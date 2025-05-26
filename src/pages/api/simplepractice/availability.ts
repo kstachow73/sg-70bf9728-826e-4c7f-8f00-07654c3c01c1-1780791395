@@ -75,28 +75,35 @@ async function fetchSimplePracticeAvailability(
     limit: maxSlots.toString()
   });
 
-  const response = await fetch(`${proxyUrl}?${params}`, {
-    method: "GET",
-    headers: {
-      "User-Agent": "AHYCC-Website/1.0",
-      "Accept": "application/json",
-    },
-    timeout: 10000,
-  });
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), 10000);
 
-  if (!response.ok) {
-    throw new Error(`SimplePractice API returned ${response.status}`);
+  try {
+    const response = await fetch(`${proxyUrl}?${params}`, {
+      method: "GET",
+      headers: {
+        "User-Agent": "AHYCC-Website/1.0",
+        "Accept": "application/json",
+      },
+      signal: controller.signal
+    });
+
+    if (!response.ok) {
+      throw new Error(`SimplePractice API returned ${response.status}`);
+    }
+
+    const data = await response.json();
+    
+    return {
+      provider: "Kevin B. Stachowiak, LMSW",
+      serviceType,
+      nextAvailable: data.slots?.slice(0, 3) || [],
+      weeklySlots: data.slots?.slice(0, maxSlots) || [],
+      lastUpdated: new Date().toISOString()
+    };
+  } finally {
+    clearTimeout(timeoutId);
   }
-
-  const data = await response.json();
-  
-  return {
-    provider: "Kevin B. Stachowiak, LMSW",
-    serviceType,
-    nextAvailable: data.slots?.slice(0, 3) || [],
-    weeklySlots: data.slots?.slice(0, maxSlots) || [],
-    lastUpdated: new Date().toISOString()
-  };
 }
 
 function simulateAvailability(

@@ -44,40 +44,46 @@ export default async function handler(
 
 async function validateSimplePracticeURL(url: string): Promise<ValidationResponse> {
   try {
-    const response = await fetch(url, {
-      method: "HEAD",
-      headers: {
-        "User-Agent": "AHYCC-URLValidator/1.0",
-      },
-      timeout: 10000,
-      redirect: "manual"
-    });
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 10000);
 
-    if (response.status >= 200 && response.status < 400) {
-      return {
-        valid: true,
-        status: response.status,
-        redirectUrl: response.headers.get("location") || undefined
-      };
-    }
+    try {
+      const response = await fetch(url, {
+        method: "HEAD",
+        headers: {
+          "User-Agent": "AHYCC-URLValidator/1.0",
+        },
+        signal: controller.signal,
+        redirect: "manual"
+      });
 
-    if (response.status >= 300 && response.status < 400) {
-      const redirectUrl = response.headers.get("location");
-      if (redirectUrl) {
+      if (response.status >= 200 && response.status < 400) {
         return {
           valid: true,
           status: response.status,
-          redirectUrl
+          redirectUrl: response.headers.get("location") || undefined
         };
       }
+
+      if (response.status >= 300 && response.status < 400) {
+        const redirectUrl = response.headers.get("location");
+        if (redirectUrl) {
+          return {
+            valid: true,
+            status: response.status,
+            redirectUrl
+          };
+        }
+      }
+
+      return {
+        valid: false,
+        status: response.status,
+        error: `HTTP ${response.status}`
+      };
+    } finally {
+      clearTimeout(timeoutId);
     }
-
-    return {
-      valid: false,
-      status: response.status,
-      error: `HTTP ${response.status}`
-    };
-
   } catch (error) {
     if (error instanceof Error) {
       if (error.name === "AbortError") {
