@@ -17,11 +17,8 @@ export default function GSAPSectionAnimations({ children }: GSAPSectionAnimation
   useEffect(() => {
     const loadGSAP = async () => {
       try {
-        const gsapModule = await import("gsap");
-        const scrollTriggerModule = await import("gsap/dist/ScrollTrigger");
-        
-        const gsap = gsapModule.gsap || gsapModule.default;
-        const ScrollTrigger = scrollTriggerModule.ScrollTrigger || scrollTriggerModule.default;
+        const { gsap } = await import("gsap");
+        const { ScrollTrigger } = await import("gsap/ScrollTrigger");
         
         if (gsap && ScrollTrigger) {
           gsap.registerPlugin(ScrollTrigger);
