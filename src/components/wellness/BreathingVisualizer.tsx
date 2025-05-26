@@ -1,5 +1,5 @@
 
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, useCallback } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -95,66 +95,8 @@ export default function BreathingVisualizer() {
   const [scanTime, setScanTime] = useState(0);
   
   const intervalRef = useRef<NodeJS.Timeout | null>(null);
-  const audioContextRef = useRef<AudioContext | null>(null);
 
-  useEffect(() => {
-    if (isActive) {
-      intervalRef.current = setInterval(() => {
-        if (mode === "breathing") {
-          updateBreathingPhase();
-        } else {
-          updateBodyScan();
-        }
-      }, 100);
-    } else {
-      if (intervalRef.current) {
-        clearInterval(intervalRef.current);
-      }
-    }
-
-    return () => {
-      if (intervalRef.current) {
-        clearInterval(intervalRef.current);
-      }
-    };
-  }, [isActive, mode, currentPhase, phaseTime, currentCycle, currentScanStep, scanTime]);
-
-  const updateBreathingPhase = () => {
-    const speed = breathingSpeed[0];
-    const increment = 0.1 / speed;
-    
-    setPhaseTime(prev => {
-      const newTime = prev + increment;
-      const currentPhaseDuration = getCurrentPhaseDuration();
-      
-      if (newTime >= currentPhaseDuration) {
-        moveToNextPhase();
-        return 0;
-      }
-      return newTime;
-    });
-  };
-
-  const updateBodyScan = () => {
-    setScanTime(prev => {
-      const newTime = prev + 0.1;
-      const currentStep = bodyScanSteps[currentScanStep];
-      
-      if (newTime >= currentStep.duration) {
-        if (currentScanStep < bodyScanSteps.length - 1) {
-          setCurrentScanStep(prev => prev + 1);
-          speakInstruction(bodyScanSteps[currentScanStep + 1].instruction);
-          return 0;
-        } else {
-          setIsActive(false);
-          return 0;
-        }
-      }
-      return newTime;
-    });
-  };
-
-  const getCurrentPhaseDuration = () => {
+  const getCurrentPhaseDuration = useCallback(() => {
     switch (currentPhase) {
       case "inhale": return selectedPattern.inhale;
       case "hold": return selectedPattern.hold;
@@ -162,9 +104,58 @@ export default function BreathingVisualizer() {
       case "holdEmpty": return selectedPattern.holdEmpty || 0;
       default: return 0;
     }
-  };
+  }, [currentPhase, selectedPattern]);
 
-  const moveToNextPhase = () => {
+  const speakPhase = useCallback((phase: string) => {
+    if (!voiceEnabled || !window.speechSynthesis) return;
+    
+    const utterance = new SpeechSynthesisUtterance();
+    utterance.volume = volume[0] / 100;
+    utterance.rate = 0.8;
+    
+    switch (phase) {
+      case "inhale":
+        utterance.text = "Breathe in";
+        break;
+      case "hold":
+        utterance.text = "Hold";
+        break;
+      case "exhale":
+        utterance.text = "Breathe out";
+        break;
+      case "complete":
+        utterance.text = "Breathing exercise complete";
+        break;
+    }
+    
+    window.speechSynthesis.speak(utterance);
+  }, [voiceEnabled, volume]);
+
+  const speakInstruction = useCallback((instruction: string) => {
+    if (!voiceEnabled || !window.speechSynthesis) return;
+    
+    const utterance = new SpeechSynthesisUtterance(instruction);
+    utterance.volume = volume[0] / 100;
+    utterance.rate = 0.7;
+    window.speechSynthesis.speak(utterance);
+  }, [voiceEnabled, volume]);
+
+  const completeCycle = useCallback(() => {
+    setCurrentCycle(prev => {
+      const newCycle = prev + 1;
+      if (newCycle >= selectedPattern.cycles) {
+        setIsActive(false);
+        if (voiceEnabled) speakPhase("complete");
+        return 0;
+      } else {
+        setCurrentPhase("inhale");
+        if (voiceEnabled) speakPhase("inhale");
+        return newCycle;
+      }
+    });
+  }, [selectedPattern.cycles, voiceEnabled, speakPhase]);
+
+  const moveToNextPhase = useCallback(() => {
     switch (currentPhase) {
       case "inhale":
         if (selectedPattern.hold > 0) {
@@ -191,56 +182,64 @@ export default function BreathingVisualizer() {
         completeCycle();
         break;
     }
-  };
+  }, [currentPhase, selectedPattern, voiceEnabled, speakPhase, completeCycle]);
 
-  const completeCycle = () => {
-    setCurrentCycle(prev => {
-      const newCycle = prev + 1;
-      if (newCycle >= selectedPattern.cycles) {
-        setIsActive(false);
-        if (voiceEnabled) speakPhase("complete");
+  const updateBreathingPhase = useCallback(() => {
+    const speed = breathingSpeed[0];
+    const increment = 0.1 / speed;
+    
+    setPhaseTime(prev => {
+      const newTime = prev + increment;
+      const currentPhaseDuration = getCurrentPhaseDuration();
+      
+      if (newTime >= currentPhaseDuration) {
+        moveToNextPhase();
         return 0;
-      } else {
-        setCurrentPhase("inhale");
-        if (voiceEnabled) speakPhase("inhale");
-        return newCycle;
       }
+      return newTime;
     });
-  };
+  }, [breathingSpeed, getCurrentPhaseDuration, moveToNextPhase]);
 
-  const speakPhase = (phase: string) => {
-    if (!voiceEnabled || !window.speechSynthesis) return;
-    
-    const utterance = new SpeechSynthesisUtterance();
-    utterance.volume = volume[0] / 100;
-    utterance.rate = 0.8;
-    
-    switch (phase) {
-      case "inhale":
-        utterance.text = "Breathe in";
-        break;
-      case "hold":
-        utterance.text = "Hold";
-        break;
-      case "exhale":
-        utterance.text = "Breathe out";
-        break;
-      case "complete":
-        utterance.text = "Breathing exercise complete";
-        break;
+  const updateBodyScan = useCallback(() => {
+    setScanTime(prev => {
+      const newTime = prev + 0.1;
+      const currentStep = bodyScanSteps[currentScanStep];
+      
+      if (newTime >= currentStep.duration) {
+        if (currentScanStep < bodyScanSteps.length - 1) {
+          setCurrentScanStep(prev => prev + 1);
+          speakInstruction(bodyScanSteps[currentScanStep + 1].instruction);
+          return 0;
+        } else {
+          setIsActive(false);
+          return 0;
+        }
+      }
+      return newTime;
+    });
+  }, [currentScanStep, speakInstruction]);
+
+  useEffect(() => {
+    if (isActive) {
+      intervalRef.current = setInterval(() => {
+        if (mode === "breathing") {
+          updateBreathingPhase();
+        } else {
+          updateBodyScan();
+        }
+      }, 100);
+    } else {
+      if (intervalRef.current) {
+        clearInterval(intervalRef.current);
+      }
     }
-    
-    window.speechSynthesis.speak(utterance);
-  };
 
-  const speakInstruction = (instruction: string) => {
-    if (!voiceEnabled || !window.speechSynthesis) return;
-    
-    const utterance = new SpeechSynthesisUtterance(instruction);
-    utterance.volume = volume[0] / 100;
-    utterance.rate = 0.7;
-    window.speechSynthesis.speak(utterance);
-  };
+    return () => {
+      if (intervalRef.current) {
+        clearInterval(intervalRef.current);
+      }
+    };
+  }, [isActive, mode, updateBreathingPhase, updateBodyScan]);
 
   const startSession = () => {
     setIsActive(true);
