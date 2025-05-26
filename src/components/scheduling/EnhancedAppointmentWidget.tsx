@@ -307,25 +307,29 @@ export default function EnhancedAppointmentWidget({
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
                 <label className="block text-sm font-medium mb-1">Email</label>
-                <Input
-                  type="email"
-                  value={formData.email}
-                  onChange={(e) => handleChange('email', e.target.value)}
-                  placeholder="your@email.com"
-                  className="flex items-center"
-                  icon={<Mail className="h-4 w-4" />}
-                />
+                <div className="relative">
+                  <Mail className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400" />
+                  <Input
+                    type="email"
+                    value={formData.email}
+                    onChange={(e) => handleChange('email', e.target.value)}
+                    placeholder="your@email.com"
+                    className="pl-10"
+                  />
+                </div>
               </div>
               <div>
                 <label className="block text-sm font-medium mb-1">Phone</label>
-                <Input
-                  type="tel"
-                  value={formData.phone}
-                  onChange={(e) => handleChange('phone', e.target.value)}
-                  placeholder="(123) 456-7890"
-                  className="flex items-center"
-                  icon={<Phone className="h-4 w-4" />}
-                />
+                <div className="relative">
+                  <Phone className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400" />
+                  <Input
+                    type="tel"
+                    value={formData.phone}
+                    onChange={(e) => handleChange('phone', e.target.value)}
+                    placeholder="(123) 456-7890"
+                    className="pl-10"
+                  />
+                </div>
               </div>
             </div>
             
