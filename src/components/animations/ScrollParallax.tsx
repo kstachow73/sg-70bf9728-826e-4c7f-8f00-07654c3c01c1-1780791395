@@ -42,35 +42,45 @@ export default function ScrollParallax({
     return () => window.removeEventListener("resize", onResize);
   }, []);
 
+  // Pre-compute all layer animations outside of the render loop
+  const layerAnimations = useMemo(() => {
+    return layers.map(layer => {
+      const y = useTransform(
+        scrollY,
+        [elementTop - clientHeight, elementTop + clientHeight],
+        [-clientHeight * layer.speed, clientHeight * layer.speed]
+      );
+      
+      const springY = useSpring(y, { stiffness: 100, damping: 30, restDelta: 0.001 });
+      
+      return {
+        id: layer.id,
+        springY,
+        zIndex: layer.zIndex || 1,
+        className: layer.className || '',
+        content: layer.content
+      };
+    });
+  }, [layers, scrollY, elementTop, clientHeight]);
+
   return (
     <div 
       ref={containerRef}
       className={`relative overflow-hidden ${className}`}
       style={{ height }}
     >
-      {layers.map((layer) => {
-        // Create transforms inside the component render for each layer
-        const y = useTransform(
-          scrollY,
-          [elementTop - clientHeight, elementTop + clientHeight],
-          [-clientHeight * layer.speed, clientHeight * layer.speed]
-        );
-        
-        const springY = useSpring(y, { stiffness: 100, damping: 30, restDelta: 0.001 });
-        
-        return (
-          <motion.div
-            key={layer.id}
-            style={{ 
-              y: springY,
-              zIndex: layer.zIndex || 1
-            }}
-            className={`absolute inset-0 ${layer.className || ''}`}
-          >
-            {layer.content}
-          </motion.div>
-        );
-      })}
+      {layerAnimations.map((layer) => (
+        <motion.div
+          key={layer.id}
+          style={{ 
+            y: layer.springY,
+            zIndex: layer.zIndex
+          }}
+          className={`absolute inset-0 ${layer.className}`}
+        >
+          {layer.content}
+        </motion.div>
+      ))}
     </div>
   );
 }
@@ -139,13 +149,13 @@ export function ParallaxHeroSection() {
               key={i}
               initial={{ 
                 opacity: 0,
-                x: typeof window !== 'undefined' ? Math.random() * window.innerWidth : 0,
-                y: typeof window !== 'undefined' ? Math.random() * window.innerHeight : 0
+                x: typeof window !== "undefined" ? Math.random() * window.innerWidth : 0,
+                y: typeof window !== "undefined" ? Math.random() * window.innerHeight : 0
               }}
               animate={{ 
                 opacity: [0, 0.6, 0],
-                y: typeof window !== 'undefined' ? [window.innerHeight, -100] : [0, -100],
-                x: typeof window !== 'undefined' ? [
+                y: typeof window !== "undefined" ? [window.innerHeight, -100] : [0, -100],
+                x: typeof window !== "undefined" ? [
                   Math.random() * window.innerWidth,
                   Math.random() * window.innerWidth
                 ] : [0, 0]
@@ -166,3 +176,4 @@ export function ParallaxHeroSection() {
 
   return <ScrollParallax layers={layers} height="100vh" className="relative" />;
 }
+// END: scroll-based-parallax-layers
