@@ -1,5 +1,5 @@
 
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, useCallback } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -48,6 +48,19 @@ export default function ContextAwareChatbot() {
     text: "Text HOME to 741741"
   };
 
+  const addMessage = useCallback((content: string, sender: "user" | "ai", tone: "supportive" | "concerned" | "urgent" | "neutral" = "neutral") => {
+    const newMessage: ChatMessage = {
+      id: Date.now().toString(),
+      content,
+      sender,
+      timestamp: new Date(),
+      tone,
+      context: sender === "ai" ? userContext.pastIssues : undefined
+    };
+
+    setMessages(prev => [...prev, newMessage]);
+  }, [userContext.pastIssues]);
+
   useEffect(() => {
     const savedContext = localStorage.getItem("chatbot-context");
     if (savedContext) {
@@ -55,7 +68,7 @@ export default function ContextAwareChatbot() {
     }
     
     addMessage("Hello! I'm here to support you. How are you feeling today?", "ai", "supportive");
-  }, []);
+  }, [addMessage]);
 
   useEffect(() => {
     localStorage.setItem("chatbot-context", JSON.stringify(userContext));
@@ -123,19 +136,6 @@ What's one small thing that has helped you feel even slightly better in the past
 
     // Default supportive response
     return `Thank you for sharing that with me. I can sense there's a lot going on for you right now. Your feelings are valid, and it takes courage to express them. What feels most important for you to talk about today?`;
-  };
-
-  const addMessage = (content: string, sender: "user" | "ai", tone: "supportive" | "concerned" | "urgent" | "neutral" = "neutral") => {
-    const newMessage: ChatMessage = {
-      id: Date.now().toString(),
-      content,
-      sender,
-      timestamp: new Date(),
-      tone,
-      context: sender === "ai" ? userContext.pastIssues : undefined
-    };
-
-    setMessages(prev => [...prev, newMessage]);
   };
 
   const handleSendMessage = async () => {
