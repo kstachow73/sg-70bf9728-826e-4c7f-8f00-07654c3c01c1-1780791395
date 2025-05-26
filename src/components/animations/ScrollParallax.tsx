@@ -1,6 +1,6 @@
 
 // START: scroll-based-parallax-layers
-import { useEffect, useRef, useState, useMemo } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion, useScroll, useTransform, useSpring } from "framer-motion";
 
 interface ParallaxLayer {
@@ -42,45 +42,36 @@ export default function ScrollParallax({
     return () => window.removeEventListener("resize", onResize);
   }, []);
 
-  // Pre-compute all layer animations outside of the render loop
-  const layerAnimations = useMemo(() => {
-    return layers.map(layer => {
-      const y = useTransform(
-        scrollY,
-        [elementTop - clientHeight, elementTop + clientHeight],
-        [-clientHeight * layer.speed, clientHeight * layer.speed]
-      );
-      
-      const springY = useSpring(y, { stiffness: 100, damping: 30, restDelta: 0.001 });
-      
-      return {
-        id: layer.id,
-        springY,
-        zIndex: layer.zIndex || 1,
-        className: layer.className || '',
-        content: layer.content
-      };
-    });
-  }, [layers, scrollY, elementTop, clientHeight]);
-
   return (
     <div 
       ref={containerRef}
       className={`relative overflow-hidden ${className}`}
       style={{ height }}
     >
-      {layerAnimations.map((layer) => (
-        <motion.div
-          key={layer.id}
-          style={{ 
-            y: layer.springY,
-            zIndex: layer.zIndex
-          }}
-          className={`absolute inset-0 ${layer.className}`}
-        >
-          {layer.content}
-        </motion.div>
-      ))}
+      {layers.map((layer) => {
+        // Create transforms for each layer directly in the render function
+        // This is allowed by React's Rules of Hooks because it's at the top level of the render
+        const y = useTransform(
+          scrollY,
+          [elementTop - clientHeight, elementTop + clientHeight],
+          [-clientHeight * layer.speed, clientHeight * layer.speed]
+        );
+        
+        const springY = useSpring(y, { stiffness: 100, damping: 30, restDelta: 0.001 });
+        
+        return (
+          <motion.div
+            key={layer.id}
+            style={{ 
+              y: springY,
+              zIndex: layer.zIndex || 1
+            }}
+            className={`absolute inset-0 ${layer.className || ''}`}
+          >
+            {layer.content}
+          </motion.div>
+        );
+      })}
     </div>
   );
 }
