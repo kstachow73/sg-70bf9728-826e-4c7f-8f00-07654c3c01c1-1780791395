@@ -1,4 +1,3 @@
-
 # A Healthier You Counseling Center Website
 
 A comprehensive mental health therapy website built with Next.js 14, TypeScript, and Supabase. This professional website serves Kevin B. Stachowiak, LMSW's therapy practice in Grand Blanc, Michigan, specializing in depression, anxiety, and LGBTQ+ affirming care.
@@ -63,8 +62,8 @@ A comprehensive mental health therapy website built with Next.js 14, TypeScript,
 
 1. **Clone the repository**
    ```bash
-   git clone https://github.com/yourusername/a-healthier-you-counseling.git
-   cd a-healthier-you-counseling
+   git clone https://github.com/kstachow73/a-healthier-you-counseling-website.git
+   cd a-healthier-you-counseling-website
    ```
 
 2. **Install dependencies**
@@ -83,7 +82,7 @@ A comprehensive mental health therapy website built with Next.js 14, TypeScript,
    NEXT_PUBLIC_GOOGLE_MAPS_API_KEY=your_google_maps_api_key
    
    # Site Configuration
-   NEXT_PUBLIC_SITE_URL=https://yourdomain.com
+   NEXT_PUBLIC_SITE_URL=https://ahealthieryoucounseling.com
    ```
 
 4. **Set up Supabase database**
@@ -222,3 +221,6 @@ For technical support or questions:
 ---
 
 **A Healthier You Counseling Center** - Empowering You to Thrive, Not Just Survive
+
+**Repository**: https://github.com/kstachow73/a-healthier-you-counseling-website
+**Website**: https://ahealthieryoucounseling.com
