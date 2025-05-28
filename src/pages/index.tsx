@@ -52,7 +52,7 @@ const useSchemaData = () => {
   return useMemo(() => {
     const baseUrl = typeof window !== 'undefined' 
       ? window.location.origin 
-      : "https://3000-5255a4b4-406b-41bc-bd05-ccf103217ba7.h1100.daytona.work";
+      : "https://ahealthieryoucounseling.com";
     
     const businessData: LocalBusinessData = {
       "@type": "LocalBusiness",
