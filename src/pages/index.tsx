@@ -29,10 +29,8 @@ const InsuranceSection = dynamic(() => import("@/components/home/InsuranceSectio
 const NewsletterSection = dynamic(() => import("@/components/home/NewsletterSection"));
 const PersonalizedResourcesSection = dynamic(() => import("@/components/home/PersonalizedResourcesSection"));
 const AssessmentSection = dynamic(() => import("@/components/home/AssessmentSection"));
-const TestimonialSection = dynamic(() => import("@/components/home/TestimonialSection"));
 const ClientTestimonials = dynamic(() => import("@/components/testimonials/ClientTestimonials"));
 const VideoIntroduction = dynamic(() => import("@/components/home/VideoIntroduction"));
-const VideoTestimonialSection = dynamic(() => import("@/components/testimonials/VideoTestimonialSection"));
 
 // SEO components - load with priority
 const SchemaMarkup = dynamic(() => import("@/components/seo/SchemaMarkup"));
@@ -148,37 +146,6 @@ const useTestimonialData = () => {
         datePublished: "2023-11-22"
       }
     ],
-    videoTestimonials: [
-      {
-        id: "testimonial1",
-        title: "Finding Hope Again",
-        description: "After struggling with depression for years, therapy with Kevin helped me rediscover joy and purpose in my life.",
-        thumbnailUrl: "https://images.unsplash.com/photo-1573497620053-ea5300f94f21?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80",
-        videoUrl: "#",
-        patientName: "Sarah M.",
-        patientAge: 34,
-        concern: "Depression"
-      },
-      {
-        id: "testimonial2",
-        title: "Managing Anxiety",
-        description: "The coping techniques I learned have transformed how I handle stress and anxiety in my daily life.",
-        thumbnailUrl: "https://images.unsplash.com/photo-1544717305-2782549b5136?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80",
-        videoUrl: "#",
-        patientName: "David K.",
-        patientAge: 29,
-        concern: "Anxiety"
-      },
-      {
-        id: "testimonial3",
-        title: "Embracing My Identity",
-        description: "The affirming environment helped me navigate my gender journey with confidence and support.",
-        thumbnailUrl: "https://images.unsplash.com/photo-1596075780750-81249df16d19?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80",
-        videoUrl: "#",
-        patientName: "Alex T.",
-        concern: "Gender Identity"
-      }
-    ],
     clientTestimonials: [
       {
         id: "1",
@@ -221,7 +188,7 @@ const useTestimonialData = () => {
 
 const HomePage = memo(function HomePage() {
   const { businessData, websiteData, therapistData, baseUrl } = useSchemaData();
-  const { reviews, videoTestimonials, clientTestimonials } = useTestimonialData();
+  const { reviews, clientTestimonials } = useTestimonialData();
 
   const siteMapData = useMemo(() => ({
     domain: baseUrl,
@@ -290,11 +257,9 @@ const HomePage = memo(function HomePage() {
           <About />
           
           <ClientTestimonials testimonials={clientTestimonials} />
-          <VideoTestimonialSection testimonials={videoTestimonials} />
           
           <AssessmentSection />
           <ClientJourney />
-          <TestimonialSection />
           
           <BlogPreview />
           <FAQ />
