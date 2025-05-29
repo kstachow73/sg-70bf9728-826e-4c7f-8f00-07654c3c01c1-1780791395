@@ -54,6 +54,9 @@ const SEOMigrationAssistant = dynamic(() => import("@/components/migration/SEOMi
 const WordPressMigrationChecklist = dynamic(() => import("@/components/migration/WordPressMigrationChecklist"), { ssr: false });
 const WordPressHostingGuide = dynamic(() => import("@/components/migration/WordPressHostingGuide"), { ssr: false });
 const WordPressMaintenanceGuide = dynamic(() => import("@/components/migration/WordPressMaintenanceGuide"), { ssr: false });
+const WordPressClientCommunicationGuide = dynamic(() => import("@/components/migration/WordPressClientCommunicationGuide"), { ssr: false });
+const WordPressBudgetCalculator = dynamic(() => import("@/components/migration/WordPressBudgetCalculator"), { ssr: false });
+const WordPressPostMigrationOptimizer = dynamic(() => import("@/components/migration/WordPressPostMigrationOptimizer"), { ssr: false });
 
 // SEO components - load with priority
 const SchemaMarkup = dynamic(() => import("@/components/seo/SchemaMarkup"));
@@ -593,6 +596,9 @@ const HomePage = memo(function HomePage() {
                 <WordPressMigrationChecklist />
                 <WordPressHostingGuide />
                 <WordPressMaintenanceGuide />
+                <WordPressClientCommunicationGuide />
+                <WordPressBudgetCalculator />
+                <WordPressPostMigrationOptimizer />
               </div>
 
               <div className="mt-12 text-center">
@@ -625,15 +631,16 @@ const HomePage = memo(function HomePage() {
                           3
                         </div>
                         <div>
-                          <h4 className="font-semibold text-gray-900">Go Live</h4>
-                          <p className="text-sm text-gray-600">Apply theme customizations and redirects - your WordPress site is ready!</p>
+                          <h4 className="font-semibold text-gray-900">Go Live & Optimize</h4>
+                          <p className="text-sm text-gray-600">Apply theme customizations, set up redirects, and optimize for peak performance!</p>
                         </div>
                       </div>
                     </div>
                     <div className="mt-6 p-4 bg-white rounded-lg border border-green-200">
                       <p className="text-sm text-gray-700">
                         <strong>✨ Pro Tip:</strong> This migration toolkit preserves 100% of your current functionality, 
-                        SEO rankings, and design while giving you the flexibility of WordPress. No data loss, no downtime!
+                        SEO rankings, and design while giving you the flexibility of WordPress. No data loss, no downtime, 
+                        and enhanced performance guaranteed!
                       </p>
                     </div>
                   </CardContent>
