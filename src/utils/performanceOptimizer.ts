@@ -36,7 +36,7 @@ export const useDebounce = <T extends (...args: any[]) => any>(
         callbackRef.current(...args);
       }, delay);
     }) as T,
-    [delay] // Fixed: Only include delay in dependencies, callback handled via ref
+    [delay] // Only delay in dependencies, callback handled via ref
   );
 };
 
@@ -60,7 +60,7 @@ export const useThrottle = <T extends (...args: any[]) => any>(
         lastRun.current = Date.now();
       }
     }) as T,
-    [delay] // Fixed: Only include delay in dependencies, callback handled via ref
+    [delay] // Only delay in dependencies, callback handled via ref
   );
 };
 
