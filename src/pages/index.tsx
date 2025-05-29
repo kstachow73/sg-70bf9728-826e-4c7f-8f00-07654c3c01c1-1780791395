@@ -44,6 +44,7 @@ const VideoIntroduction = dynamic(() => import("@/components/home/VideoIntroduct
 const ProgressiveFormSystem = dynamic(() => import("@/components/forms/ProgressiveFormSystem"), { ssr: false });
 const MicroInteractionSystem = dynamic(() => import("@/components/interactions/MicroInteractionSystem"), { ssr: false });
 const AdvancedConversionTracking = dynamic(() => import("@/components/analytics/AdvancedConversionTracking"), { ssr: false });
+const WordPressMigrationExporter = dynamic(() => import("@/components/migration/WordPressMigrationExporter"), { ssr: false });
 
 // SEO components - load with priority
 const SchemaMarkup = dynamic(() => import("@/components/seo/SchemaMarkup"));
@@ -483,6 +484,22 @@ const HomePage = memo(function HomePage() {
                   Experience the Difference
                 </InteractiveButton>
               </div>
+            </div>
+          </section>
+
+          {/* WordPress Migration Helper Section */}
+          <section className="py-16 bg-blue-50">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div className="text-center mb-12">
+                <h2 className="text-3xl font-bold text-gray-900 mb-4">
+                  WordPress Migration Tools
+                </h2>
+                <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+                  Export all content and structure for easy WordPress conversion
+                </p>
+              </div>
+              
+              <WordPressMigrationExporter />
             </div>
           </section>
         </main>
