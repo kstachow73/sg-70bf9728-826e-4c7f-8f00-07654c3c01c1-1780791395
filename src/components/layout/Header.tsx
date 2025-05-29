@@ -1,5 +1,5 @@
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Menu, X, Phone, Calendar, ChevronDown } from 'lucide-react';
@@ -16,22 +16,37 @@ export default function Header() {
         setIsScrolled(window.scrollY > 10);
       };
 
-      window.addEventListener('scroll', handleScroll);
+      window.addEventListener('scroll', handleScroll, { passive: true });
       return () => window.removeEventListener('scroll', handleScroll);
     }
   }, []);
 
-  const handlePhoneClick = () => {
+  const handlePhoneClick = useCallback(() => {
     if (typeof window !== 'undefined') {
       window.location.href = 'tel:8662272708';
     }
-  };
+  }, []);
 
-  const handleScheduleClick = () => {
+  const handleScheduleClick = useCallback(() => {
     if (typeof window !== 'undefined') {
-      window.open('https://ahealthieryoucounselingcenter.clientsecure.me', '_blank');
+      window.open('https://ahealthieryoucounselingcenter.clientsecure.me', '_blank', 'noopener,noreferrer');
     }
-  };
+  }, []);
+
+  const closeMenu = useCallback(() => {
+    setIsMenuOpen(false);
+  }, []);
+
+  const toggleMenu = useCallback(() => {
+    setIsMenuOpen(prev => !prev);
+  }, []);
+
+  // Enhanced keyboard navigation
+  const handleKeyDown = useCallback((event: React.KeyboardEvent) => {
+    if (event.key === 'Escape' && isMenuOpen) {
+      setIsMenuOpen(false);
+    }
+  }, [isMenuOpen]);
 
   const mainNavigationItems = [
     { href: '/', label: 'Home' },
@@ -61,18 +76,28 @@ export default function Header() {
   ];
 
   return (
-    <header className={`fixed left-0 right-0 z-40 transition-all duration-300 ${
-      isScrolled ? 'bg-white/95 backdrop-blur-sm shadow-md' : 'bg-white'
-    }`} style={{ top: '120px' }}>
+    <header 
+      className={`fixed left-0 right-0 z-40 transition-all duration-300 ${
+        isScrolled ? 'bg-white/95 backdrop-blur-sm shadow-md' : 'bg-white'
+      }`} 
+      style={{ top: '120px' }}
+      role="banner"
+      onKeyDown={handleKeyDown}
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
           {/* Desktop Navigation */}
-          <nav className="hidden lg:flex items-center space-x-6">
+          <nav 
+            className="hidden lg:flex items-center space-x-6" 
+            role="navigation" 
+            aria-label="Main navigation"
+          >
             {mainNavigationItems.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
-                className="text-sage-700 hover:text-sage-900 font-medium transition-colors text-sm whitespace-nowrap"
+                className="text-sage-700 hover:text-sage-900 focus:text-sage-900 font-medium transition-colors text-sm whitespace-nowrap focus:outline-none focus:ring-2 focus:ring-sage-500 focus:ring-offset-2 rounded-sm px-2 py-1"
+                aria-label={`Navigate to ${item.label}`}
               >
                 {item.label}
               </Link>
@@ -80,17 +105,27 @@ export default function Header() {
             
             {/* More Dropdown */}
             <div className="relative group">
-              <button className="flex items-center text-sage-700 hover:text-sage-900 font-medium transition-colors text-sm">
+              <button 
+                className="flex items-center text-sage-700 hover:text-sage-900 focus:text-sage-900 font-medium transition-colors text-sm focus:outline-none focus:ring-2 focus:ring-sage-500 focus:ring-offset-2 rounded-sm px-2 py-1"
+                aria-expanded="false"
+                aria-haspopup="true"
+                aria-label="More navigation options"
+              >
                 More
-                <ChevronDown className="ml-1 h-4 w-4" />
+                <ChevronDown className="ml-1 h-4 w-4" aria-hidden="true" />
               </button>
-              <div className="absolute top-full left-0 mt-2 w-64 bg-white rounded-md shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50 border border-sage-100">
+              <div 
+                className="absolute top-full left-0 mt-2 w-64 bg-white rounded-md shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible transition-all duration-200 z-50 border border-sage-100"
+                role="menu"
+                aria-label="Additional navigation options"
+              >
                 <div className="py-2 max-h-96 overflow-y-auto">
                   {moreMenuItems.map((item) => (
                     <Link
                       key={item.href}
                       href={item.href}
-                      className="block px-4 py-2 text-sm text-sage-700 hover:bg-sage-50 hover:text-sage-900 transition-colors"
+                      className="block px-4 py-2 text-sm text-sage-700 hover:bg-sage-50 hover:text-sage-900 focus:bg-sage-50 focus:text-sage-900 transition-colors focus:outline-none"
+                      role="menuitem"
                     >
                       {item.label}
                     </Link>
@@ -106,17 +141,19 @@ export default function Header() {
               variant="outline"
               size="sm"
               onClick={handlePhoneClick}
-              className="border-sage-300 text-sage-700 hover:bg-sage-50 h-10 px-4"
+              className="border-sage-300 text-sage-700 hover:bg-sage-50 focus:bg-sage-50 h-10 px-4 focus:outline-none focus:ring-2 focus:ring-sage-500 focus:ring-offset-2"
+              aria-label="Call us at 866-227-2708"
             >
-              <Phone className="h-4 w-4 mr-2" />
+              <Phone className="h-4 w-4 mr-2" aria-hidden="true" />
               (866) 227-2708
             </Button>
             <Button
               size="sm"
-              className="bg-sage-600 hover:bg-sage-700 text-white h-10 px-6"
+              className="bg-sage-600 hover:bg-sage-700 focus:bg-sage-700 text-white h-10 px-6 focus:outline-none focus:ring-2 focus:ring-sage-500 focus:ring-offset-2"
               onClick={handleScheduleClick}
+              aria-label="Schedule an appointment"
             >
-              <Calendar className="h-4 w-4 mr-2" />
+              <Calendar className="h-4 w-4 mr-2" aria-hidden="true" />
               Schedule
             </Button>
           </div>
@@ -127,25 +164,38 @@ export default function Header() {
             <Button
               variant="ghost"
               size="sm"
-              onClick={() => setIsMenuOpen(!isMenuOpen)}
-              className="h-10 w-10 p-0"
+              onClick={toggleMenu}
+              className="h-10 w-10 p-0 focus:outline-none focus:ring-2 focus:ring-sage-500 focus:ring-offset-2"
+              aria-expanded={isMenuOpen}
+              aria-controls="mobile-menu"
+              aria-label={isMenuOpen ? "Close menu" : "Open menu"}
             >
-              {isMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+              {isMenuOpen ? (
+                <X className="h-6 w-6" aria-hidden="true" />
+              ) : (
+                <Menu className="h-6 w-6" aria-hidden="true" />
+              )}
             </Button>
           </div>
         </div>
 
         {/* Mobile Navigation */}
         {isMenuOpen && (
-          <div className="lg:hidden">
+          <div 
+            className="lg:hidden" 
+            id="mobile-menu"
+            role="navigation"
+            aria-label="Mobile navigation"
+          >
             <div className="px-2 pt-2 pb-3 space-y-1 bg-white border-t border-sage-100 max-h-96 overflow-y-auto">
               {/* Main Navigation */}
               {mainNavigationItems.map((item) => (
                 <Link
                   key={item.href}
                   href={item.href}
-                  className="block px-3 py-3 text-sage-700 hover:text-sage-900 font-medium text-base border-b border-sage-50"
-                  onClick={() => setIsMenuOpen(false)}
+                  className="block px-3 py-3 text-sage-700 hover:text-sage-900 focus:text-sage-900 font-medium text-base border-b border-sage-50 focus:outline-none focus:ring-2 focus:ring-sage-500 focus:ring-offset-2 rounded-sm"
+                  onClick={closeMenu}
+                  aria-label={`Navigate to ${item.label}`}
                 >
                   {item.label}
                 </Link>
@@ -153,13 +203,15 @@ export default function Header() {
               
               {/* Additional Pages */}
               <div className="border-t border-sage-200 pt-2 mt-2">
-                <p className="px-3 py-2 text-sm font-semibold text-sage-900 uppercase tracking-wide">More Pages</p>
+                <p className="px-3 py-2 text-sm font-semibold text-sage-900 uppercase tracking-wide">
+                  More Pages
+                </p>
                 {moreMenuItems.map((item) => (
                   <Link
                     key={item.href}
                     href={item.href}
-                    className="block px-3 py-2 text-sage-700 hover:text-sage-900 text-sm"
-                    onClick={() => setIsMenuOpen(false)}
+                    className="block px-3 py-2 text-sage-700 hover:text-sage-900 focus:text-sage-900 text-sm focus:outline-none focus:ring-2 focus:ring-sage-500 focus:ring-offset-2 rounded-sm"
+                    onClick={closeMenu}
                   >
                     {item.label}
                   </Link>
@@ -171,24 +223,26 @@ export default function Header() {
                 <Button
                   variant="outline"
                   size="sm"
-                  className="w-full border-sage-300 text-sage-700 hover:bg-sage-50 h-12"
+                  className="w-full border-sage-300 text-sage-700 hover:bg-sage-50 focus:bg-sage-50 h-12 focus:outline-none focus:ring-2 focus:ring-sage-500 focus:ring-offset-2"
                   onClick={() => {
                     handlePhoneClick();
-                    setIsMenuOpen(false);
+                    closeMenu();
                   }}
+                  aria-label="Call us at 866-227-2708"
                 >
-                  <Phone className="h-4 w-4 mr-2" />
+                  <Phone className="h-4 w-4 mr-2" aria-hidden="true" />
                   Call (866) 227-2708
                 </Button>
                 <Button
                   size="sm"
-                  className="w-full bg-sage-600 hover:bg-sage-700 text-white h-12"
+                  className="w-full bg-sage-600 hover:bg-sage-700 focus:bg-sage-700 text-white h-12 focus:outline-none focus:ring-2 focus:ring-sage-500 focus:ring-offset-2"
                   onClick={() => {
                     handleScheduleClick();
-                    setIsMenuOpen(false);
+                    closeMenu();
                   }}
+                  aria-label="Schedule an appointment"
                 >
-                  <Calendar className="h-4 w-4 mr-2" />
+                  <Calendar className="h-4 w-4 mr-2" aria-hidden="true" />
                   Schedule Appointment
                 </Button>
               </div>
