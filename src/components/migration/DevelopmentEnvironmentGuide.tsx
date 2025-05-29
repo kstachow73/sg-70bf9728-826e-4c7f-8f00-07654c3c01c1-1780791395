@@ -433,7 +433,8 @@ done
 # Run PHP CodeSniffer
 if [ -f vendor/bin/phpcs ]; then
     echo "Running PHP CodeSniffer..."
-    vendor/bin/phpcs --standard=WordPress --extensions=php $(git diff --cached --name-only --diff-filter=ACM | grep '\.php$' | tr '\n' ' ')
+    vendor/bin/phpcs --standard=WordPress --extensions=php $(git diff --cached --name-only --diff-filter=ACM | grep '\.php$' | tr '
+' ' ')
     if [ $? -ne 0 ]; then
         echo "PHP CodeSniffer found issues"
         exit 1
@@ -443,7 +444,8 @@ fi
 # Run ESLint
 if [ -f node_modules/.bin/eslint ]; then
     echo "Running ESLint..."
-    node_modules/.bin/eslint $(git diff --cached --name-only --diff-filter=ACM | grep '\.js$' | tr '\n' ' ')
+    node_modules/.bin/eslint $(git diff --cached --name-only --diff-filter=ACM | grep '\.js$' | tr '
+' ' ')
     if [ $? -ne 0 ]; then
         echo "ESLint found issues"
         exit 1
@@ -886,7 +888,7 @@ npm run lint:css
                     <li>Set up Git workflow with hooks and branching strategy</li>
                     <li>Configure testing frameworks (PHPUnit, Jest, Cypress)</li>
                     <li>Create your first WordPress theme or plugin</li>
-                    <li>Set up continuous integration with GitHub Actions</li>
+                    <li>Set up continuous integration with your preferred CI service</li>
                   </ol>
                 </div>
               </div>
