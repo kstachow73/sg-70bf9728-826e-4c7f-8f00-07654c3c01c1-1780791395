@@ -30,7 +30,7 @@ interface SecurityConfig {
   };
 }
 
-export default function SecurityHardeningGuide() {
+const SecurityHardeningGuide = () => {
   const [securityConfig, setSecurityConfig] = useState<SecurityConfig | null>(null);
   const [isGenerating, setIsGenerating] = useState(false);
 
@@ -1045,8 +1045,98 @@ add_action('after_setup_theme', 'apply_therapy_security_config');
               </TabsContent>
             </Tabs>
           )}
+
+        <div className="mt-8 border-t pt-6">
+          <h3 className="text-xl font-semibold mb-4">Security Checklist</h3>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="bg-gray-50 p-4 rounded-lg border border-gray-200">
+              <h4 className="font-medium text-lg mb-2">Before Launch</h4>
+              <ul className="space-y-1 list-disc pl-5">
+                <li>Update WordPress core to latest version</li>
+                <li>Install and configure security plugin</li>
+                <li>Change default admin username</li>
+                <li>Set strong passwords for all users</li>
+                <li>Enable two-factor authentication</li>
+                <li>Configure SSL/HTTPS</li>
+                <li>Set proper file permissions</li>
+                <li>Change database table prefix</li>
+                <li>Disable file editing in admin</li>
+                <li>Remove unused plugins and themes</li>
+                <li>Configure security headers</li>
+                <li>Set up automated backups</li>
+              </ul>
+            </div>
+            
+            <div className="bg-gray-50 p-4 rounded-lg border border-gray-200">
+              <h4 className="font-medium text-lg mb-2">Regular Maintenance</h4>
+              <ul className="space-y-1 list-disc pl-5">
+                <li>Update plugins, themes, and core regularly</li>
+                <li>Monitor security logs weekly</li>
+                <li>Review user accounts monthly</li>
+                <li>Test backup restoration quarterly</li>
+                <li>Scan for malware regularly</li>
+                <li>Review and update passwords</li>
+                <li>Monitor failed login attempts</li>
+                <li>Check file integrity</li>
+                <li>Review security plugin reports</li>
+                <li>Update security configurations</li>
+                <li>Audit plugin and theme code</li>
+                <li>Review server access logs</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div className="mt-8 border-t pt-6">
+          <h3 className="text-xl font-semibold mb-4">Emergency Response Plan</h3>
+          <div className="bg-red-50 p-4 rounded-lg border border-red-200">
+            <h4 className="font-medium text-lg mb-2 text-red-800">If Your Site is Compromised</h4>
+            <ol className="space-y-2 list-decimal pl-5 text-sm">
+              <li><strong>Immediate Actions:</strong>
+                <ul className="list-disc pl-5 mt-1">
+                  <li>Change all passwords (WordPress, hosting, FTP, database)</li>
+                  <li>Update all plugins, themes, and WordPress core</li>
+                  <li>Scan for malware using security plugins</li>
+                  <li>Check recent file modifications</li>
+                </ul>
+              </li>
+              <li><strong>Investigation:</strong>
+                <ul className="list-disc pl-5 mt-1">
+                  <li>Review access logs for suspicious activity</li>
+                  <li>Check for unauthorized admin users</li>
+                  <li>Examine recent plugin/theme installations</li>
+                  <li>Look for modified core files</li>
+                </ul>
+              </li>
+              <li><strong>Cleanup:</strong>
+                <ul className="list-disc pl-5 mt-1">
+                  <li>Remove malicious files and code</li>
+                  <li>Restore from clean backup if necessary</li>
+                  <li>Reinstall WordPress core files</li>
+                  <li>Update all security configurations</li>
+                </ul>
+              </li>
+              <li><strong>Prevention:</strong>
+                <ul className="list-disc pl-5 mt-1">
+                  <li>Implement additional security measures</li>
+                  <li>Monitor site more closely</li>
+                  <li>Consider professional security audit</li>
+                  <li>Document the incident for future reference</li>
+                </ul>
+              </li>
+            </ol>
+          </div>
+        </div>
+
+        <div className="mt-8 flex justify-end">
+          <Button className="flex items-center gap-2">
+            <Download className="w-4 h-4" />
+            Download Security Guide PDF
+          </Button>
         </div>
       </CardContent>
     </Card>
   );
-}
+};
+
+export default SecurityHardeningGuide;
