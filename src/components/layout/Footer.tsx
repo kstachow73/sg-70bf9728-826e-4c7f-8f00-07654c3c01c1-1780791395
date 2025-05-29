@@ -9,6 +9,7 @@ import { useEffect, useState } from "react";
 export default function Footer() {
   const [currentYear, setCurrentYear] = useState(2024);
   const googleMapsApiKey = process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY || "";
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://ahealthieryoucounseling.com";
 
   useEffect(() => {
     setCurrentYear(new Date().getFullYear());
@@ -214,7 +215,7 @@ export default function Footer() {
               address: "10751 S. Saginaw Street, Suite L, Grand Blanc, MI 48439",
               phone: "(866) 227-2708",
               hours: "Mon-Fri: 9:00 AM - 5:00 PM",
-              website: "https://3000-5255a4b4-406b-41bc-bd05-ccf103217ba7.h1100.daytona.work"
+              website: siteUrl
             }}
           />
         </div>
