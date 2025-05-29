@@ -252,21 +252,17 @@ const HomePage = memo(function HomePage() {
         <main id="main-content" role="main">
           <Hero />
           <VideoIntroduction />
-          <TrustBadges />
           <Services />
           <About />
-          
-          <ClientTestimonials testimonials={clientTestimonials} />
-          
           <AssessmentSection />
-          <ClientJourney />
-          
-          <BlogPreview />
-          <FAQ />
-          <PersonalizedResourcesSection />
-          <ResourcesPreview />
-          <NewsletterSection />
+          <TrustBadges />
+          <ClientTestimonials testimonials={clientTestimonials} />
           <InsuranceSection />
+          <ClientJourney />
+          <FAQ />
+          <ResourcesPreview />
+          <BlogPreview />
+          <NewsletterSection />
           <Contact />
         </main>
         
