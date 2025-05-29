@@ -51,6 +51,10 @@ const DatabaseMigrationHelper = dynamic(() => import("@/components/migration/Dat
 const PluginRecommendationEngine = dynamic(() => import("@/components/migration/PluginRecommendationEngine"), { ssr: false });
 const WordPressThemeCustomizer = dynamic(() => import("@/components/migration/WordPressThemeCustomizer"), { ssr: false });
 const SEOMigrationAssistant = dynamic(() => import("@/components/migration/SEOMigrationAssistant"), { ssr: false });
+const FormHandlingConverter = dynamic(() => import("@/components/migration/FormHandlingConverter"), { ssr: false });
+const AnalyticsMigrationTool = dynamic(() => import("@/components/migration/AnalyticsMigrationTool"), { ssr: false });
+const PerformanceOptimizationHelper = dynamic(() => import("@/components/migration/PerformanceOptimizationHelper"), { ssr: false });
+const DevelopmentEnvironmentGuide = dynamic(() => import("@/components/migration/DevelopmentEnvironmentGuide"), { ssr: false });
 const WordPressMigrationChecklist = dynamic(() => import("@/components/migration/WordPressMigrationChecklist"), { ssr: false });
 const WordPressHostingGuide = dynamic(() => import("@/components/migration/WordPressHostingGuide"), { ssr: false });
 const WordPressMaintenanceGuide = dynamic(() => import("@/components/migration/WordPressMaintenanceGuide"), { ssr: false });
@@ -593,6 +597,10 @@ const HomePage = memo(function HomePage() {
                 <PluginRecommendationEngine />
                 <WordPressThemeCustomizer />
                 <SEOMigrationAssistant />
+                <FormHandlingConverter />
+                <AnalyticsMigrationTool />
+                <PerformanceOptimizationHelper />
+                <DevelopmentEnvironmentGuide />
                 <WordPressMigrationChecklist />
                 <WordPressHostingGuide />
                 <WordPressMaintenanceGuide />
