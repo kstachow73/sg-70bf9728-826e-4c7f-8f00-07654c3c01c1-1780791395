@@ -526,6 +526,26 @@
   animation: rainbow-animation 6s linear infinite;
 }
 
+/* Rainbow animate class for footer */
+.rainbow-animate {
+  background: linear-gradient(
+    90deg,
+    #ff0000 0%,
+    #ff9900 10%,
+    #ffff00 20%,
+    #33cc33 30%,
+    #3399ff 40%,
+    #9933ff 50%,
+    #ff0000 60%,
+    #ff9900 70%,
+    #ffff00 80%,
+    #33cc33 90%,
+    #3399ff 100%
+  );
+  background-size: 200% 100%;
+  animation: rainbow-animation 6s linear infinite;
+}
+
 @keyframes rainbow-animation {
   0% { background-position: 0% 50%; }
   100% { background-position: 200% 50%; }
