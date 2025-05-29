@@ -244,7 +244,7 @@ export default function ProgressiveFormSystem() {
 
   const nextStep = useCallback(async () => {
     const fieldsToValidate = currentStepData.fields;
-    const isValid = await trigger(fieldsToValidate);
+    const isValid = await trigger(fieldsToValidate as any);
     
     if (isValid && currentStep < formSteps.length - 1) {
       setCompletedSteps(prev => [...new Set([...prev, currentStep])]);
@@ -280,16 +280,20 @@ export default function ProgressiveFormSystem() {
   useEffect(() => {
     const saved = localStorage.getItem("progressiveForm");
     if (saved) {
-      const parsedData = JSON.parse(saved);
-      setFormData(parsedData);
-      Object.entries(parsedData).forEach(([key, value]) => {
-        setValue(key as keyof FormData, value);
-      });
+      try {
+        const parsedData = JSON.parse(saved);
+        setFormData(parsedData);
+        Object.entries(parsedData).forEach(([key, value]) => {
+          setValue(key as keyof FormData, value as any);
+        });
+      } catch (error) {
+        console.error("Error parsing saved form data:", error);
+      }
     }
   }, [setValue]);
 
   const renderField = (field: keyof FormData) => {
-    const error = errors[field]?.message;
+    const error = errors[field]?.message as string | undefined;
     const value = watchedValues[field];
     const isFieldValid = !error && value;
 
@@ -337,7 +341,7 @@ export default function ProgressiveFormSystem() {
                   />
                   <SmartSuggestions
                     field="email"
-                    value={value || ""}
+                    value={fieldProps.value || ""}
                     onSuggestion={(suggestion) => setValue("email", suggestion)}
                   />
                   <FieldValidation field="email" value={value} error={error} isValid={isFieldValid} />
@@ -365,7 +369,7 @@ export default function ProgressiveFormSystem() {
                   />
                   <SmartSuggestions
                     field="phone"
-                    value={value || ""}
+                    value={fieldProps.value || ""}
                     onSuggestion={(suggestion) => setValue("phone", suggestion)}
                   />
                   <FieldValidation field="phone" value={value} error={error} isValid={isFieldValid} />
@@ -420,7 +424,7 @@ export default function ProgressiveFormSystem() {
                     <div key={concern} className="flex items-center space-x-2">
                       <Checkbox
                         id={concern}
-                        checked={fieldProps.value?.includes(concern) || false}
+                        checked={(fieldProps.value || []).includes(concern)}
                         onCheckedChange={(checked) => {
                           const current = fieldProps.value || [];
                           if (checked) {
@@ -473,7 +477,7 @@ export default function ProgressiveFormSystem() {
               control={control}
               render={({ field: fieldProps }) => (
                 <RadioGroup
-                  value={fieldProps.value?.toString()}
+                  value={fieldProps.value !== undefined ? String(fieldProps.value) : undefined}
                   onValueChange={(value) => fieldProps.onChange(value === "true")}
                   className="flex gap-6"
                 >
@@ -539,7 +543,7 @@ export default function ProgressiveFormSystem() {
                 <div className="flex items-start space-x-2">
                   <Checkbox
                     id="consent"
-                    checked={fieldProps.value || false}
+                    checked={!!fieldProps.value}
                     onCheckedChange={fieldProps.onChange}
                   />
                   <Label htmlFor="consent" className="text-sm leading-relaxed">
