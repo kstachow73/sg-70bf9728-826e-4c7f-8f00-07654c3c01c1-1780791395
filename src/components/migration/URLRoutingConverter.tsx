@@ -1,426 +1,538 @@
 
-import React, { useState, useCallback } from 'react';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { Badge } from '@/components/ui/badge';
-import { Route, Download, Link, ArrowRight } from 'lucide-react';
+import React, { useState, useCallback } from "react";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { Alert, AlertDescription } from "@/components/ui/alert";
+import { Badge } from "@/components/ui/badge";
+import { Download, Copy, Check, Code, FileText, RefreshCw } from "lucide-react";
 
-export default function URLRoutingConverter() {
-  const [routeMapping, setRouteMapping] = useState<any[]>([]);
-  const [redirectRules, setRedirectRules] = useState<string>('');
-  const [isGenerating, setIsGenerating] = useState(false);
+const URLRoutingConverter: React.FC = () => {
+  const [nextjsRoutes, setNextjsRoutes] = useState<string[]>([
+    "/",
+    "/about",
+    "/services",
+    "/services/depression-anxiety",
+    "/services/transgender-care",
+    "/telehealth",
+    "/therapy-approaches",
+    "/resources",
+    "/resources/michigan",
+    "/blog",
+    "/blog/[slug]",
+    "/blog/category/[category]",
+    "/blog/tag/[tag]",
+    "/insurance-fees",
+    "/new-clients",
+    "/faq",
+    "/mental-health-assessments",
+    "/contact",
+    "/privacy-policy",
+    "/terms-of-service"
+  ]);
 
-  const generateRouteMapping = useCallback(async () => {
-    setIsGenerating(true);
+  const [customRoutes, setCustomRoutes] = useState<string>("");
+  const [copiedFiles, setCopiedFiles] = useState<Set<string>>(new Set());
+  const [generatedCode, setGeneratedCode] = useState<{[key: string]: string}>({});
+
+  const addCustomRoute = useCallback(() => {
+    if (customRoutes.trim()) {
+      const routes = customRoutes.split("\n").filter(route => route.trim());
+      setNextjsRoutes(prev => [...prev, ...routes]);
+      setCustomRoutes("");
+    }
+  }, [customRoutes]);
+
+  const generateWordPressRewriteRules = useCallback(() => {
+    let rules = `<?php
+/**
+ * Custom rewrite rules for WordPress to match Next.js routing
+ * Add this code to your theme's functions.php file
+ */
+
+function nextjs_to_wordpress_rewrites() {
+  // Flush rewrite rules on theme activation
+  global $wp_rewrite;
+  
+  // Basic static pages
+`;
+
+    // Process static routes
+    const staticRoutes = nextjsRoutes.filter(route => !route.includes("["));
+    staticRoutes.forEach(route => {
+      if (route === "/") return; // Skip homepage
+      
+      const routeSlug = route.substring(1).replace(/\//g, "_");
+      const routePath = route.substring(1);
+      
+      rules += `  // ${route} route\n`;
+      rules += `  add_rewrite_rule('^${routePath}/?$', 'index.php?pagename=${routeSlug}', 'top');\n\n`;
+    });
+
+    // Process dynamic routes
+    const dynamicRoutes = nextjsRoutes.filter(route => route.includes("["));
+    if (dynamicRoutes.length > 0) {
+      rules += `  // Dynamic routes\n`;
+      
+      dynamicRoutes.forEach(route => {
+        const parts = route.split("/");
+        const wpRoute = parts.map(part => {
+          if (part.startsWith("[") && part.endsWith("]")) {
+            const paramName = part.substring(1, part.length - 1);
+            return `([^/]+)`;
+          }
+          return part;
+        }).join("/").substring(1);
+        
+        const paramNames = parts
+          .filter(part => part.startsWith("[") && part.endsWith("]"))
+          .map(part => part.substring(1, part.length - 1));
+        
+        const queryVars = paramNames.map((param, index) => `&${param}=$matches[${index + 1}]`).join("");
+        const baseSlug = route.split("/").filter(part => !part.startsWith("["))[1] || "page";
+        
+        rules += `  // ${route} route\n`;
+        rules += `  add_rewrite_rule('^${wpRoute}/?$', 'index.php?pagename=${baseSlug}${queryVars}', 'top');\n\n`;
+      });
+      
+      // Register query vars
+      rules += `  // Register custom query vars\n`;
+      rules += `  function custom_query_vars($vars) {\n`;
+      const allParams = new Set<string>();
+      dynamicRoutes.forEach(route => {
+        const paramNames = route.split("/")
+          .filter(part => part.startsWith("[") && part.endsWith("]"))
+          .map(part => part.substring(1, part.length - 1));
+        
+        paramNames.forEach(param => allParams.add(param));
+      });
+      
+      Array.from(allParams).forEach(param => {
+        rules += `    $vars[] = '${param}';\n`;
+      });
+      
+      rules += `    return $vars;\n`;
+      rules += `  }\n`;
+      rules += `  add_filter('query_vars', 'custom_query_vars');\n`;
+    }
     
-    const nextJSRoutes = [
-      { path: '/', component: 'pages/index.tsx', wpEquivalent: 'Front Page' },
-      { path: '/about', component: 'pages/about.tsx', wpEquivalent: 'page-about.php' },
-      { path: '/services', component: 'pages/services.tsx', wpEquivalent: 'page-services.php' },
-      { path: '/services/depression-anxiety', component: 'pages/services/depression-anxiety.tsx', wpEquivalent: 'page-depression-anxiety.php' },
-      { path: '/services/transgender-care', component: 'pages/services/transgender-care.tsx', wpEquivalent: 'page-transgender-care.php' },
-      { path: '/blog', component: 'pages/blog.tsx', wpEquivalent: 'index.php (blog)' },
-      { path: '/blog/[slug]', component: 'pages/blog/[slug].tsx', wpEquivalent: 'single.php' },
-      { path: '/blog/category/[category]', component: 'pages/blog/category/[category].tsx', wpEquivalent: 'category.php' },
-      { path: '/contact', component: 'pages/contact.tsx', wpEquivalent: 'page-contact.php' },
-      { path: '/resources', component: 'pages/resources.tsx', wpEquivalent: 'page-resources.php' },
-      { path: '/resources/michigan', component: 'pages/resources/michigan.tsx', wpEquivalent: 'page-michigan.php' }
-    ];
+    rules += `}\n`;
+    rules += `add_action('init', 'nextjs_to_wordpress_rewrites');\n`;
+    
+    // Template selection logic
+    rules += `
+/**
+ * Custom template selection based on URL parameters
+ */
+function custom_template_include($template) {
+  global $wp_query;
+  
+  // Check for dynamic parameters
+`;
 
-    const mapping = nextJSRoutes.map(route => ({
-      ...route,
-      wpSlug: route.path === '/' ? 'home' : route.path.replace(/^\//, '').replace(/\//g, '-'),
-      redirectRule: route.path.includes('[') ? 'Dynamic Route' : `Redirect 301 ${route.path} ${route.path}`,
-      templateHierarchy: getTemplateHierarchy(route.path)
-    }));
+    const allParams = new Set<string>();
+    nextjsRoutes
+      .filter(route => route.includes("["))
+      .forEach(route => {
+        const paramNames = route.split("/")
+          .filter(part => part.startsWith("[") && part.endsWith("]"))
+          .map(part => part.substring(1, part.length - 1));
+        
+        paramNames.forEach(param => allParams.add(param));
+      });
+    
+    Array.from(allParams).forEach(param => {
+      rules += `  $${param} = get_query_var('${param}', false);\n`;
+    });
+    
+    rules += `
+  // Example of template selection based on parameters
+  if (get_query_var('slug', false)) {
+    // Single blog post
+    $template = locate_template('single-post.php');
+  } elseif (get_query_var('category', false)) {
+    // Category archive
+    $template = locate_template('category.php');
+  } elseif (get_query_var('tag', false)) {
+    // Tag archive
+    $template = locate_template('tag.php');
+  }
+  
+  return $template;
+}
+add_filter('template_include', 'custom_template_include');
+`;
 
-    setRouteMapping(mapping);
-    generateRedirectRules(mapping);
-    setIsGenerating(false);
-  }, []);
+    return rules;
+  }, [nextjsRoutes]);
 
-  const getTemplateHierarchy = (path: string) => {
-    if (path === '/') return ['front-page.php', 'home.php', 'index.php'];
-    if (path.includes('/blog/[slug]')) return ['single-post.php', 'single.php', 'index.php'];
-    if (path.includes('/blog/category/')) return ['category-{slug}.php', 'category.php', 'archive.php', 'index.php'];
-    if (path.includes('/blog')) return ['home.php', 'index.php'];
-    return [`page-${path.replace(/^\//, '').replace(/\//g, '-')}.php`, 'page.php', 'index.php'];
-  };
+  const generateHtaccessRules = useCallback(() => {
+    let rules = `# WordPress .htaccess rules to handle Next.js-style routing
+# Add these rules to your .htaccess file
 
-  const generateRedirectRules = (mapping: any[]) => {
-    const htaccessRules = `# WordPress Migration Redirects
-# Generated on ${new Date().toISOString()}
-
+<IfModule mod_rewrite.c>
 RewriteEngine On
-
-# Redirect Next.js routes to WordPress equivalents
-${mapping.filter(route => !route.path.includes('[')).map(route => 
-  route.path === '/' 
-    ? '# Home page - no redirect needed'
-    : `Redirect 301 ${route.path} ${route.path}`
-).join('\n')}
-
-# Handle dynamic routes
-RewriteRule ^blog/([^/]+)/?$ /blog/$1 [R=301,L]
-RewriteRule ^blog/category/([^/]+)/?$ /blog/category/$1 [R=301,L]
-RewriteRule ^blog/tag/([^/]+)/?$ /blog/tag/$1 [R=301,L]
-
-# Ensure trailing slashes for consistency
-RewriteRule ^([^/]+)$ /$1/ [R=301,L]
-
-# WordPress standard rules
-RewriteRule ^index\.php$ - [L]
+RewriteBase /
+RewriteRule ^index\\.php$ - [L]
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
-RewriteRule . /index.php [L]`;
+RewriteRule . /index.php [L]
+</IfModule>
 
-    setRedirectRules(htaccessRules);
-  };
+# Additional rules for SPA-like behavior
+<IfModule mod_headers.c>
+  # Cache control for static assets
+  <FilesMatch "\\.(ico|pdf|jpg|jpeg|png|webp|gif|svg|js|css|woff|woff2|ttf|eot)$">
+    Header set Cache-Control "max-age=31536000, public"
+  </FilesMatch>
+  
+  # No cache for HTML files
+  <FilesMatch "\\.(html|htm|php)$">
+    Header set Cache-Control "no-cache, no-store, must-revalidate"
+    Header set Pragma "no-cache"
+    Header set Expires "0"
+  </FilesMatch>
+</IfModule>
+`;
+    return rules;
+  }, []);
 
-  const downloadRouteMapping = useCallback(() => {
-    const mappingData = {
-      metadata: {
-        title: 'Next.js to WordPress Route Mapping',
-        generatedDate: new Date().toISOString(),
-        totalRoutes: routeMapping.length
-      },
-      routeMapping,
-      htaccessRules: redirectRules,
-      wpRewriteRules: generateWPRewriteRules(),
-      implementation: {
-        steps: [
-          'Create WordPress pages for each route',
-          'Upload custom page templates',
-          'Configure permalink structure',
-          'Add .htaccess rules for redirects',
-          'Test all route mappings'
-        ]
+  const generateNginxConfig = useCallback(() => {
+    let config = `# Nginx configuration for WordPress with Next.js-style routing
+# Include this in your server block
+
+location / {
+  try_files $uri $uri/ /index.php?$args;
+}
+
+# Cache static assets
+location ~* \\.(ico|pdf|jpg|jpeg|png|webp|gif|svg|js|css|woff|woff2|ttf|eot)$ {
+  expires 1y;
+  add_header Cache-Control "public, max-age=31536000";
+  try_files $uri =404;
+}
+
+# PHP handling
+location ~ \\.php$ {
+  include snippets/fastcgi-php.conf;
+  fastcgi_pass unix:/var/run/php/php8.0-fpm.sock; # Adjust to your PHP version
+}
+
+# Deny access to hidden files
+location ~ /\\. {
+  deny all;
+}
+`;
+    return config;
+  }, []);
+
+  const generateRouteMap = useCallback(() => {
+    let map = `/**
+ * Next.js to WordPress Route Mapping
+ * This is a reference guide for your content migration
+ */
+
+const routeMapping = {
+`;
+
+    nextjsRoutes.forEach(route => {
+      if (route === "/") {
+        map += `  // Homepage\n`;
+        map += `  "${route}": "Front Page (Set in WordPress Settings)",\n\n`;
+        return;
       }
-    };
+      
+      if (route.includes("[")) {
+        // Dynamic route
+        const baseRoute = route.split("/").filter(part => !part.startsWith("["))[1] || "";
+        const paramNames = route.split("/")
+          .filter(part => part.startsWith("[") && part.endsWith("]"))
+          .map(part => part.substring(1, part.length - 1));
+        
+        map += `  // Dynamic route with parameters: ${paramNames.join(", ")}\n`;
+        
+        if (route.includes("/blog/[slug]")) {
+          map += `  "${route}": "Single Post Template (single.php or single-post.php)",\n\n`;
+        } else if (route.includes("/category/")) {
+          map += `  "${route}": "Category Archive Template (category.php)",\n\n`;
+        } else if (route.includes("/tag/")) {
+          map += `  "${route}": "Tag Archive Template (tag.php)",\n\n`;
+        } else {
+          map += `  "${route}": "Custom Template for ${baseRoute} with ${paramNames.join(", ")} parameter(s)",\n\n`;
+        }
+      } else {
+        // Static route
+        const routeSlug = route.substring(1).replace(/\//g, "_");
+        map += `  // Static page\n`;
+        map += `  "${route}": "WordPress Page with slug '${routeSlug}'",\n\n`;
+      }
+    });
 
-    const blob = new Blob([JSON.stringify(mappingData, null, 2)], { type: 'application/json' });
+    map += `};\n\n`;
+    map += `export default routeMapping;\n`;
+    
+    return map;
+  }, [nextjsRoutes]);
+
+  const generateAllFiles = useCallback(() => {
+    const files = {
+      "wordpress-rewrites.php": generateWordPressRewriteRules(),
+      ".htaccess": generateHtaccessRules(),
+      "nginx.conf": generateNginxConfig(),
+      "route-mapping.js": generateRouteMap()
+    };
+    
+    setGeneratedCode(files);
+    return files;
+  }, [generateWordPressRewriteRules, generateHtaccessRules, generateNginxConfig, generateRouteMap]);
+
+  const copyToClipboard = useCallback(async (text: string, fileName: string) => {
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopiedFiles(prev => new Set([...prev, fileName]));
+      setTimeout(() => {
+        setCopiedFiles(prev => {
+          const newSet = new Set(prev);
+          newSet.delete(fileName);
+          return newSet;
+        });
+      }, 2000);
+    } catch (err) {
+      console.error("Failed to copy text: ", err);
+    }
+  }, []);
+
+  const downloadFile = useCallback((content: string, fileName: string) => {
+    const blob = new Blob([content], { type: "text/plain" });
     const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
+    const a = document.createElement("a");
     a.href = url;
-    a.download = 'wordpress-route-mapping.json';
+    a.download = fileName;
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
     URL.revokeObjectURL(url);
-  }, [routeMapping, redirectRules]);
-
-  const generateWPRewriteRules = () => {
-    return `<?php
-// Custom rewrite rules for WordPress migration
-function ahycc_custom_rewrite_rules() {
-    // Services sub-pages
-    add_rewrite_rule(
-        '^services/depression-anxiety/?$',
-        'index.php?pagename=services-depression-anxiety',
-        'top'
-    );
-    
-    add_rewrite_rule(
-        '^services/transgender-care/?$',
-        'index.php?pagename=services-transgender-care',
-        'top'
-    );
-    
-    // Resources sub-pages
-    add_rewrite_rule(
-        '^resources/michigan/?$',
-        'index.php?pagename=resources-michigan',
-        'top'
-    );
-    
-    // Blog category and tag pages
-    add_rewrite_rule(
-        '^blog/category/([^/]+)/?$',
-        'index.php?category_name=$matches[1]',
-        'top'
-    );
-    
-    add_rewrite_rule(
-        '^blog/tag/([^/]+)/?$',
-        'index.php?tag=$matches[1]',
-        'top'
-    );
-}
-add_action('init', 'ahycc_custom_rewrite_rules');
-
-// Flush rewrite rules on theme activation
-function ahycc_flush_rewrite_rules() {
-    ahycc_custom_rewrite_rules();
-    flush_rewrite_rules();
-}
-register_activation_hook(__FILE__, 'ahycc_flush_rewrite_rules');
-?>`;
-  };
+  }, []);
 
   return (
     <Card className="w-full max-w-6xl mx-auto">
       <CardHeader>
-        <CardTitle className="flex items-center space-x-2">
-          <Route className="w-6 h-6 text-green-600" />
-          <span>URL Routing Converter</span>
+        <CardTitle className="flex items-center gap-2">
+          <Code className="w-6 h-6" />
+          Next.js to WordPress URL Routing Converter
         </CardTitle>
+        <p className="text-gray-600">
+          Convert your Next.js routing structure to WordPress-compatible URL patterns
+        </p>
       </CardHeader>
+
       <CardContent>
-        <Tabs defaultValue="mapping" className="w-full">
+        <Tabs defaultValue="routes" className="w-full">
           <TabsList className="grid w-full grid-cols-4">
-            <TabsTrigger value="mapping">Route Mapping</TabsTrigger>
-            <TabsTrigger value="redirects">Redirects</TabsTrigger>
-            <TabsTrigger value="templates">Templates</TabsTrigger>
-            <TabsTrigger value="implementation">Implementation</TabsTrigger>
+            <TabsTrigger value="routes">Routes</TabsTrigger>
+            <TabsTrigger value="wordpress">WordPress</TabsTrigger>
+            <TabsTrigger value="server">Server Config</TabsTrigger>
+            <TabsTrigger value="mapping">Route Map</TabsTrigger>
           </TabsList>
 
-          <TabsContent value="mapping" className="space-y-6">
-            <div className="text-center space-y-4">
-              <h3 className="text-xl font-semibold">Generate Route Mapping</h3>
-              <p className="text-gray-600">
-                Convert Next.js dynamic routes to WordPress URL structure
-              </p>
-              <Button 
-                onClick={generateRouteMapping}
-                disabled={isGenerating}
-                className="flex items-center space-x-2"
-                size="lg"
-              >
-                {isGenerating ? (
-                  <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
-                ) : (
-                  <Link className="w-4 h-4" />
-                )}
-                <span>{isGenerating ? 'Generating...' : 'Generate Route Mapping'}</span>
-              </Button>
-            </div>
+          <TabsContent value="routes" className="space-y-6">
+            <div className="space-y-4">
+              <div>
+                <h3 className="text-lg font-medium mb-2">Detected Next.js Routes</h3>
+                <div className="bg-gray-100 p-4 rounded-md">
+                  <div className="flex flex-wrap gap-2">
+                    {nextjsRoutes.map((route, index) => (
+                      <Badge key={index} variant="outline" className="text-sm">
+                        {route}
+                      </Badge>
+                    ))}
+                  </div>
+                </div>
+              </div>
 
-            {routeMapping.length > 0 && (
-              <div className="space-y-4">
-                <div className="flex justify-between items-center">
-                  <h3 className="text-lg font-semibold">Route Mapping Results</h3>
-                  <Button onClick={downloadRouteMapping} className="flex items-center space-x-2">
-                    <Download className="w-4 h-4" />
-                    <span>Download Mapping</span>
+              <div>
+                <h3 className="text-lg font-medium mb-2">Add Custom Routes</h3>
+                <div className="flex gap-2">
+                  <Textarea
+                    placeholder="Enter routes (one per line)"
+                    value={customRoutes}
+                    onChange={(e) => setCustomRoutes(e.target.value)}
+                    className="font-mono"
+                  />
+                </div>
+                <div className="mt-2">
+                  <Button onClick={addCustomRoute}>Add Routes</Button>
+                </div>
+              </div>
+
+              <Alert>
+                <AlertDescription>
+                  <p className="text-sm">
+                    <strong>Note:</strong> Static routes (like /about) will be mapped to WordPress pages.
+                    Dynamic routes (like /blog/[slug]) will require custom template handling.
+                  </p>
+                </AlertDescription>
+              </Alert>
+
+              <div className="flex justify-end">
+                <Button onClick={generateAllFiles} className="flex items-center gap-2">
+                  <RefreshCw className="w-4 h-4" />
+                  Generate Configuration Files
+                </Button>
+              </div>
+            </div>
+          </TabsContent>
+
+          <TabsContent value="wordpress" className="space-y-4">
+            <div>
+              <div className="flex justify-between items-center mb-2">
+                <h3 className="text-lg font-medium">WordPress Rewrite Rules</h3>
+                <div className="flex gap-2">
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={() => copyToClipboard(generateWordPressRewriteRules(), "wordpress-rewrites.php")}
+                  >
+                    {copiedFiles.has("wordpress-rewrites.php") ? (
+                      <Check className="w-4 h-4 mr-2" />
+                    ) : (
+                      <Copy className="w-4 h-4 mr-2" />
+                    )}
+                    Copy
+                  </Button>
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={() => downloadFile(generateWordPressRewriteRules(), "wordpress-rewrites.php")}
+                  >
+                    <Download className="w-4 h-4 mr-2" />
+                    Download
                   </Button>
                 </div>
-                
-                <div className="space-y-3">
-                  {routeMapping.map((route, index) => (
-                    <Card key={index}>
-                      <CardContent className="p-4">
-                        <div className="flex items-center justify-between">
-                          <div className="flex items-center space-x-4">
-                            <Badge variant="outline">{route.path}</Badge>
-                            <ArrowRight className="w-4 h-4 text-gray-400" />
-                            <Badge variant="secondary">{route.wpSlug}</Badge>
-                          </div>
-                          <Badge>{route.wpEquivalent}</Badge>
-                        </div>
-                        <div className="mt-2 text-sm text-gray-600">
-                          <strong>Component:</strong> {route.component}
-                        </div>
-                        <div className="mt-1 text-sm text-gray-600">
-                          <strong>Template Hierarchy:</strong> {route.templateHierarchy.join(' → ')}
-                        </div>
-                      </CardContent>
-                    </Card>
-                  ))}
+              </div>
+              <div className="bg-gray-100 p-4 rounded-md">
+                <pre className="text-xs overflow-auto max-h-96">
+                  {generateWordPressRewriteRules()}
+                </pre>
+              </div>
+              <p className="text-sm mt-2">
+                Add this code to your WordPress theme's functions.php file to handle Next.js-style routing.
+              </p>
+            </div>
+          </TabsContent>
+
+          <TabsContent value="server" className="space-y-6">
+            <div>
+              <div className="flex justify-between items-center mb-2">
+                <h3 className="text-lg font-medium">.htaccess Configuration</h3>
+                <div className="flex gap-2">
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={() => copyToClipboard(generateHtaccessRules(), ".htaccess")}
+                  >
+                    {copiedFiles.has(".htaccess") ? (
+                      <Check className="w-4 h-4 mr-2" />
+                    ) : (
+                      <Copy className="w-4 h-4 mr-2" />
+                    )}
+                    Copy
+                  </Button>
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={() => downloadFile(generateHtaccessRules(), ".htaccess")}
+                  >
+                    <Download className="w-4 h-4 mr-2" />
+                    Download
+                  </Button>
                 </div>
               </div>
-            )}
-          </TabsContent>
-
-          <TabsContent value="redirects" className="space-y-6">
-            <div className="space-y-4">
-              <h3 className="text-lg font-semibold">.htaccess Redirect Rules</h3>
-              
-              {redirectRules && (
-                <Card>
-                  <CardHeader>
-                    <CardTitle>Generated .htaccess Rules</CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <pre className="bg-gray-100 p-4 rounded-lg overflow-x-auto text-sm">
-                      <code>{redirectRules}</code>
-                    </pre>
-                  </CardContent>
-                </Card>
-              )}
-
-              <Card>
-                <CardHeader>
-                  <CardTitle>WordPress Rewrite Rules</CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <pre className="bg-gray-100 p-4 rounded-lg overflow-x-auto text-sm">
-                    <code>{generateWPRewriteRules()}</code>
-                  </pre>
-                </CardContent>
-              </Card>
-            </div>
-          </TabsContent>
-
-          <TabsContent value="templates" className="space-y-6">
-            <div className="space-y-4">
-              <h3 className="text-lg font-semibold">WordPress Template Files</h3>
-              
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <Card>
-                  <CardHeader>
-                    <CardTitle>Required Templates</CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <ul className="space-y-2 text-sm">
-                      <li>• index.php (fallback)</li>
-                      <li>• front-page.php (homepage)</li>
-                      <li>• page.php (static pages)</li>
-                      <li>• single.php (blog posts)</li>
-                      <li>• category.php (categories)</li>
-                      <li>• archive.php (archives)</li>
-                    </ul>
-                  </CardContent>
-                </Card>
-
-                <Card>
-                  <CardHeader>
-                    <CardTitle>Custom Page Templates</CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <ul className="space-y-2 text-sm">
-                      <li>• page-about.php</li>
-                      <li>• page-services.php</li>
-                      <li>• page-contact.php</li>
-                      <li>• page-resources.php</li>
-                      <li>• page-depression-anxiety.php</li>
-                      <li>• page-transgender-care.php</li>
-                    </ul>
-                  </CardContent>
-                </Card>
+              <div className="bg-gray-100 p-4 rounded-md">
+                <pre className="text-xs overflow-auto max-h-60">
+                  {generateHtaccessRules()}
+                </pre>
               </div>
+            </div>
 
-              <Card>
-                <CardHeader>
-                  <CardTitle>Template Hierarchy Explanation</CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <div className="space-y-3 text-sm">
-                    <div>
-                      <strong>Homepage:</strong> front-page.php → home.php → index.php
-                    </div>
-                    <div>
-                      <strong>Static Pages:</strong> page-{slug}.php → page-{id}.php → page.php → index.php
-                    </div>
-                    <div>
-                      <strong>Blog Posts:</strong> single-post.php → single.php → index.php
-                    </div>
-                    <div>
-                      <strong>Categories:</strong> category-{slug}.php → category-{id}.php → category.php → archive.php → index.php
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
+            <div>
+              <div className="flex justify-between items-center mb-2">
+                <h3 className="text-lg font-medium">Nginx Configuration</h3>
+                <div className="flex gap-2">
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={() => copyToClipboard(generateNginxConfig(), "nginx.conf")}
+                  >
+                    {copiedFiles.has("nginx.conf") ? (
+                      <Check className="w-4 h-4 mr-2" />
+                    ) : (
+                      <Copy className="w-4 h-4 mr-2" />
+                    )}
+                    Copy
+                  </Button>
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={() => downloadFile(generateNginxConfig(), "nginx.conf")}
+                  >
+                    <Download className="w-4 h-4 mr-2" />
+                    Download
+                  </Button>
+                </div>
+              </div>
+              <div className="bg-gray-100 p-4 rounded-md">
+                <pre className="text-xs overflow-auto max-h-60">
+                  {generateNginxConfig()}
+                </pre>
+              </div>
             </div>
           </TabsContent>
 
-          <TabsContent value="implementation" className="space-y-6">
-            <div className="space-y-6">
-              <h3 className="text-lg font-semibold">Implementation Guide</h3>
-              
-              <Card>
-                <CardHeader>
-                  <CardTitle>Step-by-Step Implementation</CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <ol className="space-y-3 text-sm">
-                    <li className="flex items-start space-x-3">
-                      <span className="flex-shrink-0 w-6 h-6 bg-green-500 text-white rounded-full flex items-center justify-center text-xs font-bold">1</span>
-                      <div>
-                        <strong>Set Permalink Structure</strong>
-                        <p className="text-gray-600">Go to Settings > Permalinks and set to "Post name" structure</p>
-                      </div>
-                    </li>
-                    <li className="flex items-start space-x-3">
-                      <span className="flex-shrink-0 w-6 h-6 bg-green-500 text-white rounded-full flex items-center justify-center text-xs font-bold">2</span>
-                      <div>
-                        <strong>Create WordPress Pages</strong>
-                        <p className="text-gray-600">Create pages for each route with matching slugs</p>
-                      </div>
-                    </li>
-                    <li className="flex items-start space-x-3">
-                      <span className="flex-shrink-0 w-6 h-6 bg-green-500 text-white rounded-full flex items-center justify-center text-xs font-bold">3</span>
-                      <div>
-                        <strong>Upload Template Files</strong>
-                        <p className="text-gray-600">Add custom page templates to your theme directory</p>
-                      </div>
-                    </li>
-                    <li className="flex items-start space-x-3">
-                      <span className="flex-shrink-0 w-6 h-6 bg-green-500 text-white rounded-full flex items-center justify-center text-xs font-bold">4</span>
-                      <div>
-                        <strong>Add Rewrite Rules</strong>
-                        <p className="text-gray-600">Add custom rewrite rules to functions.php</p>
-                      </div>
-                    </li>
-                    <li className="flex items-start space-x-3">
-                      <span className="flex-shrink-0 w-6 h-6 bg-green-500 text-white rounded-full flex items-center justify-center text-xs font-bold">5</span>
-                      <div>
-                        <strong>Configure .htaccess</strong>
-                        <p className="text-gray-600">Add redirect rules to maintain SEO rankings</p>
-                      </div>
-                    </li>
-                    <li className="flex items-start space-x-3">
-                      <span className="flex-shrink-0 w-6 h-6 bg-green-500 text-white rounded-full flex items-center justify-center text-xs font-bold">6</span>
-                      <div>
-                        <strong>Test All Routes</strong>
-                        <p className="text-gray-600">Verify all URLs work correctly and redirects function</p>
-                      </div>
-                    </li>
-                  </ol>
-                </CardContent>
-              </Card>
-
-              <Card>
-                <CardHeader>
-                  <CardTitle>Testing Checklist</CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <div className="space-y-2 text-sm">
-                    <label className="flex items-center space-x-2">
-                      <input type="checkbox" className="rounded" />
-                      <span>Homepage loads correctly</span>
-                    </label>
-                    <label className="flex items-center space-x-2">
-                      <input type="checkbox" className="rounded" />
-                      <span>All static pages accessible</span>
-                    </label>
-                    <label className="flex items-center space-x-2">
-                      <input type="checkbox" className="rounded" />
-                      <span>Blog posts display properly</span>
-                    </label>
-                    <label className="flex items-center space-x-2">
-                      <input type="checkbox" className="rounded" />
-                      <span>Category pages work</span>
-                    </label>
-                    <label className="flex items-center space-x-2">
-                      <input type="checkbox" className="rounded" />
-                      <span>Search functionality active</span>
-                    </label>
-                    <label className="flex items-center space-x-2">
-                      <input type="checkbox" className="rounded" />
-                      <span>404 page displays correctly</span>
-                    </label>
-                    <label className="flex items-center space-x-2">
-                      <input type="checkbox" className="rounded" />
-                      <span>Redirects working properly</span>
-                    </label>
-                  </div>
-                </CardContent>
-              </Card>
+          <TabsContent value="mapping" className="space-y-4">
+            <div>
+              <div className="flex justify-between items-center mb-2">
+                <h3 className="text-lg font-medium">Route Mapping Reference</h3>
+                <div className="flex gap-2">
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={() => copyToClipboard(generateRouteMap(), "route-mapping.js")}
+                  >
+                    {copiedFiles.has("route-mapping.js") ? (
+                      <Check className="w-4 h-4 mr-2" />
+                    ) : (
+                      <Copy className="w-4 h-4 mr-2" />
+                    )}
+                    Copy
+                  </Button>
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={() => downloadFile(generateRouteMap(), "route-mapping.js")}
+                  >
+                    <Download className="w-4 h-4 mr-2" />
+                    Download
+                  </Button>
+                </div>
+              </div>
+              <div className="bg-gray-100 p-4 rounded-md">
+                <pre className="text-xs overflow-auto max-h-96">
+                  {generateRouteMap()}
+                </pre>
+              </div>
+              <p className="text-sm mt-2">
+                This mapping shows how Next.js routes correspond to WordPress pages and templates.
+                Use this as a reference when migrating your content.
+              </p>
             </div>
           </TabsContent>
         </Tabs>
       </CardContent>
     </Card>
   );
-}
+};
+
+export default URLRoutingConverter;
