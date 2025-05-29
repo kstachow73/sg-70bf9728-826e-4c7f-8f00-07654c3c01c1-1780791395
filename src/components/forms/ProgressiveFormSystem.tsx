@@ -295,7 +295,7 @@ export default function ProgressiveFormSystem() {
   const renderField = (field: keyof FormData) => {
     const error = errors[field]?.message as string | undefined;
     const value = watchedValues[field];
-    const isFieldValid = !error && value;
+    const isFieldValid = !error && value !== undefined && value !== null && value !== "";
 
     switch (field) {
       case "firstName":
@@ -407,7 +407,7 @@ export default function ProgressiveFormSystem() {
                 </RadioGroup>
               )}
             />
-            <FieldValidation field="preferredContact" value={value} error={error} isValid={isFieldValid} />
+            <FieldValidation field="preferredContact" value={value} error={error} isValid={!!value} />
           </div>
         );
 
@@ -440,7 +440,7 @@ export default function ProgressiveFormSystem() {
                 </div>
               )}
             />
-            <FieldValidation field="concerns" value={value} error={error} isValid={isFieldValid} />
+            <FieldValidation field="concerns" value={value} error={error} isValid={Array.isArray(value) && value.length > 0} />
           </div>
         );
 
@@ -464,7 +464,7 @@ export default function ProgressiveFormSystem() {
                 </Select>
               )}
             />
-            <FieldValidation field="urgency" value={value} error={error} isValid={isFieldValid} />
+            <FieldValidation field="urgency" value={value} error={error} isValid={!!value} />
           </div>
         );
 
@@ -492,7 +492,7 @@ export default function ProgressiveFormSystem() {
                 </RadioGroup>
               )}
             />
-            <FieldValidation field="previousTherapy" value={value} error={error} isValid={isFieldValid} />
+            <FieldValidation field="previousTherapy" value={value} error={error} isValid={typeof value === "boolean"} />
           </div>
         );
 
@@ -554,7 +554,7 @@ export default function ProgressiveFormSystem() {
                 </div>
               )}
             />
-            <FieldValidation field="consent" value={value} error={error} isValid={isFieldValid} />
+            <FieldValidation field="consent" value={value} error={error} isValid={!!value} />
           </div>
         );
 
