@@ -1,4 +1,3 @@
-
 import dynamic from "next/dynamic";
 import Head from "next/head";
 import { memo, useMemo } from "react";
@@ -17,6 +16,7 @@ import ConversionTracking from "@/components/analytics/ConversionTracking";
 // Advanced interaction and analytics components
 import { useConversionTracking } from "@/components/analytics/AdvancedConversionTracking";
 import { InteractiveButton, InteractiveCard, MicroInteraction } from "@/components/interactions/MicroInteractionSystem";
+import { Card, CardContent } from "@/components/ui/card";
 
 // Critical above-the-fold components - load immediately
 import Hero from "@/components/home/Hero";
