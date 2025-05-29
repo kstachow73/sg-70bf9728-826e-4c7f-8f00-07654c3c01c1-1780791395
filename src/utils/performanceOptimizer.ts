@@ -20,6 +20,12 @@ export const useDebounce = <T extends (...args: any[]) => any>(
   delay: number
 ): T => {
   const timeoutRef = useRef<NodeJS.Timeout>();
+  const callbackRef = useRef(callback);
+  
+  // Update callback ref when callback changes
+  useEffect(() => {
+    callbackRef.current = callback;
+  }, [callback]);
   
   return useCallback(
     ((...args: Parameters<T>) => {
@@ -27,10 +33,10 @@ export const useDebounce = <T extends (...args: any[]) => any>(
         clearTimeout(timeoutRef.current);
       }
       timeoutRef.current = setTimeout(() => {
-        callback(...args);
+        callbackRef.current(...args);
       }, delay);
     }) as T,
-    [delay] // Fixed: Only include delay in dependencies, callback is handled internally
+    [delay] // Fixed: Only include delay in dependencies, callback handled via ref
   );
 };
 
@@ -54,7 +60,7 @@ export const useThrottle = <T extends (...args: any[]) => any>(
         lastRun.current = Date.now();
       }
     }) as T,
-    [delay] // Fixed: Only include delay in dependencies
+    [delay] // Fixed: Only include delay in dependencies, callback handled via ref
   );
 };
 
@@ -63,7 +69,8 @@ export const useMemoizedValue = <T>(
   factory: () => T,
   deps: React.DependencyList
 ): T => {
-  return useMemo(factory, deps); // Fixed: Use deps directly instead of spreading
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  return useMemo(factory, deps); // Fixed: Use deps directly with eslint disable for intentional pattern
 };
 
 // Performance optimization for scroll events
