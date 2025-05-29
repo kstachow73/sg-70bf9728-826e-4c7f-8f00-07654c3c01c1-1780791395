@@ -25,8 +25,9 @@ export default function Hero() {
     <section 
       className="relative overflow-hidden bg-gradient-to-b from-sage-50 to-white"
       aria-labelledby="hero-heading"
+      role="banner"
     >
-      <div className="absolute inset-0 z-0 opacity-10">
+      <div className="absolute inset-0 z-0 opacity-10" aria-hidden="true">
         <div className="absolute inset-0 bg-[radial-gradient(#6d8a6d_1px,transparent_1px)] [background-size:20px_20px]"></div>
       </div>
 
@@ -40,7 +41,7 @@ export default function Hero() {
               >
                 Take Your First Step Toward <span className="text-sage-600 relative">
                   Healing and Growth
-                  <span className="absolute bottom-0 left-0 w-full h-1 bg-sage-200 opacity-70"></span>
+                  <span className="absolute bottom-0 left-0 w-full h-1 bg-sage-200 opacity-70" aria-hidden="true"></span>
                 </span>
               </h1>
               
@@ -57,8 +58,8 @@ export default function Hero() {
                   fallback={
                     <Button 
                       size="lg" 
-                      className="bg-sage-600 hover:bg-sage-700 text-white h-14 px-8 text-lg font-medium shadow-lg"
-                      aria-label="Schedule an appointment"
+                      className="bg-sage-600 hover:bg-sage-700 text-white h-14 px-8 text-lg font-medium shadow-lg focus:outline-none focus:ring-2 focus:ring-sage-500 focus:ring-offset-2"
+                      aria-label="Schedule an appointment - opens in new window"
                     >
                       Schedule Consultation
                     </Button>
@@ -66,9 +67,9 @@ export default function Hero() {
                 >
                   <Button 
                     size="lg" 
-                    className="bg-sage-600 hover:bg-sage-700 text-white h-14 px-8 text-lg font-medium shadow-lg transition-all duration-300 hover:shadow-xl transform hover:-translate-y-1"
+                    className="bg-sage-600 hover:bg-sage-700 focus:bg-sage-700 text-white h-14 px-8 text-lg font-medium shadow-lg transition-all duration-300 hover:shadow-xl transform hover:-translate-y-1 focus:outline-none focus:ring-2 focus:ring-sage-500 focus:ring-offset-2"
                     onClick={handleScheduleClick}
-                    aria-label="Schedule an appointment"
+                    aria-label="Schedule an appointment - opens SimplePractice portal in new window"
                   >
                     <Calendar className="mr-3 h-6 w-6" aria-hidden="true" />
                     <span>Schedule Consultation</span>
@@ -78,10 +79,10 @@ export default function Hero() {
                 <Button 
                   variant="outline" 
                   size="lg" 
-                  className="border-sage-400 text-sage-700 hover:bg-sage-50 h-14 px-8 text-lg font-medium group"
+                  className="border-sage-400 text-sage-700 hover:bg-sage-50 focus:bg-sage-50 h-14 px-8 text-lg font-medium group focus:outline-none focus:ring-2 focus:ring-sage-500 focus:ring-offset-2"
                   asChild
                 >
-                  <Link href="/services" aria-label="Learn more about my therapy services">
+                  <Link href="/services" aria-label="Learn more about therapy services offered">
                     <span>See How I Can Help</span>
                     <ArrowRight className="ml-3 h-5 w-5 transition-transform group-hover:translate-x-1" aria-hidden="true" />
                   </Link>
@@ -91,14 +92,14 @@ export default function Hero() {
               <div className="flex flex-col sm:flex-row items-center gap-4 justify-center md:justify-start">
                 <a 
                   href="tel:+18662272708"
-                  className="flex items-center px-6 py-3 rounded-full bg-white shadow-sm border border-sage-200 text-sage-700 hover:bg-sage-50 transition-colors"
-                  aria-label="Call me at 866-227-2708"
+                  className="flex items-center px-6 py-3 rounded-full bg-white shadow-sm border border-sage-200 text-sage-700 hover:bg-sage-50 focus:bg-sage-50 transition-colors focus:outline-none focus:ring-2 focus:ring-sage-500 focus:ring-offset-2"
+                  aria-label="Call Kevin B. Stachowiak at 866-227-2708"
                 >
                   <Phone className="h-5 w-5 mr-3" aria-hidden="true" />
                   <span className="font-medium text-lg">(866) 227-2708</span>
                 </a>
                 
-                <div className="flex items-center px-6 py-3 rounded-full bg-white shadow-sm border border-sage-200">
+                <div className="flex items-center px-6 py-3 rounded-full bg-white shadow-sm border border-sage-200" role="note" aria-label="LGBTQ+ affirming care available">
                   <span className="text-base text-gray-600">
                     <span className="font-medium text-sage-700">LGBTQ+</span> Affirming Care
                   </span>
@@ -109,9 +110,9 @@ export default function Hero() {
             <div className="relative h-[450px] md:h-[500px] lg:h-[550px] rounded-xl overflow-hidden shadow-2xl">
               <ClientOnlyWithFallback
                 fallback={
-                  <div className="w-full h-full bg-sage-100 flex items-center justify-center">
+                  <div className="w-full h-full bg-sage-100 flex items-center justify-center" role="img" aria-label="Professional therapy office placeholder">
                     <div className="text-center">
-                      <div className="w-24 h-24 rounded-full bg-sage-200 mx-auto mb-4 flex items-center justify-center">
+                      <div className="w-24 h-24 rounded-full bg-sage-200 mx-auto mb-4 flex items-center justify-center" aria-hidden="true">
                         <div className="w-16 h-16 rounded-full bg-sage-300"></div>
                       </div>
                       <p className="text-sage-700 font-medium">Professional Therapy Office</p>
@@ -130,7 +131,7 @@ export default function Hero() {
                       className="object-cover"
                       priority
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-sage-900/40 via-transparent to-transparent"></div>
+                    <div className="absolute inset-0 bg-gradient-to-t from-sage-900/40 via-transparent to-transparent" aria-hidden="true"></div>
                     <div className="absolute bottom-8 left-8 right-8">
                       <div className="bg-white/95 backdrop-blur-sm p-6 rounded-lg shadow-lg">
                         <h3 className="text-xl font-bold text-gray-900 mb-2">Comfortable, Confidential Environment</h3>
@@ -139,7 +140,7 @@ export default function Hero() {
                         </p>
                         <div className="flex items-center text-sm text-gray-600">
                           <span className="font-medium">Located in Grand Blanc, MI</span>
-                          <span className="mx-2">•</span>
+                          <span className="mx-2" aria-hidden="true">•</span>
                           <span>In-Person & Telehealth Available</span>
                         </div>
                       </div>
