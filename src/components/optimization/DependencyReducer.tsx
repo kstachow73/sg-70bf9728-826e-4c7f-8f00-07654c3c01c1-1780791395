@@ -94,7 +94,9 @@ const CSSAnimations = {
   pulse: "animate-pulse-custom",
   bounce: "animate-bounce-custom",
   scale: "animate-scale",
-  glow: "animate-glow"
+  glow: "animate-glow",
+  float: "animate-float",
+  shake: "animate-shake"
 };
 
 // Custom form handling to replace React Hook Form
