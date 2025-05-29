@@ -4,34 +4,72 @@ import Head from 'next/head';
 export default function FontOptimizer() {
   return (
     <Head>
-      {/* Preconnect to Google Fonts */}
-      <link rel="preconnect" href="https://fonts.googleapis.com" crossOrigin="anonymous" />
-      <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-      
-      {/* Optimized Google Fonts loading with font-display: swap */}
-      <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
-        rel="stylesheet"
-      />
-      
-      {/* Preload critical font files */}
+      {/* Self-hosted font preloading for critical performance */}
       <link
         rel="preload"
-        href="https://fonts.gstatic.com/s/inter/v12/UcCO3FwrK3iLTeHuS_fvQtMwCp50KnMw2boKoduKmMEVuLyfAZ9hiA.woff2"
+        href="/fonts/inter-regular.woff2"
+        as="font"
+        type="font/woff2"
+        crossOrigin="anonymous"
+      />
+      <link
+        rel="preload"
+        href="/fonts/inter-medium.woff2"
+        as="font"
+        type="font/woff2"
+        crossOrigin="anonymous"
+      />
+      <link
+        rel="preload"
+        href="/fonts/inter-semibold.woff2"
+        as="font"
+        type="font/woff2"
+        crossOrigin="anonymous"
+      />
+      <link
+        rel="preload"
+        href="/fonts/inter-bold.woff2"
         as="font"
         type="font/woff2"
         crossOrigin="anonymous"
       />
       
-      {/* Font loading optimization styles */}
+      {/* Self-hosted font definitions with font-display: swap */}
       <style jsx>{`
-        /* Font loading optimization */
+        /* Self-hosted Inter font family */
         @font-face {
           font-family: 'Inter';
           font-style: normal;
           font-weight: 400;
           font-display: swap;
-          src: url('https://fonts.gstatic.com/s/inter/v12/UcCO3FwrK3iLTeHuS_fvQtMwCp50KnMw2boKoduKmMEVuLyfAZ9hiA.woff2') format('woff2');
+          src: url('/fonts/inter-regular.woff2') format('woff2');
+          unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+        }
+        
+        @font-face {
+          font-family: 'Inter';
+          font-style: normal;
+          font-weight: 500;
+          font-display: swap;
+          src: url('/fonts/inter-medium.woff2') format('woff2');
+          unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+        }
+        
+        @font-face {
+          font-family: 'Inter';
+          font-style: normal;
+          font-weight: 600;
+          font-display: swap;
+          src: url('/fonts/inter-semibold.woff2') format('woff2');
+          unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+        }
+        
+        @font-face {
+          font-family: 'Inter';
+          font-style: normal;
+          font-weight: 700;
+          font-display: swap;
+          src: url('/fonts/inter-bold.woff2') format('woff2');
           unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
         }
         
@@ -47,6 +85,13 @@ export default function FontOptimizer() {
         
         .font-loaded {
           visibility: visible;
+        }
+        
+        /* Font loading optimization */
+        html {
+          font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+          line-height: 1.6;
+          -webkit-text-size-adjust: 100%;
         }
       `}</style>
       
@@ -96,7 +141,7 @@ export const useFontOptimization = () => {
     // Monitor font loading performance
     if ('fonts' in document) {
       document.fonts.ready.then(() => {
-        console.log('All fonts loaded successfully');
+        console.log('All self-hosted fonts loaded successfully');
       });
     }
   }
