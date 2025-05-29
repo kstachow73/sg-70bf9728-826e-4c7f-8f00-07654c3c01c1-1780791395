@@ -1,5 +1,4 @@
-
-import { useState, useEffect, useCallback } from "react";
+import React, { useState, useEffect, useCallback, useMemo } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -175,7 +174,7 @@ const SystemFontFallback = () => {
   return { applySystemFonts };
 };
 
-export default function CompleteIndependence() {
+const CompleteIndependence = () => {
   const { independenceScore, issues, checkIndependence } = useIndependenceChecker();
   const { localImages, replaceExternalImages } = LocalImageSystem();
   const { applySystemFonts } = SystemFontFallback();
@@ -378,5 +377,7 @@ export default function CompleteIndependence() {
     </div>
   );
 }
+
+export default CompleteIndependence;
 
 export { generateLocalPlaceholder, registerOfflineServiceWorker, loadLocalFonts };
