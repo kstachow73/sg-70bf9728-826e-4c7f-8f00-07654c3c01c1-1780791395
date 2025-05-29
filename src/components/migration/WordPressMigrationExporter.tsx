@@ -1,8 +1,5 @@
-
 import React, { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
 import { 
   generateMigrationPackage, 
   generateWordPressCSS, 
@@ -10,25 +7,19 @@ import {
   extractBusinessData,
   generateWordPressPluginRecommendations
 } from "@/utils/wordpressMigrationHelper";
+import { downloadFile } from "@/utils/migrationUtils";
+import MigrationStatusBadge from "./shared/MigrationStatusBadge";
+import ProcessingButton from "./shared/ProcessingButton";
+import MigrationStrategySection from "./shared/MigrationStrategySection";
+import PluginRecommendationsSection from "./shared/PluginRecommendationsSection";
+import { BUSINESS_INFO } from "@/config/migrationConfig";
 
 const WordPressMigrationExporter = () => {
-  const [exportStatus, setExportStatus] = useState<'idle' | 'exporting' | 'complete'>('idle');
+  const [exportStatus, setExportStatus] = useState<'idle' | 'processing' | 'complete'>('idle');
   const [exportedFiles, setExportedFiles] = useState<string[]>([]);
 
-  const downloadFile = (content: string, filename: string, contentType: string = 'application/json') => {
-    const blob = new Blob([content], { type: contentType });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement('a');
-    link.href = url;
-    link.download = filename;
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-    URL.revokeObjectURL(url);
-  };
-
   const exportMigrationPackage = async () => {
-    setExportStatus('exporting');
+    setExportStatus('processing');
     setExportedFiles([]);
 
     try {
@@ -37,14 +28,16 @@ const WordPressMigrationExporter = () => {
       // Export business data as JSON
       downloadFile(
         JSON.stringify(migrationData.businessData, null, 2),
-        'wordpress-business-data.json'
+        'wordpress-business-data.json',
+        'application/json'
       );
       setExportedFiles(prev => [...prev, 'wordpress-business-data.json']);
 
       // Export pages as JSON
       downloadFile(
         JSON.stringify(migrationData.pages, null, 2),
-        'wordpress-pages.json'
+        'wordpress-pages.json',
+        'application/json'
       );
       setExportedFiles(prev => [...prev, 'wordpress-pages.json']);
 
@@ -59,14 +52,16 @@ const WordPressMigrationExporter = () => {
       // Export plugin recommendations
       downloadFile(
         JSON.stringify(migrationData.plugins, null, 2),
-        'wordpress-plugin-recommendations.json'
+        'wordpress-plugin-recommendations.json',
+        'application/json'
       );
       setExportedFiles(prev => [...prev, 'wordpress-plugin-recommendations.json']);
 
       // Export migration guide
       downloadFile(
         JSON.stringify(migrationData.migrationGuide, null, 2),
-        'wordpress-migration-guide.json'
+        'wordpress-migration-guide.json',
+        'application/json'
       );
       setExportedFiles(prev => [...prev, 'wordpress-migration-guide.json']);
 
@@ -77,7 +72,7 @@ const WordPressMigrationExporter = () => {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>${page.title} - A Healthier You Counseling Center</title>
+    <title>${page.title} - ${BUSINESS_INFO.name}</title>
     <meta name="description" content="${page.meta.description}">
     <meta name="keywords" content="${page.meta.keywords}">
     <link rel="stylesheet" href="wordpress-theme-styles.css">
@@ -108,7 +103,8 @@ const WordPressMigrationExporter = () => {
 
       downloadFile(
         JSON.stringify(customFieldsMapping, null, 2),
-        'wordpress-custom-fields.json'
+        'wordpress-custom-fields.json',
+        'application/json'
       );
       setExportedFiles(prev => [...prev, 'wordpress-custom-fields.json']);
 
@@ -137,32 +133,25 @@ const WordPressMigrationExporter = () => {
             {/* Export Status */}
             <div className="text-center">
               <div className="mb-4">
-                <Badge variant={exportStatus === 'complete' ? 'default' : 'secondary'}>
-                  {exportStatus === 'idle' && 'Ready to Export'}
-                  {exportStatus === 'exporting' && 'Exporting Files...'}
-                  {exportStatus === 'complete' && 'Export Complete!'}
-                </Badge>
+                <MigrationStatusBadge 
+                  status={exportStatus}
+                  idleText="Ready to Export"
+                  processingText="Exporting Files..."
+                  completeText="Export Complete!"
+                />
               </div>
               
-              <Button
+              <ProcessingButton
+                isProcessing={exportStatus === 'processing'}
+                processingText="Exporting..."
+                idleText="Export WordPress Migration Package"
                 onClick={exportMigrationPackage}
-                disabled={exportStatus === 'exporting'}
-                className="flex items-center gap-2"
-              >
-                {exportStatus === 'exporting' ? (
-                  <>
-                    <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
-                    Exporting...
-                  </>
-                ) : (
-                  <>
-                    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-                    </svg>
-                    Export WordPress Migration Package
-                  </>
-                )}
-              </Button>
+                icon={
+                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                  </svg>
+                }
+              />
             </div>
 
             {/* Exported Files */}
@@ -182,61 +171,7 @@ const WordPressMigrationExporter = () => {
               </div>
             )}
 
-            {/* Migration Overview */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div className="p-4 bg-blue-50 border border-blue-200 rounded-lg">
-                <h4 className="font-semibold text-blue-800 mb-2">🎯 WordPress Transition Strategy:</h4>
-                <ul className="text-sm text-blue-700 space-y-1">
-                  <li>• Complete functionality preservation</li>
-                  <li>• Zero data loss migration</li>
-                  <li>• SEO rankings maintained</li>
-                  <li>• Enhanced content management</li>
-                  <li>• Client-friendly editing interface</li>
-                  <li>• Improved hosting flexibility</li>
-                  <li>• Cost-effective long-term maintenance</li>
-                </ul>
-              </div>
-
-              <div className="p-4 bg-green-50 border border-green-200 rounded-lg">
-                <h4 className="font-semibold text-green-800 mb-2">✅ Migration Goals Achieved:</h4>
-                <ul className="text-sm text-green-700 space-y-1">
-                  <li>• Therapy practice optimized structure</li>
-                  <li>• LGBTQ+ affirming content preserved</li>
-                  <li>• Appointment booking system ready</li>
-                  <li>• Professional therapist branding</li>
-                  <li>• Mobile-responsive design</li>
-                  <li>• HIPAA compliance considerations</li>
-                  <li>• Grand Blanc, MI local SEO</li>
-                </ul>
-              </div>
-            </div>
-
-            {/* WordPress Transition Benefits */}
-            <div className="bg-gradient-to-r from-blue-50 to-green-50 p-6 rounded-lg border border-blue-200">
-              <h3 className="font-semibold text-blue-900 mb-4">🚀 Why WordPress for A Healthier You Counseling?</h3>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div>
-                  <h4 className="font-medium text-blue-800 mb-2">Business Benefits:</h4>
-                  <ul className="text-sm text-blue-700 space-y-1">
-                    <li>• Easy content updates without developer</li>
-                    <li>• Lower long-term maintenance costs</li>
-                    <li>• Extensive plugin ecosystem for therapy practices</li>
-                    <li>• Better client portal integration options</li>
-                    <li>• Simplified backup and security management</li>
-                  </ul>
-                </div>
-                <div>
-                  <h4 className="font-medium text-green-800 mb-2">Technical Advantages:</h4>
-                  <ul className="text-sm text-green-700 space-y-1">
-                    <li>• Proven therapy website platform</li>
-                    <li>• HIPAA-compliant hosting options</li>
-                    <li>• Advanced SEO capabilities</li>
-                    <li>• Appointment booking plugin compatibility</li>
-                    <li>• Community support and resources</li>
-                  </ul>
-                </div>
-              </div>
-            </div>
+            <MigrationStrategySection />
 
             {/* Migration Guide Preview */}
             <div className="space-y-4">
@@ -268,36 +203,7 @@ const WordPressMigrationExporter = () => {
               </div>
             </div>
 
-            {/* Plugin Recommendations */}
-            <div className="space-y-4">
-              <h3 className="font-semibold">Recommended WordPress Plugins:</h3>
-              
-              <div className="space-y-3">
-                <div>
-                  <h4 className="font-medium text-red-600 mb-2">Essential Plugins:</h4>
-                  <div className="grid grid-cols-1 md:grid-cols-3 gap-2">
-                    {migrationData.plugins.essential.map((plugin, index) => (
-                      <div key={index} className="p-3 bg-red-50 border border-red-200 rounded">
-                        <div className="font-medium text-sm">{plugin.name}</div>
-                        <div className="text-xs text-red-700">{plugin.purpose}</div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                <div>
-                  <h4 className="font-medium text-blue-600 mb-2">Recommended Plugins:</h4>
-                  <div className="grid grid-cols-1 md:grid-cols-3 gap-2">
-                    {migrationData.plugins.recommended.map((plugin, index) => (
-                      <div key={index} className="p-3 bg-blue-50 border border-blue-200 rounded">
-                        <div className="font-medium text-sm">{plugin.name}</div>
-                        <div className="text-xs text-blue-700">{plugin.purpose}</div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            </div>
+            <PluginRecommendationsSection />
           </div>
         </CardContent>
       </Card>
