@@ -51,6 +51,9 @@ const DatabaseMigrationHelper = dynamic(() => import("@/components/migration/Dat
 const PluginRecommendationEngine = dynamic(() => import("@/components/migration/PluginRecommendationEngine"), { ssr: false });
 const WordPressThemeCustomizer = dynamic(() => import("@/components/migration/WordPressThemeCustomizer"), { ssr: false });
 const SEOMigrationAssistant = dynamic(() => import("@/components/migration/SEOMigrationAssistant"), { ssr: false });
+const WordPressMigrationChecklist = dynamic(() => import("@/components/migration/WordPressMigrationChecklist"), { ssr: false });
+const WordPressHostingGuide = dynamic(() => import("@/components/migration/WordPressHostingGuide"), { ssr: false });
+const WordPressMaintenanceGuide = dynamic(() => import("@/components/migration/WordPressMaintenanceGuide"), { ssr: false });
 
 // SEO components - load with priority
 const SchemaMarkup = dynamic(() => import("@/components/seo/SchemaMarkup"));
@@ -587,6 +590,9 @@ const HomePage = memo(function HomePage() {
                 <PluginRecommendationEngine />
                 <WordPressThemeCustomizer />
                 <SEOMigrationAssistant />
+                <WordPressMigrationChecklist />
+                <WordPressHostingGuide />
+                <WordPressMaintenanceGuide />
               </div>
 
               <div className="mt-12 text-center">
