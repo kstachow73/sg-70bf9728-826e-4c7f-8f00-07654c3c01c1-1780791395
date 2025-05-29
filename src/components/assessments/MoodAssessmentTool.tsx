@@ -1,5 +1,5 @@
 
-import { useState, useCallback } from "react";
+import { useState, useCallback, useMemo } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
@@ -28,7 +28,7 @@ export default function MoodAssessmentTool() {
   const [isComplete, setIsComplete] = useState(false);
   const [results, setResults] = useState<AssessmentResult[]>([]);
 
-  const questions: Question[] = [
+  const questions: Question[] = useMemo(() => [
     // Depression Questions (PHQ-9 based)
     {
       id: "dep1",
@@ -142,25 +142,11 @@ export default function MoodAssessmentTool() {
         { value: 3, label: "Nearly every day" }
       ]
     }
-  ];
+  ], []);
 
   const handleAnswer = useCallback((questionId: string, value: number) => {
     setAnswers(prev => ({ ...prev, [questionId]: value }));
   }, []);
-
-  const nextQuestion = useCallback(() => {
-    if (currentQuestion < questions.length - 1) {
-      setCurrentQuestion(prev => prev + 1);
-    } else {
-      calculateResults();
-    }
-  }, [currentQuestion, questions.length]);
-
-  const previousQuestion = useCallback(() => {
-    if (currentQuestion > 0) {
-      setCurrentQuestion(prev => prev - 1);
-    }
-  }, [currentQuestion]);
 
   const calculateResults = useCallback(() => {
     const categories = ["depression", "anxiety", "stress"];
@@ -298,6 +284,20 @@ export default function MoodAssessmentTool() {
     setResults(calculatedResults);
     setIsComplete(true);
   }, [answers, questions]);
+
+  const nextQuestion = useCallback(() => {
+    if (currentQuestion < questions.length - 1) {
+      setCurrentQuestion(prev => prev + 1);
+    } else {
+      calculateResults();
+    }
+  }, [currentQuestion, questions.length, calculateResults]);
+
+  const previousQuestion = useCallback(() => {
+    if (currentQuestion > 0) {
+      setCurrentQuestion(prev => prev - 1);
+    }
+  }, [currentQuestion]);
 
   const resetAssessment = useCallback(() => {
     setCurrentQuestion(0);
