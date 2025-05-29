@@ -1,126 +1,11 @@
-import React, { useState, useCallback } from 'react';
+import React, { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Textarea } from '@/components/ui/textarea';
 import { Badge } from '@/components/ui/badge';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-
-interface ConversionResult {
-  php: string;
-  css: string;
-  js: string;
-  hooks: string[];
-  dependencies: string[];
-}
 
 const ReactToWordPressConverter = () => {
-  const [reactCode, setReactCode] = useState('');
-  const [conversionResult, setConversionResult] = useState<ConversionResult | null>(null);
-  const [isConverting, setIsConverting] = useState(false);
   const [conversionStatus, setConversionStatus] = useState<'idle' | 'processing' | 'complete'>('idle');
   const [convertedFiles, setConvertedFiles] = useState<string[]>([]);
-
-  const convertReactToWordPress = useCallback((code: string): ConversionResult => {
-    // Extract component name
-    const componentMatch = code.match(/(?:export\s+default\s+)?function\s+(\w+)|const\s+(\w+)\s*=/);
-    const componentName = componentMatch?.[1] || componentMatch?.[2] || 'CustomComponent';
-    
-    // Convert JSX to PHP
-    let phpCode = code
-      // Convert function component to PHP function
-      .replace(/export\s+default\s+function\s+(\w+).*?\{/, `<?php
-function render_${componentName.toLowerCase()}($atts = []) {
-    $defaults = array(
-        'class' => '',
-        'id' => ''
-    );
-    $atts = shortcode_atts($defaults, $atts);
-    
-    ob_start();
-    ?>`)
-      // Convert JSX elements
-      .replace(/<(\w+)([^>]*?)>/g, '<$1$2>')
-      .replace(/{([^}]+)}/g, '<?php echo $1; ?>')
-      // Convert className to class
-      .replace(/className=/g, 'class=')
-      // Convert onClick to onclick
-      .replace(/onClick=/g, 'onclick=')
-      // Add PHP closing tags
-      .replace(/return\s*\(/, '<?php
-    return ob_get_clean();
-}
-
-// Register shortcode
-add_shortcode(\'' + componentName.toLowerCase() + '\', \'render_' + componentName.toLowerCase() + '\');
-?>
-
-<div class="' + componentName.toLowerCase() + '-wrapper">');
-
-    // Extract CSS classes
-    const cssClasses = code.match(/className="([^"]+)"/g) || [];
-    const uniqueClasses = [...new Set(cssClasses.map(c => c.match(/"([^"]+)"/)?.[1] || ''))];
-    
-    const cssCode = `/* ${componentName} Styles */
-${uniqueClasses.map(className => 
-  className?.split(' ').map(cls => 
-    `.${cls} {
-  /* Add your styles here */
-}`).join('\n')
-).join('\n')}
-
-/* Responsive styles */
-@media (max-width: 768px) {
-  .${componentName.toLowerCase()}-wrapper {
-    /* Mobile styles */
-  }
-}`;
-
-    // Extract JavaScript functionality
-    const jsCode = `// ${componentName} JavaScript
-jQuery(document).ready(function($) {
-    // Initialize ${componentName}
-    $('.${componentName.toLowerCase()}-wrapper').each(function() {
-        // Add your JavaScript functionality here
-    });
-    
-    // Event handlers
-    $(document).on('click', '.${componentName.toLowerCase()}-wrapper button', function(e) {
-        // Handle button clicks
-    });
-});`;
-
-    // Identify WordPress hooks needed
-    const hooks = [
-      'wp_enqueue_scripts',
-      'init',
-      'wp_head'
-    ];
-
-    // Identify dependencies
-    const dependencies = [
-      'jquery',
-      'wp-util'
-    ];
-
-    return {
-      php: phpCode,
-      css: cssCode,
-      js: jsCode,
-      hooks,
-      dependencies
-    };
-  }, []);
-
-  const handleConvert = useCallback(() => {
-    if (!reactCode.trim()) return;
-    
-    setIsConverting(true);
-    setTimeout(() => {
-      const result = convertReactToWordPress(reactCode);
-      setConversionResult(result);
-      setIsConverting(false);
-    }, 1000);
-  }, [reactCode, convertReactToWordPress]);
 
   const downloadFile = (content: string, filename: string, contentType: string = 'text/plain') => {
     const blob = new Blob([content], { type: contentType });
@@ -350,8 +235,8 @@ function ahyc_handle_contact_form() {
     $result = wp_mail(
         get_option('admin_email'),
         'New Contact Form Submission',
-        "Name: $name
-Email: $email
+        "Name: $name\
+Email: $email\
 Message: $message"
     );
     
