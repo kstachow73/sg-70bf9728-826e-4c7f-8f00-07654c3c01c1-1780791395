@@ -99,7 +99,7 @@ export const useImageOptimization = () => {
         const originalSrc = htmlImg.src;
         
         // Create a test image to check format support
-        const testWebP = new Image();
+        const testWebP = document.createElement('img');
         testWebP.onload = () => {
           if (testWebP.width > 0 && testWebP.height > 0) {
             if (originalSrc.includes('unsplash.com')) {

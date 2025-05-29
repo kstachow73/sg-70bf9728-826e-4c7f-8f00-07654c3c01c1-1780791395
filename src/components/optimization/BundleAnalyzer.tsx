@@ -1,16 +1,6 @@
 
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useCallback } from 'react';
 import dynamic from 'next/dynamic';
-
-// Dynamically import heavy components
-const HeavyComponent = dynamic(() => import('@/components/heavy/HeavyComponent'), {
-  loading: () => <div className="animate-pulse bg-gray-200 h-32 rounded"></div>,
-  ssr: false
-});
-
-const ChartComponent = dynamic(() => import('@/components/charts/ChartComponent'), {
-  loading: () => <div className="animate-pulse bg-gray-200 h-64 rounded"></div>
-});
 
 export default function BundleAnalyzer() {
   const [bundleInfo, setBundleInfo] = useState({
@@ -19,14 +9,7 @@ export default function BundleAnalyzer() {
     chunks: []
   });
 
-  useEffect(() => {
-    // Analyze bundle size in development
-    if (process.env.NODE_ENV === 'development') {
-      analyzeBundleSize();
-    }
-  }, []);
-
-  const analyzeBundleSize = async () => {
+  const analyzeBundleSize = useCallback(async () => {
     try {
       // Get bundle information from webpack stats
       const response = await fetch('/_next/static/chunks/webpack-stats.json');
@@ -41,7 +24,14 @@ export default function BundleAnalyzer() {
     } catch (error) {
       console.log('Bundle analysis not available in production');
     }
-  };
+  }, []);
+
+  useEffect(() => {
+    // Analyze bundle size in development
+    if (process.env.NODE_ENV === 'development') {
+      analyzeBundleSize();
+    }
+  }, [analyzeBundleSize]);
 
   const calculateTotalSize = (stats: any) => {
     return stats.assets?.reduce((total: number, asset: any) => total + asset.size, 0) || 0;
@@ -58,23 +48,6 @@ export default function BundleAnalyzer() {
       files: chunk.files
     })) || [];
   };
-
-  // Code splitting utilities
-  const splitComponent = (importFn: () => Promise<any>, fallback?: React.ComponentType) => {
-    return dynamic(importFn, {
-      loading: fallback || (() => <div className="loading-skeleton h-32 rounded"></div>),
-      ssr: false
-    });
-  };
-
-  // Lazy load images
-  const LazyImage = splitComponent(() => import('@/components/shared/LazyImage'));
-
-  // Lazy load complex forms
-  const ContactForm = splitComponent(() => import('@/components/forms/ContactForm'));
-
-  // Lazy load charts and visualizations
-  const PerformanceChart = splitComponent(() => import('@/components/charts/PerformanceChart'));
 
   return (
     <div className="bundle-analyzer">
@@ -154,15 +127,21 @@ export const useBundleOptimization = () => {
     bundleOptimizations.preloadCriticalChunks();
 
     // Monitor bundle performance
-    if ('performance' in window) {
+    if (typeof window !== 'undefined' && 'performance' in window) {
       const observer = new PerformanceObserver((list) => {
         list.getEntries().forEach((entry) => {
           if (entry.entryType === 'navigation') {
-            console.log('Bundle load time:', entry.loadEventEnd - entry.loadEventStart);
+            const navEntry = entry as PerformanceNavigationTiming;
+            console.log('Bundle load time:', navEntry.loadEventEnd - navEntry.loadEventStart);
           }
         });
       });
-      observer.observe({ entryTypes: ['navigation'] });
+      
+      try {
+        observer.observe({ entryTypes: ['navigation'] });
+      } catch (e) {
+        console.log('Performance observer not supported');
+      }
     }
   }, []);
 };

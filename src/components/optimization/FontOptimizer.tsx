@@ -5,7 +5,7 @@ export default function FontOptimizer() {
   return (
     <Head>
       {/* Preconnect to Google Fonts */}
-      <link rel="preconnect" href="https://fonts.googleapis.com" />
+      <link rel="preconnect" href="https://fonts.googleapis.com" crossOrigin="anonymous" />
       <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
       
       {/* Optimized Google Fonts loading with font-display: swap */}

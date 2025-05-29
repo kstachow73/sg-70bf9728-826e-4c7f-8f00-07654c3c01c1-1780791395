@@ -1,14 +1,17 @@
-
 import dynamic from "next/dynamic";
 import Head from "next/head";
 import { memo, useMemo } from "react";
 import Layout from "@/components/layout/Layout";
 import { LocalBusinessData, WebSiteData, TherapistProfileData } from "@/types/schema";
 
-// Security components
+// Security and optimization components
 import ContentSecurityPolicy from "@/components/security/ContentSecurityPolicy";
 import EnhancedAccessibility from "@/components/accessibility/EnhancedAccessibility";
 import EnhancedSEO from "@/components/seo/EnhancedSEO";
+import FontOptimizer from "@/components/optimization/FontOptimizer";
+import CriticalCSSInliner from "@/components/optimization/CriticalCSSInliner";
+import PerformanceMonitor from "@/components/optimization/PerformanceMonitor";
+import ConversionTracking from "@/components/analytics/ConversionTracking";
 
 // Critical above-the-fold components - load immediately
 import Hero from "@/components/home/Hero";
@@ -42,8 +45,9 @@ const SiteMapGenerator = dynamic(() => import("@/components/seo/SiteMapGenerator
 const Chatbot = dynamic(() => import("@/components/chatbot/Chatbot"), { ssr: false });
 const MobileCTA = dynamic(() => import("@/components/shared/MobileCTA"), { ssr: false });
 
-// Performance monitoring
+// Performance monitoring and optimization
 const ServiceWorkerManager = dynamic(() => import("@/components/optimization/ServiceWorkerManager"), { ssr: false });
+const BundleAnalyzer = dynamic(() => import("@/components/optimization/BundleAnalyzer"), { ssr: false });
 
 // Memoized data to prevent recreation on re-renders
 const useSchemaData = () => {
@@ -214,6 +218,8 @@ const HomePage = memo(function HomePage() {
     <EnhancedAccessibility>
       <Layout>
         <ContentSecurityPolicy />
+        <FontOptimizer />
+        <CriticalCSSInliner />
         <EnhancedSEO {...seoData} />
         
         <Head>
@@ -230,7 +236,7 @@ const HomePage = memo(function HomePage() {
           <link rel="dns-prefetch" href="https://ahealthieryoucounselingcenter.clientsecure.me" />
           <link rel="dns-prefetch" href="https://images.unsplash.com" />
           
-          <link rel="preload" as="image" href="https://images.unsplash.com/photo-1573497620053-ea5300f94f21?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" />
+          <link rel="preload" as="image" href="https://images.unsplash.com/photo-1573497620053-ea5300f94f21?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80&fm=webp" />
           
           <link rel="author" href={`${baseUrl}/about`} />
           <link rel="publisher" href={baseUrl} />
@@ -268,6 +274,9 @@ const HomePage = memo(function HomePage() {
         <Chatbot />
         <MobileCTA />
         <ServiceWorkerManager />
+        <BundleAnalyzer />
+        <PerformanceMonitor />
+        <ConversionTracking />
         
         <div className="sr-only" aria-label="HIPAA Compliance Notice" role="complementary">
           <h2>Privacy and Security Notice</h2>

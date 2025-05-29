@@ -43,7 +43,7 @@ export const AnimatedButton = ({
       onHoverStart={() => setIsHovered(true)}
       onHoverEnd={() => setIsHovered(false)}
       onTapStart={() => setIsPressed(true)}
-      onTapEnd={() => setIsPressed(false)}
+      onTap={() => setIsPressed(false)}
       onClick={onClick}
       whileHover={{ 
         scale: 1.02,
