@@ -21,6 +21,13 @@ export default function Services() {
       link: "/services/individual-therapy"
     },
     {
+      id: "couples-therapy",
+      icon: <Heart className="h-10 w-10 text-sage-600" />,
+      title: "Couples Therapy",
+      description: "Relationship counseling to improve communication, resolve conflicts, and strengthen emotional bonds between partners.",
+      link: "/services/couples-therapy"
+    },
+    {
       id: "transgender-care",
       icon: <Users className="h-10 w-10 text-sage-600" />,
       title: "Gender-Affirming Care",

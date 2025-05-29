@@ -251,7 +251,6 @@ const HomePage = memo(function HomePage() {
         
         <main id="main-content" role="main">
           <Hero />
-          <VideoIntroduction />
           <Services />
           <About />
           <AssessmentSection />
