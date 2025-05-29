@@ -32,7 +32,7 @@ export default function Services() {
       icon: <Video className="h-10 w-10 text-sage-600" />,
       title: "Telehealth Services",
       description: "Secure, HIPAA-compliant virtual therapy sessions offering the same quality care with added convenience and accessibility.",
-      link: "/services/telehealth"
+      link: "/telehealth"
     }
   ];
 
