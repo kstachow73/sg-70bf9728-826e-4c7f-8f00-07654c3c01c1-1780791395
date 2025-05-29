@@ -1,5 +1,5 @@
 
-import { useCallback, useRef, useEffect, useMemo } from 'react';
+import { useCallback, useRef, useEffect, useMemo, useState } from 'react';
 import { useRouter } from 'next/router';
 
 // Performance monitoring utilities
@@ -20,12 +20,6 @@ export const useDebounce = <T extends (...args: any[]) => any>(
   delay: number
 ): T => {
   const timeoutRef = useRef<NodeJS.Timeout>();
-  const callbackRef = useRef(callback);
-  
-  // Update callback ref when callback changes
-  useEffect(() => {
-    callbackRef.current = callback;
-  }, [callback]);
   
   return useCallback(
     ((...args: Parameters<T>) => {
@@ -33,10 +27,10 @@ export const useDebounce = <T extends (...args: any[]) => any>(
         clearTimeout(timeoutRef.current);
       }
       timeoutRef.current = setTimeout(() => {
-        callbackRef.current(...args);
+        callback(...args);
       }, delay);
     }) as T,
-    [delay]
+    [callback, delay]
   );
 };
 
@@ -46,21 +40,15 @@ export const useThrottle = <T extends (...args: any[]) => any>(
   delay: number
 ): T => {
   const lastRun = useRef(Date.now());
-  const callbackRef = useRef(callback);
-  
-  // Update callback ref when callback changes
-  useEffect(() => {
-    callbackRef.current = callback;
-  }, [callback]);
   
   return useCallback(
     ((...args: Parameters<T>) => {
       if (Date.now() - lastRun.current >= delay) {
-        callbackRef.current(...args);
+        callback(...args);
         lastRun.current = Date.now();
       }
     }) as T,
-    [delay]
+    [callback, delay]
   );
 };
 
@@ -178,8 +166,8 @@ export const usePrefetchRoutes = (routes: string[]) => {
   }, [router, routes]);
 };
 
-// Image optimization utilities
-export const optimizeImageLoading = () => {
+// Image optimization hook (renamed to follow React hook naming convention)
+export const useImageOptimization = () => {
   useEffect(() => {
     if (typeof window === 'undefined') return;
     
@@ -203,22 +191,24 @@ export const optimizeImageLoading = () => {
   }, []);
 };
 
-// Performance monitoring
+// Performance monitoring with proper TypeScript types
 export const usePerformanceMonitoring = () => {
   useEffect(() => {
     if (typeof window === 'undefined' || !('performance' in window)) return;
     
-    // Monitor Core Web Vitals
+    // Monitor Core Web Vitals with proper type checking
     const observer = new PerformanceObserver((list) => {
       list.getEntries().forEach((entry) => {
         if (entry.entryType === 'largest-contentful-paint') {
           console.log('LCP:', entry.startTime);
         }
-        if (entry.entryType === 'first-input') {
-          console.log('FID:', entry.processingStart - entry.startTime);
+        if (entry.entryType === 'first-input' && 'processingStart' in entry) {
+          const fidEntry = entry as PerformanceEventTiming;
+          console.log('FID:', fidEntry.processingStart - fidEntry.startTime);
         }
-        if (entry.entryType === 'layout-shift') {
-          console.log('CLS:', entry.value);
+        if (entry.entryType === 'layout-shift' && 'value' in entry) {
+          const clsEntry = entry as PerformanceEntry & { value: number };
+          console.log('CLS:', clsEntry.value);
         }
       });
     });
@@ -229,5 +219,43 @@ export const usePerformanceMonitoring = () => {
   }, []);
 };
 
-// Add missing import
-import { useState } from 'react';
+// Export performance utilities object for backward compatibility
+export const performanceUtils = {
+  measurePerformance,
+  preloadResource,
+  dynamicImport,
+  useResourcePreloader: () => {
+    useEffect(() => {
+      // Preload critical resources
+      preloadResource('/fonts/main.woff2', 'font');
+      preloadResource('/images/hero-bg.webp', 'image');
+    }, []);
+  },
+  usePerformanceMonitor: usePerformanceMonitoring
+};
+
+// Export individual hooks for direct use
+export { useDebounce, useThrottle, useMemoizedValue, useOptimizedScroll, useOptimizedResize, useIntersectionObserver, useMemoryOptimization, usePrefetchRoutes, useImageOptimization, usePerformanceMonitoring };
+
+// Additional utility functions
+export const optimizeImageLoading = () => {
+  if (typeof window === 'undefined') return;
+  
+  // Enable native lazy loading for images
+  const images = document.querySelectorAll('img[data-src]');
+  
+  if ('IntersectionObserver' in window) {
+    const imageObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const img = entry.target as HTMLImageElement;
+          img.src = img.dataset.src || '';
+          img.classList.remove('lazy');
+          imageObserver.unobserve(img);
+        }
+      });
+    });
+    
+    images.forEach(img => imageObserver.observe(img));
+  }
+};
