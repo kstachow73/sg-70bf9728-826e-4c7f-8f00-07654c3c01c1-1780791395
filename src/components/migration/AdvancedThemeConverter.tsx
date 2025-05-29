@@ -1,446 +1,270 @@
 
-import React, { useState, useCallback } from 'react';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { Badge } from '@/components/ui/badge';
-import { Code, Download, Palette, Layout, Settings } from 'lucide-react';
+import React, { useState, useCallback } from "react";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { Badge } from "@/components/ui/badge";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Alert, AlertDescription } from "@/components/ui/alert";
+import { Download, Copy, Check, Palette, Code, Settings, FileText } from "lucide-react";
 
-export default function AdvancedThemeConverter() {
-  const [generatedFiles, setGeneratedFiles] = useState<any[]>([]);
-  const [isGenerating, setIsGenerating] = useState(false);
+interface ThemeConfig {
+  name: string;
+  description: string;
+  version: string;
+  author: string;
+  textDomain: string;
+  colors: {
+    primary: string;
+    secondary: string;
+    accent: string;
+    background: string;
+    text: string;
+  };
+  typography: {
+    headingFont: string;
+    bodyFont: string;
+    fontSize: string;
+  };
+  layout: {
+    containerWidth: string;
+    sidebarWidth: string;
+    headerHeight: string;
+  };
+}
 
-  const generateThemeFiles = useCallback(async () => {
-    setIsGenerating(true);
-    
-    const themeFiles = [
-      {
-        filename: 'style.css',
-        type: 'CSS',
-        content: `/*
-Theme Name: A Healthier You Counseling
-Description: Custom WordPress theme converted from Next.js
-Version: 1.0.0
-Author: A Healthier You Counseling Center
+const AdvancedThemeConverter: React.FC = () => {
+  const [themeConfig, setThemeConfig] = useState<ThemeConfig>({
+    name: "A Healthier You Theme",
+    description: "Professional therapy website theme converted from Next.js",
+    version: "1.0.0",
+    author: "A Healthier You Counseling",
+    textDomain: "ahealthieryou",
+    colors: {
+      primary: "#10b981",
+      secondary: "#059669",
+      accent: "#34d399",
+      background: "#ffffff",
+      text: "#1f2937"
+    },
+    typography: {
+      headingFont: "Inter",
+      bodyFont: "Inter",
+      fontSize: "16px"
+    },
+    layout: {
+      containerWidth: "1200px",
+      sidebarWidth: "300px",
+      headerHeight: "80px"
+    }
+  });
+
+  const [copiedFiles, setCopiedFiles] = useState<Set<string>>(new Set());
+  const [generatedFiles, setGeneratedFiles] = useState<{[key: string]: string}>({});
+
+  const handleConfigChange = useCallback((section: keyof ThemeConfig, field: string, value: string) => {
+    setThemeConfig(prev => ({
+      ...prev,
+      [section]: {
+        ...prev[section],
+        [field]: value
+      }
+    }));
+  }, []);
+
+  const generateStyleCSS = useCallback(() => {
+    return `/*
+Theme Name: ${themeConfig.name}
+Description: ${themeConfig.description}
+Version: ${themeConfig.version}
+Author: ${themeConfig.author}
+Text Domain: ${themeConfig.textDomain}
 */
 
-/* CSS Variables - Sage Green Palette */
+/* CSS Variables */
 :root {
-  --sage-50: #f6f7f6;
-  --sage-100: #e3e8e3;
-  --sage-200: #c7d2c7;
-  --sage-300: #a3b5a3;
-  --sage-400: #7a947a;
-  --sage-500: #5a7a5a;
-  --sage-600: #4a6b4a;
-  --sage-700: #3d5a3d;
-  --sage-800: #334a33;
-  --sage-900: #2b3e2b;
+  --color-primary: ${themeConfig.colors.primary};
+  --color-secondary: ${themeConfig.colors.secondary};
+  --color-accent: ${themeConfig.colors.accent};
+  --color-background: ${themeConfig.colors.background};
+  --color-text: ${themeConfig.colors.text};
+  --font-heading: '${themeConfig.typography.headingFont}', sans-serif;
+  --font-body: '${themeConfig.typography.bodyFont}', sans-serif;
+  --font-size-base: ${themeConfig.typography.fontSize};
+  --container-width: ${themeConfig.layout.containerWidth};
+  --sidebar-width: ${themeConfig.layout.sidebarWidth};
+  --header-height: ${themeConfig.layout.headerHeight};
 }
 
-/* Global Styles */
+/* Reset and Base Styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
 body {
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: var(--font-body);
+  font-size: var(--font-size-base);
   line-height: 1.6;
-  color: #1f2937;
-  background-color: #ffffff;
+  color: var(--color-text);
+  background-color: var(--color-background);
 }
 
+/* Typography */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 1rem;
+}
+
+h1 { font-size: 2.5rem; }
+h2 { font-size: 2rem; }
+h3 { font-size: 1.75rem; }
+h4 { font-size: 1.5rem; }
+h5 { font-size: 1.25rem; }
+h6 { font-size: 1rem; }
+
+/* Layout */
 .container {
-  max-width: 1200px;
+  max-width: var(--container-width);
   margin: 0 auto;
   padding: 0 1rem;
 }
 
-/* Header Styles */
-.site-header {
-  background: white;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+.header {
+  height: var(--header-height);
+  background-color: var(--color-background);
+  border-bottom: 1px solid #e5e7eb;
   position: sticky;
   top: 0;
   z-index: 1000;
 }
 
-.header-content {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 1rem 0;
+.sidebar {
+  width: var(--sidebar-width);
+  background-color: #f9fafb;
+  padding: 2rem 1rem;
 }
 
-.logo {
-  font-size: 1.5rem;
-  font-weight: bold;
-  color: var(--sage-700);
-}
-
-/* Navigation */
-.main-navigation ul {
-  display: flex;
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  gap: 2rem;
-}
-
-.main-navigation a {
-  text-decoration: none;
-  color: #374151;
-  font-weight: 500;
-  transition: color 0.3s ease;
-}
-
-.main-navigation a:hover {
-  color: var(--sage-600);
-}
-
-/* Hero Section */
-.hero-section {
-  background: linear-gradient(135deg, var(--sage-50) 0%, #f0f9ff 100%);
-  padding: 4rem 0;
-  text-align: center;
-}
-
-.hero-title {
-  font-size: 3rem;
-  font-weight: bold;
-  color: #1f2937;
-  margin-bottom: 1rem;
-}
-
-.hero-subtitle {
-  font-size: 1.25rem;
-  color: #6b7280;
-  margin-bottom: 2rem;
-}
-
-/* Button Styles */
+/* Components */
 .btn {
   display: inline-block;
   padding: 0.75rem 1.5rem;
-  border-radius: 0.5rem;
+  background-color: var(--color-primary);
+  color: white;
   text-decoration: none;
-  font-weight: 600;
-  transition: all 0.3s ease;
+  border-radius: 0.375rem;
   border: none;
   cursor: pointer;
+  font-weight: 600;
+  transition: all 0.2s;
 }
 
-.btn-primary {
-  background-color: var(--sage-600);
-  color: white;
-}
-
-.btn-primary:hover {
-  background-color: var(--sage-700);
+.btn:hover {
+  background-color: var(--color-secondary);
   transform: translateY(-1px);
 }
 
-/* Services Grid */
-.services-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 2rem;
-  padding: 4rem 0;
+.btn-secondary {
+  background-color: transparent;
+  color: var(--color-primary);
+  border: 2px solid var(--color-primary);
 }
 
-.service-card {
-  background: white;
-  padding: 2rem;
-  border-radius: 0.75rem;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-  transition: transform 0.3s ease;
-}
-
-.service-card:hover {
-  transform: translateY(-4px);
-}
-
-/* Footer */
-.site-footer {
-  background-color: #1f2937;
+.btn-secondary:hover {
+  background-color: var(--color-primary);
   color: white;
-  padding: 3rem 0 1rem;
 }
 
-.footer-content {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  gap: 2rem;
+.card {
+  background-color: white;
+  border-radius: 0.5rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+/* WordPress Specific */
+.wp-block-group {
   margin-bottom: 2rem;
+}
+
+.wp-block-columns {
+  display: flex;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+.wp-block-column {
+  flex: 1;
+  min-width: 300px;
 }
 
 /* Responsive Design */
 @media (max-width: 768px) {
-  .hero-title {
-    font-size: 2rem;
+  .container {
+    padding: 0 0.5rem;
   }
   
-  .main-navigation ul {
+  .wp-block-columns {
     flex-direction: column;
-    gap: 1rem;
   }
   
-  .services-grid {
-    grid-template-columns: 1fr;
+  .sidebar {
+    width: 100%;
+    order: 2;
   }
-}`
-      },
-      {
-        filename: 'index.php',
-        type: 'PHP',
-        content: `<?php
-/**
- * The main template file
- */
-
-get_header(); ?>
-
-<main id="primary" class="site-main">
-    <?php if (is_home() || is_front_page()) : ?>
-        <!-- Hero Section -->
-        <section class="hero-section">
-            <div class="container">
-                <h1 class="hero-title"><?php echo get_theme_mod('hero_title', 'A Healthier You Counseling Center'); ?></h1>
-                <p class="hero-subtitle"><?php echo get_theme_mod('hero_subtitle', 'Mental Health Therapy in Grand Blanc, Michigan'); ?></p>
-                <a href="<?php echo get_permalink(get_page_by_path('contact')); ?>" class="btn btn-primary">
-                    Schedule Consultation
-                </a>
-            </div>
-        </section>
-
-        <!-- Services Section -->
-        <section class="services-section">
-            <div class="container">
-                <h2 class="section-title">Our Services</h2>
-                <div class="services-grid">
-                    <?php
-                    $services = array(
-                        array(
-                            'title' => 'Depression Therapy',
-                            'description' => 'Evidence-based treatment for depression using cognitive-behavioral therapy.',
-                            'icon' => 'heart'
-                        ),
-                        array(
-                            'title' => 'Anxiety Treatment',
-                            'description' => 'Specialized techniques to help manage anxiety and stress-related disorders.',
-                            'icon' => 'shield'
-                        ),
-                        array(
-                            'title' => 'LGBTQ+ Affirming Care',
-                            'description' => 'Safe, supportive therapy for LGBTQ+ individuals and couples.',
-                            'icon' => 'users'
-                        )
-                    );
-
-                    foreach ($services as $service) : ?>
-                        <div class="service-card">
-                            <h3><?php echo $service['title']; ?></h3>
-                            <p><?php echo $service['description']; ?></p>
-                            <a href="<?php echo get_permalink(get_page_by_path('services')); ?>" class="btn btn-outline">
-                                Learn More
-                            </a>
-                        </div>
-                    <?php endforeach; ?>
-                </div>
-            </div>
-        </section>
-    <?php endif; ?>
-
-    <?php if (have_posts()) : ?>
-        <?php while (have_posts()) : the_post(); ?>
-            <article id="post-<?php the_ID(); ?>" <?php post_class(); ?>>
-                <div class="container">
-                    <header class="entry-header">
-                        <?php the_title('<h1 class="entry-title">', '</h1>'); ?>
-                    </header>
-
-                    <div class="entry-content">
-                        <?php the_content(); ?>
-                    </div>
-                </div>
-            </article>
-        <?php endwhile; ?>
-    <?php endif; ?>
-</main>
-
-<?php get_footer(); ?>`
-      },
-      {
-        filename: 'header.php',
-        type: 'PHP',
-        content: `<!doctype html>
-<html <?php language_attributes(); ?>>
-<head>
-    <meta charset="<?php bloginfo('charset'); ?>">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="profile" href="https://gmpg.org/xfn/11">
-    
-    <!-- Preload critical fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    
-    <?php wp_head(); ?>
-</head>
-
-<body <?php body_class(); ?>>
-<?php wp_body_open(); ?>
-
-<div id="page" class="site">
-    <a class="skip-link screen-reader-text" href="#primary"><?php esc_html_e('Skip to content', 'ahycc'); ?></a>
-
-    <!-- Announcement Banner -->
-    <?php if (get_theme_mod('show_announcement_banner', true)) : ?>
-        <div class="announcement-banner">
-            <div class="container">
-                <div class="banner-content">
-                    <span class="banner-text">
-                        <?php echo get_theme_mod('announcement_text', 'A Healthier You Counseling Center'); ?>
-                    </span>
-                    <div class="contact-info">
-                        <span class="phone"><?php echo get_theme_mod('phone_number', '(866) 227-2708'); ?></span>
-                        <span class="location"><?php echo get_theme_mod('location', 'Grand Blanc, Michigan'); ?></span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    <?php endif; ?>
-
-    <header id="masthead" class="site-header">
-        <div class="container">
-            <div class="header-content">
-                <div class="site-branding">
-                    <?php if (has_custom_logo()) : ?>
-                        <?php the_custom_logo(); ?>
-                    <?php else : ?>
-                        <h1 class="site-title">
-                            <a href="<?php echo esc_url(home_url('/')); ?>" rel="home">
-                                <?php bloginfo('name'); ?>
-                            </a>
-                        </h1>
-                    <?php endif; ?>
-                </div>
-
-                <nav id="site-navigation" class="main-navigation">
-                    <button class="menu-toggle" aria-controls="primary-menu" aria-expanded="false">
-                        <?php esc_html_e('Primary Menu', 'ahycc'); ?>
-                    </button>
-                    <?php
-                    wp_nav_menu(array(
-                        'theme_location' => 'menu-1',
-                        'menu_id'        => 'primary-menu',
-                    ));
-                    ?>
-                </nav>
-
-                <div class="header-actions">
-                    <a href="<?php echo get_permalink(get_page_by_path('contact')); ?>" class="btn btn-primary">
-                        Schedule Appointment
-                    </a>
-                </div>
-            </div>
-        </div>
-    </header>`
-      },
-      {
-        filename: 'footer.php',
-        type: 'PHP',
-        content: `    <footer id="colophon" class="site-footer">
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-section">
-                    <h3>Contact Information</h3>
-                    <p>
-                        <strong>Phone:</strong> <?php echo get_theme_mod('phone_number', '(866) 227-2708'); ?><br>
-                        <strong>Email:</strong> <?php echo get_theme_mod('email', 'help@ahycc.com'); ?><br>
-                        <strong>Address:</strong> <?php echo get_theme_mod('address', '10751 S. Saginaw Street, Suite L, Grand Blanc, MI 48439'); ?>
-                    </p>
-                </div>
-
-                <div class="footer-section">
-                    <h3>Quick Links</h3>
-                    <?php
-                    wp_nav_menu(array(
-                        'theme_location' => 'footer-menu',
-                        'menu_class'     => 'footer-menu',
-                        'depth'          => 1,
-                    ));
-                    ?>
-                </div>
-
-                <div class="footer-section">
-                    <h3>Professional Profiles</h3>
-                    <div class="social-links">
-                        <?php if (get_theme_mod('psychology_today_url')) : ?>
-                            <a href="<?php echo esc_url(get_theme_mod('psychology_today_url')); ?>" target="_blank" rel="noopener">
-                                Psychology Today
-                            </a>
-                        <?php endif; ?>
-                        <?php if (get_theme_mod('therapy_den_url')) : ?>
-                            <a href="<?php echo esc_url(get_theme_mod('therapy_den_url')); ?>" target="_blank" rel="noopener">
-                                TherapyDen
-                            </a>
-                        <?php endif; ?>
-                    </div>
-                </div>
-
-                <div class="footer-section">
-                    <h3>Office Hours</h3>
-                    <p><?php echo get_theme_mod('office_hours', 'Monday-Friday: 9:00 AM - 5:00 PM'); ?></p>
-                </div>
-            </div>
-
-            <div class="footer-bottom">
-                <div class="copyright">
-                    <p>&copy; <?php echo date('Y'); ?> <?php bloginfo('name'); ?>. All rights reserved.</p>
-                </div>
-                <div class="footer-links">
-                    <a href="<?php echo get_permalink(get_page_by_path('privacy-policy')); ?>">Privacy Policy</a>
-                    <a href="<?php echo get_permalink(get_page_by_path('terms-of-service')); ?>">Terms of Service</a>
-                </div>
-            </div>
-        </div>
-    </footer>
-</div>
-
-<?php wp_footer(); ?>
-
-</body>
-</html>`
-      },
-      {
-        filename: 'functions.php',
-        type: 'PHP',
-        content: `<?php
-/**
- * A Healthier You Counseling theme functions and definitions
- */
-
-if (!defined('_S_VERSION')) {
-    define('_S_VERSION', '1.0.0');
+  
+  h1 { font-size: 2rem; }
+  h2 { font-size: 1.75rem; }
+  h3 { font-size: 1.5rem; }
 }
 
+/* Accessibility */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Focus styles */
+a:focus,
+button:focus,
+input:focus,
+textarea:focus,
+select:focus {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}`;
+  }, [themeConfig]);
+
+  const generateFunctionsPhp = useCallback(() => {
+    return `<?php
 /**
- * Sets up theme defaults and registers support for various WordPress features.
+ * ${themeConfig.name} functions and definitions
+ *
+ * @package ${themeConfig.textDomain}
  */
-function ahycc_setup() {
-    // Add default posts and comments RSS feed links to head.
-    add_theme_support('automatic-feed-links');
 
-    // Let WordPress manage the document title.
+// Prevent direct access
+if (!defined('ABSPATH')) {
+    exit;
+}
+
+// Theme setup
+function ${themeConfig.textDomain}_setup() {
+    // Add theme support
     add_theme_support('title-tag');
-
-    // Enable support for Post Thumbnails on posts and pages.
     add_theme_support('post-thumbnails');
-
-    // This theme uses wp_nav_menu() in one location.
-    register_nav_menus(array(
-        'menu-1' => esc_html__('Primary', 'ahycc'),
-        'footer-menu' => esc_html__('Footer Menu', 'ahycc'),
-    ));
-
-    // Switch default core markup for search form, comment form, and comments
     add_theme_support('html5', array(
         'search-form',
         'comment-form',
@@ -448,476 +272,429 @@ function ahycc_setup() {
         'gallery',
         'caption',
         'style',
-        'script',
+        'script'
     ));
-
-    // Add theme support for selective refresh for widgets.
     add_theme_support('customize-selective-refresh-widgets');
+    add_theme_support('wp-block-styles');
+    add_theme_support('align-wide');
+    add_theme_support('editor-styles');
+    add_editor_style('style.css');
 
-    // Add support for core custom logo.
-    add_theme_support('custom-logo', array(
-        'height'      => 250,
-        'width'       => 250,
-        'flex-width'  => true,
-        'flex-height' => true,
+    // Register navigation menus
+    register_nav_menus(array(
+        'primary' => esc_html__('Primary Menu', '${themeConfig.textDomain}'),
+        'footer' => esc_html__('Footer Menu', '${themeConfig.textDomain}'),
     ));
+
+    // Set content width
+    global $content_width;
+    if (!isset($content_width)) {
+        $content_width = 1200;
+    }
 }
-add_action('after_setup_theme', 'ahycc_setup');
+add_action('after_setup_theme', '${themeConfig.textDomain}_setup');
 
-/**
- * Enqueue scripts and styles.
- */
-function ahycc_scripts() {
-    wp_enqueue_style('ahycc-style', get_stylesheet_uri(), array(), _S_VERSION);
-    wp_style_add_data('ahycc-style', 'rtl', 'replace');
+// Enqueue scripts and styles
+function ${themeConfig.textDomain}_scripts() {
+    // Main stylesheet
+    wp_enqueue_style(
+        '${themeConfig.textDomain}-style',
+        get_stylesheet_uri(),
+        array(),
+        '${themeConfig.version}'
+    );
 
-    wp_enqueue_script('ahycc-navigation', get_template_directory_uri() . '/js/navigation.js', array(), _S_VERSION, true);
+    // Custom JavaScript
+    wp_enqueue_script(
+        '${themeConfig.textDomain}-script',
+        get_template_directory_uri() . '/js/main.js',
+        array('jquery'),
+        '${themeConfig.version}',
+        true
+    );
 
+    // Localize script for AJAX
+    wp_localize_script('${themeConfig.textDomain}-script', 'ajax_object', array(
+        'ajax_url' => admin_url('admin-ajax.php'),
+        'nonce' => wp_create_nonce('${themeConfig.textDomain}_nonce')
+    ));
+
+    // Comment reply script
     if (is_singular() && comments_open() && get_option('thread_comments')) {
         wp_enqueue_script('comment-reply');
     }
 }
-add_action('wp_enqueue_scripts', 'ahycc_scripts');
+add_action('wp_enqueue_scripts', '${themeConfig.textDomain}_scripts');
 
-/**
- * Customizer additions.
- */
-function ahycc_customize_register($wp_customize) {
-    // Hero Section
-    $wp_customize->add_section('hero_section', array(
-        'title'    => __('Hero Section', 'ahycc'),
-        'priority' => 30,
+// Widget areas
+function ${themeConfig.textDomain}_widgets_init() {
+    register_sidebar(array(
+        'name'          => esc_html__('Sidebar', '${themeConfig.textDomain}'),
+        'id'            => 'sidebar-1',
+        'description'   => esc_html__('Add widgets here.', '${themeConfig.textDomain}'),
+        'before_widget' => '<section id="%1$s" class="widget %2$s">',
+        'after_widget'  => '</section>',
+        'before_title'  => '<h3 class="widget-title">',
+        'after_title'   => '</h3>',
     ));
 
-    $wp_customize->add_setting('hero_title', array(
-        'default'           => 'A Healthier You Counseling Center',
-        'sanitize_callback' => 'sanitize_text_field',
-    ));
-
-    $wp_customize->add_control('hero_title', array(
-        'label'   => __('Hero Title', 'ahycc'),
-        'section' => 'hero_section',
-        'type'    => 'text',
-    ));
-
-    $wp_customize->add_setting('hero_subtitle', array(
-        'default'           => 'Mental Health Therapy in Grand Blanc, Michigan',
-        'sanitize_callback' => 'sanitize_text_field',
-    ));
-
-    $wp_customize->add_control('hero_subtitle', array(
-        'label'   => __('Hero Subtitle', 'ahycc'),
-        'section' => 'hero_section',
-        'type'    => 'text',
-    ));
-
-    // Contact Information
-    $wp_customize->add_section('contact_info', array(
-        'title'    => __('Contact Information', 'ahycc'),
-        'priority' => 35,
-    ));
-
-    $wp_customize->add_setting('phone_number', array(
-        'default'           => '(866) 227-2708',
-        'sanitize_callback' => 'sanitize_text_field',
-    ));
-
-    $wp_customize->add_control('phone_number', array(
-        'label'   => __('Phone Number', 'ahycc'),
-        'section' => 'contact_info',
-        'type'    => 'text',
-    ));
-
-    $wp_customize->add_setting('email', array(
-        'default'           => 'help@ahycc.com',
-        'sanitize_callback' => 'sanitize_email',
-    ));
-
-    $wp_customize->add_control('email', array(
-        'label'   => __('Email Address', 'ahycc'),
-        'section' => 'contact_info',
-        'type'    => 'email',
+    register_sidebar(array(
+        'name'          => esc_html__('Footer', '${themeConfig.textDomain}'),
+        'id'            => 'footer-1',
+        'description'   => esc_html__('Footer widget area.', '${themeConfig.textDomain}'),
+        'before_widget' => '<div id="%1$s" class="footer-widget %2$s">',
+        'after_widget'  => '</div>',
+        'before_title'  => '<h4 class="footer-widget-title">',
+        'after_title'   => '</h4>',
     ));
 }
-add_action('customize_register', 'ahycc_customize_register');
+add_action('widgets_init', '${themeConfig.textDomain}_widgets_init');
 
-/**
- * Custom post types for testimonials
- */
-function ahycc_custom_post_types() {
-    register_post_type('testimonial', array(
+// Custom post types for therapy services
+function ${themeConfig.textDomain}_custom_post_types() {
+    // Services post type
+    register_post_type('services', array(
+        'labels' => array(
+            'name' => 'Services',
+            'singular_name' => 'Service',
+            'add_new' => 'Add New Service',
+            'add_new_item' => 'Add New Service',
+            'edit_item' => 'Edit Service',
+            'new_item' => 'New Service',
+            'view_item' => 'View Service',
+            'search_items' => 'Search Services',
+            'not_found' => 'No services found',
+            'not_found_in_trash' => 'No services found in trash'
+        ),
+        'public' => true,
+        'has_archive' => true,
+        'supports' => array('title', 'editor', 'thumbnail', 'excerpt'),
+        'menu_icon' => 'dashicons-heart',
+        'rewrite' => array('slug' => 'services')
+    ));
+
+    // Testimonials post type
+    register_post_type('testimonials', array(
         'labels' => array(
             'name' => 'Testimonials',
             'singular_name' => 'Testimonial',
+            'add_new' => 'Add New Testimonial',
+            'add_new_item' => 'Add New Testimonial',
+            'edit_item' => 'Edit Testimonial',
+            'new_item' => 'New Testimonial',
+            'view_item' => 'View Testimonial',
+            'search_items' => 'Search Testimonials',
+            'not_found' => 'No testimonials found',
+            'not_found_in_trash' => 'No testimonials found in trash'
         ),
         'public' => true,
         'has_archive' => true,
         'supports' => array('title', 'editor', 'thumbnail'),
         'menu_icon' => 'dashicons-format-quote',
+        'rewrite' => array('slug' => 'testimonials')
     ));
 }
-add_action('init', 'ahycc_custom_post_types');
+add_action('init', '${themeConfig.textDomain}_custom_post_types');
 
-/**
- * Add custom fields for testimonials
- */
-function ahycc_testimonial_meta_boxes() {
-    add_meta_box(
-        'testimonial_details',
-        'Testimonial Details',
-        'ahycc_testimonial_meta_box_callback',
-        'testimonial'
-    );
-}
-add_action('add_meta_boxes', 'ahycc_testimonial_meta_boxes');
-
-function ahycc_testimonial_meta_box_callback($post) {
-    wp_nonce_field('ahycc_save_testimonial_data', 'ahycc_testimonial_nonce');
-    
-    $client_name = get_post_meta($post->ID, '_client_name', true);
-    $rating = get_post_meta($post->ID, '_rating', true);
-    
-    echo '<table class="form-table">';
-    echo '<tr>';
-    echo '<th><label for="client_name">Client Name</label></th>';
-    echo '<td><input type="text" id="client_name" name="client_name" value="' . esc_attr($client_name) . '" /></td>';
-    echo '</tr>';
-    echo '<tr>';
-    echo '<th><label for="rating">Rating</label></th>';
-    echo '<td><select id="rating" name="rating">';
-    for ($i = 1; $i <= 5; $i++) {
-        echo '<option value="' . $i . '"' . selected($rating, $i, false) . '>' . $i . ' Star' . ($i > 1 ? 's' : '') . '</option>';
-    }
-    echo '</select></td>';
-    echo '</tr>';
-    echo '</table>';
-}
-
-/**
- * Widget areas
- */
-function ahycc_widgets_init() {
-    register_sidebar(array(
-        'name'          => esc_html__('Sidebar', 'ahycc'),
-        'id'            => 'sidebar-1',
-        'description'   => esc_html__('Add widgets here.', 'ahycc'),
-        'before_widget' => '<section id="%1$s" class="widget %2$s">',
-        'after_widget'  => '</section>',
-        'before_title'  => '<h2 class="widget-title">',
-        'after_title'   => '</h2>',
-    ));
-}
-add_action('widgets_init', 'ahycc_widgets_init');
-
-/**
- * SEO enhancements
- */
-function ahycc_add_meta_tags() {
-    if (is_front_page()) {
-        echo '<meta name="description" content="A Healthier You Counseling Center provides compassionate mental health therapy in Grand Blanc, MI. Kevin B. Stachowiak, LMSW specializes in depression therapy, anxiety treatment, and LGBTQ+ affirming care.">';
-        echo '<meta name="keywords" content="therapist near me Grand Blanc MI, mental health counselor Grand Blanc, depression therapy Michigan, anxiety treatment near me, LGBTQ+ affirming therapist">';
+// Security enhancements
+function ${themeConfig.textDomain}_security_headers() {
+    if (!is_admin()) {
+        header('X-Content-Type-Options: nosniff');
+        header('X-Frame-Options: SAMEORIGIN');
+        header('X-XSS-Protection: 1; mode=block');
+        header('Referrer-Policy: strict-origin-when-cross-origin');
     }
 }
-add_action('wp_head', 'ahycc_add_meta_tags');
-?>`
-      }
-    ];
+add_action('send_headers', '${themeConfig.textDomain}_security_headers');
 
-    setGeneratedFiles(themeFiles);
-    setIsGenerating(false);
+// Remove WordPress version from head
+remove_action('wp_head', 'wp_generator');
+
+// Disable XML-RPC
+add_filter('xmlrpc_enabled', '__return_false');
+?>`;
+  }, [themeConfig]);
+
+  const copyToClipboard = useCallback(async (text: string, fileName: string) => {
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopiedFiles(prev => new Set([...prev, fileName]));
+      setTimeout(() => {
+        setCopiedFiles(prev => {
+          const newSet = new Set(prev);
+          newSet.delete(fileName);
+          return newSet;
+        });
+      }, 2000);
+    } catch (err) {
+      console.error("Failed to copy text: ", err);
+    }
   }, []);
 
-  const downloadTheme = useCallback(() => {
-    const themePackage = {
-      metadata: {
-        themeName: 'A Healthier You Counseling',
-        version: '1.0.0',
-        description: 'Custom WordPress theme converted from Next.js',
-        author: 'A Healthier You Counseling Center',
-        generatedDate: new Date().toISOString()
-      },
-      files: generatedFiles,
-      installation: {
-        steps: [
-          'Download the theme package',
-          'Extract files to /wp-content/themes/ahycc/',
-          'Activate theme in WordPress admin',
-          'Configure theme options in Customizer',
-          'Set up menus and widgets'
-        ],
-        requiredPlugins: [
-          'Advanced Custom Fields',
-          'Contact Form 7',
-          'Yoast SEO',
-          'Custom Post Type UI'
-        ]
-      }
-    };
-
-    const blob = new Blob([JSON.stringify(themePackage, null, 2)], { type: 'application/json' });
+  const downloadFile = useCallback((content: string, fileName: string) => {
+    const blob = new Blob([content], { type: "text/plain" });
     const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
+    const a = document.createElement("a");
     a.href = url;
-    a.download = 'wordpress-theme-package.json';
+    a.download = fileName;
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
     URL.revokeObjectURL(url);
-  }, [generatedFiles]);
+  }, []);
+
+  const generateAllFiles = useCallback(() => {
+    const files = {
+      "style.css": generateStyleCSS(),
+      "functions.php": generateFunctionsPhp(),
+      "index.php": `<?php get_header(); ?>
+<main>
+  <div class="container">
+    <h1>Welcome to ${themeConfig.name}</h1>
+    <p>Your WordPress theme is ready!</p>
+  </div>
+</main>
+<?php get_footer(); ?>`,
+      "header.php": `<!DOCTYPE html>
+<html <?php language_attributes(); ?>>
+<head>
+  <meta charset="<?php bloginfo('charset'); ?>">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <?php wp_head(); ?>
+</head>
+<body <?php body_class(); ?>>
+<header class="header">
+  <div class="container">
+    <h1><?php bloginfo('name'); ?></h1>
+  </div>
+</header>`,
+      "footer.php": `<footer class="footer">
+  <div class="container">
+    <p>&copy; <?php echo date('Y'); ?> <?php bloginfo('name'); ?></p>
+  </div>
+</footer>
+<?php wp_footer(); ?>
+</body>
+</html>`
+    };
+
+    setGeneratedFiles(files);
+    return files;
+  }, [themeConfig, generateStyleCSS, generateFunctionsPhp]);
+
+  const downloadAllFiles = useCallback(() => {
+    const files = generateAllFiles();
+    Object.entries(files).forEach(([fileName, content]) => {
+      downloadFile(content, fileName);
+    });
+  }, [generateAllFiles, downloadFile]);
 
   return (
     <Card className="w-full max-w-6xl mx-auto">
       <CardHeader>
-        <CardTitle className="flex items-center space-x-2">
-          <Code className="w-6 h-6 text-purple-600" />
-          <span>Advanced Theme Converter</span>
+        <CardTitle className="flex items-center gap-2">
+          <Code className="w-6 h-6" />
+          Advanced WordPress Theme Converter
         </CardTitle>
+        <p className="text-gray-600">
+          Convert your Next.js therapy website into a complete WordPress theme with advanced customization options.
+        </p>
       </CardHeader>
+
       <CardContent>
-        <Tabs defaultValue="generator" className="w-full">
+        <Tabs defaultValue="config" className="w-full">
           <TabsList className="grid w-full grid-cols-4">
-            <TabsTrigger value="generator">Generator</TabsTrigger>
+            <TabsTrigger value="config">Configuration</TabsTrigger>
+            <TabsTrigger value="preview">Preview</TabsTrigger>
             <TabsTrigger value="files">Generated Files</TabsTrigger>
-            <TabsTrigger value="customization">Customization</TabsTrigger>
-            <TabsTrigger value="installation">Installation</TabsTrigger>
+            <TabsTrigger value="download">Download</TabsTrigger>
           </TabsList>
 
-          <TabsContent value="generator" className="space-y-6">
-            <div className="text-center space-y-4">
-              <h3 className="text-xl font-semibold">Generate WordPress Theme</h3>
-              <p className="text-gray-600">
-                Convert your Next.js design into a fully functional WordPress theme
-              </p>
-              <Button 
-                onClick={generateThemeFiles}
-                disabled={isGenerating}
-                className="flex items-center space-x-2"
-                size="lg"
-              >
-                {isGenerating ? (
-                  <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
-                ) : (
-                  <Palette className="w-4 h-4" />
-                )}
-                <span>{isGenerating ? 'Generating...' : 'Generate Theme Files'}</span>
-              </Button>
-            </div>
-
-            {generatedFiles.length > 0 && (
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                {generatedFiles.map((file, index) => (
-                  <div key={index} className="p-4 border rounded-lg">
-                    <div className="flex items-center justify-between mb-2">
-                      <h4 className="font-semibold">{file.filename}</h4>
-                      <Badge variant="outline">{file.type}</Badge>
-                    </div>
-                    <p className="text-sm text-gray-600">
-                      {file.type === 'CSS' && 'Stylesheet with responsive design'}
-                      {file.type === 'PHP' && 'WordPress template file'}
-                    </p>
+          <TabsContent value="config" className="space-y-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <Card>
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2">
+                    <Settings className="w-5 h-5" />
+                    Theme Information
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                  <div>
+                    <label className="block text-sm font-medium mb-1">Theme Name</label>
+                    <Input
+                      value={themeConfig.name}
+                      onChange={(e) => handleConfigChange("name" as keyof ThemeConfig, "", e.target.value)}
+                      placeholder="Enter theme name"
+                    />
                   </div>
-                ))}
+                  <div>
+                    <label className="block text-sm font-medium mb-1">Description</label>
+                    <Textarea
+                      value={themeConfig.description}
+                      onChange={(e) => handleConfigChange("description" as keyof ThemeConfig, "", e.target.value)}
+                      placeholder="Enter theme description"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium mb-1">Version</label>
+                    <Input
+                      value={themeConfig.version}
+                      onChange={(e) => handleConfigChange("version" as keyof ThemeConfig, "", e.target.value)}
+                      placeholder="1.0.0"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium mb-1">Author</label>
+                    <Input
+                      value={themeConfig.author}
+                      onChange={(e) => handleConfigChange("author" as keyof ThemeConfig, "", e.target.value)}
+                      placeholder="Enter author name"
+                    />
+                  </div>
+                </CardContent>
+              </Card>
+
+              <Card>
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2">
+                    <Palette className="w-5 h-5" />
+                    Color Scheme
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                  <div>
+                    <label className="block text-sm font-medium mb-1">Primary Color</label>
+                    <Input
+                      type="color"
+                      value={themeConfig.colors.primary}
+                      onChange={(e) => handleConfigChange("colors", "primary", e.target.value)}
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium mb-1">Secondary Color</label>
+                    <Input
+                      type="color"
+                      value={themeConfig.colors.secondary}
+                      onChange={(e) => handleConfigChange("colors", "secondary", e.target.value)}
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium mb-1">Accent Color</label>
+                    <Input
+                      type="color"
+                      value={themeConfig.colors.accent}
+                      onChange={(e) => handleConfigChange("colors", "accent", e.target.value)}
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium mb-1">Text Color</label>
+                    <Input
+                      type="color"
+                      value={themeConfig.colors.text}
+                      onChange={(e) => handleConfigChange("colors", "text", e.target.value)}
+                    />
+                  </div>
+                </CardContent>
+              </Card>
+            </div>
+          </TabsContent>
+
+          <TabsContent value="preview" className="space-y-4">
+            <Alert>
+              <AlertDescription>
+                Preview shows how your WordPress theme will look with the current configuration.
+              </AlertDescription>
+            </Alert>
+            <div className="border rounded-lg p-6 bg-white">
+              <div 
+                className="preview-header p-4 text-white rounded-t-lg"
+                style={{ backgroundColor: themeConfig.colors.primary }}
+              >
+                <h1 className="text-2xl font-bold">{themeConfig.name}</h1>
+                <p>Professional Therapy Website</p>
               </div>
-            )}
+              <div className="preview-content p-6">
+                <h2 style={{ color: themeConfig.colors.text }}>Welcome to Our Practice</h2>
+                <p style={{ color: themeConfig.colors.text }}>
+                  This is a preview of how your WordPress theme will appear.
+                </p>
+                <button 
+                  className="px-4 py-2 rounded text-white mt-4"
+                  style={{ backgroundColor: themeConfig.colors.secondary }}
+                >
+                  Schedule Appointment
+                </button>
+              </div>
+            </div>
           </TabsContent>
 
           <TabsContent value="files" className="space-y-4">
-            {generatedFiles.length > 0 ? (
-              <div className="space-y-4">
-                <div className="flex justify-between items-center">
-                  <h3 className="text-lg font-semibold">Generated Theme Files</h3>
-                  <Button onClick={downloadTheme} className="flex items-center space-x-2">
-                    <Download className="w-4 h-4" />
-                    <span>Download Theme Package</span>
-                  </Button>
-                </div>
-                
-                {generatedFiles.map((file, index) => (
-                  <Card key={index}>
-                    <CardHeader>
-                      <CardTitle className="flex items-center justify-between">
-                        <span>{file.filename}</span>
-                        <Badge>{file.type}</Badge>
-                      </CardTitle>
-                    </CardHeader>
-                    <CardContent>
-                      <pre className="bg-gray-100 p-4 rounded-lg overflow-x-auto text-sm">
-                        <code>{file.content.substring(0, 500)}...</code>
-                      </pre>
-                    </CardContent>
-                  </Card>
-                ))}
-              </div>
-            ) : (
-              <div className="text-center py-8">
-                <p className="text-gray-600">Generate theme files to view them here</p>
-              </div>
-            )}
-          </TabsContent>
-
-          <TabsContent value="customization" className="space-y-6">
-            <div className="space-y-4">
-              <h3 className="text-lg font-semibold">Theme Customization Options</h3>
-              
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <Card>
-                  <CardHeader>
-                    <CardTitle className="flex items-center space-x-2">
-                      <Palette className="w-5 h-5" />
-                      <span>Color Scheme</span>
+            <div className="grid gap-4">
+              {Object.entries({
+                "style.css": generateStyleCSS(),
+                "functions.php": generateFunctionsPhp()
+              }).map(([fileName, content]) => (
+                <Card key={fileName}>
+                  <CardHeader className="flex flex-row items-center justify-between">
+                    <CardTitle className="flex items-center gap-2">
+                      <FileText className="w-5 h-5" />
+                      {fileName}
                     </CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <div className="space-y-3">
-                      <div className="flex items-center space-x-3">
-                        <div className="w-6 h-6 bg-green-600 rounded"></div>
-                        <span>Primary: Sage Green (#5a7a5a)</span>
-                      </div>
-                      <div className="flex items-center space-x-3">
-                        <div className="w-6 h-6 bg-gray-800 rounded"></div>
-                        <span>Text: Dark Gray (#1f2937)</span>
-                      </div>
-                      <div className="flex items-center space-x-3">
-                        <div className="w-6 h-6 bg-white border rounded"></div>
-                        <span>Background: White (#ffffff)</span>
-                      </div>
+                    <div className="flex gap-2">
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        onClick={() => copyToClipboard(content, fileName)}
+                      >
+                        {copiedFiles.has(fileName) ? (
+                          <Check className="w-4 h-4" />
+                        ) : (
+                          <Copy className="w-4 h-4" />
+                        )}
+                      </Button>
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        onClick={() => downloadFile(content, fileName)}
+                      >
+                        <Download className="w-4 h-4" />
+                      </Button>
                     </div>
-                  </CardContent>
-                </Card>
-
-                <Card>
-                  <CardHeader>
-                    <CardTitle className="flex items-center space-x-2">
-                      <Layout className="w-5 h-5" />
-                      <span>Layout Options</span>
-                    </CardTitle>
                   </CardHeader>
                   <CardContent>
-                    <ul className="space-y-2 text-sm">
-                      <li>• Responsive grid system</li>
-                      <li>• Sticky header navigation</li>
-                      <li>• Hero section with CTA</li>
-                      <li>• Services grid layout</li>
-                      <li>• Footer with contact info</li>
-                    </ul>
+                    <pre className="bg-gray-100 p-4 rounded text-sm overflow-auto max-h-64">
+                      {content.substring(0, 500)}...
+                    </pre>
                   </CardContent>
                 </Card>
-
-                <Card>
-                  <CardHeader>
-                    <CardTitle className="flex items-center space-x-2">
-                      <Settings className="w-5 h-5" />
-                      <span>Customizer Settings</span>
-                    </CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <ul className="space-y-2 text-sm">
-                      <li>• Hero title and subtitle</li>
-                      <li>• Contact information</li>
-                      <li>• Social media links</li>
-                      <li>• Office hours</li>
-                      <li>• Custom logo upload</li>
-                    </ul>
-                  </CardContent>
-                </Card>
-
-                <Card>
-                  <CardHeader>
-                    <CardTitle>Custom Post Types</CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <ul className="space-y-2 text-sm">
-                      <li>• Testimonials with ratings</li>
-                      <li>• Services with descriptions</li>
-                      <li>• Team member profiles</li>
-                      <li>• FAQ entries</li>
-                    </ul>
-                  </CardContent>
-                </Card>
-              </div>
+              ))}
             </div>
           </TabsContent>
 
-          <TabsContent value="installation" className="space-y-6">
-            <div className="space-y-6">
-              <h3 className="text-lg font-semibold">Installation Instructions</h3>
-              
-              <Card>
-                <CardHeader>
-                  <CardTitle>Step-by-Step Installation</CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <ol className="space-y-3 text-sm">
-                    <li className="flex items-start space-x-3">
-                      <span className="flex-shrink-0 w-6 h-6 bg-blue-500 text-white rounded-full flex items-center justify-center text-xs font-bold">1</span>
-                      <div>
-                        <strong>Download Theme Package</strong>
-                        <p className="text-gray-600">Click the download button to get the complete theme package</p>
-                      </div>
-                    </li>
-                    <li className="flex items-start space-x-3">
-                      <span className="flex-shrink-0 w-6 h-6 bg-blue-500 text-white rounded-full flex items-center justify-center text-xs font-bold">2</span>
-                      <div>
-                        <strong>Upload to WordPress</strong>
-                        <p className="text-gray-600">Extract files to /wp-content/themes/ahycc/ directory</p>
-                      </div>
-                    </li>
-                    <li className="flex items-start space-x-3">
-                      <span className="flex-shrink-0 w-6 h-6 bg-blue-500 text-white rounded-full flex items-center justify-center text-xs font-bold">3</span>
-                      <div>
-                        <strong>Activate Theme</strong>
-                        <p className="text-gray-600">Go to Appearance > Themes and activate "A Healthier You Counseling"</p>
-                      </div>
-                    </li>
-                    <li className="flex items-start space-x-3">
-                      <span className="flex-shrink-0 w-6 h-6 bg-blue-500 text-white rounded-full flex items-center justify-center text-xs font-bold">4</span>
-                      <div>
-                        <strong>Install Required Plugins</strong>
-                        <p className="text-gray-600">Install and activate the recommended plugins listed below</p>
-                      </div>
-                    </li>
-                    <li className="flex items-start space-x-3">
-                      <span className="flex-shrink-0 w-6 h-6 bg-blue-500 text-white rounded-full flex items-center justify-center text-xs font-bold">5</span>
-                      <div>
-                        <strong>Configure Settings</strong>
-                        <p className="text-gray-600">Customize theme options in Appearance > Customize</p>
-                      </div>
-                    </li>
-                  </ol>
-                </CardContent>
-              </Card>
-
-              <Card>
-                <CardHeader>
-                  <CardTitle>Required Plugins</CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <div className="space-y-2">
-                      <h4 className="font-semibold">Essential Plugins</h4>
-                      <ul className="text-sm space-y-1">
-                        <li>• Advanced Custom Fields (Free)</li>
-                        <li>• Contact Form 7 (Free)</li>
-                        <li>• Yoast SEO (Free)</li>
-                        <li>• Custom Post Type UI (Free)</li>
-                      </ul>
-                    </div>
-                    <div className="space-y-2">
-                      <h4 className="font-semibold">Recommended Plugins</h4>
-                      <ul className="text-sm space-y-1">
-                        <li>• WP Rocket (Caching)</li>
-                        <li>• Wordfence Security</li>
-                        <li>• UpdraftPlus (Backup)</li>
-                        <li>• MonsterInsights (Analytics)</li>
-                      </ul>
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
+          <TabsContent value="download" className="space-y-4">
+            <Alert>
+              <AlertDescription>
+                Download all generated WordPress theme files. Upload these to your WordPress themes directory.
+              </AlertDescription>
+            </Alert>
+            <div className="flex flex-col gap-4">
+              <Button onClick={downloadAllFiles} className="w-full">
+                <Download className="w-4 h-4 mr-2" />
+                Download Complete WordPress Theme
+              </Button>
+              <div className="grid grid-cols-2 gap-4">
+                <Badge variant="outline">5 PHP Files</Badge>
+                <Badge variant="outline">1 CSS File</Badge>
+                <Badge variant="outline">Custom Post Types</Badge>
+                <Badge variant="outline">Security Features</Badge>
+              </div>
             </div>
           </TabsContent>
         </Tabs>
       </CardContent>
     </Card>
   );
-}
+};
+
+export default AdvancedThemeConverter;
