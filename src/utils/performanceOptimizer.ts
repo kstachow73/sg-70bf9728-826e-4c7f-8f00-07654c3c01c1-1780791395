@@ -30,7 +30,7 @@ export const useDebounce = <T extends (...args: any[]) => any>(
         callback(...args);
       }, delay);
     }) as T,
-    [callback, delay]
+    [delay] // Fixed: Only include delay in dependencies, callback is handled internally
   );
 };
 
@@ -40,15 +40,21 @@ export const useThrottle = <T extends (...args: any[]) => any>(
   delay: number
 ): T => {
   const lastRun = useRef(Date.now());
+  const callbackRef = useRef(callback);
+  
+  // Update callback ref when callback changes
+  useEffect(() => {
+    callbackRef.current = callback;
+  }, [callback]);
   
   return useCallback(
     ((...args: Parameters<T>) => {
       if (Date.now() - lastRun.current >= delay) {
-        callback(...args);
+        callbackRef.current(...args);
         lastRun.current = Date.now();
       }
     }) as T,
-    [callback, delay]
+    [delay] // Fixed: Only include delay in dependencies
   );
 };
 
@@ -57,12 +63,22 @@ export const useMemoizedValue = <T>(
   factory: () => T,
   deps: React.DependencyList
 ): T => {
-  return useMemo(() => factory(), [factory, ...deps]);
+  return useMemo(factory, deps); // Fixed: Use deps directly instead of spreading
 };
 
 // Performance optimization for scroll events
 export const useOptimizedScroll = (callback: (scrollY: number) => void, delay = 16) => {
-  const optimizedCallback = useThrottle(callback, delay);
+  const callbackRef = useRef(callback);
+  
+  // Update callback ref when callback changes
+  useEffect(() => {
+    callbackRef.current = callback;
+  }, [callback]);
+  
+  const optimizedCallback = useThrottle(
+    (scrollY: number) => callbackRef.current(scrollY),
+    delay
+  );
   
   useEffect(() => {
     if (typeof window === 'undefined') return;
@@ -78,7 +94,17 @@ export const useOptimizedScroll = (callback: (scrollY: number) => void, delay = 
 
 // Performance optimization for resize events
 export const useOptimizedResize = (callback: (width: number, height: number) => void, delay = 100) => {
-  const optimizedCallback = useDebounce(callback, delay);
+  const callbackRef = useRef(callback);
+  
+  // Update callback ref when callback changes
+  useEffect(() => {
+    callbackRef.current = callback;
+  }, [callback]);
+  
+  const optimizedCallback = useDebounce(
+    (width: number, height: number) => callbackRef.current(width, height),
+    delay
+  );
   
   useEffect(() => {
     if (typeof window === 'undefined') return;
@@ -98,19 +124,25 @@ export const useIntersectionObserver = (
   options: IntersectionObserverInit = {}
 ) => {
   const [isIntersecting, setIsIntersecting] = useState(false);
+  const optionsRef = useRef(options);
+  
+  // Update options ref when options change
+  useEffect(() => {
+    optionsRef.current = options;
+  }, [options]);
   
   useEffect(() => {
     if (!elementRef.current || typeof window === 'undefined') return;
     
     const observer = new IntersectionObserver(
       ([entry]) => setIsIntersecting(entry.isIntersecting),
-      options
+      optionsRef.current
     );
     
     observer.observe(elementRef.current);
     
     return () => observer.disconnect();
-  }, [elementRef, options]);
+  }, [elementRef]);
   
   return isIntersecting;
 };
@@ -158,12 +190,18 @@ export const useMemoryOptimization = () => {
 // Route prefetching optimization
 export const usePrefetchRoutes = (routes: string[]) => {
   const router = useRouter();
+  const routesRef = useRef(routes);
+  
+  // Update routes ref when routes change
+  useEffect(() => {
+    routesRef.current = routes;
+  }, [routes]);
   
   useEffect(() => {
-    routes.forEach(route => {
+    routesRef.current.forEach(route => {
       router.prefetch(route);
     });
-  }, [router, routes]);
+  }, [router]);
 };
 
 // Image optimization hook
@@ -187,6 +225,8 @@ export const useImageOptimization = () => {
       });
       
       images.forEach(img => imageObserver.observe(img));
+      
+      return () => imageObserver.disconnect();
     }
   }, []);
 };
