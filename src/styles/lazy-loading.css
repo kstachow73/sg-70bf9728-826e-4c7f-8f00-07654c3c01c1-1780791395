@@ -1,0 +1,233 @@
+
+/* Vanilla JavaScript Lazy Loading Styles */
+/* WordPress-compatible CSS that can be directly copied */
+
+/* Base lazy loading styles */
+.lazy-load {
+  position: relative;
+  overflow: hidden;
+}
+
+.lazy-loading {
+  opacity: 0.7;
+  transition: opacity 0.3s ease;
+}
+
+.lazy-loaded {
+  opacity: 1;
+}
+
+.lazy-error {
+  opacity: 0.5;
+  background-color: #f3f4f6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100px;
+}
+
+.lazy-error::after {
+  content: "Failed to load content";
+  color: #6b7280;
+  font-size: 0.875rem;
+}
+
+/* Lazy image specific styles */
+.lazy-image-container {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+}
+
+.lazy-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: opacity 0.3s ease, filter 0.3s ease;
+}
+
+.lazy-image:not(.loaded) {
+  filter: blur(5px);
+  opacity: 0.7;
+}
+
+.lazy-image.loaded {
+  filter: none;
+  opacity: 1;
+}
+
+.lazy-image.error {
+  opacity: 0.5;
+  background-color: #f3f4f6;
+}
+
+.lazy-image-placeholder {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: #f3f4f6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lazy-image-error {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: #f9fafb;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #6b7280;
+  font-size: 0.875rem;
+}
+
+/* Loading animation */
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.animate-pulse {
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* Lazy background images */
+.lazy-background {
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  transition: opacity 0.3s ease;
+}
+
+.lazy-background:not(.lazy-loaded) {
+  opacity: 0.7;
+  background-image: url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjZGRkIi8+PC9zdmc+') !important;
+}
+
+/* Lazy component loading */
+.lazy-component-placeholder {
+  padding: 2rem;
+  text-align: center;
+  background-color: #f9fafb;
+  border: 2px dashed #d1d5db;
+  border-radius: 0.5rem;
+  color: #6b7280;
+  font-size: 0.875rem;
+}
+
+/* Responsive lazy loading */
+@media (max-width: 768px) {
+  .lazy-image {
+    filter: none !important; /* Disable blur on mobile for performance */
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .lazy-image,
+  .lazy-loading,
+  .lazy-loaded,
+  .lazy-background {
+    transition: none !important;
+  }
+  
+  .animate-pulse {
+    animation: none !important;
+  }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .lazy-error,
+  .lazy-image-error,
+  .lazy-component-placeholder {
+    border: 2px solid currentColor;
+    background-color: transparent;
+  }
+}
+
+/* Print styles */
+@media print {
+  .lazy-image:not(.loaded) {
+    filter: none !important;
+    opacity: 1 !important;
+  }
+  
+  .lazy-loading,
+  .lazy-image-placeholder {
+    display: none !important;
+  }
+}
+
+/* WordPress specific classes */
+.wp-lazy-load {
+  /* WordPress lazy loading compatibility */
+  position: relative;
+}
+
+.wp-lazy-load img {
+  transition: opacity 0.3s ease;
+}
+
+.wp-lazy-load img[data-src] {
+  opacity: 0.7;
+}
+
+.wp-lazy-load img.lazy-loaded {
+  opacity: 1;
+}
+
+/* Gutenberg block support */
+.wp-block-image .lazy-image {
+  width: 100%;
+  height: auto;
+}
+
+.wp-block-cover .lazy-background {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* Theme compatibility */
+.theme-twentytwentyone .lazy-image,
+.theme-twentytwentytwo .lazy-image,
+.theme-twentytwentythree .lazy-image {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Accessibility improvements */
+.lazy-image[aria-hidden="true"] {
+  /* Hide decorative images from screen readers */
+  opacity: 0.8;
+}
+
+.lazy-loading[aria-busy="true"] {
+  /* Indicate loading state to screen readers */
+  cursor: wait;
+}
+
+/* Performance optimizations */
+.lazy-image {
+  /* Use GPU acceleration for smoother transitions */
+  transform: translateZ(0);
+  will-change: opacity, filter;
+}
+
+.lazy-loaded .lazy-image {
+  /* Remove will-change after loading for better performance */
+  will-change: auto;
+}
