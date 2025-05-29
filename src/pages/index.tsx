@@ -1,3 +1,4 @@
+
 import dynamic from "next/dynamic";
 import Head from "next/head";
 import { memo, useMemo } from "react";
@@ -12,6 +13,10 @@ import FontOptimizer from "@/components/optimization/FontOptimizer";
 import CriticalCSSInliner from "@/components/optimization/CriticalCSSInliner";
 import PerformanceMonitor from "@/components/optimization/PerformanceMonitor";
 import ConversionTracking from "@/components/analytics/ConversionTracking";
+
+// Advanced interaction and analytics components
+import { useConversionTracking } from "@/components/analytics/AdvancedConversionTracking";
+import { InteractiveButton, InteractiveCard, MicroInteraction } from "@/components/interactions/MicroInteractionSystem";
 
 // Critical above-the-fold components - load immediately
 import Hero from "@/components/home/Hero";
@@ -35,6 +40,11 @@ const AssessmentSection = dynamic(() => import("@/components/home/AssessmentSect
 const ClientTestimonials = dynamic(() => import("@/components/testimonials/ClientTestimonials"));
 const VideoIntroduction = dynamic(() => import("@/components/home/VideoIntroduction"));
 
+// Advanced features - lazy loaded
+const ProgressiveFormSystem = dynamic(() => import("@/components/forms/ProgressiveFormSystem"), { ssr: false });
+const MicroInteractionSystem = dynamic(() => import("@/components/interactions/MicroInteractionSystem"), { ssr: false });
+const AdvancedConversionTracking = dynamic(() => import("@/components/analytics/AdvancedConversionTracking"), { ssr: false });
+
 // SEO components - load with priority
 const SchemaMarkup = dynamic(() => import("@/components/seo/SchemaMarkup"));
 const ReviewSchema = dynamic(() => import("@/components/seo/ReviewSchema"));
@@ -48,6 +58,145 @@ const MobileCTA = dynamic(() => import("@/components/shared/MobileCTA"), { ssr: 
 // Performance monitoring and optimization
 const ServiceWorkerManager = dynamic(() => import("@/components/optimization/ServiceWorkerManager"), { ssr: false });
 const BundleAnalyzer = dynamic(() => import("@/components/optimization/BundleAnalyzer"), { ssr: false });
+
+// Enhanced sections with micro-interactions
+const EnhancedHero = memo(function EnhancedHero() {
+  return (
+    <MicroInteraction type="scroll" effect="float" intensity="subtle">
+      <Hero />
+    </MicroInteraction>
+  );
+});
+
+const EnhancedServices = memo(function EnhancedServices() {
+  return (
+    <div className="space-y-8">
+      <MicroInteraction type="hover" effect="pulse" intensity="subtle">
+        <Services />
+      </MicroInteraction>
+    </div>
+  );
+});
+
+const EnhancedTestimonials = memo(function EnhancedTestimonials({ testimonials }: { testimonials: any[] }) {
+  return (
+    <section className="py-16 bg-gradient-to-br from-emerald-50 to-green-50">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <MicroInteraction type="hover" effect="glow" intensity="medium">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl font-bold text-gray-900 mb-4">
+              What Our Clients Say
+            </h2>
+            <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+              Real stories from people who have found healing and growth through therapy
+            </p>
+          </div>
+        </MicroInteraction>
+        
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {testimonials.map((testimonial, index) => (
+            <InteractiveCard key={testimonial.id} className="p-6 h-full">
+              <div className="flex flex-col h-full">
+                <div className="flex items-center mb-4">
+                  <div className="flex text-yellow-400">
+                    {[...Array(testimonial.rating)].map((_, i) => (
+                      <MicroInteraction key={i} type="hover" effect="bounce" intensity="subtle">
+                        <svg className="w-5 h-5 fill-current" viewBox="0 0 20 20">
+                          <path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/>
+                        </svg>
+                      </MicroInteraction>
+                    ))}
+                  </div>
+                </div>
+                <blockquote className="text-gray-700 mb-4 flex-grow">
+                  "{testimonial.content}"
+                </blockquote>
+                <div className="border-t pt-4">
+                  <div className="font-semibold text-gray-900">{testimonial.name}</div>
+                  <div className="text-sm text-gray-600">{testimonial.role}</div>
+                </div>
+              </div>
+            </InteractiveCard>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+});
+
+// Enhanced Contact section with progressive form
+const EnhancedContact = memo(function EnhancedContact() {
+  return (
+    <section id="contact" className="py-16 bg-white">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
+          <div>
+            <MicroInteraction type="hover" effect="pulse" intensity="medium">
+              <div className="mb-8">
+                <h2 className="text-3xl font-bold text-gray-900 mb-4">
+                  Ready to Start Your Journey?
+                </h2>
+                <p className="text-lg text-gray-600">
+                  Take the first step towards better mental health. Our enhanced contact form 
+                  makes it easy to get started with personalized care.
+                </p>
+              </div>
+            </MicroInteraction>
+            
+            <div className="space-y-6">
+              <InteractiveCard className="p-6">
+                <div className="flex items-center space-x-4">
+                  <div className="flex-shrink-0">
+                    <svg className="w-6 h-6 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                    </svg>
+                  </div>
+                  <div>
+                    <h3 className="text-lg font-semibold text-gray-900">Phone</h3>
+                    <p className="text-gray-600">(866) 227-2708</p>
+                  </div>
+                </div>
+              </InteractiveCard>
+
+              <InteractiveCard className="p-6">
+                <div className="flex items-center space-x-4">
+                  <div className="flex-shrink-0">
+                    <svg className="w-6 h-6 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                    </svg>
+                  </div>
+                  <div>
+                    <h3 className="text-lg font-semibold text-gray-900">Email</h3>
+                    <p className="text-gray-600">help@ahycc.com</p>
+                  </div>
+                </div>
+              </InteractiveCard>
+
+              <InteractiveCard className="p-6">
+                <div className="flex items-center space-x-4">
+                  <div className="flex-shrink-0">
+                    <svg className="w-6 h-6 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                    </svg>
+                  </div>
+                  <div>
+                    <h3 className="text-lg font-semibold text-gray-900">Location</h3>
+                    <p className="text-gray-600">Grand Blanc, Michigan</p>
+                  </div>
+                </div>
+              </InteractiveCard>
+            </div>
+          </div>
+
+          <div>
+            <ProgressiveFormSystem />
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+});
 
 // Memoized data to prevent recreation on re-renders
 const useSchemaData = () => {
@@ -193,6 +342,7 @@ const useTestimonialData = () => {
 const HomePage = memo(function HomePage() {
   const { businessData, websiteData, therapistData, baseUrl } = useSchemaData();
   const { reviews, clientTestimonials } = useTestimonialData();
+  const { trackEvent } = useConversionTracking();
 
   const siteMapData = useMemo(() => ({
     domain: baseUrl,
@@ -256,19 +406,85 @@ const HomePage = memo(function HomePage() {
         <SiteMapGenerator {...siteMapData} />
         
         <main id="main-content" role="main">
-          <Hero />
-          <Services />
+          <EnhancedHero />
+          <EnhancedServices />
           <About />
           <AssessmentSection />
           <TrustBadges />
-          <ClientTestimonials testimonials={clientTestimonials} />
+          <EnhancedTestimonials testimonials={clientTestimonials} />
           <InsuranceSection />
           <ClientJourney />
           <FAQ />
           <ResourcesPreview />
           <BlogPreview />
           <NewsletterSection />
-          <Contact />
+          <EnhancedContact />
+          
+          {/* Advanced Features Section */}
+          <section className="py-16 bg-gray-50">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <MicroInteraction type="hover" effect="pulse" intensity="medium">
+                <div className="text-center mb-12">
+                  <h2 className="text-3xl font-bold text-gray-900 mb-4">
+                    Enhanced User Experience
+                  </h2>
+                  <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+                    Experience our advanced interactive features designed to make your journey smoother
+                  </p>
+                </div>
+              </MicroInteraction>
+              
+              <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <InteractiveCard className="p-6 text-center">
+                  <div className="w-16 h-16 bg-emerald-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <svg className="w-8 h-8 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
+                    </svg>
+                  </div>
+                  <h3 className="text-xl font-semibold text-gray-900 mb-2">Smart Interactions</h3>
+                  <p className="text-gray-600">
+                    Enjoy responsive micro-interactions that provide instant feedback and enhance usability
+                  </p>
+                </InteractiveCard>
+
+                <InteractiveCard className="p-6 text-center">
+                  <div className="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <svg className="w-8 h-8 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                    </svg>
+                  </div>
+                  <h3 className="text-xl font-semibold text-gray-900 mb-2">Progressive Forms</h3>
+                  <p className="text-gray-600">
+                    Step-by-step forms with smart suggestions and auto-save functionality
+                  </p>
+                </InteractiveCard>
+
+                <InteractiveCard className="p-6 text-center">
+                  <div className="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <svg className="w-8 h-8 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                    </svg>
+                  </div>
+                  <h3 className="text-xl font-semibold text-gray-900 mb-2">Analytics Insights</h3>
+                  <p className="text-gray-600">
+                    Advanced conversion tracking and user behavior analytics for optimal experience
+                  </p>
+                </InteractiveCard>
+              </div>
+
+              <div className="mt-12 text-center">
+                <InteractiveButton
+                  onClick={() => {
+                    trackEvent("button_click", "Get Started CTA", 50);
+                    window.location.href = "#contact";
+                  }}
+                  className="bg-emerald-600 hover:bg-emerald-700 text-white px-8 py-3 text-lg"
+                >
+                  Experience the Difference
+                </InteractiveButton>
+              </div>
+            </div>
+          </section>
         </main>
         
         <Chatbot />
@@ -277,6 +493,7 @@ const HomePage = memo(function HomePage() {
         <BundleAnalyzer />
         <PerformanceMonitor />
         <ConversionTracking />
+        <AdvancedConversionTracking />
         
         <div className="sr-only" aria-label="HIPAA Compliance Notice" role="complementary">
           <h2>Privacy and Security Notice</h2>
