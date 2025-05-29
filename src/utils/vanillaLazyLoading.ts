@@ -1,17 +1,13 @@
 
 /**
- * Vanilla JavaScript Lazy Loading with IntersectionObserver
- * WordPress-compatible implementation that replaces React dynamic imports
+ * Vanilla JavaScript lazy loading utilities
+ * Dependency-free implementation for optimal performance
  */
 
 interface LazyLoadOptions {
+  threshold?: number;
   rootMargin?: string;
-  threshold?: number | number[];
-  loadingClass?: string;
-  loadedClass?: string;
-  errorClass?: string;
-  retryAttempts?: number;
-  retryDelay?: number;
+  enableAutoplay?: boolean;
 }
 
 interface LazyElement extends HTMLElement {
@@ -19,44 +15,36 @@ interface LazyElement extends HTMLElement {
     src?: string;
     srcset?: string;
     background?: string;
-    component?: string;
-    loaded?: string;
-    retryCount?: string;
   };
 }
 
 class VanillaLazyLoader {
   private observer: IntersectionObserver | null = null;
-  private options: Required<LazyLoadOptions>;
-  private loadedComponents: Map<string, any> = new Map();
+  private options: LazyLoadOptions;
 
   constructor(options: LazyLoadOptions = {}) {
     this.options = {
-      rootMargin: '50px 0px',
-      threshold: 0.01,
-      loadingClass: 'lazy-loading',
-      loadedClass: 'lazy-loaded',
-      errorClass: 'lazy-error',
-      retryAttempts: 3,
-      retryDelay: 1000,
+      threshold: 0.1,
+      rootMargin: '50px',
+      enableAutoplay: false,
       ...options
     };
-
+    
     this.init();
   }
 
   private init(): void {
     if (!('IntersectionObserver' in window)) {
-      // Fallback for browsers without IntersectionObserver support
-      this.loadAllElements();
+      // Fallback for older browsers
+      this.loadAllImages();
       return;
     }
 
     this.observer = new IntersectionObserver(
       this.handleIntersection.bind(this),
       {
-        rootMargin: this.options.rootMargin,
-        threshold: this.options.threshold
+        threshold: this.options.threshold,
+        rootMargin: this.options.rootMargin
       }
     );
 
@@ -73,278 +61,145 @@ class VanillaLazyLoader {
     });
   }
 
-  private async loadElement(element: LazyElement): Promise<void> {
-    element.classList.add(this.options.loadingClass);
+  private loadElement(element: LazyElement): void {
+    const { dataset } = element;
 
-    try {
-      // Handle different types of lazy loading
-      if (element.dataset.src || element.dataset.srcset) {
-        await this.loadImage(element);
-      } else if (element.dataset.background) {
-        await this.loadBackgroundImage(element);
-      } else if (element.dataset.component) {
-        await this.loadComponent(element);
-      } else {
-        // Generic content loading
-        await this.loadContent(element);
-      }
-
-      element.classList.remove(this.options.loadingClass);
-      element.classList.add(this.options.loadedClass);
-      element.dataset.loaded = 'true';
-
-      // Dispatch custom event
-      element.dispatchEvent(new CustomEvent('lazyLoaded', {
-        detail: { element }
-      }));
-
-    } catch (error) {
-      this.handleLoadError(element, error);
-    }
-  }
-
-  private loadImage(element: LazyElement): Promise<void> {
-    return new Promise((resolve, reject) => {
+    if (element.tagName === 'IMG') {
       const img = element as HTMLImageElement;
-      
-      const onLoad = () => {
-        img.removeEventListener('load', onLoad);
-        img.removeEventListener('error', onError);
-        resolve();
-      };
-
-      const onError = () => {
-        img.removeEventListener('load', onLoad);
-        img.removeEventListener('error', onError);
-        reject(new Error('Image failed to load'));
-      };
-
-      img.addEventListener('load', onLoad);
-      img.addEventListener('error', onError);
-
-      // Set the actual src
-      if (element.dataset.srcset) {
-        img.srcset = element.dataset.srcset;
+      if (dataset.src) {
+        img.src = dataset.src;
       }
-      if (element.dataset.src) {
-        img.src = element.dataset.src;
+      if (dataset.srcset) {
+        img.srcset = dataset.srcset;
       }
-    });
-  }
-
-  private loadBackgroundImage(element: LazyElement): Promise<void> {
-    return new Promise((resolve, reject) => {
-      const img = new Image();
-      
-      img.onload = () => {
-        element.style.backgroundImage = `url(${element.dataset.background})`;
-        resolve();
-      };
-
-      img.onerror = () => {
-        reject(new Error('Background image failed to load'));
-      };
-
-      img.src = element.dataset.background!;
-    });
-  }
-
-  private async loadComponent(element: LazyElement): Promise<void> {
-    const componentName = element.dataset.component!;
-    
-    // Check if component is already loaded
-    if (this.loadedComponents.has(componentName)) {
-      const component = this.loadedComponents.get(componentName);
-      this.renderComponent(element, component);
-      return;
+    } else if (dataset.background) {
+      element.style.backgroundImage = `url(${dataset.background})`;
     }
 
-    try {
-      // Dynamic import for component (Next.js specific)
-      if (typeof window !== 'undefined' && 'import' in window) {
-        const module = await import(`@/components/${componentName}`);
-        const Component = module.default || module[componentName];
-        this.loadedComponents.set(componentName, Component);
-        this.renderComponent(element, Component);
-      } else {
-        // WordPress fallback - load via AJAX or predefined components
-        await this.loadWordPressComponent(element, componentName);
-      }
-    } catch (error) {
-      throw new Error(`Failed to load component: ${componentName}`);
-    }
-  }
-
-  private async loadWordPressComponent(element: LazyElement, componentName: string): Promise<void> {
-    // WordPress-specific component loading
-    // This would typically involve AJAX calls to load HTML content
-    
-    try {
-      const response = await fetch(`/wp-admin/admin-ajax.php`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/x-www-form-urlencoded',
-        },
-        body: new URLSearchParams({
-          action: 'load_lazy_component',
-          component: componentName,
-          nonce: (window as any).wpNonce || ''
-        })
-      });
-
-      if (!response.ok) {
-        throw new Error('Network response was not ok');
-      }
-
-      const html = await response.text();
-      element.innerHTML = html;
-
-      // Execute any scripts in the loaded content
-      this.executeScripts(element);
-
-    } catch (error) {
-      // Fallback to static content or placeholder
-      element.innerHTML = `<div class="lazy-component-placeholder">Component ${componentName} could not be loaded</div>`;
-    }
-  }
-
-  private renderComponent(element: LazyElement, Component: any): void {
-    // This is Next.js/React specific rendering
-    // In WordPress, this would be replaced with HTML insertion
-    if (typeof Component === 'function') {
-      // For React components in Next.js
-      const React = require('react');
-      const ReactDOM = require('react-dom');
-      ReactDOM.render(React.createElement(Component), element);
-    }
-  }
-
-  private loadContent(element: LazyElement): Promise<void> {
-    return new Promise((resolve) => {
-      // Generic content loading - could be used for any deferred content
-      const content = element.querySelector('.lazy-content');
-      if (content) {
-        content.classList.remove('hidden');
-      }
-      resolve();
-    });
-  }
-
-  private executeScripts(container: Element): void {
-    const scripts = container.querySelectorAll('script');
-    scripts.forEach(script => {
-      const newScript = document.createElement('script');
-      
-      // Copy attributes
-      Array.from(script.attributes).forEach(attr => {
-        newScript.setAttribute(attr.name, attr.value);
-      });
-      
-      // Copy content
-      newScript.textContent = script.textContent;
-      
-      // Replace old script with new one
-      script.parentNode?.replaceChild(newScript, script);
-    });
-  }
-
-  private handleLoadError(element: LazyElement, error: any): void {
-    const retryCount = parseInt(element.dataset.retryCount || '0');
-    
-    if (retryCount < this.options.retryAttempts) {
-      // Retry loading after delay
-      element.dataset.retryCount = (retryCount + 1).toString();
-      
-      setTimeout(() => {
-        element.classList.remove(this.options.loadingClass);
-        this.loadElement(element);
-      }, this.options.retryDelay * (retryCount + 1));
-      
-    } else {
-      // Max retries reached
-      element.classList.remove(this.options.loadingClass);
-      element.classList.add(this.options.errorClass);
-      
-      // Dispatch error event
-      element.dispatchEvent(new CustomEvent('lazyLoadError', {
-        detail: { element, error }
-      }));
-      
-      console.warn('Lazy loading failed for element:', element, error);
-    }
+    element.classList.add('loaded');
+    element.classList.remove('lazy');
   }
 
   private observeElements(): void {
-    if (!this.observer) return;
-
-    // Observe images with data-src
-    const lazyImages = document.querySelectorAll('img[data-src], img[data-srcset]');
-    lazyImages.forEach(img => this.observer!.observe(img));
-
-    // Observe elements with background images
-    const lazyBackgrounds = document.querySelectorAll('[data-background]');
-    lazyBackgrounds.forEach(el => this.observer!.observe(el));
-
-    // Observe lazy components
-    const lazyComponents = document.querySelectorAll('[data-component]');
-    lazyComponents.forEach(el => this.observer!.observe(el));
-
-    // Observe generic lazy content
-    const lazyContent = document.querySelectorAll('.lazy-load');
-    lazyContent.forEach(el => this.observer!.observe(el));
-  }
-
-  private loadAllElements(): void {
-    // Fallback for browsers without IntersectionObserver
-    const allLazyElements = document.querySelectorAll(
-      'img[data-src], img[data-srcset], [data-background], [data-component], .lazy-load'
-    );
-    
-    allLazyElements.forEach(element => {
-      this.loadElement(element as LazyElement);
+    const lazyElements = document.querySelectorAll('[data-src], [data-background]');
+    lazyElements.forEach(element => {
+      this.observer?.observe(element);
     });
   }
 
-  public observe(element: Element): void {
-    if (this.observer) {
-      this.observer.observe(element);
-    } else {
-      this.loadElement(element as LazyElement);
-    }
-  }
-
-  public unobserve(element: Element): void {
-    if (this.observer) {
-      this.observer.unobserve(element);
-    }
-  }
-
-  public disconnect(): void {
-    if (this.observer) {
-      this.observer.disconnect();
-    }
+  private loadAllImages(): void {
+    const lazyElements = document.querySelectorAll('[data-src], [data-background]') as NodeListOf<LazyElement>;
+    lazyElements.forEach(element => {
+      this.loadElement(element);
+    });
   }
 
   public refresh(): void {
-    // Re-observe new elements that may have been added to the DOM
     this.observeElements();
   }
-}
 
-// WordPress-compatible initialization
-export function initLazyLoading(options?: LazyLoadOptions): VanillaLazyLoader {
-  return new VanillaLazyLoader(options);
-}
-
-// Auto-initialize when DOM is ready
-if (typeof document !== 'undefined') {
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', () => {
-      (window as any).lazyLoader = initLazyLoading();
-    });
-  } else {
-    (window as any).lazyLoader = initLazyLoading();
+  public destroy(): void {
+    if (this.observer) {
+      this.observer.disconnect();
+      this.observer = null;
+    }
   }
 }
+
+// Performance monitoring utilities
+class PerformanceMonitor {
+  private metrics: { [key: string]: number } = {};
+
+  public startTiming(label: string): void {
+    this.metrics[`${label}_start`] = performance.now();
+  }
+
+  public endTiming(label: string): number {
+    const startTime = this.metrics[`${label}_start`];
+    if (startTime) {
+      const duration = performance.now() - startTime;
+      this.metrics[label] = duration;
+      return duration;
+    }
+    return 0;
+  }
+
+  public getMetrics(): { [key: string]: number } {
+    return { ...this.metrics };
+  }
+
+  public logMetrics(): void {
+    console.table(this.metrics);
+  }
+}
+
+// Image optimization utilities
+class ImageOptimizer {
+  public static createWebPVersion(canvas: HTMLCanvasElement, quality: number = 0.8): string {
+    return canvas.toDataURL('image/webp', quality);
+  }
+
+  public static resizeImage(
+    img: HTMLImageElement, 
+    maxWidth: number, 
+    maxHeight: number
+  ): HTMLCanvasElement {
+    const canvas = document.createElement('canvas');
+    const ctx = canvas.getContext('2d');
+    
+    if (!ctx) {
+      throw new Error('Canvas context not available');
+    }
+
+    const { width, height } = this.calculateDimensions(
+      img.naturalWidth, 
+      img.naturalHeight, 
+      maxWidth, 
+      maxHeight
+    );
+
+    canvas.width = width;
+    canvas.height = height;
+    
+    ctx.drawImage(img, 0, 0, width, height);
+    return canvas;
+  }
+
+  private static calculateDimensions(
+    originalWidth: number,
+    originalHeight: number,
+    maxWidth: number,
+    maxHeight: number
+  ): { width: number; height: number } {
+    const aspectRatio = originalWidth / originalHeight;
+    
+    let width = originalWidth;
+    let height = originalHeight;
+
+    if (width > maxWidth) {
+      width = maxWidth;
+      height = width / aspectRatio;
+    }
+
+    if (height > maxHeight) {
+      height = maxHeight;
+      width = height * aspectRatio;
+    }
+
+    return { width: Math.round(width), height: Math.round(height) };
+  }
+}
+
+// Export utilities
+const lazyLoader = new VanillaLazyLoader();
+const performanceMonitor = new PerformanceMonitor();
+
+export {
+  VanillaLazyLoader,
+  PerformanceMonitor,
+  ImageOptimizer,
+  lazyLoader,
+  performanceMonitor
+};
 
 export default VanillaLazyLoader;
