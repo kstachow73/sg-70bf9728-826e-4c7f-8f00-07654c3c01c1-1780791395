@@ -57,7 +57,7 @@ export const useMemoizedValue = <T>(
   factory: () => T,
   deps: React.DependencyList
 ): T => {
-  return useMemo(factory, deps);
+  return useMemo(() => factory(), [factory, ...deps]);
 };
 
 // Performance optimization for scroll events
