@@ -1,6 +1,6 @@
 
 import { useCallback, useEffect, useState } from "react";
-import { performanceUtils } from "@/utils/performanceOptimizer";
+import { performanceUtils, preloadResource } from "@/utils/performanceOptimizer";
 
 interface PerformanceMetrics {
   fcp: number;
@@ -26,7 +26,8 @@ export const useOptimizedPerformance = (): OptimizedPerformanceHook => {
     ttfb: 0
   });
 
-  const { preloadResource } = performanceUtils.useResourcePreloader();
+  // Use the resource preloader hook
+  performanceUtils.useResourcePreloader();
 
   // Track custom events with performance timing
   const trackEvent = useCallback((eventName: string, eventData?: Record<string, any>) => {
@@ -51,7 +52,6 @@ export const useOptimizedPerformance = (): OptimizedPerformanceHook => {
     return performanceUtils.useDebounce(callback, delay);
   }, []);
 
-  // Fixed: useEffect expects function, not string
   useEffect(() => {
     if (typeof window === 'undefined') return;
 
@@ -69,22 +69,22 @@ export const useOptimizedPerformance = (): OptimizedPerformanceHook => {
     // Try to get TTFB immediately
     getTTFB();
 
-    // Use the performance monitor hook to track other metrics
-    const performanceMonitor = performanceUtils.usePerformanceMonitor();
+    // Get performance metrics from the monitoring hook
+    const performanceMetrics = performanceUtils.usePerformanceMonitor();
     
     // Update metrics when performance monitor updates
     const intervalId = setInterval(() => {
       setMetrics(prev => ({
         ...prev,
-        fcp: performanceMonitor.fcp || prev.fcp,
-        lcp: performanceMonitor.lcp || prev.lcp,
-        fid: performanceMonitor.fid || prev.fid,
-        cls: performanceMonitor.cls || prev.cls
+        fcp: performanceMetrics.fcp || prev.fcp,
+        lcp: performanceMetrics.lcp || prev.lcp,
+        fid: performanceMetrics.fid || prev.fid,
+        cls: performanceMetrics.cls || prev.cls
       }));
     }, 1000);
 
     return () => clearInterval(intervalId);
-  }, []); // Fixed: Empty dependency array instead of string
+  }, []);
 
   return {
     metrics,

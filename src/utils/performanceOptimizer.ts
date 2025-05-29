@@ -166,7 +166,7 @@ export const usePrefetchRoutes = (routes: string[]) => {
   }, [router, routes]);
 };
 
-// Image optimization hook (renamed to follow React hook naming convention)
+// Image optimization hook
 export const useImageOptimization = () => {
   useEffect(() => {
     if (typeof window === 'undefined') return;
@@ -193,6 +193,13 @@ export const useImageOptimization = () => {
 
 // Performance monitoring with proper TypeScript types
 export const usePerformanceMonitoring = () => {
+  const [metrics, setMetrics] = useState({
+    fcp: 0,
+    lcp: 0,
+    fid: 0,
+    cls: 0
+  });
+
   useEffect(() => {
     if (typeof window === 'undefined' || !('performance' in window)) return;
     
@@ -200,15 +207,15 @@ export const usePerformanceMonitoring = () => {
     const observer = new PerformanceObserver((list) => {
       list.getEntries().forEach((entry) => {
         if (entry.entryType === 'largest-contentful-paint') {
-          console.log('LCP:', entry.startTime);
+          setMetrics(prev => ({ ...prev, lcp: entry.startTime }));
         }
         if (entry.entryType === 'first-input' && 'processingStart' in entry) {
           const fidEntry = entry as PerformanceEventTiming;
-          console.log('FID:', fidEntry.processingStart - fidEntry.startTime);
+          setMetrics(prev => ({ ...prev, fid: fidEntry.processingStart - fidEntry.startTime }));
         }
         if (entry.entryType === 'layout-shift' && 'value' in entry) {
           const clsEntry = entry as PerformanceEntry & { value: number };
-          console.log('CLS:', clsEntry.value);
+          setMetrics(prev => ({ ...prev, cls: clsEntry.value }));
         }
       });
     });
@@ -217,6 +224,19 @@ export const usePerformanceMonitoring = () => {
     
     return () => observer.disconnect();
   }, []);
+
+  return metrics;
+};
+
+// Resource preloader hook
+export const useResourcePreloader = () => {
+  useEffect(() => {
+    // Preload critical resources
+    preloadResource('/fonts/main.woff2', 'font');
+    preloadResource('/images/hero-bg.webp', 'image');
+  }, []);
+
+  return { preloadResource };
 };
 
 // Export performance utilities object for backward compatibility
@@ -224,18 +244,11 @@ export const performanceUtils = {
   measurePerformance,
   preloadResource,
   dynamicImport,
-  useResourcePreloader: () => {
-    useEffect(() => {
-      // Preload critical resources
-      preloadResource('/fonts/main.woff2', 'font');
-      preloadResource('/images/hero-bg.webp', 'image');
-    }, []);
-  },
-  usePerformanceMonitor: usePerformanceMonitoring
+  useResourcePreloader,
+  usePerformanceMonitor: usePerformanceMonitoring,
+  useDebounce,
+  useThrottle
 };
-
-// Export individual hooks for direct use
-export { useDebounce, useThrottle, useMemoizedValue, useOptimizedScroll, useOptimizedResize, useIntersectionObserver, useMemoryOptimization, usePrefetchRoutes, useImageOptimization, usePerformanceMonitoring };
 
 // Additional utility functions
 export const optimizeImageLoading = () => {
