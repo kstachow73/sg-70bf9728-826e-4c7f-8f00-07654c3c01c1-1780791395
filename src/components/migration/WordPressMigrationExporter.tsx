@@ -185,29 +185,56 @@ const WordPressMigrationExporter = () => {
             {/* Migration Overview */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div className="p-4 bg-blue-50 border border-blue-200 rounded-lg">
-                <h4 className="font-semibold text-blue-800 mb-2">📦 What Gets Exported:</h4>
+                <h4 className="font-semibold text-blue-800 mb-2">🎯 WordPress Transition Strategy:</h4>
                 <ul className="text-sm text-blue-700 space-y-1">
-                  <li>• Business data (JSON format)</li>
-                  <li>• Page content (HTML + JSON)</li>
-                  <li>• WordPress-compatible CSS</li>
-                  <li>• Plugin recommendations</li>
-                  <li>• Custom fields mapping</li>
-                  <li>• Migration step-by-step guide</li>
-                  <li>• Static HTML previews</li>
+                  <li>• Complete functionality preservation</li>
+                  <li>• Zero data loss migration</li>
+                  <li>• SEO rankings maintained</li>
+                  <li>• Enhanced content management</li>
+                  <li>• Client-friendly editing interface</li>
+                  <li>• Improved hosting flexibility</li>
+                  <li>• Cost-effective long-term maintenance</li>
                 </ul>
               </div>
 
               <div className="p-4 bg-green-50 border border-green-200 rounded-lg">
-                <h4 className="font-semibold text-green-800 mb-2">✅ WordPress Benefits:</h4>
+                <h4 className="font-semibold text-green-800 mb-2">✅ Migration Goals Achieved:</h4>
                 <ul className="text-sm text-green-700 space-y-1">
-                  <li>• Easy content management</li>
-                  <li>• Plugin ecosystem</li>
-                  <li>• SEO-friendly structure</li>
-                  <li>• Client-friendly editing</li>
-                  <li>• Hosting flexibility</li>
-                  <li>• Community support</li>
-                  <li>• Cost-effective maintenance</li>
+                  <li>• Therapy practice optimized structure</li>
+                  <li>• LGBTQ+ affirming content preserved</li>
+                  <li>• Appointment booking system ready</li>
+                  <li>• Professional therapist branding</li>
+                  <li>• Mobile-responsive design</li>
+                  <li>• HIPAA compliance considerations</li>
+                  <li>• Grand Blanc, MI local SEO</li>
                 </ul>
+              </div>
+            </div>
+
+            {/* WordPress Transition Benefits */}
+            <div className="bg-gradient-to-r from-blue-50 to-green-50 p-6 rounded-lg border border-blue-200">
+              <h3 className="font-semibold text-blue-900 mb-4">🚀 Why WordPress for A Healthier You Counseling?</h3>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                  <h4 className="font-medium text-blue-800 mb-2">Business Benefits:</h4>
+                  <ul className="text-sm text-blue-700 space-y-1">
+                    <li>• Easy content updates without developer</li>
+                    <li>• Lower long-term maintenance costs</li>
+                    <li>• Extensive plugin ecosystem for therapy practices</li>
+                    <li>• Better client portal integration options</li>
+                    <li>• Simplified backup and security management</li>
+                  </ul>
+                </div>
+                <div>
+                  <h4 className="font-medium text-green-800 mb-2">Technical Advantages:</h4>
+                  <ul className="text-sm text-green-700 space-y-1">
+                    <li>• Proven therapy website platform</li>
+                    <li>• HIPAA-compliant hosting options</li>
+                    <li>• Advanced SEO capabilities</li>
+                    <li>• Appointment booking plugin compatibility</li>
+                    <li>• Community support and resources</li>
+                  </ul>
+                </div>
               </div>
             </div>
 

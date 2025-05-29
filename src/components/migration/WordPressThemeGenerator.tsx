@@ -574,29 +574,53 @@ add_shortcode('testimonials', 'ahyc_testimonials_shortcode');
             {/* Theme Features */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div className="p-4 bg-purple-50 border border-purple-200 rounded-lg">
-                <h4 className="font-semibold text-purple-800 mb-2">🎨 Theme Features:</h4>
+                <h4 className="font-semibold text-purple-800 mb-2">🎨 Therapy Practice Theme Features:</h4>
                 <ul className="text-sm text-purple-700 space-y-1">
                   <li>• Complete WordPress theme structure</li>
-                  <li>• Custom post types for services & testimonials</li>
-                  <li>• Advanced Custom Fields integration</li>
-                  <li>• Responsive design system</li>
-                  <li>• SEO-optimized templates</li>
-                  <li>• Custom shortcodes</li>
-                  <li>• Widget-ready areas</li>
+                  <li>• Therapy services custom post types</li>
+                  <li>• Client testimonials management</li>
+                  <li>• LGBTQ+ affirming content support</li>
+                  <li>• Appointment booking integration</li>
+                  <li>• Grand Blanc, MI local optimization</li>
+                  <li>• HIPAA compliance considerations</li>
                 </ul>
               </div>
 
               <div className="p-4 bg-green-50 border border-green-200 rounded-lg">
-                <h4 className="font-semibold text-green-800 mb-2">⚡ Ready-to-Use:</h4>
+                <h4 className="font-semibold text-green-800 mb-2">⚡ WordPress Transition Ready:</h4>
                 <ul className="text-sm text-green-700 space-y-1">
                   <li>• Upload and activate immediately</li>
-                  <li>• Pre-configured for therapy practice</li>
-                  <li>• Appointment booking integration</li>
-                  <li>• Contact form ready</li>
-                  <li>• Navigation menus setup</li>
-                  <li>• Business info fields</li>
-                  <li>• LGBTQ+ affirming content</li>
+                  <li>• Pre-configured for Kevin B. Stachowiak, LMSW</li>
+                  <li>• SimplePractice appointment integration</li>
+                  <li>• Contact forms with HIPAA considerations</li>
+                  <li>• Professional therapist navigation</li>
+                  <li>• Business info custom fields</li>
+                  <li>• Sage green color palette preserved</li>
                 </ul>
+              </div>
+            </div>
+
+            {/* WordPress Transition Strategy */}
+            <div className="bg-gradient-to-r from-purple-50 to-blue-50 p-6 rounded-lg border border-purple-200 mt-6">
+              <h3 className="font-semibold text-purple-900 mb-4">🎯 WordPress Transition Strategy</h3>
+              <p className="text-sm text-purple-800 mb-4">
+                This theme generator creates a complete WordPress theme that preserves 100% of your current Next.js functionality 
+                while adding the benefits of WordPress content management. Perfect for A Healthier You Counseling Center's transition 
+                to a more maintainable and client-friendly platform.
+              </p>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div className="text-center p-3 bg-white rounded border border-purple-200">
+                  <div className="text-lg font-bold text-purple-600">100%</div>
+                  <div className="text-xs text-purple-700">Functionality Preserved</div>
+                </div>
+                <div className="text-center p-3 bg-white rounded border border-purple-200">
+                  <div className="text-lg font-bold text-blue-600">0</div>
+                  <div className="text-xs text-blue-700">Data Loss</div>
+                </div>
+                <div className="text-center p-3 bg-white rounded border border-purple-200">
+                  <div className="text-lg font-bold text-green-600">Enhanced</div>
+                  <div className="text-xs text-green-700">Content Management</div>
+                </div>
               </div>
             </div>
 

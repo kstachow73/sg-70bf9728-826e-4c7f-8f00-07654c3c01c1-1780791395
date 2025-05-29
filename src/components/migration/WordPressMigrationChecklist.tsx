@@ -318,21 +318,42 @@ export default function WordPressMigrationChecklist() {
           <div className="flex items-start gap-3">
             <AlertTriangle className="w-6 h-6 text-blue-600 flex-shrink-0 mt-1" />
             <div>
-              <h4 className="font-semibold text-blue-900 mb-2">Migration Tips</h4>
-              <ul className="text-sm text-blue-800 space-y-1">
-                <li>• Always test in staging before going live</li>
-                <li>• Keep the current site running until WordPress is fully tested</li>
-                <li>• Schedule migration during low-traffic hours</li>
-                <li>• Have a rollback plan ready</li>
-                <li>• Monitor site performance for 48 hours after migration</li>
-              </ul>
+              <h4 className="font-semibold text-blue-900 mb-2">WordPress Transition Strategy for A Healthier You Counseling</h4>
+              <p className="text-sm text-blue-800 mb-3">
+                This checklist ensures a seamless transition from Next.js to WordPress while preserving all therapy practice 
+                functionality, LGBTQ+ affirming content, and professional branding for Kevin B. Stachowiak, LMSW.
+              </p>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                  <h5 className="font-medium text-blue-900 mb-1">Migration Goals:</h5>
+                  <ul className="text-sm text-blue-800 space-y-1">
+                    <li>• Zero functionality loss</li>
+                    <li>• Enhanced content management</li>
+                    <li>• Maintained SEO rankings</li>
+                    <li>• Improved client experience</li>
+                  </ul>
+                </div>
+                <div>
+                  <h5 className="font-medium text-blue-900 mb-1">Success Criteria:</h5>
+                  <ul className="text-sm text-blue-800 space-y-1">
+                    <li>• All appointment booking functional</li>
+                    <li>• Contact forms working properly</li>
+                    <li>• Mobile responsiveness maintained</li>
+                    <li>• Local Grand Blanc SEO preserved</li>
+                  </ul>
+                </div>
+              </div>
             </div>
           </div>
         </div>
 
-        <div className="text-center">
-          <p className="text-sm text-gray-600">
+        <div className="text-center bg-white p-4 rounded-lg border">
+          <h4 className="font-semibold text-gray-900 mb-2">WordPress Transition Timeline</h4>
+          <p className="text-sm text-gray-600 mb-2">
             Estimated total migration time: <strong>12-15 hours</strong> (spread over 2-3 days)
+          </p>
+          <p className="text-xs text-gray-500">
+            Goal: Complete transition with zero downtime and 100% functionality preservation
           </p>
         </div>
       </CardContent>

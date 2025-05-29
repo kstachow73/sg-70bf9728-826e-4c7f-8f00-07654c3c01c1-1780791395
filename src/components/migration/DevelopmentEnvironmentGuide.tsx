@@ -881,15 +881,33 @@ npm run lint:css
               <div className="flex items-start space-x-3">
                 <Terminal className="w-5 h-5 text-indigo-600 mt-0.5" />
                 <div className="text-sm text-indigo-800">
-                  <h4 className="font-medium mb-2">Development Environment Setup Steps:</h4>
-                  <ol className="list-decimal list-inside space-y-1">
-                    <li>Choose Docker or Local setup based on your preference</li>
-                    <li>Install VS Code extensions for WordPress development</li>
-                    <li>Set up Git workflow with hooks and branching strategy</li>
-                    <li>Configure testing frameworks (PHPUnit, Jest, Cypress)</li>
-                    <li>Create your first WordPress theme or plugin</li>
-                    <li>Set up continuous integration with your preferred CI service</li>
-                  </ol>
+                  <h4 className="font-medium mb-2">WordPress Development Environment for A Healthier You Counseling</h4>
+                  <p className="mb-3">
+                    This development environment is specifically configured for the WordPress transition of A Healthier You Counseling Center. 
+                    It maintains all therapy practice requirements while providing enhanced development capabilities.
+                  </p>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                      <h5 className="font-medium mb-1">Setup Steps:</h5>
+                      <ol className="list-decimal list-inside space-y-1">
+                        <li>Choose Docker or Local setup</li>
+                        <li>Install WordPress development tools</li>
+                        <li>Configure therapy practice theme</li>
+                        <li>Set up testing frameworks</li>
+                        <li>Deploy to staging environment</li>
+                      </ol>
+                    </div>
+                    <div>
+                      <h5 className="font-medium mb-1">WordPress Transition Goals:</h5>
+                      <ul className="list-disc list-inside space-y-1">
+                        <li>Preserve all Next.js functionality</li>
+                        <li>Enhance content management</li>
+                        <li>Maintain therapy practice branding</li>
+                        <li>Ensure HIPAA compliance readiness</li>
+                        <li>Optimize for Grand Blanc, MI SEO</li>
+                      </ul>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>

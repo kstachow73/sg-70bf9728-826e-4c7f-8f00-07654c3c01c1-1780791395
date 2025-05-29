@@ -488,6 +488,60 @@ ${mapping.acfFields.map(field => `- ${field}`).join('\n')}
                 </ul>
               </div>
             </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div className="p-4 bg-green-50 border border-green-200 rounded-lg">
+                <h4 className="font-semibold text-green-800 mb-2">✅ WordPress Transition Strategy:</h4>
+                <ul className="text-sm text-green-700 space-y-1">
+                  <li>• Preserve all therapy practice functionality</li>
+                  <li>• Maintain LGBTQ+ affirming content</li>
+                  <li>• Keep appointment booking system</li>
+                  <li>• Retain professional therapist branding</li>
+                  <li>• Preserve Grand Blanc, MI local SEO</li>
+                  <li>• Maintain sage green color scheme</li>
+                </ul>
+              </div>
+
+              <div className="p-4 bg-blue-50 border border-blue-200 rounded-lg">
+                <h4 className="font-semibold text-blue-800 mb-2">🎯 Migration Goals:</h4>
+                <ul className="text-sm text-blue-700 space-y-1">
+                  <li>• Easy content management for therapist</li>
+                  <li>• Client-friendly editing interface</li>
+                  <li>• Enhanced plugin ecosystem access</li>
+                  <li>• Improved hosting flexibility</li>
+                  <li>• Cost-effective maintenance</li>
+                  <li>• HIPAA compliance readiness</li>
+                </ul>
+              </div>
+            </div>
+
+            {/* WordPress Transition Benefits */}
+            <div className="bg-gradient-to-r from-green-50 to-blue-50 p-6 rounded-lg border border-green-200 mt-6">
+              <h3 className="font-semibold text-green-900 mb-4">🚀 A Healthier You Counseling WordPress Transition</h3>
+              <p className="text-sm text-green-800 mb-4">
+                This component mapping guide ensures that every React component from your Next.js site has a perfect WordPress equivalent. 
+                The goal is to maintain all functionality while gaining the benefits of WordPress content management, specifically optimized 
+                for Kevin B. Stachowiak's therapy practice in Grand Blanc, Michigan.
+              </p>
+              <div className="grid grid-cols-1 md:grid-cols-4 gap-3">
+                <div className="text-center p-3 bg-white rounded border">
+                  <div className="text-lg font-bold text-green-600">6</div>
+                  <div className="text-xs text-gray-600">Core Components</div>
+                </div>
+                <div className="text-center p-3 bg-white rounded border">
+                  <div className="text-lg font-bold text-blue-600">100%</div>
+                  <div className="text-xs text-gray-600">Feature Parity</div>
+                </div>
+                <div className="text-center p-3 bg-white rounded border">
+                  <div className="text-lg font-bold text-purple-600">ACF</div>
+                  <div className="text-xs text-gray-600">Custom Fields</div>
+                </div>
+                <div className="text-center p-3 bg-white rounded border">
+                  <div className="text-lg font-bold text-orange-600">Ready</div>
+                  <div className="text-xs text-gray-600">To Deploy</div>
+                </div>
+              </div>
+            </div>
           </div>
         </CardContent>
       </Card>
