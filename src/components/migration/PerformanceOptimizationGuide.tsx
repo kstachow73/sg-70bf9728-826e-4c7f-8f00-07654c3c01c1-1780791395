@@ -1,767 +1,580 @@
 
-import React, { useState, useCallback } from "react";
-import { Button } from "@/components/ui/button";
+import React, { useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Download, Zap, Globe, Image, Server, Monitor } from "lucide-react";
-
-interface PerformanceConfig {
-  caching: {
-    strategy: string;
-    plugins: string[];
-    settings: any;
-  };
-  cdn: {
-    provider: string;
-    configuration: any;
-  };
-  imageOptimization: {
-    formats: string[];
-    compression: number;
-    lazyLoading: boolean;
-  };
-  monitoring: {
-    tools: string[];
-    metrics: string[];
-  };
-}
-
-export default function PerformanceOptimizationGuide() {
-  const [performanceConfig, setPerformanceConfig] = useState<PerformanceConfig | null>(null);
-  const [isGenerating, setIsGenerating] = useState(false);
-
-  const generatePerformanceConfig = useCallback(async () => {
-    setIsGenerating(true);
-    
-    const config: PerformanceConfig = {
-      caching: {
-        strategy: "Multi-layer caching with WP Rocket",
-        plugins: ["WP Rocket", "Redis Object Cache", "Cloudflare"],
-        settings: {
-          page_cache: true,
-          browser_cache: true,
-          gzip_compression: true,
-          minification: {
-            css: true,
-            js: true,
-            html: true
-          },
-          lazy_loading: true,
-          database_optimization: true
-        }
-      },
-      cdn: {
-        provider: "Cloudflare",
-        configuration: {
-          auto_minify: true,
-          brotli_compression: true,
-          rocket_loader: false,
-          mirage: true,
-          polish: "lossless"
-        }
-      },
-      imageOptimization: {
-        formats: ["WebP", "AVIF", "JPEG"],
-        compression: 85,
-        lazyLoading: true
-      },
-      monitoring: {
-        tools: ["GTmetrix", "Google PageSpeed", "Pingdom", "New Relic"],
-        metrics: ["LCP", "FID", "CLS", "TTFB", "Speed Index"]
-      }
-    };
-
-    await new Promise(resolve => setTimeout(resolve, 2000));
-    setPerformanceConfig(config);
-    setIsGenerating(false);
-  }, []);
-
-  const downloadWPRocketConfig = useCallback(() => {
-    if (!performanceConfig) return;
-
-    const wpRocketConfig = `<?php
-// WP Rocket Configuration for A Healthier You Counseling Center
-// Import these settings into WP Rocket
-
-$wp_rocket_settings = array(
-    // Cache Settings
-    'cache_mobile' => 1,
-    'cache_mobile_files_tablet' => 0,
-    'cache_webp' => 1,
-    'cache_ssl' => 1,
-    
-    // File Optimization
-    'minify_css' => 1,
-    'minify_js' => 1,
-    'minify_html' => 1,
-    'minify_concatenate_css' => 1,
-    'minify_concatenate_js' => 1,
-    
-    // Media Optimization
-    'lazyload' => 1,
-    'lazyload_iframes' => 1,
-    'lazyload_youtube' => 1,
-    
-    // Advanced Rules
-    'cache_reject_uri' => array(
-        '/wp-admin/',
-        '/wp-login.php',
-        '/wp-cron.php',
-        '/xmlrpc.php',
-        '/checkout/',
-        '/cart/',
-        '/my-account/',
-        '/appointment-booking/'
-    ),
-    
-    // CDN Settings
-    'cdn' => 1,
-    'cdn_cnames' => array(
-        'cdn.ahealthieryoucounseling.com'
-    ),
-    
-    // Database Optimization
-    'database_revisions' => 1,
-    'database_auto_drafts' => 1,
-    'database_trashed_posts' => 1,
-    'database_spam_comments' => 1,
-    'database_trashed_comments' => 1,
-    'database_expired_transients' => 1,
-    'database_all_transients' => 1,
-    'database_optimize_tables' => 1,
-    
-    // Preload Settings
-    'manual_preload' => 1,
-    'automatic_preload' => 1,
-    'preload_pages' => 10,
-    
-    // Therapy-specific optimizations
-    'exclude_css' => array(
-        '/wp-content/plugins/appointment-booking/',
-        '/wp-content/plugins/hipaa-forms/'
-    ),
-    'exclude_js' => array(
-        'simplepractice',
-        'calendly',
-        'hipaa-compliance'
-    )
-);
-
-// Apply WP Rocket settings
-function apply_wp_rocket_settings() {
-    global $wp_rocket_settings;
-    update_option('wp_rocket_settings', $wp_rocket_settings);
-}
-
-// Schedule database optimization
-function schedule_database_optimization() {
-    if (!wp_next_scheduled('wp_rocket_database_optimization')) {
-        wp_schedule_event(time(), 'weekly', 'wp_rocket_database_optimization');
-    }
-}
-add_action('wp', 'schedule_database_optimization');
-
-// Custom cache rules for therapy practice
-function therapy_practice_cache_rules() {
-    // Don't cache appointment booking pages
-    if (strpos($_SERVER['REQUEST_URI'], '/book-appointment') !== false) {
-        define('DONOTCACHEPAGE', true);
-    }
-    
-    // Don't cache client portal pages
-    if (strpos($_SERVER['REQUEST_URI'], '/client-portal') !== false) {
-        define('DONOTCACHEPAGE', true);
-    }
-}
-add_action('init', 'therapy_practice_cache_rules');
-?>`;
-
-    const blob = new Blob([wpRocketConfig], { type: "text/php" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = "wp-rocket-therapy-config.php";
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    URL.revokeObjectURL(url);
-  }, [performanceConfig]);
-
-  const downloadCloudflareConfig = useCallback(() => {
-    if (!performanceConfig) return;
-
-    const cloudflareConfig = `# Cloudflare Configuration for A Healthier You Counseling Center
-# Apply these settings in your Cloudflare dashboard
-
-## Speed Settings
-- Auto Minify: CSS ✓, JavaScript ✓, HTML ✓
-- Brotli Compression: Enabled
-- Early Hints: Enabled
-- HTTP/2 to Origin: Enabled
-- HTTP/3 (with QUIC): Enabled
-- 0-RTT Connection Resumption: Enabled
-
-## Caching Settings
-- Caching Level: Standard
-- Browser Cache TTL: 4 hours
-- Always Online: Enabled
-- Development Mode: Disabled
-
-## Page Rules (in order of priority):
-1. ahealthieryoucounseling.com/wp-admin/*
-   - Security Level: High
-   - Cache Level: Bypass
-   - Disable Apps
-
-2. ahealthieryoucounseling.com/wp-login.php
-   - Security Level: High
-   - Cache Level: Bypass
-
-3. ahealthieryoucounseling.com/client-portal/*
-   - Security Level: High
-   - Cache Level: Bypass
-   - Browser Integrity Check: On
-
-4. ahealthieryoucounseling.com/book-appointment/*
-   - Cache Level: Bypass
-   - Security Level: Medium
-
-5. ahealthieryoucounseling.com/*.css
-   - Cache Level: Cache Everything
-   - Edge Cache TTL: 1 month
-
-6. ahealthieryoucounseling.com/*.js
-   - Cache Level: Cache Everything
-   - Edge Cache TTL: 1 month
-
-7. ahealthieryoucounseling.com/*.jpg
-   - Cache Level: Cache Everything
-   - Edge Cache TTL: 1 month
-
-8. ahealthieryoucounseling.com/*.png
-   - Cache Level: Cache Everything
-   - Edge Cache TTL: 1 month
-
-9. ahealthieryoucounseling.com/*.webp
-   - Cache Level: Cache Everything
-   - Edge Cache TTL: 1 month
-
-10. ahealthieryoucounseling.com/*
-    - Cache Level: Standard
-    - Browser Cache TTL: 4 hours
-    - Security Level: Medium
-
-## Security Settings
-- Security Level: Medium
-- Challenge Passage: 30 minutes
-- Browser Integrity Check: Enabled
-- Privacy Pass Support: Enabled
-
-## SSL/TLS Settings
-- SSL/TLS encryption mode: Full (strict)
-- Always Use HTTPS: Enabled
-- HTTP Strict Transport Security (HSTS): Enabled
-- Minimum TLS Version: 1.2
-- Opportunistic Encryption: Enabled
-- TLS 1.3: Enabled
-
-## Firewall Rules
-1. Block known bad bots:
-   (cf.client.bot) and not (cf.verified_bot_category in {"Search Engine Crawler" "SEO" "Academic Research"})
-   Action: Block
-
-2. Rate limiting for login attempts:
-   (http.request.uri.path contains "/wp-login.php") and (ip.src ne YOUR_OFFICE_IP)
-   Action: Rate Limit (10 requests per minute)
-
-3. Protect admin area:
-   (http.request.uri.path contains "/wp-admin/") and (ip.src ne YOUR_OFFICE_IP)
-   Action: Challenge (Captcha)
-
-## Transform Rules
-1. Add security headers:
-   - X-Frame-Options: SAMEORIGIN
-   - X-Content-Type-Options: nosniff
-   - Referrer-Policy: strict-origin-when-cross-origin
-   - Permissions-Policy: geolocation=(), microphone=(), camera=()
-
-## Workers (Optional)
-Deploy custom worker for:
-- A/B testing therapy landing pages
-- Personalized content based on location
-- Advanced bot protection
-- Custom analytics tracking
-
-## Mobile Optimization
-- Mirage: Enabled (for mobile image optimization)
-- Polish: Lossless (for automatic image optimization)
-- Rocket Loader: Disabled (can interfere with therapy booking forms)
-
-## Analytics & Monitoring
-- Web Analytics: Enabled
-- Real User Monitoring (RUM): Enabled
-- Zone Analytics: Monitor for therapy-specific metrics
-
-## DNS Settings
-- CNAME Flattening: Enabled
-- IPv6 Compatibility: Enabled
-- DNSSEC: Enabled
-
-## Recommended Monitoring Alerts
-1. Origin server response time > 2 seconds
-2. Cache hit ratio < 85%
-3. Error rate > 1%
-4. SSL certificate expiring in 30 days
-5. Unusual traffic patterns (potential DDoS)
-
-## Performance Targets
-- First Contentful Paint: < 1.5s
-- Largest Contentful Paint: < 2.5s
-- Cumulative Layout Shift: < 0.1
-- First Input Delay: < 100ms
-- Time to Interactive: < 3.5s
-
-## HIPAA Compliance Notes
-- Ensure all cached content excludes PHI
-- Configure proper cache bypass for client portals
-- Monitor access logs for compliance auditing
-- Set appropriate retention policies for logs`;
-
-    const blob = new Blob([cloudflareConfig], { type: "text/plain" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = "cloudflare-therapy-optimization.txt";
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    URL.revokeObjectURL(url);
-  }, [performanceConfig]);
-
-  const downloadImageOptimizationGuide = useCallback(() => {
-    const imageGuide = `# WordPress Image Optimization Guide for Therapy Practices
-# Complete setup for optimal image performance
-
-## Plugin Recommendations (in order of preference):
-
-### 1. ShortPixel Image Optimizer
-- Best for: Automatic WebP conversion, HIPAA compliance
-- Settings:
-  * Compression: Glossy (85% quality)
-  * WebP: Enable for all images
-  * AVIF: Enable if supported
-  * Backup: Keep originals for 30 days
-  * Resize: Max width 1920px, Max height 1080px
-  * Exclude: /wp-content/uploads/private/ (for client documents)
-
-### 2. Smush Pro (Alternative)
-- Best for: Bulk optimization, CDN integration
-- Settings:
-  * Compression: Super-smush enabled
-  * WebP: Auto-convert
-  * Lazy loading: Enable
-  * CDN: Enable Smush CDN
-  * Resize: Detect and resize large images
-
-### 3. Imagify (Alternative)
-- Best for: Advanced compression algorithms
-- Settings:
-  * Optimization level: Aggressive
-  * WebP: Create WebP versions
-  * Backup: Original images
-  * Resize: Larger images
-
-## Manual Optimization Workflow:
-
-### Before Upload:
-1. Use Photoshop/GIMP to resize images:
-   - Hero images: 1920x1080px
-   - Testimonial photos: 400x400px
-   - Blog images: 1200x630px
-   - Thumbnails: 300x200px
-
-2. Save in appropriate format:
-   - Photos: JPEG (85% quality)
-   - Graphics/logos: PNG
-   - Simple graphics: SVG when possible
-
-3. Use descriptive filenames:
-   - therapy-session-grand-blanc.jpg
-   - kevin-stachowiak-therapist-headshot.jpg
-   - depression-anxiety-treatment-infographic.png
-
-### WordPress Settings:
-```php
-// Add to functions.php
-function therapy_image_sizes() {
-    // Custom image sizes for therapy practice
-    add_image_size('therapy-hero', 1920, 1080, true);
-    add_image_size('therapist-headshot', 400, 400, true);
-    add_image_size('blog-featured', 1200, 630, true);
-    add_image_size('testimonial-thumb', 150, 150, true);
-    add_image_size('service-icon', 100, 100, true);
-}
-add_action('after_setup_theme', 'therapy_image_sizes');
-
-// Enable WebP support
-function therapy_webp_support($mimes) {
-    $mimes['webp'] = 'image/webp';
-    return $mimes;
-}
-add_filter('upload_mimes', 'therapy_webp_support');
-
-// Lazy loading for images (WordPress 5.5+)
-function therapy_lazy_loading($attr, $attachment, $size) {
-    $attr['loading'] = 'lazy';
-    return $attr;
-}
-add_filter('wp_get_attachment_image_attributes', 'therapy_lazy_loading', 10, 3);
-```
-
-## CDN Configuration for Images:
-
-### Cloudflare Polish Settings:
-- Polish: Lossless
-- WebP: Enabled
-- AVIF: Enabled (if supported by browsers)
-
-### MaxCDN/StackPath Settings:
-- Gzip Compression: Enabled
-- Browser Cache: 1 year for images
-- WebP Conversion: Enabled
-
-## Image SEO Optimization:
-
-### Alt Text Guidelines:
-- Descriptive and specific
-- Include location when relevant
-- Examples:
-  * "Kevin Stachowiak, LMSW, licensed therapist in Grand Blanc, Michigan"
-  * "Comfortable therapy office interior at A Healthier You Counseling Center"
-  * "Depression and anxiety therapy session in progress"
-
-### File Naming Convention:
-- Use hyphens, not underscores
-- Include relevant keywords
-- Keep under 60 characters
-- Examples:
-  * therapy-office-grand-blanc-michigan.jpg
-  * lgbtq-affirming-therapist-kevin-stachowiak.jpg
-  * mental-health-resources-michigan.png
-
-## Performance Monitoring:
-
-### Tools to Use:
-1. GTmetrix - Check image optimization scores
-2. Google PageSpeed Insights - Core Web Vitals
-3. WebPageTest - Detailed waterfall analysis
-4. Pingdom - Global performance testing
-
-### Key Metrics to Monitor:
-- Largest Contentful Paint (LCP) < 2.5s
-- First Contentful Paint (FCP) < 1.8s
-- Image load time < 3s
-- Total page size < 3MB
-
-## HIPAA Compliance for Images:
-
-### Security Measures:
-1. Never upload client photos without written consent
-2. Use stock photos for testimonials
-3. Watermark therapy session photos
-4. Store client documents in secure, non-public directories
-5. Regular audit of uploaded images
-
-### Backup Strategy:
-1. Daily automated backups of wp-content/uploads/
-2. Offsite storage with encryption
-3. 30-day retention for optimized images
-4. Permanent retention for original client documents
-
-## Troubleshooting Common Issues:
-
-### Images Not Loading:
-1. Check file permissions (644 for files, 755 for directories)
-2. Verify CDN configuration
-3. Clear all caches (WP Rocket, Cloudflare, browser)
-4. Check .htaccess for blocking rules
-
-### Slow Image Loading:
-1. Enable lazy loading
-2. Implement progressive JPEG
-3. Use appropriate image sizes
-4. Consider image sprites for icons
-
-### WebP Not Working:
-1. Check server support (.htaccess rules)
-2. Verify plugin configuration
-3. Test browser compatibility
-4. Implement fallback to JPEG/PNG
-
-## Advanced Optimizations:
-
-### Critical Images (Above the Fold):
-```html
-<!-- Preload hero image -->
-<link rel="preload" as="image" href="/wp-content/uploads/hero-therapy-office.webp">
-
-<!-- Use fetchpriority for important images -->
-<img src="hero.jpg" fetchpriority="high" alt="Therapy office">
-```
-
-### Responsive Images:
-```php
-// Generate responsive image markup
-function therapy_responsive_image($attachment_id, $size = 'full', $alt = '') {
-    return wp_get_attachment_image($attachment_id, $size, false, array(
-        'alt' => $alt,
-        'loading' => 'lazy',
-        'sizes' => '(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw'
-    ));
-}
-```
-
-## Monthly Maintenance Checklist:
-
-□ Review image optimization scores
-□ Check for oversized images
-□ Audit alt text compliance
-□ Monitor CDN performance
-□ Update image optimization plugins
-□ Review HIPAA compliance for new uploads
-□ Clean up unused images
-□ Check backup integrity
-□ Monitor Core Web Vitals
-□ Review image SEO performance`;
-
-    const blob = new Blob([imageGuide], { type: "text/plain" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = "wordpress-image-optimization-guide.txt";
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    URL.revokeObjectURL(url);
-  }, []);
+import { Alert, AlertDescription } from "@/components/ui/alert";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Zap, Server, Database, Code, FileCode, Download, ExternalLink } from "lucide-react";
+
+const PerformanceOptimizationGuide: React.FC = () => {
+  const [activeTab, setActiveTab] = useState("frontend");
 
   return (
-    <Card className="w-full">
+    <Card className="w-full max-w-6xl mx-auto">
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
-          <Zap className="w-5 h-5" />
-          Performance Optimization Guide
+          <Zap className="w-6 h-6" />
+          WordPress Performance Optimization Guide
         </CardTitle>
-        <p className="text-sm text-gray-600">
-          Complete performance optimization setup to match your current site speed
+        <p className="text-gray-600">
+          Comprehensive guide to optimize your WordPress site for maximum performance
         </p>
       </CardHeader>
+
       <CardContent>
-        <div className="space-y-6">
-          <div className="flex gap-4">
-            <Button 
-              onClick={generatePerformanceConfig}
-              disabled={isGenerating}
-              className="flex items-center gap-2"
-            >
-              <Monitor className="w-4 h-4" />
-              {isGenerating ? "Analyzing Performance..." : "Generate Performance Config"}
-            </Button>
+        <Alert className="mb-6">
+          <AlertDescription>
+            <p className="text-sm">
+              This guide provides optimization techniques to ensure your WordPress site maintains the same 
+              performance level as your current Next.js application. Follow these recommendations after migration.
+            </p>
+          </AlertDescription>
+        </Alert>
+
+        <Tabs defaultValue="frontend" className="w-full" onValueChange={setActiveTab}>
+          <TabsList className="grid w-full grid-cols-4">
+            <TabsTrigger value="frontend">Frontend</TabsTrigger>
+            <TabsTrigger value="server">Server</TabsTrigger>
+            <TabsTrigger value="database">Database</TabsTrigger>
+            <TabsTrigger value="plugins">Plugins</TabsTrigger>
+          </TabsList>
+
+          <TabsContent value="frontend" className="space-y-6">
+            <div className="space-y-4">
+              <h3 className="text-xl font-semibold">Frontend Optimization</h3>
+              
+              <div className="bg-gray-50 p-4 rounded-lg border border-gray-200">
+                <h4 className="font-medium text-lg mb-2">1. Asset Optimization</h4>
+                <ul className="space-y-2 list-disc pl-5">
+                  <li>
+                    <strong>Minify CSS and JavaScript</strong>
+                    <p className="text-sm text-gray-600">
+                      Install WP Rocket or Autoptimize to automatically minify and combine CSS/JS files.
+                    </p>
+                    <pre className="bg-gray-100 p-2 rounded text-xs mt-1">
+                      {`// Example WP Rocket configuration in wp-config.php
+define('WP_ROCKET_MINIFY_CSS', true);
+define('WP_ROCKET_MINIFY_JS', true);`}
+                    </pre>
+                  </li>
+                  <li>
+                    <strong>Implement Critical CSS</strong>
+                    <p className="text-sm text-gray-600">
+                      Extract and inline critical CSS for above-the-fold content to prevent render-blocking.
+                    </p>
+                    <pre className="bg-gray-100 p-2 rounded text-xs mt-1">
+                      {`// Example function.php code to add critical CSS
+function add_critical_css() {
+  echo '<style id="critical-css">';
+  include get_template_directory() . '/assets/critical.css';
+  echo '</style>';
+}
+add_action('wp_head', 'add_critical_css', 1);`}
+                    </pre>
+                  </li>
+                  <li>
+                    <strong>Optimize Images</strong>
+                    <p className="text-sm text-gray-600">
+                      Use ShortPixel or Imagify for automatic image optimization. Implement WebP support.
+                    </p>
+                  </li>
+                  <li>
+                    <strong>Implement Lazy Loading</strong>
+                    <p className="text-sm text-gray-600">
+                      Enable native lazy loading for images and iframes.
+                    </p>
+                    <pre className="bg-gray-100 p-2 rounded text-xs mt-1">
+                      {`// Add loading="lazy" to images in content
+function add_lazy_loading($content) {
+  return preg_replace('/(<img[^>]+)src=/i', '$1loading="lazy" src=', $content);
+}
+add_filter('the_content', 'add_lazy_loading');`}
+                    </pre>
+                  </li>
+                </ul>
+              </div>
+
+              <div className="bg-gray-50 p-4 rounded-lg border border-gray-200">
+                <h4 className="font-medium text-lg mb-2">2. Caching Implementation</h4>
+                <ul className="space-y-2 list-disc pl-5">
+                  <li>
+                    <strong>Page Caching</strong>
+                    <p className="text-sm text-gray-600">
+                      Implement page caching with WP Rocket, W3 Total Cache, or LiteSpeed Cache.
+                    </p>
+                  </li>
+                  <li>
+                    <strong>Browser Caching</strong>
+                    <p className="text-sm text-gray-600">
+                      Set proper cache headers for static assets.
+                    </p>
+                    <pre className="bg-gray-100 p-2 rounded text-xs mt-1">
+                      {`# Example .htaccess rules for browser caching
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType image/jpg "access plus 1 year"
+  ExpiresByType image/jpeg "access plus 1 year"
+  ExpiresByType image/webp "access plus 1 year"
+  ExpiresByType image/png "access plus 1 year"
+  ExpiresByType text/css "access plus 1 month"
+  ExpiresByType application/javascript "access plus 1 month"
+</IfModule>`}
+                    </pre>
+                  </li>
+                  <li>
+                    <strong>Object Caching</strong>
+                    <p className="text-sm text-gray-600">
+                      Implement Redis or Memcached for object caching to reduce database queries.
+                    </p>
+                    <pre className="bg-gray-100 p-2 rounded text-xs mt-1">
+                      {`// Example wp-config.php configuration for Redis
+define('WP_CACHE', true);
+define('WP_REDIS_HOST', '127.0.0.1');
+define('WP_REDIS_PORT', 6379);`}
+                    </pre>
+                  </li>
+                </ul>
+              </div>
+
+              <div className="bg-gray-50 p-4 rounded-lg border border-gray-200">
+                <h4 className="font-medium text-lg mb-2">3. Advanced Frontend Techniques</h4>
+                <ul className="space-y-2 list-disc pl-5">
+                  <li>
+                    <strong>Implement Resource Hints</strong>
+                    <p className="text-sm text-gray-600">
+                      Add preload, prefetch, and preconnect hints for critical resources.
+                    </p>
+                    <pre className="bg-gray-100 p-2 rounded text-xs mt-1">
+                      {`// Example function to add resource hints
+function add_resource_hints() {
+  echo '<link rel="preconnect" href="https://fonts.googleapis.com">';
+  echo '<link rel="preload" href="' . get_template_directory_uri() . '/assets/fonts/main.woff2" as="font" type="font/woff2" crossorigin>';
+}
+add_action('wp_head', 'add_resource_hints', 1);`}
+                    </pre>
+                  </li>
+                  <li>
+                    <strong>Implement Service Worker</strong>
+                    <p className="text-sm text-gray-600">
+                      Add a service worker for offline support and asset caching.
+                    </p>
+                  </li>
+                  <li>
+                    <strong>Use Content Delivery Network (CDN)</strong>
+                    <p className="text-sm text-gray-600">
+                      Integrate Cloudflare, BunnyCDN, or other CDN services.
+                    </p>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </TabsContent>
+
+          <TabsContent value="server" className="space-y-6">
+            <div className="space-y-4">
+              <h3 className="text-xl font-semibold">Server Optimization</h3>
+              
+              <div className="bg-gray-50 p-4 rounded-lg border border-gray-200">
+                <h4 className="font-medium text-lg mb-2">1. PHP Optimization</h4>
+                <ul className="space-y-2 list-disc pl-5">
+                  <li>
+                    <strong>Upgrade PHP Version</strong>
+                    <p className="text-sm text-gray-600">
+                      Use PHP 8.0+ for significant performance improvements.
+                    </p>
+                  </li>
+                  <li>
+                    <strong>Optimize PHP Configuration</strong>
+                    <p className="text-sm text-gray-600">
+                      Increase memory limits and optimize PHP-FPM settings.
+                    </p>
+                    <pre className="bg-gray-100 p-2 rounded text-xs mt-1">
+                      {`# Example php.ini optimizations
+memory_limit = 256M
+max_execution_time = 300
+opcache.enable = 1
+opcache.memory_consumption = 128
+opcache.interned_strings_buffer = 8
+opcache.max_accelerated_files = 4000
+opcache.revalidate_freq = 60
+opcache.fast_shutdown = 1`}
+                    </pre>
+                  </li>
+                  <li>
+                    <strong>Enable OPcache</strong>
+                    <p className="text-sm text-gray-600">
+                      Enable and configure PHP OPcache for bytecode caching.
+                    </p>
+                  </li>
+                </ul>
+              </div>
+
+              <div className="bg-gray-50 p-4 rounded-lg border border-gray-200">
+                <h4 className="font-medium text-lg mb-2">2. Web Server Configuration</h4>
+                <ul className="space-y-2 list-disc pl-5">
+                  <li>
+                    <strong>Use Nginx Instead of Apache</strong>
+                    <p className="text-sm text-gray-600">
+                      Nginx generally offers better performance for WordPress sites.
+                    </p>
+                  </li>
+                  <li>
+                    <strong>Enable HTTP/2</strong>
+                    <p className="text-sm text-gray-600">
+                      Configure your web server to use HTTP/2 for improved performance.
+                    </p>
+                    <pre className="bg-gray-100 p-2 rounded text-xs mt-1">
+                      {`# Example Nginx HTTP/2 configuration
+server {
+    listen 443 ssl http2;
+    # Other configuration...
+}`}
+                    </pre>
+                  </li>
+                  <li>
+                    <strong>Enable Gzip Compression</strong>
+                    <p className="text-sm text-gray-600">
+                      Configure compression for text-based assets.
+                    </p>
+                    <pre className="bg-gray-100 p-2 rounded text-xs mt-1">
+                      {`# Example Nginx gzip configuration
+gzip on;
+gzip_comp_level 5;
+gzip_min_length 256;
+gzip_proxied any;
+gzip_vary on;
+gzip_types
+  application/javascript
+  application/json
+  application/x-javascript
+  application/xml
+  text/css
+  text/javascript
+  text/plain
+  text/xml;`}
+                    </pre>
+                  </li>
+                </ul>
+              </div>
+
+              <div className="bg-gray-50 p-4 rounded-lg border border-gray-200">
+                <h4 className="font-medium text-lg mb-2">3. Hosting Considerations</h4>
+                <ul className="space-y-2 list-disc pl-5">
+                  <li>
+                    <strong>Use Managed WordPress Hosting</strong>
+                    <p className="text-sm text-gray-600">
+                      Consider WP Engine, Kinsta, or Cloudways for optimized WordPress hosting.
+                    </p>
+                  </li>
+                  <li>
+                    <strong>Server Location</strong>
+                    <p className="text-sm text-gray-600">
+                      Choose a server location close to your primary audience.
+                    </p>
+                  </li>
+                  <li>
+                    <strong>Adequate Resources</strong>
+                    <p className="text-sm text-gray-600">
+                      Ensure your hosting plan provides sufficient CPU, RAM, and I/O performance.
+                    </p>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </TabsContent>
+
+          <TabsContent value="database" className="space-y-6">
+            <div className="space-y-4">
+              <h3 className="text-xl font-semibold">Database Optimization</h3>
+              
+              <div className="bg-gray-50 p-4 rounded-lg border border-gray-200">
+                <h4 className="font-medium text-lg mb-2">1. Database Cleanup</h4>
+                <ul className="space-y-2 list-disc pl-5">
+                  <li>
+                    <strong>Remove Post Revisions</strong>
+                    <p className="text-sm text-gray-600">
+                      Limit or disable post revisions to reduce database bloat.
+                    </p>
+                    <pre className="bg-gray-100 p-2 rounded text-xs mt-1">
+                      {`// Add to wp-config.php to limit revisions
+define('WP_POST_REVISIONS', 3);
+
+// Or disable completely
+define('WP_POST_REVISIONS', false);`}
+                    </pre>
+                  </li>
+                  <li>
+                    <strong>Clean Transients</strong>
+                    <p className="text-sm text-gray-600">
+                      Regularly clean expired transients from the database.
+                    </p>
+                    <pre className="bg-gray-100 p-2 rounded text-xs mt-1">
+                      {`// Function to delete expired transients
+function delete_expired_transients() {
+    global $wpdb;
+    $wpdb->query("DELETE FROM {$wpdb->options} WHERE option_name LIKE '%_transient_timeout_%' AND option_value < " . time());
+    $wpdb->query("DELETE FROM {$wpdb->options} WHERE option_name LIKE '%_transient_%' AND option_name NOT LIKE '%_transient_timeout_%'");
+}
+add_action('wp_scheduled_delete', 'delete_expired_transients');`}
+                    </pre>
+                  </li>
+                  <li>
+                    <strong>Optimize Database Tables</strong>
+                    <p className="text-sm text-gray-600">
+                      Regularly optimize and repair database tables.
+                    </p>
+                    <pre className="bg-gray-100 p-2 rounded text-xs mt-1">
+                      {`// Function to optimize database tables
+function optimize_database_tables() {
+    global $wpdb;
+    $tables = $wpdb->get_results("SHOW TABLES");
+    foreach ($tables as $table) {
+        $table_name = current($table);
+        $wpdb->query("OPTIMIZE TABLE {$table_name}");
+    }
+}
+// Schedule weekly optimization
+if (!wp_next_scheduled('optimize_database_event')) {
+    wp_schedule_event(time(), 'weekly', 'optimize_database_event');
+}
+add_action('optimize_database_event', 'optimize_database_tables');`}
+                    </pre>
+                  </li>
+                </ul>
+              </div>
+
+              <div className="bg-gray-50 p-4 rounded-lg border border-gray-200">
+                <h4 className="font-medium text-lg mb-2">2. Database Query Optimization</h4>
+                <ul className="space-y-2 list-disc pl-5">
+                  <li>
+                    <strong>Use Query Monitor</strong>
+                    <p className="text-sm text-gray-600">
+                      Install Query Monitor plugin to identify slow or problematic database queries.
+                    </p>
+                  </li>
+                  <li>
+                    <strong>Implement Database Indexing</strong>
+                    <p className="text-sm text-gray-600">
+                      Add indexes to frequently queried columns.
+                    </p>
+                    <pre className="bg-gray-100 p-2 rounded text-xs mt-1">
+                      {`// Example SQL to add an index
+function add_custom_index() {
+    global $wpdb;
+    $wpdb->query("ALTER TABLE {$wpdb->postmeta} ADD INDEX meta_value (meta_value(32))");
+}
+register_activation_hook(__FILE__, 'add_custom_index');`}
+                    </pre>
+                  </li>
+                  <li>
+                    <strong>Optimize WP_Query</strong>
+                    <p className="text-sm text-gray-600">
+                      Use efficient query parameters and avoid unnecessary queries.
+                    </p>
+                    <pre className="bg-gray-100 p-2 rounded text-xs mt-1">
+                      {`// Example of optimized WP_Query
+$args = array(
+    'post_type' => 'post',
+    'posts_per_page' => 10,
+    'no_found_rows' => true, // Skip counting total rows
+    'update_post_meta_cache' => false, // Skip post meta
+    'update_post_term_cache' => false, // Skip terms
+);
+$query = new WP_Query($args);`}
+                    </pre>
+                  </li>
+                </ul>
+              </div>
+
+              <div className="bg-gray-50 p-4 rounded-lg border border-gray-200">
+                <h4 className="font-medium text-lg mb-2">3. Advanced Database Strategies</h4>
+                <ul className="space-y-2 list-disc pl-5">
+                  <li>
+                    <strong>Database Replication</strong>
+                    <p className="text-sm text-gray-600">
+                      Set up read replicas for high-traffic sites.
+                    </p>
+                  </li>
+                  <li>
+                    <strong>External Object Cache</strong>
+                    <p className="text-sm text-gray-600">
+                      Implement Redis or Memcached to reduce database load.
+                    </p>
+                  </li>
+                  <li>
+                    <strong>Database Sharding</strong>
+                    <p className="text-sm text-gray-600">
+                      For very large sites, consider database sharding strategies.
+                    </p>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </TabsContent>
+
+          <TabsContent value="plugins" className="space-y-6">
+            <div className="space-y-4">
+              <h3 className="text-xl font-semibold">Plugin Optimization</h3>
+              
+              <div className="bg-gray-50 p-4 rounded-lg border border-gray-200">
+                <h4 className="font-medium text-lg mb-2">1. Essential Performance Plugins</h4>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div className="border rounded p-3 bg-white">
+                    <h5 className="font-medium">WP Rocket</h5>
+                    <Badge className="mb-2">Premium</Badge>
+                    <p className="text-sm text-gray-600">
+                      All-in-one caching and optimization plugin with page caching, minification, lazy loading, and more.
+                    </p>
+                    <a href="https://wp-rocket.me/" target="_blank" rel="noopener noreferrer" className="text-blue-600 text-sm flex items-center mt-2">
+                      <ExternalLink className="w-3 h-3 mr-1" />
+                      Learn More
+                    </a>
+                  </div>
+                  
+                  <div className="border rounded p-3 bg-white">
+                    <h5 className="font-medium">LiteSpeed Cache</h5>
+                    <Badge className="mb-2">Free</Badge>
+                    <p className="text-sm text-gray-600">
+                      Comprehensive caching solution with server-level caching for LiteSpeed servers.
+                    </p>
+                    <a href="https://wordpress.org/plugins/litespeed-cache/" target="_blank" rel="noopener noreferrer" className="text-blue-600 text-sm flex items-center mt-2">
+                      <ExternalLink className="w-3 h-3 mr-1" />
+                      Learn More
+                    </a>
+                  </div>
+                  
+                  <div className="border rounded p-3 bg-white">
+                    <h5 className="font-medium">Perfmatters</h5>
+                    <Badge className="mb-2">Premium</Badge>
+                    <p className="text-sm text-gray-600">
+                      Lightweight performance plugin focused on disabling unused WordPress features.
+                    </p>
+                    <a href="https://perfmatters.io/" target="_blank" rel="noopener noreferrer" className="text-blue-600 text-sm flex items-center mt-2">
+                      <ExternalLink className="w-3 h-3 mr-1" />
+                      Learn More
+                    </a>
+                  </div>
+                  
+                  <div className="border rounded p-3 bg-white">
+                    <h5 className="font-medium">WP-Optimize</h5>
+                    <Badge className="mb-2">Free/Premium</Badge>
+                    <p className="text-sm text-gray-600">
+                      Database optimization, caching, and image compression.
+                    </p>
+                    <a href="https://wordpress.org/plugins/wp-optimize/" target="_blank" rel="noopener noreferrer" className="text-blue-600 text-sm flex items-center mt-2">
+                      <ExternalLink className="w-3 h-3 mr-1" />
+                      Learn More
+                    </a>
+                  </div>
+                </div>
+              </div>
+
+              <div className="bg-gray-50 p-4 rounded-lg border border-gray-200">
+                <h4 className="font-medium text-lg mb-2">2. Plugin Management Best Practices</h4>
+                <ul className="space-y-2 list-disc pl-5">
+                  <li>
+                    <strong>Audit Plugin Usage</strong>
+                    <p className="text-sm text-gray-600">
+                      Regularly review and remove unused plugins. Use Query Monitor to identify slow plugins.
+                    </p>
+                  </li>
+                  <li>
+                    <strong>Selectively Load Plugin Assets</strong>
+                    <p className="text-sm text-gray-600">
+                      Use Asset CleanUp or Perfmatters to disable plugin CSS/JS on pages where they're not needed.
+                    </p>
+                    <pre className="bg-gray-100 p-2 rounded text-xs mt-1">
+                      {`// Example function to selectively load plugin assets
+function dequeue_unnecessary_assets() {
+    if (!is_page('contact')) {
+        wp_dequeue_style('contact-form-7');
+        wp_dequeue_script('contact-form-7');
+    }
+}
+add_action('wp_enqueue_scripts', 'dequeue_unnecessary_assets', 100);`}
+                    </pre>
+                  </li>
+                  <li>
+                    <strong>Replace Heavy Plugins with Code</strong>
+                    <p className="text-sm text-gray-600">
+                      For simple functionality, consider custom code instead of plugins.
+                    </p>
+                  </li>
+                </ul>
+              </div>
+
+              <div className="bg-gray-50 p-4 rounded-lg border border-gray-200">
+                <h4 className="font-medium text-lg mb-2">3. Performance Monitoring Tools</h4>
+                <ul className="space-y-2 list-disc pl-5">
+                  <li>
+                    <strong>Query Monitor</strong>
+                    <p className="text-sm text-gray-600">
+                      Debug and analyze database queries, hooks, conditionals, HTTP requests, and more.
+                    </p>
+                  </li>
+                  <li>
+                    <strong>New Relic</strong>
+                    <p className="text-sm text-gray-600">
+                      Advanced application performance monitoring for WordPress.
+                    </p>
+                  </li>
+                  <li>
+                    <strong>WP Rocket Analytics</strong>
+                    <p className="text-sm text-gray-600">
+                      Monitor Core Web Vitals and other performance metrics.
+                    </p>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </TabsContent>
+        </Tabs>
+
+        <div className="mt-8 border-t pt-6">
+          <h3 className="text-xl font-semibold mb-4">Performance Checklist</h3>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="bg-gray-50 p-4 rounded-lg border border-gray-200">
+              <h4 className="font-medium text-lg mb-2">Before Launch</h4>
+              <ul className="space-y-1 list-disc pl-5">
+                <li>Install and configure caching plugin</li>
+                <li>Optimize images and implement lazy loading</li>
+                <li>Minify and combine CSS/JS files</li>
+                <li>Configure browser caching</li>
+                <li>Implement GZIP compression</li>
+                <li>Optimize database tables</li>
+                <li>Configure PHP for optimal performance</li>
+                <li>Set up a CDN</li>
+                <li>Run performance tests and fix issues</li>
+              </ul>
+            </div>
+            
+            <div className="bg-gray-50 p-4 rounded-lg border border-gray-200">
+              <h4 className="font-medium text-lg mb-2">Regular Maintenance</h4>
+              <ul className="space-y-1 list-disc pl-5">
+                <li>Monitor site performance weekly</li>
+                <li>Clean database monthly</li>
+                <li>Update plugins, themes, and core</li>
+                <li>Review and optimize slow queries</li>
+                <li>Audit plugin usage quarterly</li>
+                <li>Check Core Web Vitals regularly</li>
+                <li>Optimize new content and images</li>
+                <li>Review server performance metrics</li>
+                <li>Update caching configurations as needed</li>
+              </ul>
+            </div>
           </div>
+        </div>
 
-          {performanceConfig && (
-            <Tabs defaultValue="caching" className="w-full">
-              <TabsList className="grid w-full grid-cols-4">
-                <TabsTrigger value="caching">Caching</TabsTrigger>
-                <TabsTrigger value="cdn">CDN</TabsTrigger>
-                <TabsTrigger value="images">Images</TabsTrigger>
-                <TabsTrigger value="monitoring">Monitoring</TabsTrigger>
-              </TabsList>
-
-              <TabsContent value="caching" className="space-y-4">
-                <Card>
-                  <CardHeader>
-                    <CardTitle className="text-lg flex items-center gap-2">
-                      <Server className="w-5 h-5" />
-                      Caching Strategy
-                    </CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <div className="space-y-4">
-                      <div>
-                        <h3 className="font-medium mb-2">Recommended Plugins</h3>
-                        <div className="flex flex-wrap gap-2">
-                          {performanceConfig.caching.plugins.map((plugin, index) => (
-                            <Badge key={index} variant="secondary">{plugin}</Badge>
-                          ))}
-                        </div>
-                      </div>
-                      
-                      <div>
-                        <h3 className="font-medium mb-2">Configuration</h3>
-                        <div className="grid grid-cols-2 gap-4 text-sm">
-                          <div>Page Cache: ✅ Enabled</div>
-                          <div>Browser Cache: ✅ Enabled</div>
-                          <div>GZIP Compression: ✅ Enabled</div>
-                          <div>CSS Minification: ✅ Enabled</div>
-                          <div>JS Minification: ✅ Enabled</div>
-                          <div>Lazy Loading: ✅ Enabled</div>
-                        </div>
-                      </div>
-
-                      <div className="flex gap-2">
-                        <Button onClick={downloadWPRocketConfig} className="flex items-center gap-2">
-                          <Download className="w-4 h-4" />
-                          WP Rocket Config
-                        </Button>
-                      </div>
-                    </div>
-                  </CardContent>
-                </Card>
-              </TabsContent>
-
-              <TabsContent value="cdn" className="space-y-4">
-                <Card>
-                  <CardHeader>
-                    <CardTitle className="text-lg flex items-center gap-2">
-                      <Globe className="w-5 h-5" />
-                      CDN Configuration
-                    </CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <div className="space-y-4">
-                      <div>
-                        <h3 className="font-medium mb-2">Cloudflare Settings</h3>
-                        <div className="grid grid-cols-2 gap-4 text-sm">
-                          <div>Auto Minify: ✅ CSS, JS, HTML</div>
-                          <div>Brotli Compression: ✅ Enabled</div>
-                          <div>Rocket Loader: ❌ Disabled</div>
-                          <div>Mirage: ✅ Enabled</div>
-                          <div>Polish: ✅ Lossless</div>
-                          <div>HTTP/3: ✅ Enabled</div>
-                        </div>
-                      </div>
-
-                      <div className="p-4 bg-blue-50 rounded-lg">
-                        <h4 className="font-medium text-blue-800 mb-2">Performance Targets</h4>
-                        <div className="text-sm text-blue-700 space-y-1">
-                          <div>• First Contentful Paint: &lt; 1.5s</div>
-                          <div>• Largest Contentful Paint: &lt; 2.5s</div>
-                          <div>• Cumulative Layout Shift: &lt; 0.1</div>
-                          <div>• Time to Interactive: &lt; 3.5s</div>
-                        </div>
-                      </div>
-
-                      <Button onClick={downloadCloudflareConfig} className="flex items-center gap-2">
-                        <Download className="w-4 h-4" />
-                        Cloudflare Config
-                      </Button>
-                    </div>
-                  </CardContent>
-                </Card>
-              </TabsContent>
-
-              <TabsContent value="images" className="space-y-4">
-                <Card>
-                  <CardHeader>
-                    <CardTitle className="text-lg flex items-center gap-2">
-                      <Image className="w-5 h-5" />
-                      Image Optimization
-                    </CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <div className="space-y-4">
-                      <div>
-                        <h3 className="font-medium mb-2">Supported Formats</h3>
-                        <div className="flex flex-wrap gap-2">
-                          {performanceConfig.imageOptimization.formats.map((format, index) => (
-                            <Badge key={index} variant="outline">{format}</Badge>
-                          ))}
-                        </div>
-                      </div>
-
-                      <div className="grid grid-cols-2 gap-4">
-                        <div>
-                          <div className="font-medium">Compression Quality</div>
-                          <div className="text-sm text-gray-600">{performanceConfig.imageOptimization.compression}%</div>
-                        </div>
-                        <div>
-                          <div className="font-medium">Lazy Loading</div>
-                          <div className="text-sm text-gray-600">
-                            {performanceConfig.imageOptimization.lazyLoading ? "✅ Enabled" : "❌ Disabled"}
-                          </div>
-                        </div>
-                      </div>
-
-                      <div className="p-4 bg-green-50 rounded-lg">
-                        <h4 className="font-medium text-green-800 mb-2">Recommended Plugins</h4>
-                        <div className="text-sm text-green-700 space-y-1">
-                          <div>• ShortPixel Image Optimizer (HIPAA compliant)</div>
-                          <div>• Smush Pro (CDN integration)</div>
-                          <div>• Imagify (Advanced compression)</div>
-                        </div>
-                      </div>
-
-                      <Button onClick={downloadImageOptimizationGuide} className="flex items-center gap-2">
-                        <Download className="w-4 h-4" />
-                        Complete Image Guide
-                      </Button>
-                    </div>
-                  </CardContent>
-                </Card>
-              </TabsContent>
-
-              <TabsContent value="monitoring" className="space-y-4">
-                <Card>
-                  <CardHeader>
-                    <CardTitle className="text-lg flex items-center gap-2">
-                      <Monitor className="w-5 h-5" />
-                      Performance Monitoring
-                    </CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <div className="space-y-4">
-                      <div>
-                        <h3 className="font-medium mb-2">Monitoring Tools</h3>
-                        <div className="grid grid-cols-2 gap-2">
-                          {performanceConfig.monitoring.tools.map((tool, index) => (
-                            <div key={index} className="flex items-center gap-2 p-2 border rounded">
-                              <Monitor className="w-4 h-4 text-blue-600" />
-                              <span className="text-sm">{tool}</span>
-                            </div>
-                          ))}
-                        </div>
-                      </div>
-
-                      <div>
-                        <h3 className="font-medium mb-2">Key Metrics</h3>
-                        <div className="flex flex-wrap gap-2">
-                          {performanceConfig.monitoring.metrics.map((metric, index) => (
-                            <Badge key={index} variant="secondary">{metric}</Badge>
-                          ))}
-                        </div>
-                      </div>
-
-                      <div className="p-4 bg-yellow-50 rounded-lg">
-                        <h4 className="font-medium text-yellow-800 mb-2">Monthly Checklist</h4>
-                        <div className="text-sm text-yellow-700 space-y-1">
-                          <div>□ Review Core Web Vitals scores</div>
-                          <div>□ Check cache hit ratios</div>
-                          <div>□ Monitor server response times</div>
-                          <div>□ Audit image optimization</div>
-                          <div>□ Update performance plugins</div>
-                          <div>□ Review CDN analytics</div>
-                        </div>
-                      </div>
-                    </div>
-                  </CardContent>
-                </Card>
-              </TabsContent>
-            </Tabs>
-          )}
+        <div className="mt-8 flex justify-end">
+          <Button className="flex items-center gap-2">
+            <Download className="w-4 h-4" />
+            Download Optimization Guide PDF
+          </Button>
         </div>
       </CardContent>
     </Card>
   );
-}
+};
+
+export default PerformanceOptimizationGuide;
