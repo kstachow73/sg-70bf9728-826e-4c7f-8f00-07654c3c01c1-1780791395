@@ -20,17 +20,24 @@ export const useDebounce = <T extends (...args: any[]) => any>(
   delay: number
 ): T => {
   const timeoutRef = useRef<NodeJS.Timeout>();
+  const callbackRef = useRef(callback);
   
+  // Update callback ref when callback changes
+  useEffect(() => {
+    callbackRef.current = callback;
+  }, [callback]);
+  
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   return useCallback(
     ((...args: Parameters<T>) => {
       if (timeoutRef.current) {
         clearTimeout(timeoutRef.current);
       }
       timeoutRef.current = setTimeout(() => {
-        callback(...args);
+        callbackRef.current(...args);
       }, delay);
     }) as T,
-    [callback, delay] // Fixed: Include both callback and delay in dependencies
+    [delay] // Only delay in dependencies, callback handled via ref
   );
 };
 
@@ -40,15 +47,22 @@ export const useThrottle = <T extends (...args: any[]) => any>(
   delay: number
 ): T => {
   const lastRun = useRef(Date.now());
+  const callbackRef = useRef(callback);
   
+  // Update callback ref when callback changes
+  useEffect(() => {
+    callbackRef.current = callback;
+  }, [callback]);
+  
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   return useCallback(
     ((...args: Parameters<T>) => {
       if (Date.now() - lastRun.current >= delay) {
-        callback(...args);
+        callbackRef.current(...args);
         lastRun.current = Date.now();
       }
     }) as T,
-    [callback, delay] // Fixed: Include both callback and delay in dependencies
+    [delay] // Only delay in dependencies, callback handled via ref
   );
 };
 
@@ -57,12 +71,23 @@ export const useMemoizedValue = <T>(
   factory: () => T,
   deps: React.DependencyList
 ): T => {
-  return useMemo(factory, [factory, ...deps]); // Fixed: Include factory in dependencies
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  return useMemo(factory, deps); // Use deps directly with eslint disable for intentional pattern
 };
 
 // Performance optimization for scroll events
 export const useOptimizedScroll = (callback: (scrollY: number) => void, delay = 16) => {
-  const optimizedCallback = useThrottle(callback, delay);
+  const callbackRef = useRef(callback);
+  
+  // Update callback ref when callback changes
+  useEffect(() => {
+    callbackRef.current = callback;
+  }, [callback]);
+  
+  const optimizedCallback = useThrottle(
+    (scrollY: number) => callbackRef.current(scrollY),
+    delay
+  );
   
   useEffect(() => {
     if (typeof window === 'undefined') return;
@@ -78,7 +103,17 @@ export const useOptimizedScroll = (callback: (scrollY: number) => void, delay = 
 
 // Performance optimization for resize events
 export const useOptimizedResize = (callback: (width: number, height: number) => void, delay = 100) => {
-  const optimizedCallback = useDebounce(callback, delay);
+  const callbackRef = useRef(callback);
+  
+  // Update callback ref when callback changes
+  useEffect(() => {
+    callbackRef.current = callback;
+  }, [callback]);
+  
+  const optimizedCallback = useDebounce(
+    (width: number, height: number) => callbackRef.current(width, height),
+    delay
+  );
   
   useEffect(() => {
     if (typeof window === 'undefined') return;
@@ -98,19 +133,25 @@ export const useIntersectionObserver = (
   options: IntersectionObserverInit = {}
 ) => {
   const [isIntersecting, setIsIntersecting] = useState(false);
+  const optionsRef = useRef(options);
+  
+  // Update options ref when options change
+  useEffect(() => {
+    optionsRef.current = options;
+  }, [options]);
   
   useEffect(() => {
     if (!elementRef.current || typeof window === 'undefined') return;
     
     const observer = new IntersectionObserver(
       ([entry]) => setIsIntersecting(entry.isIntersecting),
-      options
+      optionsRef.current
     );
     
     observer.observe(elementRef.current);
     
     return () => observer.disconnect();
-  }, [elementRef, options]);
+  }, [elementRef]);
   
   return isIntersecting;
 };
@@ -158,12 +199,18 @@ export const useMemoryOptimization = () => {
 // Route prefetching optimization
 export const usePrefetchRoutes = (routes: string[]) => {
   const router = useRouter();
+  const routesRef = useRef(routes);
+  
+  // Update routes ref when routes change
+  useEffect(() => {
+    routesRef.current = routes;
+  }, [routes]);
   
   useEffect(() => {
-    routes.forEach(route => {
+    routesRef.current.forEach(route => {
       router.prefetch(route);
     });
-  }, [router, routes]);
+  }, [router]);
 };
 
 // Image optimization hook
