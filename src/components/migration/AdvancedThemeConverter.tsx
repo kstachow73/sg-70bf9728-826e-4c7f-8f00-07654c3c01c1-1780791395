@@ -64,14 +64,31 @@ const AdvancedThemeConverter: React.FC = () => {
   const [generatedFiles, setGeneratedFiles] = useState<{[key: string]: string}>({});
 
   const handleConfigChange = useCallback((section: keyof ThemeConfig, field: string, value: string) => {
-    setThemeConfig(prev => ({
-      ...prev,
-      [section]: {
-        ...prev[section],
-        [field]: value
+    setThemeConfig(prev => {
+      const sectionValue = prev[section];
+      if (typeof sectionValue === 'object' && sectionValue !== null) {
+        return {
+          ...prev,
+          [section]: {
+            ...(sectionValue as object),
+            [field]: value
+          }
+        };
       }
+      // This part handles top-level string properties, but the UI doesn't seem to have inputs for them like this.
+      // A more robust way might be to separate handlers or check field.
+      // For now, assuming nested updates.
+      return { ...prev };
+    });
+  }, []);
+
+  const handleRootConfigChange = useCallback((field: keyof ThemeConfig, value: string) => {
+    setThemeConfig(prev => ({
+        ...prev,
+        [field]: value
     }));
   }, []);
+
 
   const generateStyleCSS = useCallback(() => {
     return `/*
@@ -524,7 +541,7 @@ add_filter('xmlrpc_enabled', '__return_false');
                     <label className="block text-sm font-medium mb-1">Theme Name</label>
                     <Input
                       value={themeConfig.name}
-                      onChange={(e) => handleConfigChange("name" as keyof ThemeConfig, "", e.target.value)}
+                      onChange={(e) => handleRootConfigChange("name", e.target.value)}
                       placeholder="Enter theme name"
                     />
                   </div>
@@ -532,7 +549,7 @@ add_filter('xmlrpc_enabled', '__return_false');
                     <label className="block text-sm font-medium mb-1">Description</label>
                     <Textarea
                       value={themeConfig.description}
-                      onChange={(e) => handleConfigChange("description" as keyof ThemeConfig, "", e.target.value)}
+                      onChange={(e) => handleRootConfigChange("description", e.target.value)}
                       placeholder="Enter theme description"
                     />
                   </div>
@@ -540,7 +557,7 @@ add_filter('xmlrpc_enabled', '__return_false');
                     <label className="block text-sm font-medium mb-1">Version</label>
                     <Input
                       value={themeConfig.version}
-                      onChange={(e) => handleConfigChange("version" as keyof ThemeConfig, "", e.target.value)}
+                      onChange={(e) => handleRootConfigChange("version", e.target.value)}
                       placeholder="1.0.0"
                     />
                   </div>
@@ -548,7 +565,7 @@ add_filter('xmlrpc_enabled', '__return_false');
                     <label className="block text-sm font-medium mb-1">Author</label>
                     <Input
                       value={themeConfig.author}
-                      onChange={(e) => handleConfigChange("author" as keyof ThemeConfig, "", e.target.value)}
+                      onChange={(e) => handleRootConfigChange("author", e.target.value)}
                       placeholder="Enter author name"
                     />
                   </div>

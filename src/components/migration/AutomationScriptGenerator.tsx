@@ -1,17 +1,24 @@
-import React, { useState, useCallback } from 'react';
-import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Textarea } from '@/components/ui/textarea';
-import { CopyToClipboardButton } from './shared/CopyToClipboardButton';
-import { FileDownloadButton } from './shared/FileDownloadButton';
-import { Bot } from 'lucide-react';
+
+import React, { useState, useCallback } from "react";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import CopyToClipboardButton from "./shared/CopyToClipboardButton";
+import FileDownloadButton from "./shared/FileDownloadButton";
+import { Bot, CheckCircle, Copy, Download, Zap } from "lucide-react";
 
 const SITE_NAME = "AHYCC";
+
+interface AutomationScript {
+  name: string;
+  description: string;
+  language: string;
+  code: string;
+}
 
 const AutomationScriptGenerator = () => {
   const [automationScripts, setAutomationScripts] = useState<AutomationScript[]>([]);
   const [isGenerating, setIsGenerating] = useState(false);
-  const [copiedStates, setCopiedStates] = useState<{ [key: string]: boolean }>({});
 
   const generateAutomationScripts = useCallback((): AutomationScript[] => {
     return [
@@ -465,30 +472,6 @@ seoMigrator.migrate();`
     }
   }, [generateAutomationScripts]);
 
-  const copyToClipboard = useCallback(async (text: string, key: string) => {
-    try {
-      await navigator.clipboard.writeText(text);
-      setCopiedStates(prev => ({ ...prev, [key]: true }));
-      setTimeout(() => {
-        setCopiedStates(prev => ({ ...prev, [key]: false }));
-      }, 2000);
-    } catch (error) {
-      console.error('Failed to copy:', error);
-    }
-  }, []);
-
-  const downloadFile = useCallback((content: string, filename: string) => {
-    const blob = new Blob([content], { type: 'text/plain' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = filename;
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    URL.revokeObjectURL(url);
-  }, []);
-
   return (
     <Card className="w-full max-w-6xl mx-auto">
       <CardHeader>
@@ -529,20 +512,11 @@ seoMigrator.migrate();`
                       </div>
                       <div className="flex items-center space-x-2">
                         <Badge variant="outline">{script.language}</Badge>
-                        <Button
-                          size="sm"
-                          variant="outline"
-                          onClick={() => copyToClipboard(script.code, `script-${index}`)}
-                        >
-                          {copiedStates[`script-${index}`] ? <CheckCircle className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
-                        </Button>
-                        <Button
-                          size="sm"
-                          variant="outline"
-                          onClick={() => downloadFile(script.code, `${script.name.toLowerCase().replace(/\s+/g, '-')}.${script.language === 'bash' ? 'sh' : script.language}`)}
-                        >
-                          <Download className="w-4 h-4" />
-                        </Button>
+                        <CopyToClipboardButton textToCopy={script.code} />
+                        <FileDownloadButton 
+                          content={script.code} 
+                          filename={`${script.name.toLowerCase().replace(/\s+/g, '-')}.${script.language === 'bash' ? 'sh' : script.language}`} 
+                        />
                       </div>
                     </div>
                   </CardHeader>
@@ -577,3 +551,5 @@ seoMigrator.migrate();`
     </Card>
   );
 }
+
+export default AutomationScriptGenerator;

@@ -54,7 +54,11 @@ const SEOMigrationAssistant = dynamic(() => import("@/components/migration/SEOMi
 const FormHandlingConverter = dynamic(() => import("@/components/migration/FormHandlingConverter"), { ssr: false });
 const AnalyticsMigrationTool = dynamic(() => import("@/components/migration/AnalyticsMigrationTool"), { ssr: false });
 const PerformanceOptimizationHelper = dynamic(() => import("@/components/migration/PerformanceOptimizationHelper"), { ssr: false });
-const DevelopmentEnvironmentGuide = dynamic(() => import("@/components/migration/DevelopmentEnvironmentGuide"), { ssr: false });
+const PerformanceOptimizationGuide = dynamic(() => import('@/components/migration/PerformanceOptimizationGuide'));
+const SecurityHardeningGuide = dynamic(() => import('@/components/migration/SecurityHardeningGuide'));
+const DevelopmentEnvironmentGuide = dynamic(() => import('@/components/migration/DevelopmentEnvironmentGuide'));
+const AutomationScriptGenerator = dynamic(() => import('@/components/migration/AutomationScriptGenerator'));
+
 const WordPressMigrationChecklist = dynamic(() => import("@/components/migration/WordPressMigrationChecklist"), { ssr: false });
 const WordPressHostingGuide = dynamic(() => import("@/components/migration/WordPressHostingGuide"), { ssr: false });
 const WordPressMaintenanceGuide = dynamic(() => import("@/components/migration/WordPressMaintenanceGuide"), { ssr: false });
@@ -193,7 +197,7 @@ const EnhancedContact = memo(function EnhancedContact() {
                 <div className="flex items-center space-x-4">
                   <div className="flex-shrink-0">
                     <svg className="w-6 h-6 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
                     </svg>
                   </div>
