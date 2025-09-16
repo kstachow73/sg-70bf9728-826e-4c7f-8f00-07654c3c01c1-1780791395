@@ -44,6 +44,7 @@ const VideoIntroduction = dynamic(() => import("@/components/home/VideoIntroduct
 const ProgressiveFormSystem = dynamic(() => import("@/components/forms/ProgressiveFormSystem"), { ssr: false });
 const MicroInteractionSystem = dynamic(() => import("@/components/interactions/MicroInteractionSystem"), { ssr: false });
 const AdvancedConversionTracking = dynamic(() => import("@/components/analytics/AdvancedConversionTracking"), { ssr: false });
+const WelcomeModal = dynamic(() => import("@/components/shared/WelcomeModal"), { ssr: false });
 const WordPressMigrationExporter = dynamic(() => import("@/components/migration/WordPressMigrationExporter"), { ssr: false });
 const WordPressThemeGenerator = dynamic(() => import("@/components/migration/WordPressThemeGenerator"), { ssr: false });
 const ComponentMappingGuide = dynamic(() => import("@/components/migration/ComponentMappingGuide"), { ssr: false });
@@ -664,6 +665,7 @@ const HomePage = memo(function HomePage() {
         
         <Chatbot />
         <MobileCTA />
+        <WelcomeModal />
         <ServiceWorkerManager />
         <BundleAnalyzer />
         <PerformanceMonitor />

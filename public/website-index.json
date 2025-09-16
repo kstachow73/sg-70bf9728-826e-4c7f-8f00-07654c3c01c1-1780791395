@@ -1,0 +1,553 @@
+{
+  "website": {
+    "name": "A Healthier You Counseling Center",
+    "domain": "https://3000-5255a4b4-406b-41bc-bd05-ccf103217ba7.h1100.daytona.work",
+    "description": "Mental health therapy services in Grand Blanc, Michigan specializing in depression, anxiety, and LGBTQ+ affirming care",
+    "therapist": {
+      "name": "Kevin B. Stachowiak",
+      "credentials": "MSW, LMSW",
+      "title": "Licensed Masters Social Worker",
+      "location": "Grand Blanc, Michigan",
+      "phone": "(866) 227-2708",
+      "email": "kevin@ahycc.com",
+      "address": "10751 S. Saginaw Street, Suite L, Grand Blanc, MI 48439"
+    },
+    "pages": [
+      {
+        "url": "/",
+        "title": "A Healthier You Counseling Center | Mental Health Therapy in Grand Blanc, MI",
+        "metaDescription": "A Healthier You Counseling Center provides compassionate mental health therapy in Grand Blanc, MI. Kevin B. Stachowiak, LMSW specializes in depression therapy, anxiety treatment, and LGBTQ+ affirming care. Schedule your appointment today.",
+        "keywords": "therapist near me Grand Blanc MI, mental health counselor Grand Blanc, depression therapy Michigan, anxiety treatment near me, LGBTQ+ affirming therapist, therapy appointments Grand Blanc, mental health help near me, counseling services Michigan, licensed therapist Grand Blanc, therapy for depression and anxiety",
+        "sections": [
+          {
+            "name": "Hero",
+            "content": "Main hero section with therapist introduction and call-to-action"
+          },
+          {
+            "name": "Video Introduction",
+            "content": "Video introduction from the therapist"
+          },
+          {
+            "name": "Trust Badges",
+            "content": "Professional credentials and trust indicators"
+          },
+          {
+            "name": "Services",
+            "content": "Overview of therapy services offered including depression & anxiety therapy, individual therapy, LGBTQ+ affirming care, and telehealth"
+          },
+          {
+            "name": "About",
+            "content": "Information about the therapist's approach and background"
+          },
+          {
+            "name": "Client Testimonials",
+            "content": "Reviews and testimonials from clients including Sarah M., Michael T., Jennifer K., David R., and Alex W."
+          },
+          {
+            "name": "Video Testimonial Section",
+            "content": "Video testimonials covering depression, anxiety, and gender identity support"
+          },
+          {
+            "name": "Assessment Section",
+            "content": "Mental health assessment tools and resources"
+          },
+          {
+            "name": "Client Journey",
+            "content": "Overview of the therapy process and what to expect"
+          },
+          {
+            "name": "Testimonial Section",
+            "content": "Additional client testimonials and reviews"
+          },
+          {
+            "name": "Blog Preview",
+            "content": "Preview of latest blog posts and mental health articles"
+          },
+          {
+            "name": "FAQ",
+            "content": "Frequently asked questions about therapy services"
+          },
+          {
+            "name": "Personalized Resources Section",
+            "content": "Customized mental health resources based on user needs"
+          },
+          {
+            "name": "Resources Preview",
+            "content": "Preview of available mental health resources and tools"
+          },
+          {
+            "name": "Newsletter Section",
+            "content": "Newsletter signup for mental health insights"
+          },
+          {
+            "name": "Insurance Section",
+            "content": "Information about accepted insurance plans"
+          },
+          {
+            "name": "Contact",
+            "content": "Contact information, office location, and contact form"
+          }
+        ],
+        "features": [
+          "Interactive chatbot",
+          "Mobile CTA",
+          "Service worker for performance",
+          "Schema markup for SEO",
+          "HIPAA compliance notice"
+        ]
+      },
+      {
+        "url": "/about",
+        "title": "About Kevin B. Stachowiak, LMSW | Therapist in Grand Blanc, MI | A Healthier You Counseling",
+        "metaDescription": "Meet Kevin B. Stachowiak, Licensed Masters Social Worker providing compassionate mental health therapy in Grand Blanc, MI. Specializing in depression, anxiety, and LGBTQ+ affirming care.",
+        "keywords": "therapist Grand Blanc MI, mental health counselor near me, LMSW Michigan, depression therapy, anxiety treatment, LGBTQ+ affirming therapist",
+        "sections": [
+          {
+            "name": "Therapeutic Approach",
+            "content": "Detailed explanation of collaborative, strengths-based approach to therapy"
+          },
+          {
+            "name": "Therapeutic Methods",
+            "content": "Overview of CBT, mindfulness-based approaches, solution-focused brief therapy, and motivational interviewing"
+          },
+          {
+            "name": "Diversity and Inclusion",
+            "content": "Commitment to LGBTQ+ affirming care and cultural competence"
+          },
+          {
+            "name": "What to Expect in Therapy",
+            "content": "Information about first session, ongoing sessions, and the therapeutic journey"
+          },
+          {
+            "name": "Professional Background",
+            "content": "Education, credentials, and ongoing professional development"
+          }
+        ],
+        "features": [
+          "Professional headshot",
+          "Schema markup for therapist profile",
+          "E-E-A-T authority footer"
+        ]
+      },
+      {
+        "url": "/services",
+        "title": "Therapy Services | Mental Health Counselor Grand Blanc, MI | A Healthier You Counseling",
+        "metaDescription": "Professional therapy services in Grand Blanc, MI. Specializing in depression, anxiety, LGBTQ+ affirming care, and telehealth. Evidence-based treatment by Licensed Masters Social Worker.",
+        "keywords": "therapy services Grand Blanc MI, mental health counselor near me, depression therapy, anxiety treatment, LGBTQ+ therapist, telehealth therapy Michigan",
+        "sections": [
+          {
+            "name": "Depression & Anxiety Therapy",
+            "content": "Evidence-based approaches including CBT, mindfulness techniques, behavioral activation, and practical coping skills"
+          },
+          {
+            "name": "Individual Therapy",
+            "content": "Personalized support for life transitions, grief and loss, self-esteem issues, and stress management"
+          },
+          {
+            "name": "Telehealth Services",
+            "content": "Secure, HIPAA-compliant online therapy sessions with benefits of convenience, comfort, consistency, and accessibility"
+          },
+          {
+            "name": "Specialized Services",
+            "content": "Gender-affirming care, trauma-informed therapy, grief and loss counseling, and referrals for specialized treatments"
+          }
+        ],
+        "features": [
+          "Service-specific schema markup",
+          "Client testimonials integrated",
+          "Appointment booking widgets"
+        ]
+      },
+      {
+        "url": "/contact",
+        "title": "Contact | A Healthier You Counseling Center | Grand Blanc, MI",
+        "metaDescription": "Contact A Healthier You Counseling Center in Grand Blanc, Michigan. Reach out for therapy services, appointment scheduling, or general inquiries. We're here to help you on your mental health journey.",
+        "keywords": "contact therapist Grand Blanc, therapy appointment Michigan, mental health contact, counseling services contact, A Healthier You Counseling Center contact",
+        "sections": [
+          {
+            "name": "Office Location",
+            "content": "Complete address, phone, email, office hours, and interactive Google Map"
+          },
+          {
+            "name": "Contact Form",
+            "content": "Secure contact form with consent checkbox and privacy protection"
+          },
+          {
+            "name": "Schedule Appointment",
+            "content": "SimplePractice integration for online appointment booking"
+          },
+          {
+            "name": "Client Forms & Documents",
+            "content": "Information about intake forms, informed consent, HIPAA notice, and insurance information"
+          },
+          {
+            "name": "FAQ Section",
+            "content": "Quick answers about telehealth, insurance, therapy duration, and cancellation policies"
+          }
+        ],
+        "features": [
+          "Interactive Google Maps integration",
+          "SimplePractice contact widget",
+          "Tabbed interface for different contact methods",
+          "Form validation and submission tracking"
+        ]
+      },
+      {
+        "url": "/blog",
+        "title": "Mental Health Insights & Resources Blog",
+        "metaDescription": "Evidence-based articles on mental health, therapy approaches, and wellness strategies from A Healthier You Counseling Center in Grand Blanc, Michigan.",
+        "sections": [
+          {
+            "name": "Blog Header",
+            "content": "Search functionality and blog introduction"
+          },
+          {
+            "name": "Sidebar",
+            "content": "Category links, popular topics, and newsletter subscription"
+          },
+          {
+            "name": "Featured Articles",
+            "content": "Sample blog posts including seasonal depression in Michigan, anxiety techniques, transgender support, and life transitions"
+          }
+        ],
+        "blogPosts": [
+          {
+            "title": "Understanding and Managing Seasonal Depression in Michigan",
+            "category": "Depression",
+            "tags": ["depression", "michigan", "seasonal", "mental-health"],
+            "readingTime": "6 min"
+          },
+          {
+            "title": "5 Evidence-Based Techniques for Managing Anxiety",
+            "category": "Anxiety",
+            "tags": ["anxiety", "coping-skills", "mental-health", "therapy-tips"],
+            "readingTime": "8 min"
+          },
+          {
+            "title": "Supporting Your Transgender Child: A Guide for Parents",
+            "category": "Gender Identity",
+            "tags": ["transgender", "parenting", "support", "gender", "lgbtq"],
+            "readingTime": "10 min"
+          },
+          {
+            "title": "Navigating Major Life Transitions: A Mental Health Perspective",
+            "category": "Life Transitions",
+            "tags": ["transitions", "change", "stress", "coping-skills"],
+            "readingTime": "7 min"
+          }
+        ]
+      },
+      {
+        "url": "/resources",
+        "title": "Helpful Resources | Mental Health Tools & Guides",
+        "metaDescription": "Educational materials to support your mental health journey between sessions.",
+        "sections": [
+          {
+            "name": "Free Resources",
+            "content": "Six comprehensive mental health resources including guides, articles, worksheets, and reading lists"
+          },
+          {
+            "name": "Resource Details",
+            "content": "In-depth content for each resource with practical techniques and information"
+          },
+          {
+            "name": "Helpful Links",
+            "content": "External resources including NIMH, ADAA, and Mental Health America"
+          }
+        ],
+        "resources": [
+          {
+            "title": "Coping Skills for Anxiety and Stress",
+            "type": "Guide",
+            "content": "Deep breathing, progressive muscle relaxation, grounding techniques, mindfulness meditation, physical activity"
+          },
+          {
+            "title": "Understanding Depression",
+            "type": "Article",
+            "content": "Symptoms, evidence-based approaches (CBT, behavioral activation, mindfulness), self-care strategies"
+          },
+          {
+            "title": "Mindfulness Practices for Daily Life",
+            "type": "Guide",
+            "content": "Benefits, simple daily practices (mindful breathing, eating, body scan, walking)"
+          },
+          {
+            "title": "Self-Care Assessment Worksheet",
+            "type": "Worksheet",
+            "content": "Physical, emotional, social, and spiritual self-care assessment with planning guidance"
+          },
+          {
+            "title": "Building Healthy Relationships",
+            "type": "Guide",
+            "content": "Communication skills, setting boundaries, nurturing relationships, recognizing unhealthy patterns"
+          },
+          {
+            "title": "Recommended Reading List",
+            "type": "List",
+            "content": "Books on mental health, mindfulness, relationships, and personal growth"
+          }
+        ]
+      },
+      {
+        "url": "/therapy-approaches",
+        "title": "Therapy Approaches & Methods | A Healthier You Counseling Center",
+        "metaDescription": "Learn about evidence-based therapy approaches including CBT, mindfulness, and solution-focused therapy. Discover what qualities to look for in a therapist and common therapy goals.",
+        "sections": [
+          {
+            "name": "Therapy Approaches Tab",
+            "content": "Top psychotherapy approaches in 2025 including CBT, DBT, EMDR, IFS, ACT, mindfulness-based approaches, and solution-focused brief therapy"
+          },
+          {
+            "name": "Therapist Qualities Tab",
+            "content": "Key qualities clients seek: empathy and active listening, trustworthiness, cultural competence, genuineness, clear communication, collaborative goal setting, professionalism"
+          },
+          {
+            "name": "Common Therapy Goals Tab",
+            "content": "Anxiety and depression management, self-exploration and personal growth, relationship issues, life transitions and trauma recovery"
+          }
+        ],
+        "features": [
+          "Tabbed interface for easy navigation",
+          "Detailed explanations of therapeutic approaches",
+          "Information about referrals for specialized treatments"
+        ]
+      },
+      {
+        "url": "/faq",
+        "title": "Frequently Asked Questions | Therapist Grand Blanc, MI | A Healthier You Counseling",
+        "metaDescription": "Get answers to common questions about therapy services in Grand Blanc, MI. Learn about insurance, telehealth, LGBTQ+ care, and scheduling with Licensed Masters Social Worker Kevin B. Stachowiak.",
+        "keywords": "therapy FAQ Grand Blanc MI, mental health questions, therapist insurance, telehealth therapy, LGBTQ+ therapist, therapy appointment scheduling",
+        "sections": [
+          {
+            "name": "Quick Contact Info",
+            "content": "Phone, email, location, and office hours in card format"
+          },
+          {
+            "name": "FAQ Accordion",
+            "content": "10 comprehensive questions and answers about therapy services, insurance, sessions, telehealth, appointments, licensing, LGBTQ+ care, location, first session expectations, and therapy suitability"
+          }
+        ],
+        "faqs": [
+          "What types of therapy do you offer?",
+          "Do you accept insurance?",
+          "How long are therapy sessions?",
+          "Do you offer virtual sessions?",
+          "How can I request an appointment?",
+          "Are you a licensed therapist in Michigan?",
+          "Do you provide LGBTQ+ affirming care?",
+          "What is your location in Grand Blanc?",
+          "What should I expect in my first session?",
+          "How do I know if therapy is right for me?"
+        ],
+        "features": [
+          "Enhanced FAQ schema markup",
+          "Voice search optimization",
+          "E-E-A-T authority footer"
+        ]
+      },
+      {
+        "url": "/insurance-fees",
+        "title": "Insurance & Fees | A Healthier You Counseling Center",
+        "metaDescription": "Information about insurance coverage, self-pay options, and fee structure to help you make informed decisions about your care.",
+        "sections": [
+          {
+            "name": "Insurance Coverage",
+            "content": "Accepted insurance plans including Blue Cross Blue Shield, Aetna, Cigna, United Healthcare, Medicare, and others"
+          },
+          {
+            "name": "Fee Structure",
+            "content": "Standard session fees: Initial Assessment ($175), Individual Therapy ($150), Family Therapy ($165)"
+          },
+          {
+            "name": "Self-Pay Options",
+            "content": "Payment methods and sliding scale availability"
+          },
+          {
+            "name": "FAQ Section",
+            "content": "Cancellation policy, superbills, and payment methods"
+          }
+        ],
+        "insurancePlans": [
+          "Blue Cross Blue Shield",
+          "Blue Care Network",
+          "Aetna",
+          "Cigna",
+          "United Healthcare",
+          "Medicare",
+          "Meridian",
+          "Optum",
+          "Beacon Health Options",
+          "McLaren Health Plan"
+        ]
+      },
+      {
+        "url": "/new-clients",
+        "title": "For New Clients | A Healthier You Counseling Center",
+        "metaDescription": "Everything you need to know about starting therapy with A Healthier You Counseling Center. Information about the process, what to expect, and practical details.",
+        "sections": [
+          {
+            "name": "Getting Started",
+            "content": "4-step process: Initial contact, scheduling, paperwork, first session"
+          },
+          {
+            "name": "Practical Information",
+            "content": "Office location details, session information, and payment information"
+          },
+          {
+            "name": "Common Questions from New Clients",
+            "content": "5 FAQ items covering therapy suitability, duration, professional differences, insurance coverage, and confidentiality"
+          }
+        ],
+        "features": [
+          "Step-by-step onboarding process",
+          "Practical office information",
+          "Accordion-style FAQ section"
+        ]
+      }
+    ],
+    "additionalPages": [
+      {
+        "url": "/telehealth",
+        "title": "Telehealth Therapy Services",
+        "description": "Secure, HIPAA-compliant online therapy sessions"
+      },
+      {
+        "url": "/services/depression-anxiety",
+        "title": "Depression & Anxiety Therapy",
+        "description": "Specialized treatment for depression and anxiety disorders"
+      },
+      {
+        "url": "/services/transgender-care",
+        "title": "Transgender Care Services",
+        "description": "Gender-affirming therapy and support"
+      },
+      {
+        "url": "/resources/michigan",
+        "title": "Michigan Mental Health Resources",
+        "description": "Local mental health resources specific to Michigan"
+      },
+      {
+        "url": "/resources/anxiety-toolkit",
+        "title": "Anxiety Management Toolkit",
+        "description": "Comprehensive tools for managing anxiety"
+      },
+      {
+        "url": "/resources/depression-recovery",
+        "title": "Depression Recovery Resources",
+        "description": "Resources for depression recovery and management"
+      },
+      {
+        "url": "/resources/self-care",
+        "title": "Self-Care Strategies",
+        "description": "Comprehensive self-care guidance and strategies"
+      },
+      {
+        "url": "/mental-health-assessments",
+        "title": "Mental Health Assessments",
+        "description": "Online mental health screening tools"
+      },
+      {
+        "url": "/privacy-policy",
+        "title": "Privacy Policy & HIPAA Notice",
+        "description": "Privacy practices and HIPAA compliance information"
+      },
+      {
+        "url": "/terms-of-service",
+        "title": "Terms of Service",
+        "description": "Terms and conditions for using the website and services"
+      },
+      {
+        "url": "/credentials",
+        "title": "Professional Credentials",
+        "description": "Detailed information about therapist credentials and training"
+      },
+      {
+        "url": "/patient-portal",
+        "title": "Client Portal",
+        "description": "Secure client portal access"
+      }
+    ],
+    "blogCategories": [
+      "Depression",
+      "Anxiety", 
+      "Gender Identity",
+      "Life Transitions",
+      "LGBTQ+",
+      "Mental Health",
+      "Therapy Tips",
+      "Self-Care",
+      "Mindfulness",
+      "Relationships"
+    ],
+    "keyFeatures": [
+      "HIPAA-compliant design and functionality",
+      "Interactive chatbot for client support",
+      "Online appointment scheduling integration",
+      "Comprehensive mental health resources",
+      "Mobile-responsive design",
+      "SEO-optimized with schema markup",
+      "Accessibility features",
+      "Performance optimization",
+      "Security features and content security policy",
+      "Google Maps integration",
+      "Newsletter subscription",
+      "Client testimonials and reviews",
+      "Blog with search functionality",
+      "Insurance verification tools",
+      "Crisis resources and emergency information"
+    ],
+    "technicalFeatures": [
+      "Next.js 14 with Page Router",
+      "TypeScript implementation",
+      "Supabase backend integration",
+      "Shadcn/UI component library",
+      "Tailwind CSS styling",
+      "Dynamic imports for performance",
+      "Service worker for offline functionality",
+      "Enhanced SEO with structured data",
+      "Analytics integration",
+      "Form validation and submission",
+      "Image optimization",
+      "Lazy loading components"
+    ],
+    "seoOptimization": [
+      "Comprehensive meta tags for all pages",
+      "Open Graph and Twitter Card tags",
+      "Structured data markup (Schema.org)",
+      "Local business SEO optimization",
+      "Voice search optimization",
+      "Canonical URLs",
+      "Sitemap generation",
+      "Breadcrumb navigation",
+      "Image alt text optimization",
+      "Page speed optimization"
+    ],
+    "lastUpdated": "2025-05-27T16:47:42Z",
+    "totalPages": 22,
+    "mainNavigationItems": [
+      "Home",
+      "About", 
+      "Services",
+      "Resources",
+      "Blog",
+      "FAQ",
+      "Contact"
+    ],
+    "contactInformation": {
+      "businessName": "A Healthier You Counseling Center",
+      "therapistName": "Kevin B. Stachowiak, MSW, LMSW",
+      "phone": "(866) 227-2708",
+      "email": "kevin@ahycc.com",
+      "address": "10751 S. Saginaw Street, Suite L, Grand Blanc, MI 48439",
+      "hours": "Monday-Friday: 9:00 AM - 5:00 PM",
+      "servicesOffered": [
+        "Individual Therapy",
+        "Depression & Anxiety Treatment", 
+        "LGBTQ+ Affirming Care",
+        "Telehealth Therapy",
+        "Trauma-Informed Care",
+        "Gender-Affirming Therapy"
+      ]
+    }
+  }
+}
