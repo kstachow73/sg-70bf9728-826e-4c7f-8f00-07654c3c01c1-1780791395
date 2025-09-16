@@ -4,6 +4,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
+import Image from 'next/image';
 
 // Self-contained icon system to replace Lucide React
 const IconSystem = {
@@ -471,7 +472,7 @@ export default function DependencyReducer() {
 
             <div>
               <h4 className="font-semibold mb-2">4. Optimized Local Images</h4>
-              <OptimizedLocalImage
+              <Image
                 src="/api/placeholder/200/100"
                 alt="Example optimized image"
                 width={200}
