@@ -58,7 +58,8 @@ const MobileCTA = dynamic(() => import("@/components/shared/MobileCTA"), { ssr: 
 
 // Performance monitoring and optimization
 const ServiceWorkerManager = dynamic(() => import("@/components/optimization/ServiceWorkerManager"), { ssr: false });
-const BundleAnalyzer = dynamic(() => import("@/components/optimization/BundleAnalyzer"), { ssr: false });
+// Remove BundleAnalyzer from homepage - this is a development tool
+// const BundleAnalyzer = dynamic(() => import("@/components/optimization/BundleAnalyzer"), { ssr: false });
 
 // Enhanced sections with micro-interactions
 const EnhancedHero = memo(function EnhancedHero() {
@@ -492,10 +493,12 @@ const HomePage = memo(function HomePage() {
         <MobileCTA />
         <WelcomeModal />
         <ServiceWorkerManager />
-        <BundleAnalyzer />
+        {/* Remove user-facing optimization components - these are dev tools only */}
+        {/* <BundleAnalyzer /> */}
         <PerformanceMonitor />
         <ConversionTracking />
-        <AdvancedConversionTracking />
+        {/* Remove AdvancedConversionTracking from user-facing site */}
+        {/* <AdvancedConversionTracking /> */}
         
         <div className="sr-only" aria-label="HIPAA Compliance Notice" role="complementary">
           <h2>Privacy and Security Notice</h2>
