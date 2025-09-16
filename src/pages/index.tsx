@@ -225,7 +225,7 @@ const HomePage = memo(function HomePage() {
           <About />
           <AssessmentSection />
           <TrustBadges />
-          <ClientTestimonials />
+          <ClientTestimonials testimonials={reviews} />
           <InsuranceSection />
           <ClientJourney />
           <FAQ />
