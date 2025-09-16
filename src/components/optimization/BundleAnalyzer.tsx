@@ -24,6 +24,22 @@ export default function BundleAnalyzer() {
     } catch (error) {
       console.log('Bundle analysis not available in production');
     }
+  }, [calculateTotalSize, calculateGzippedSize, extractChunkInfo]);
+
+  const calculateTotalSize = useCallback((stats: any) => {
+    return stats.assets?.reduce((total: number, asset: any) => total + asset.size, 0) || 0;
+  }, []);
+
+  const calculateGzippedSize = useCallback((stats: any) => {
+    return Math.round(calculateTotalSize(stats) * 0.3); // Estimate 30% compression
+  }, [calculateTotalSize]);
+
+  const extractChunkInfo = useCallback((stats: any) => {
+    return stats.chunks?.map((chunk: any) => ({
+      id: chunk.id,
+      size: chunk.size,
+      files: chunk.files
+    })) || [];
   }, []);
 
   useEffect(() => {
@@ -32,22 +48,6 @@ export default function BundleAnalyzer() {
       analyzeBundleSize();
     }
   }, [analyzeBundleSize]);
-
-  const calculateTotalSize = (stats: any) => {
-    return stats.assets?.reduce((total: number, asset: any) => total + asset.size, 0) || 0;
-  };
-
-  const calculateGzippedSize = (stats: any) => {
-    return Math.round(calculateTotalSize(stats) * 0.3); // Estimate 30% compression
-  };
-
-  const extractChunkInfo = (stats: any) => {
-    return stats.chunks?.map((chunk: any) => ({
-      id: chunk.id,
-      size: chunk.size,
-      files: chunk.files
-    })) || [];
-  };
 
   return (
     <div className="bundle-analyzer">
