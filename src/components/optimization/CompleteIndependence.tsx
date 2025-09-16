@@ -3,6 +3,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { IconSystem, CSSAnimations } from "@/components/optimization/DependencyReducer";
+import Image from 'next/image';
 
 // Local placeholder image generator
 const generateLocalPlaceholder = (width: number, height: number, text?: string) => {
@@ -306,10 +307,12 @@ const CompleteIndependence = () => {
                 <h3 className="font-semibold">Local Images Generated:</h3>
                 <div className="grid grid-cols-3 gap-2">
                   {Object.values(localImages).slice(0, 3).map((src, index) => (
-                    <img
+                    <Image
                       key={index}
                       src={src}
                       alt={`Local placeholder ${index + 1}`}
+                      width={400}
+                      height={80}
                       className="w-full h-20 object-cover rounded border"
                     />
                   ))}
