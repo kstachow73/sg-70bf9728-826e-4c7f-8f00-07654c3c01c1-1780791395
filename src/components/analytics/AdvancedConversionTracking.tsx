@@ -1,10 +1,11 @@
 
-import { useState, useEffect, useCallback, useRef } from "react";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { useMemo, useState, useEffect, useCallback } from "react";
+import { Card, CardHeader, CardTitle, CardContent, CardFooter } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Progress } from "@/components/ui/progress";
-import { IconSystem, CSSAnimations } from "@/components/optimization/DependencyReducer";
+import { Table, TableHeader, TableRow, TableHead, TableBody, TableCell } from "@/components/ui/table";
+import { BarChart3, PieChart, Users, Phone, Target, TrendingUp, Activity, Goal } from "lucide-react";
+import { useLocalAnalytics, CSSAnimations } from "@/services/customAnalytics";
 
 interface ConversionEvent {
   id: string;

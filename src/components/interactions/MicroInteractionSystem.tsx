@@ -1,9 +1,9 @@
 
-import { useState, useEffect, useCallback, useRef } from "react";
-import { Button } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { IconSystem, CSSAnimations } from "@/components/optimization/DependencyReducer";
+import { useState, useEffect, useCallback, cloneElement, Children, ReactElement } from "react";
+import { Button, ButtonProps } from "@/components/ui/button";
+import { Card, CardProps } from "@/components/ui/card";
+import { motion, AnimatePresence, useAnimation } from "framer-motion";
+import { ArrowRight, CheckCircle } from "lucide-react";
 
 interface MicroInteractionProps {
   children: React.ReactNode;
@@ -22,14 +22,7 @@ interface InteractionState {
   lastInteraction: number;
 }
 
-const MicroInteraction = ({ 
-  children, 
-  type = "hover", 
-  effect = "pulse", 
-  intensity = "medium",
-  color = "#10b981",
-  disabled = false 
-}: MicroInteractionProps) => {
+const MicroInteraction = ({ children, type, effect, intensity = 'subtle' }: MicroInteractionProps) => {
   const [state, setState] = useState<InteractionState>({
     isHovered: false,
     isClicked: false,
@@ -94,165 +87,50 @@ const MicroInteraction = ({
   );
 };
 
-const InteractiveButton = ({ 
-  children, 
-  onClick, 
-  variant = "default",
-  size = "default",
-  disabled = false,
-  ...props 
-}: any) => {
-  const [isPressed, setIsPressed] = useState(false);
-  const [ripples, setRipples] = useState<Array<{ id: number; x: number; y: number }>>([]);
+// Interactive Button with micro-interactions
+const InteractiveButton = ({ children, className, ...props }: ButtonProps) => (
+  <MicroInteraction type="hover" effect="pulse" intensity="subtle">
+    <Button className={className} {...props}>
+      {children}
+    </Button>
+  </MicroInteraction>
+);
 
-  const handleClick = useCallback((e: React.MouseEvent) => {
-    if (disabled) return;
+// Interactive Card with micro-interactions
+const InteractiveCard = ({ children, className, ...props }: CardProps) => (
+  <MicroInteraction type="hover" effect="lift" intensity="medium">
+    <Card className={`transition-all duration-300 ${className}`} {...props}>
+      {children}
+    </Card>
+  </MicroInteraction>
+);
 
-    const rect = e.currentTarget.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
-    
-    const newRipple = { id: Date.now(), x, y };
-    setRipples(prev => [...prev, newRipple]);
-    
-    setTimeout(() => {
-      setRipples(prev => prev.filter(ripple => ripple.id !== newRipple.id));
-    }, 600);
-
-    onClick?.(e);
-  }, [onClick, disabled]);
-
+// Animated Checkbox
+const AnimatedCheckbox = ({ checked, onChange }: { checked: boolean, onChange: () => void }) => {
   return (
-    <MicroInteraction type="hover" effect="pulse" intensity="medium">
-      <Button
-        {...props}
-        variant={variant}
-        size={size}
-        disabled={disabled}
-        onClick={handleClick}
-        onMouseDown={() => setIsPressed(true)}
-        onMouseUp={() => setIsPressed(false)}
-        onMouseLeave={() => setIsPressed(false)}
-        className={`relative overflow-hidden transition-all duration-200 ${
-          isPressed ? "scale-95" : ""
-        } ${props.className || ""}`}
-      >
-        {children}
-        
-        {/* CSS-based ripple effect */}
-        {ripples.map(ripple => (
-          <div
-            key={ripple.id}
-            className="absolute bg-white rounded-full pointer-events-none animate-scale opacity-60"
-            style={{
-              left: ripple.x - 10,
-              top: ripple.y - 10,
-              width: 20,
-              height: 20,
-              animation: "scaleIn 0.6s ease-out forwards"
-            }}
-          />
-        ))}
-      </Button>
-    </MicroInteraction>
-  );
-};
-
-const InteractiveCard = ({ children, className = "", ...props }: any) => {
-  const [isHovered, setIsHovered] = useState(false);
-
-  return (
-    <MicroInteraction type="hover" effect="float" intensity="subtle">
-      <Card
-        {...props}
-        className={`transition-all duration-300 hover:shadow-lg ${className}`}
-        onMouseEnter={() => setIsHovered(true)}
-        onMouseLeave={() => setIsHovered(false)}
-      >
-        <div
-          className={`h-full w-full transition-all duration-300 ${
-            isHovered 
-              ? "bg-gradient-to-br from-emerald-50/50 to-green-50/50" 
-              : "bg-transparent"
-          }`}
-        >
-          {children}
-        </div>
-      </Card>
-    </MicroInteraction>
-  );
-};
-
-const InteractiveBadge = ({ children, variant = "default", ...props }: any) => {
-  return (
-    <MicroInteraction type="hover" effect="bounce" intensity="subtle">
-      <Badge {...props} variant={variant} className="transition-all duration-200">
-        {children}
-      </Badge>
-    </MicroInteraction>
-  );
-};
-
-const FeedbackAnimation = ({ type, onComplete }: { type: "success" | "error" | "info"; onComplete?: () => void }) => {
-  const [visible, setVisible] = useState(true);
-
-  const icons = {
-    success: <IconSystem.CheckCircle className="w-6 h-6 text-green-600" />,
-    error: <IconSystem.AlertCircle className="w-6 h-6 text-red-600" />,
-    info: <IconSystem.Activity className="w-6 h-6 text-blue-600" />
-  };
-
-  const colors = {
-    success: "bg-green-100 border-green-300",
-    error: "bg-red-100 border-red-300", 
-    info: "bg-blue-100 border-blue-300"
-  };
-
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      setVisible(false);
-      onComplete?.();
-    }, 3000);
-
-    return () => clearTimeout(timer);
-  }, [onComplete]);
-
-  if (!visible) return null;
-
-  return (
-    <div
-      className={`fixed top-4 right-4 p-4 rounded-lg border-2 ${colors[type]} z-50 ${CSSAnimations.slideDown}`}
+    <motion.div
+      onClick={onChange}
+      className="w-6 h-6 rounded border-2 border-gray-400 flex items-center justify-center cursor-pointer"
+      whileTap={{ scale: 0.9 }}
     >
-      <div className="flex items-center gap-2">
-        {icons[type]}
-        <span className="font-medium">
-          {type === "success" && "Action completed successfully!"}
-          {type === "error" && "Something went wrong. Please try again."}
-          {type === "info" && "Information updated."}
-        </span>
-      </div>
-    </div>
+      <AnimatePresence>
+        {checked && (
+          <motion.div
+            initial={{ scale: 0 }}
+            animate={{ scale: 1 }}
+            exit={{ scale: 0 }}
+          >
+            <CheckCircle className="w-5 h-5 text-green-500" />
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </motion.div>
   );
 };
 
-const ProgressiveLoader = ({ progress, label }: { progress: number; label?: string }) => {
-  return (
-    <div className="w-full max-w-md mx-auto">
-      <div className="flex justify-between items-center mb-2">
-        <span className="text-sm font-medium text-gray-700">{label || "Loading..."}</span>
-        <span className="text-sm text-gray-500">{Math.round(progress)}%</span>
-      </div>
-      <div className="w-full bg-gray-200 rounded-full h-2">
-        <div
-          className="bg-gradient-to-r from-emerald-500 to-green-600 h-2 rounded-full transition-all duration-500 ease-out"
-          style={{ width: `${progress}%` }}
-        />
-      </div>
-    </div>
-  );
-};
 
-export default function MicroInteractionSystem() {
+// Example usage of the system
+const MicroInteractionShowcase = () => {
   const [feedbackType, setFeedbackType] = useState<"success" | "error" | "info" | null>(null);
   const [loadingProgress, setLoadingProgress] = useState(0);
 
@@ -366,13 +244,14 @@ export default function MicroInteractionSystem() {
       </div>
     </div>
   );
-}
+};
+
+export default MicroInteractionShowcase;
 
 export { 
-  MicroInteraction, 
-  InteractiveButton, 
-  InteractiveCard, 
-  InteractiveBadge,
-  FeedbackAnimation,
-  ProgressiveLoader
+  MicroInteraction,
+  InteractiveButton,
+  InteractiveCard,
+  AnimatedCheckbox,
+  MicroInteractionShowcase
 };
