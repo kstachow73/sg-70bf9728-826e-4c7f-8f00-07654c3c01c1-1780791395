@@ -56,7 +56,7 @@ const AnalyticsMigrationTool = dynamic(() => import("@/components/migration/Anal
 const PerformanceOptimizationHelper = dynamic(() => import("@/components/migration/PerformanceOptimizationHelper"), { ssr: false });
 const PerformanceOptimizationGuide = dynamic(() => import('@/components/migration/PerformanceOptimizationGuide'));
 const SecurityHardeningGuide = dynamic(() => import('@/components/migration/SecurityHardeningGuide'));
-const DevelopmentEnvironmentGuide = dynamic(() => import('@/components/migration/DevelopmentEnvironmentGuide'));
+const DevelopmentEnvironmentGuide = dynamic(() => import('@/components/migration/DevelopmentEnvironmentGuide'), { ssr: false });
 const AutomationScriptGenerator = dynamic(() => import('@/components/migration/AutomationScriptGenerator'));
 
 const WordPressMigrationChecklist = dynamic(() => import("@/components/migration/WordPressMigrationChecklist"), { ssr: false });

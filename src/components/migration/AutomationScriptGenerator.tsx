@@ -512,7 +512,7 @@ seoMigrator.migrate();`
                       </div>
                       <div className="flex items-center space-x-2">
                         <Badge variant="outline">{script.language}</Badge>
-                        <CopyToClipboardButton textToCopy={script.code} />
+                        <CopyToClipboardButton text={script.code} />
                         <FileDownloadButton 
                           content={script.code} 
                           filename={`${script.name.toLowerCase().replace(/\s+/g, '-')}.${script.language === 'bash' ? 'sh' : script.language}`} 
