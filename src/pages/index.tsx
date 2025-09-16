@@ -1,3 +1,4 @@
+
 import dynamic from "next/dynamic";
 import Head from "next/head";
 import { memo, useMemo } from "react";
@@ -12,11 +13,6 @@ import FontOptimizer from "@/components/optimization/FontOptimizer";
 import CriticalCSSInliner from "@/components/optimization/CriticalCSSInliner";
 import PerformanceMonitor from "@/components/optimization/PerformanceMonitor";
 import ConversionTracking from "@/components/analytics/ConversionTracking";
-
-// Advanced interaction and analytics components
-import { useConversionTracking } from "@/components/analytics/AdvancedConversionTracking";
-import { InteractiveButton, InteractiveCard, MicroInteraction } from "@/components/interactions/MicroInteractionSystem";
-import { Card, CardContent } from "@/components/ui/card";
 
 // Critical above-the-fold components - load immediately
 import Hero from "@/components/home/Hero";
@@ -38,10 +34,7 @@ const NewsletterSection = dynamic(() => import("@/components/home/NewsletterSect
 const PersonalizedResourcesSection = dynamic(() => import("@/components/home/PersonalizedResourcesSection"));
 const AssessmentSection = dynamic(() => import("@/components/home/AssessmentSection"));
 const ClientTestimonials = dynamic(() => import("@/components/testimonials/ClientTestimonials"));
-const VideoIntroduction = dynamic(() => import("@/components/home/VideoIntroduction"));
 
-// Only essential user-facing features
-const ProgressiveFormSystem = dynamic(() => import("@/components/forms/ProgressiveFormSystem"), { ssr: false });
 const WelcomeModal = dynamic(() => import("@/components/shared/WelcomeModal"), { ssr: false });
 
 // SEO components - keep these
@@ -54,147 +47,8 @@ const SiteMapGenerator = dynamic(() => import("@/components/seo/SiteMapGenerator
 const Chatbot = dynamic(() => import("@/components/chatbot/Chatbot"), { ssr: false });
 const MobileCTA = dynamic(() => import("@/components/shared/MobileCTA"), { ssr: false });
 
-// Keep only essential performance monitoring, remove user-facing analytics displays
+// Keep only essential performance monitoring
 const ServiceWorkerManager = dynamic(() => import("@/components/optimization/ServiceWorkerManager"), { ssr: false });
-
-// Enhanced sections with micro-interactions
-const EnhancedHero = memo(function EnhancedHero() {
-  return (
-    <MicroInteraction type="scroll" effect="float" intensity="subtle">
-      <Hero />
-    </MicroInteraction>
-  );
-});
-
-const EnhancedServices = memo(function EnhancedServices() {
-  return (
-    <div className="space-y-8">
-      <MicroInteraction type="hover" effect="pulse" intensity="subtle">
-        <Services />
-      </MicroInteraction>
-    </div>
-  );
-});
-
-const EnhancedTestimonials = memo(function EnhancedTestimonials({ testimonials }: { testimonials: any[] }) {
-  return (
-    <section className="py-16 bg-gradient-to-br from-emerald-50 to-green-50">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <MicroInteraction type="hover" effect="glow" intensity="medium">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold text-gray-900 mb-4">
-              What Our Clients Say
-            </h2>
-            <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-              Real stories from people who have found healing and growth through therapy
-            </p>
-          </div>
-        </MicroInteraction>
-        
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {testimonials.map((testimonial, index) => (
-            <InteractiveCard key={testimonial.id} className="p-6 h-full">
-              <div className="flex flex-col h-full">
-                <div className="flex items-center mb-4">
-                  <div className="flex text-yellow-400">
-                    {[...Array(testimonial.rating)].map((_, i) => (
-                      <MicroInteraction key={i} type="hover" effect="bounce" intensity="subtle">
-                        <svg className="w-5 h-5 fill-current" viewBox="0 0 20 20">
-                          <path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/>
-                        </svg>
-                      </MicroInteraction>
-                    ))}
-                  </div>
-                </div>
-                <blockquote className="text-gray-700 mb-4 flex-grow">
-                  "{testimonial.content}"
-                </blockquote>
-                <div className="border-t pt-4">
-                  <div className="font-semibold text-gray-900">{testimonial.name}</div>
-                  <div className="text-sm text-gray-600">{testimonial.role}</div>
-                </div>
-              </div>
-            </InteractiveCard>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-});
-
-// Enhanced Contact section with progressive form
-const EnhancedContact = memo(function EnhancedContact() {
-  return (
-    <section id="contact" className="py-16 bg-white">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
-          <div>
-            <MicroInteraction type="hover" effect="pulse" intensity="medium">
-              <div className="mb-8">
-                <h2 className="text-3xl font-bold text-gray-900 mb-4">
-                  Ready to Start Your Journey?
-                </h2>
-                <p className="text-lg text-gray-600">
-                  Take the first step towards better mental health. Our enhanced contact form 
-                  makes it easy to get started with personalized care.
-                </p>
-              </div>
-            </MicroInteraction>
-            
-            <div className="space-y-6">
-              <InteractiveCard className="p-6">
-                <div className="flex items-center space-x-4">
-                  <div className="flex-shrink-0">
-                    <svg className="w-6 h-6 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
-                    </svg>
-                  </div>
-                  <div>
-                    <h3 className="text-lg font-semibold text-gray-900">Phone</h3>
-                    <p className="text-gray-600">(866) 227-2708</p>
-                  </div>
-                </div>
-              </InteractiveCard>
-
-              <InteractiveCard className="p-6">
-                <div className="flex items-center space-x-4">
-                  <div className="flex-shrink-0">
-                    <svg className="w-6 h-6 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-                    </svg>
-                  </div>
-                  <div>
-                    <h3 className="text-lg font-semibold text-gray-900">Email</h3>
-                    <p className="text-gray-600">help@ahycc.com</p>
-                  </div>
-                </div>
-              </InteractiveCard>
-
-              <InteractiveCard className="p-6">
-                <div className="flex items-center space-x-4">
-                  <div className="flex-shrink-0">
-                    <svg className="w-6 h-6 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
-                    </svg>
-                  </div>
-                  <div>
-                    <h3 className="text-lg font-semibold text-gray-900">Location</h3>
-                    <p className="text-gray-600">Grand Blanc, Michigan</p>
-                  </div>
-                </div>
-              </InteractiveCard>
-            </div>
-          </div>
-
-          <div>
-            <ProgressiveFormSystem />
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-});
 
 // Memoized data to prevent recreation on re-renders
 const useSchemaData = () => {
@@ -296,51 +150,13 @@ const useTestimonialData = () => {
         reviewBody: "I've made tremendous progress in therapy at A Healthier You. The LGBTQ+ affirming environment made me feel safe from day one.",
         datePublished: "2023-11-22"
       }
-    ],
-    clientTestimonials: [
-      {
-        id: "1",
-        name: "Sarah M.",
-        role: "Depression & Anxiety Client",
-        content: "Working with Kevin has been transformative. After struggling with depression for years, I finally feel like I have the tools to manage my mental health effectively. His compassionate approach and practical strategies have made all the difference.",
-        rating: 5
-      },
-      {
-        id: "2",
-        name: "Michael T.",
-        role: "LGBTQ+ Client",
-        content: "Finding a therapist who truly understands LGBTQ+ issues was so important to me. From our first session, I felt validated and supported. The affirming environment has helped me work through identity challenges and build confidence.",
-        rating: 5
-      },
-      {
-        id: "3",
-        name: "Jennifer K.",
-        role: "Anxiety Management",
-        content: "The anxiety management techniques I've learned have completely changed how I handle stress. I used to have panic attacks weekly, but now I have the skills to prevent them before they start. I'm so grateful for the personalized approach.",
-        rating: 5
-      },
-      {
-        id: "4",
-        name: "David R.",
-        role: "Telehealth Client",
-        content: "Even through telehealth sessions, I've been able to make remarkable progress. The convenience of online therapy combined with the same quality care has been exactly what I needed. Highly recommend for anyone with a busy schedule.",
-        rating: 5
-      },
-      {
-        id: "5",
-        name: "Alex W.",
-        role: "Transgender Care Client",
-        content: "Finding a therapist who specializes in transgender care made all the difference in my transition journey. The knowledge, resources, and support provided helped me navigate complex emotions and practical challenges with confidence.",
-        rating: 5
-      }
     ]
   }), []);
 };
 
 const HomePage = memo(function HomePage() {
   const { businessData, websiteData, therapistData, baseUrl } = useSchemaData();
-  const { reviews, clientTestimonials } = useTestimonialData();
-  const { trackEvent } = useConversionTracking();
+  const { reviews } = useTestimonialData();
 
   const siteMapData = useMemo(() => ({
     domain: baseUrl,
@@ -404,19 +220,19 @@ const HomePage = memo(function HomePage() {
         <SiteMapGenerator {...siteMapData} />
         
         <main id="main-content" role="main">
-          <EnhancedHero />
-          <EnhancedServices />
+          <Hero />
+          <Services />
           <About />
           <AssessmentSection />
           <TrustBadges />
-          <EnhancedTestimonials testimonials={clientTestimonials} />
+          <ClientTestimonials />
           <InsuranceSection />
           <ClientJourney />
           <FAQ />
           <ResourcesPreview />
           <BlogPreview />
           <NewsletterSection />
-          <EnhancedContact />
+          <Contact />
         </main>
         
         <Chatbot />
