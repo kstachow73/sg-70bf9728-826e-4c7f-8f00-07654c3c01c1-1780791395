@@ -1,4 +1,3 @@
-
 import { useEffect, useState, useCallback } from "react";
 
 // Moved helper functions outside the component to prevent initialization issues.
