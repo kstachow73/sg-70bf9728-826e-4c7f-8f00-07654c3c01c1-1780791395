@@ -40,26 +40,22 @@ const AssessmentSection = dynamic(() => import("@/components/home/AssessmentSect
 const ClientTestimonials = dynamic(() => import("@/components/testimonials/ClientTestimonials"));
 const VideoIntroduction = dynamic(() => import("@/components/home/VideoIntroduction"));
 
-// Advanced features - lazy loaded
+// Only essential user-facing features
 const ProgressiveFormSystem = dynamic(() => import("@/components/forms/ProgressiveFormSystem"), { ssr: false });
-const MicroInteractionSystem = dynamic(() => import("@/components/interactions/MicroInteractionSystem"), { ssr: false });
-const AdvancedConversionTracking = dynamic(() => import("@/components/analytics/AdvancedConversionTracking"), { ssr: false });
 const WelcomeModal = dynamic(() => import("@/components/shared/WelcomeModal"), { ssr: false });
 
-// SEO components - load with priority
+// SEO components - keep these
 const SchemaMarkup = dynamic(() => import("@/components/seo/SchemaMarkup"));
 const ReviewSchema = dynamic(() => import("@/components/seo/ReviewSchema"));
 const BreadcrumbSchema = dynamic(() => import("@/components/seo/BreadcrumbSchema"));
 const SiteMapGenerator = dynamic(() => import("@/components/seo/SiteMapGenerator"));
 
-// Interactive components - load when needed
+// User interface components - keep these  
 const Chatbot = dynamic(() => import("@/components/chatbot/Chatbot"), { ssr: false });
 const MobileCTA = dynamic(() => import("@/components/shared/MobileCTA"), { ssr: false });
 
-// Performance monitoring and optimization
+// Keep only essential performance monitoring, remove user-facing analytics displays
 const ServiceWorkerManager = dynamic(() => import("@/components/optimization/ServiceWorkerManager"), { ssr: false });
-// Remove BundleAnalyzer from homepage - this is a development tool
-// const BundleAnalyzer = dynamic(() => import("@/components/optimization/BundleAnalyzer"), { ssr: false });
 
 // Enhanced sections with micro-interactions
 const EnhancedHero = memo(function EnhancedHero() {
@@ -421,84 +417,14 @@ const HomePage = memo(function HomePage() {
           <BlogPreview />
           <NewsletterSection />
           <EnhancedContact />
-          
-          {/* Enhanced Features Section */}
-          <section className="py-16 bg-gray-50">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-              <MicroInteraction type="hover" effect="pulse" intensity="medium">
-                <div className="text-center mb-12">
-                  <h2 className="text-3xl font-bold text-gray-900 mb-4">
-                    Enhanced User Experience
-                  </h2>
-                  <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-                    Experience our advanced interactive features designed to make your journey smoother
-                  </p>
-                </div>
-              </MicroInteraction>
-              
-              <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-                <InteractiveCard className="p-6 text-center">
-                  <div className="w-16 h-16 bg-emerald-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                    <svg className="w-8 h-8 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
-                    </svg>
-                  </div>
-                  <h3 className="text-xl font-semibold text-gray-900 mb-2">Smart Interactions</h3>
-                  <p className="text-gray-600">
-                    Enjoy responsive micro-interactions that provide instant feedback and enhance usability
-                  </p>
-                </InteractiveCard>
-
-                <InteractiveCard className="p-6 text-center">
-                  <div className="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                    <svg className="w-8 h-8 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-                    </svg>
-                  </div>
-                  <h3 className="text-xl font-semibold text-gray-900 mb-2">Progressive Forms</h3>
-                  <p className="text-gray-600">
-                    Step-by-step forms with smart suggestions and auto-save functionality
-                  </p>
-                </InteractiveCard>
-
-                <InteractiveCard className="p-6 text-center">
-                  <div className="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                    <svg className="w-8 h-8 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
-                    </svg>
-                  </div>
-                  <h3 className="text-xl font-semibold text-gray-900 mb-2">Analytics Insights</h3>
-                  <p className="text-gray-600">
-                    Advanced conversion tracking and user behavior analytics for optimal experience
-                  </p>
-                </InteractiveCard>
-              </div>
-
-              <div className="mt-12 text-center">
-                <InteractiveButton
-                  onClick={() => {
-                    trackEvent("button_click", "Get Started CTA", 50);
-                    window.location.href = "#contact";
-                  }}
-                  className="bg-emerald-600 hover:bg-emerald-700 text-white px-8 py-3 text-lg"
-                >
-                  Experience the Difference
-                </InteractiveButton>
-              </div>
-            </div>
-          </section>
         </main>
         
         <Chatbot />
         <MobileCTA />
         <WelcomeModal />
         <ServiceWorkerManager />
-        {/* Remove user-facing optimization components - these are dev tools only */}
-        {/* <BundleAnalyzer /> */}
         <PerformanceMonitor />
         <ConversionTracking />
-        {/* Remove AdvancedConversionTracking from user-facing site */}
-        {/* <AdvancedConversionTracking /> */}
         
         <div className="sr-only" aria-label="HIPAA Compliance Notice" role="complementary">
           <h2>Privacy and Security Notice</h2>
