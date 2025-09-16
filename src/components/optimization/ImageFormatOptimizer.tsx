@@ -100,6 +100,7 @@ export const useImageOptimization = () => {
         
         // Create a test image to check format support
         const testWebP = document.createElement('img');
+        testWebP.alt = ''; // Add empty alt for decorative test image
         testWebP.onload = () => {
           if (testWebP.width > 0 && testWebP.height > 0) {
             if (originalSrc.includes('unsplash.com')) {

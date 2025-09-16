@@ -1,5 +1,5 @@
 
-import { useState, useRef, useEffect } from 'react';
+import { useState, useRef, useEffect, useCallback } from 'react';
 
 interface LazyImageProps {
   src: string;
@@ -36,6 +36,35 @@ export default function LazyImage({
   const [hasError, setHasError] = useState(false);
   const imgRef = useRef<HTMLImageElement>(null);
 
+  const loadImage = useCallback(() => {
+    const img = imgRef.current;
+    if (!img) return;
+
+    const handleLoad = () => {
+      setIsLoaded(true);
+      onLoad?.();
+    };
+
+    const handleError = () => {
+      setHasError(true);
+      onError?.();
+    };
+
+    img.addEventListener('load', handleLoad);
+    img.addEventListener('error', handleError);
+
+    // Set the actual src to trigger loading
+    if (srcSet) {
+      img.srcset = srcSet;
+    }
+    img.src = src;
+
+    return () => {
+      img.removeEventListener('load', handleLoad);
+      img.removeEventListener('error', handleError);
+    };
+  }, [src, srcSet, onLoad, onError]);
+
   useEffect(() => {
     const img = imgRef.current;
     if (!img) return;
@@ -66,36 +95,7 @@ export default function LazyImage({
       // Fallback for browsers without IntersectionObserver
       loadImage();
     }
-  }, [src]);
-
-  const loadImage = () => {
-    const img = imgRef.current;
-    if (!img) return;
-
-    const handleLoad = () => {
-      setIsLoaded(true);
-      onLoad?.();
-    };
-
-    const handleError = () => {
-      setHasError(true);
-      onError?.();
-    };
-
-    img.addEventListener('load', handleLoad);
-    img.addEventListener('error', handleError);
-
-    // Set the actual src to trigger loading
-    if (srcSet) {
-      img.srcset = srcSet;
-    }
-    img.src = src;
-
-    return () => {
-      img.removeEventListener('load', handleLoad);
-      img.removeEventListener('error', handleError);
-    };
-  };
+  }, [loadImage]);
 
   return (
     <div className={`lazy-image-container ${className}`}>
