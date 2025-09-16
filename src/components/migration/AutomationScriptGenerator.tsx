@@ -1,21 +1,14 @@
-
 import React, { useState, useCallback } from 'react';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Textarea } from '@/components/ui/textarea';
-import { Badge } from '@/components/ui/badge';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { Input } from '@/components/ui/input';
-import { Zap, CheckCircle, Copy, Download } from 'react-icons/ai';
+import { CopyToClipboardButton } from './shared/CopyToClipboardButton';
+import { FileDownloadButton } from './shared/FileDownloadButton';
+import { Bot } from 'lucide-react';
 
-interface AutomationScript {
-  name: string;
-  description: string;
-  language: string;
-  code: string;
-}
+const SITE_NAME = "AHYCC";
 
-export default function AutomationScriptGenerator() {
+const AutomationScriptGenerator = () => {
   const [automationScripts, setAutomationScripts] = useState<AutomationScript[]>([]);
   const [isGenerating, setIsGenerating] = useState(false);
   const [copiedStates, setCopiedStates] = useState<{ [key: string]: boolean }>({});
@@ -34,7 +27,7 @@ set -e
 echo "🚀 Starting WordPress Migration Process..."
 
 # Configuration
-SITE_NAME="therapy-website"
+SITE_NAME="${SITE_NAME}"
 DB_NAME="${SITE_NAME}_wp"
 WP_VERSION="latest"
 THEME_NAME="therapy-theme"
@@ -501,7 +494,7 @@ seoMigrator.migrate();`
       <CardHeader>
         <CardTitle className="flex items-center space-x-2">
           <div className="w-8 h-8 bg-purple-100 rounded-full flex items-center justify-center">
-            <Zap className="w-4 h-4 text-purple-600" />
+            <Bot className="w-4 h-4 text-purple-600" />
           </div>
           <span>Automation Script Generator</span>
           <Badge variant="secondary">One-Click Migration</Badge>
