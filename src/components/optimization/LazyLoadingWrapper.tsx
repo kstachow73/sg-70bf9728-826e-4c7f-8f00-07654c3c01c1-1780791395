@@ -1,104 +1,64 @@
 
-import { useEffect, useRef } from 'react';
-import VanillaLazyLoader from '@/utils/vanillaLazyLoading';
+import React, { useRef, useEffect, useCallback, ReactNode } from 'react';
+import VanillaLazyLoad from '@/utils/vanillaLazyLoading';
 
 interface LazyLoadingWrapperProps {
-  children: React.ReactNode;
-  className?: string;
-  component?: string;
-  threshold?: number;
-  rootMargin?: string;
-  fallback?: React.ReactNode;
+  children: ReactNode;
+  options?: any;
+  placeholder?: ReactNode;
 }
 
-/**
- * React wrapper for vanilla lazy loading
- * This component bridges React and vanilla JS lazy loading
- * Can be easily removed when migrating to WordPress
- */
-export default function LazyLoadingWrapper({
-  children,
-  className = '',
-  component,
-  threshold = 0.01,
-  rootMargin = '50px 0px',
-  fallback
-}: LazyLoadingWrapperProps) {
-  const elementRef = useRef<HTMLDivElement>(null);
-  const lazyLoaderRef = useRef<VanillaLazyLoader | null>(null);
+const LazyLoadingWrapper: React.FC<LazyLoadingWrapperProps> = ({ children, options, placeholder }) => {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const lazyLoaderRef = useRef<VanillaLazyLoad | null>(null);
+  const isInitialized = useRef(false);
+
+  const defaultOptions = {
+    elements_selector: '.lazy',
+    threshold: 300,
+    // Add other default options from vanilla-lazyload if needed
+  };
+
+  const finalOptions = { ...defaultOptions, ...options };
+
+  const initializeLazyLoader = useCallback(() => {
+    if (containerRef.current && !isInitialized.current) {
+      lazyLoaderRef.current = new VanillaLazyLoad(finalOptions);
+      isInitialized.current = true;
+    }
+  }, [finalOptions]);
+
+  const updateLazyLoader = useCallback(() => {
+    if (lazyLoaderRef.current) {
+      lazyLoaderRef.current.update();
+    }
+  }, []);
 
   useEffect(() => {
-    if (!elementRef.current) return;
+    initializeLazyLoader();
 
-    // Initialize lazy loader if not already done
-    if (!lazyLoaderRef.current) {
-      lazyLoaderRef.current = new VanillaLazyLoader({
-        threshold,
-        rootMargin
-      });
-    }
+    // Re-run update when children change
+    updateLazyLoader();
 
-    const element = elementRef.current;
-
-    // Set up data attributes for vanilla lazy loading
-    if (component) {
-      element.dataset.component = component;
-    }
-
-    // Observe the element
-    lazyLoaderRef.current.observe(element);
-
-    // Listen for lazy load events
-    const handleLazyLoaded = () => {
-      // Component has been lazy loaded
-      console.log('Component lazy loaded:', component);
-    };
-
-    const handleLazyLoadError = (event: CustomEvent) => {
-      console.error('Lazy load error:', event.detail);
-    };
-
-    element.addEventListener('lazyLoaded', handleLazyLoaded);
-    element.addEventListener('lazyLoadError', handleLazyLoadError as EventListener);
-
+    // Cleanup on unmount
     return () => {
       if (lazyLoaderRef.current) {
-        lazyLoaderRef.current.unobserve(element);
+        lazyLoaderRef.current.destroy();
+        isInitialized.current = false;
       }
-      element.removeEventListener('lazyLoaded', handleLazyLoaded);
-      element.removeEventListener('lazyLoadError', handleLazyLoadError as EventListener);
     };
-  }, [component, threshold, rootMargin]);
+  }, [children, initializeLazyLoader, updateLazyLoader]);
+  
+  // Expose methods to parent components if needed
+  // useImperativeHandle(ref, () => ({
+  //   update: updateLazyLoader
+  // }));
 
   return (
-    <div
-      ref={elementRef}
-      className={`lazy-load ${className}`}
-      data-component={component}
-    >
-      {/* Show fallback while loading */}
-      <div className="lazy-content">
-        {children}
-      </div>
-      {fallback && (
-        <div className="lazy-fallback hidden">
-          {fallback}
-        </div>
-      )}
+    <div ref={containerRef}>
+      {children}
     </div>
   );
-}
+};
 
-/**
- * WordPress Migration Note:
- * 
- * When migrating to WordPress, replace this React component with:
- * 
- * <div class="lazy-load" data-component="component-name">
- *   <div class="lazy-content">
- *     <!-- Your content here -->
- *   </div>
- * </div>
- * 
- * The vanilla JavaScript lazy loader will handle the rest automatically.
- */
+export default LazyLoadingWrapper;
