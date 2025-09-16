@@ -1,5 +1,24 @@
-import { useEffect, useState, useCallback, useMemo } from "react";
-import dynamic from "next/dynamic";
+
+import { useEffect, useState, useCallback } from "react";
+
+// Moved helper functions outside the component to prevent initialization issues.
+// These are pure functions and don't need to be part of the component's render cycle.
+const calculateTotalSize = (stats: any) => {
+  return stats.assets?.reduce((total: number, asset: any) => total + asset.size, 0) || 0;
+};
+
+const calculateGzippedSize = (stats: any) => {
+  // Estimate 30% compression, since we can't actually gzip in the browser
+  return Math.round(calculateTotalSize(stats) * 0.3);
+};
+
+const extractChunkInfo = (stats: any) => {
+  return stats.chunks?.map((chunk: any) => ({
+    id: chunk.id,
+    size: chunk.size,
+    files: chunk.files,
+  })) || [];
+};
 
 const BundleAnalyzer = () => {
   const [bundleInfo, setBundleInfo] = useState({
@@ -7,23 +26,6 @@ const BundleAnalyzer = () => {
     gzippedSize: 0,
     chunks: [],
   });
-
-  const calculateTotalSize = useCallback((stats: any) => {
-    return stats.assets?.reduce((total: number, asset: any) => total + asset.size, 0) || 0;
-  }, []);
-
-  const calculateGzippedSize = useCallback((stats: any) => {
-    // Estimate 30% compression, since we can't actually gzip in the browser
-    return Math.round(calculateTotalSize(stats) * 0.3);
-  }, [calculateTotalSize]);
-
-  const extractChunkInfo = useCallback((stats: any) => {
-    return stats.chunks?.map((chunk: any) => ({
-      id: chunk.id,
-      size: chunk.size,
-      files: chunk.files,
-    })) || [];
-  }, []);
 
   const analyzeBundleSize = useCallback(async () => {
     try {
@@ -47,13 +49,13 @@ const BundleAnalyzer = () => {
         setBundleInfo({
           totalSize: calculateTotalSize(mockStats),
           gzippedSize: calculateGzippedSize(mockStats),
-          chunks: extractChunkInfo(mockStats),
+          chunks: extractChunkInfo(mockStats) as [],
         });
       }
     } catch (error) {
       console.log("Bundle analysis not available or failed.", error);
     }
-  }, [calculateTotalSize, calculateGzippedSize, extractChunkInfo]);
+  }, []);
 
   useEffect(() => {
     if (process.env.NODE_ENV === "development") {
