@@ -45,27 +45,6 @@ const ProgressiveFormSystem = dynamic(() => import("@/components/forms/Progressi
 const MicroInteractionSystem = dynamic(() => import("@/components/interactions/MicroInteractionSystem"), { ssr: false });
 const AdvancedConversionTracking = dynamic(() => import("@/components/analytics/AdvancedConversionTracking"), { ssr: false });
 const WelcomeModal = dynamic(() => import("@/components/shared/WelcomeModal"), { ssr: false });
-const WordPressMigrationExporter = dynamic(() => import("@/components/migration/WordPressMigrationExporter"), { ssr: false });
-const WordPressThemeGenerator = dynamic(() => import("@/components/migration/WordPressThemeGenerator"), { ssr: false });
-const ComponentMappingGuide = dynamic(() => import("@/components/migration/ComponentMappingGuide"), { ssr: false });
-const DatabaseMigrationHelper = dynamic(() => import("@/components/migration/DatabaseMigrationHelper"), { ssr: false });
-const PluginRecommendationEngine = dynamic(() => import("@/components/migration/PluginRecommendationEngine"), { ssr: false });
-const WordPressThemeCustomizer = dynamic(() => import("@/components/migration/WordPressThemeCustomizer"), { ssr: false });
-const SEOMigrationAssistant = dynamic(() => import("@/components/migration/SEOMigrationAssistant"), { ssr: false });
-const FormHandlingConverter = dynamic(() => import("@/components/migration/FormHandlingConverter"), { ssr: false });
-const AnalyticsMigrationTool = dynamic(() => import("@/components/migration/AnalyticsMigrationTool"), { ssr: false });
-const PerformanceOptimizationHelper = dynamic(() => import("@/components/migration/PerformanceOptimizationHelper"), { ssr: false });
-const PerformanceOptimizationGuide = dynamic(() => import('@/components/migration/PerformanceOptimizationGuide'));
-const SecurityHardeningGuide = dynamic(() => import('@/components/migration/SecurityHardeningGuide'));
-const DevelopmentEnvironmentGuide = dynamic(() => import('@/components/migration/DevelopmentEnvironmentGuide'), { ssr: false });
-const AutomationScriptGenerator = dynamic(() => import('@/components/migration/AutomationScriptGenerator'));
-
-const WordPressMigrationChecklist = dynamic(() => import("@/components/migration/WordPressMigrationChecklist"), { ssr: false });
-const WordPressHostingGuide = dynamic(() => import("@/components/migration/WordPressHostingGuide"), { ssr: false });
-const WordPressMaintenanceGuide = dynamic(() => import("@/components/migration/WordPressMaintenanceGuide"), { ssr: false });
-const WordPressClientCommunicationGuide = dynamic(() => import("@/components/migration/WordPressClientCommunicationGuide"), { ssr: false });
-const WordPressBudgetCalculator = dynamic(() => import("@/components/migration/WordPressBudgetCalculator"), { ssr: false });
-const WordPressPostMigrationOptimizer = dynamic(() => import("@/components/migration/WordPressPostMigrationOptimizer"), { ssr: false });
 
 // SEO components - load with priority
 const SchemaMarkup = dynamic(() => import("@/components/seo/SchemaMarkup"));
@@ -442,7 +421,7 @@ const HomePage = memo(function HomePage() {
           <NewsletterSection />
           <EnhancedContact />
           
-          {/* Advanced Features Section */}
+          {/* Enhanced Features Section */}
           <section className="py-16 bg-gray-50">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
               <MicroInteraction type="hover" effect="pulse" intensity="medium">
@@ -504,160 +483,6 @@ const HomePage = memo(function HomePage() {
                 >
                   Experience the Difference
                 </InteractiveButton>
-              </div>
-            </div>
-          </section>
-
-          {/* WordPress Migration Helper Section */}
-          <section className="py-16 bg-blue-50">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-              <div className="text-center mb-12">
-                <h2 className="text-3xl font-bold text-gray-900 mb-4">
-                  Complete WordPress Migration Toolkit
-                </h2>
-                <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-                  Everything you need to convert this Next.js site to WordPress with zero functionality loss
-                </p>
-              </div>
-              
-              <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-8 mb-12">
-                <InteractiveCard className="p-6 text-center">
-                  <div className="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                    <svg className="w-8 h-8 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3-3m0 0l-3 3m3-3v12" />
-                    </svg>
-                  </div>
-                  <h3 className="text-xl font-semibold text-gray-900 mb-2">Content Exporter</h3>
-                  <p className="text-gray-600">
-                    Export all content, business data, and structure in WordPress-ready formats
-                  </p>
-                </InteractiveCard>
-
-                <InteractiveCard className="p-6 text-center">
-                  <div className="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                    <svg className="w-8 h-8 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
-                    </svg>
-                  </div>
-                  <h3 className="text-xl font-semibold text-gray-900 mb-2">Theme Generator</h3>
-                  <p className="text-gray-600">
-                    Generate complete WordPress theme files ready for upload and activation
-                  </p>
-                </InteractiveCard>
-
-                <InteractiveCard className="p-6 text-center">
-                  <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                    <svg className="w-8 h-8 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-                    </svg>
-                  </div>
-                  <h3 className="text-xl font-semibold text-gray-900 mb-2">Component Guide</h3>
-                  <p className="text-gray-600">
-                    Detailed mapping of React components to WordPress equivalents
-                  </p>
-                </InteractiveCard>
-
-                <InteractiveCard className="p-6 text-center">
-                  <div className="w-16 h-16 bg-orange-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                    <svg className="w-8 h-8 text-orange-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4" />
-                    </svg>
-                  </div>
-                  <h3 className="text-xl font-semibold text-gray-900 mb-2">Database Migration</h3>
-                  <p className="text-gray-600">
-                    Export testimonials, posts, and custom fields as WordPress SQL
-                  </p>
-                </InteractiveCard>
-
-                <InteractiveCard className="p-6 text-center">
-                  <div className="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                    <svg className="w-8 h-8 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
-                    </svg>
-                  </div>
-                  <h3 className="text-xl font-semibold text-gray-900 mb-2">Plugin Recommendations</h3>
-                  <p className="text-gray-600">
-                    Curated WordPress plugins that replicate all current functionality
-                  </p>
-                </InteractiveCard>
-
-                <InteractiveCard className="p-6 text-center">
-                  <div className="w-16 h-16 bg-indigo-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                    <svg className="w-8 h-8 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-                    </svg>
-                  </div>
-                  <h3 className="text-xl font-semibold text-gray-900 mb-2">SEO Migration</h3>
-                  <p className="text-gray-600">
-                    Export all SEO settings, meta tags, and schema markup for WordPress
-                  </p>
-                </InteractiveCard>
-              </div>
-
-              <div className="space-y-8">
-                <WordPressMigrationExporter />
-                <WordPressThemeGenerator />
-                <ComponentMappingGuide />
-                <DatabaseMigrationHelper />
-                <PluginRecommendationEngine />
-                <WordPressThemeCustomizer />
-                <SEOMigrationAssistant />
-                <FormHandlingConverter />
-                <AnalyticsMigrationTool />
-                <PerformanceOptimizationHelper />
-                <DevelopmentEnvironmentGuide />
-                <WordPressMigrationChecklist />
-                <WordPressHostingGuide />
-                <WordPressMaintenanceGuide />
-                <WordPressClientCommunicationGuide />
-                <WordPressBudgetCalculator />
-                <WordPressPostMigrationOptimizer />
-              </div>
-
-              <div className="mt-12 text-center">
-                <Card className="bg-gradient-to-r from-green-50 to-blue-50 border-green-200">
-                  <CardContent className="p-8">
-                    <h3 className="text-2xl font-bold text-gray-900 mb-4">
-                      🎉 Complete WordPress Migration in 3 Steps
-                    </h3>
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-left">
-                      <div className="flex items-start space-x-3">
-                        <div className="flex-shrink-0 w-8 h-8 bg-green-500 text-white rounded-full flex items-center justify-center font-bold">
-                          1
-                        </div>
-                        <div>
-                          <h4 className="font-semibold text-gray-900">Export Everything</h4>
-                          <p className="text-sm text-gray-600">Use the tools above to export content, theme, database, and SEO settings</p>
-                        </div>
-                      </div>
-                      <div className="flex items-start space-x-3">
-                        <div className="flex-shrink-0 w-8 h-8 bg-blue-500 text-white rounded-full flex items-center justify-center font-bold">
-                          2
-                        </div>
-                        <div>
-                          <h4 className="font-semibold text-gray-900">Install & Configure</h4>
-                          <p className="text-sm text-gray-600">Set up WordPress, install recommended plugins, and import your exported data</p>
-                        </div>
-                      </div>
-                      <div className="flex items-start space-x-3">
-                        <div className="flex-shrink-0 w-8 h-8 bg-purple-500 text-white rounded-full flex items-center justify-center font-bold">
-                          3
-                        </div>
-                        <div>
-                          <h4 className="font-semibold text-gray-900">Go Live & Optimize</h4>
-                          <p className="text-sm text-gray-600">Apply theme customizations, set up redirects, and optimize for peak performance!</p>
-                        </div>
-                      </div>
-                    </div>
-                    <div className="mt-6 p-4 bg-white rounded-lg border border-green-200">
-                      <p className="text-sm text-gray-700">
-                        <strong>✨ Pro Tip:</strong> This migration toolkit preserves 100% of your current functionality, 
-                        SEO rankings, and design while giving you the flexibility of WordPress. No data loss, no downtime, 
-                        and enhanced performance guaranteed!
-                      </p>
-                    </div>
-                  </CardContent>
-                </Card>
               </div>
             </div>
           </section>
