@@ -2,8 +2,6 @@
 import { useState, useEffect } from "react";
 import Head from "next/head";
 import { useTheme } from "next-themes";
-import Link from "next/link";
-import Image from "next/image";
 
 // UI Components
 import { Button } from "@/components/ui/button";
@@ -27,14 +25,16 @@ import AssessmentSection from "@/components/home/AssessmentSection";
 import InsuranceSection from "@/components/home/InsuranceSection";
 import TrustBadges from "@/components/home/TrustBadges";
 import VideoIntroduction from "@/components/home/VideoIntroduction";
+import ClientOnlyWithFallback from "@/components/ClientOnlyWithFallback";
 
 // Hooks and config
 import { useTherapistInfo } from "@/hooks/useTherapistInfo";
 import { siteConfig } from "@/config/siteConfig";
 
-// Types
+// Types and data
 import type { BlogPost } from "@/data/blogPosts";
-import { getRecentBlogPosts } from "@/data/blogPosts";
+import blogPosts from "@/data/blogPosts";
+
 interface Testimonial {
   id: string;
   name: string;
@@ -42,19 +42,22 @@ interface Testimonial {
   rating: number;
 }
 
+// Function to get recent blog posts
+const getRecentBlogPosts = (count: number = 3): BlogPost[] => {
+  return blogPosts
+    .sort((a, b) => new Date(b.published_at).getTime() - new Date(a.published_at).getTime())
+    .slice(0, count);
+};
 
 export default function HomePage() {
   const { setTheme, theme } = useTheme();
   const [isModalOpen, setIsModalOpen] = useState(true);
-  const therapist = useTherapistInfo();
+  const { therapistInfo } = useTherapistInfo();
   const [recentPosts, setRecentPosts] = useState<BlogPost[]>([]);
 
   useEffect(() => {
-    const fetchPosts = async () => {
-      const posts = await getRecentBlogPosts(3);
-      setRecentPosts(posts);
-    };
-    fetchPosts();
+    const posts = getRecentBlogPosts(3);
+    setRecentPosts(posts);
   }, []);
 
   const testimonials: Testimonial[] = [
@@ -134,7 +137,7 @@ export default function HomePage() {
   return (
     <Layout>
       <Head>
-        <title>{`${siteConfig.siteName} - ${siteConfig.slogan}`}</title>
+        <title>{`${siteConfig.siteName} - ${siteConfig.defaultTitle}`}</title>
         <meta name="description" content={siteConfig.description} />
       </Head>
 
@@ -143,35 +146,35 @@ export default function HomePage() {
       </ClientOnlyWithFallback>
 
       <Hero
-        title={therapist.name}
+        title={therapistInfo.name}
         subtitle="Licensed Therapist | Specializing in Transgender Care, Depression & Anxiety"
         ctaText="Schedule a Free Consultation"
         ctaLink="/appointment"
         imageUrl="/kevin-badge-pic-masmn2ft.jpg"
-        imageAlt={`Portrait of ${therapist.name}`}
+        imageAlt={`Portrait of ${therapistInfo.name}`}
       />
 
       <TrustBadges />
       
       <About
-        title={`About ${therapist.name}`}
-        bio={therapist.bio}
-        imageUrl={therapist.imageUrl}
-        imageAlt={`A photo of ${therapist.name}`}
+        title={`About ${therapistInfo.name}`}
+        bio={therapistInfo.bio}
+        imageUrl={therapistInfo.profileImage}
+        imageAlt={`A photo of ${therapistInfo.name}`}
       />
       
       <VideoIntroduction
-        videoId="your_youtube_video_id" // Replace with actual video ID
+        videoId="your_youtube_video_id"
         title="A Personal Message From Kevin"
       />
 
       <Services services={services} />
 
       <TherapistBio
-        name={therapist.name}
-        credentials={therapist.credentials}
-        specialties={therapist.specialties}
-        imageUrl={therapist.imageUrl}
+        name={therapistInfo.name}
+        credentials={therapistInfo.credentials}
+        specialties={therapistInfo.specialties}
+        imageUrl={therapistInfo.profileImage}
       />
       
       <AssessmentSection />
@@ -190,9 +193,9 @@ export default function HomePage() {
       <FAQ items={faqItems} />
       
       <Contact
-        email={therapist.contact.email}
-        phone={therapist.contact.phone}
-        location={therapist.location}
+        email={therapistInfo.email}
+        phone={therapistInfo.phone}
+        location={`${therapistInfo.address.city}, ${therapistInfo.address.state}`}
       />
     </Layout>
   );
