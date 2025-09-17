@@ -1,7 +1,8 @@
-
 import React from 'react';
 import { Card, CardContent } from "@/components/ui/card";
 import { Star } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import Link from "next/link";
 
 // Updated testimonial interface to match expected data structure
 interface Testimonial {
