@@ -1,18 +1,33 @@
+"use client";
+import React, { useState } from "react";
+import Image from "next/image";
+import { PlayCircle } from "lucide-react";
 
-import { Card } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import Link from "next/link";
-import { Play } from "lucide-react";
-import { useState } from "react";
-import dynamic from "next/dynamic";
+interface VideoIntroductionProps {
+  videoId: string;
+  title: string;
+}
 
-// Export as a client-only component with SSR completely disabled
-export default dynamic(() => Promise.resolve(() => {
-  const [videoPlaying, setVideoPlaying] = useState(false);
+export default function VideoIntroduction({ videoId, title }: VideoIntroductionProps) {
+  const [showVideo, setShowVideo] = useState(false);
+
+  const thumbnailUrl = `https://img.youtube.com/vi/${videoId}/maxresdefault.jpg`;
+
+  const handlePlay = () => {
+    setShowVideo(true);
+  };
 
   return (
     <section className="py-16 bg-sage-50/50">
       <div className="container mx-auto px-4 md:px-6 lg:px-8 max-w-[2000px]">
+        <div className="text-center mb-12">
+          <h2 className="text-3xl md:text-4xl font-bold text-gray-900">
+            {title}
+          </h2>
+          <p className="mt-4 text-lg text-gray-600 max-w-2xl mx-auto">
+            A quick introduction to my practice and approach to therapy.
+          </p>
+        </div>
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
           <div>
             <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-6">Meet Kevin B. Stachowiak, MSW, LMSW</h2>
@@ -86,4 +101,4 @@ export default dynamic(() => Promise.resolve(() => {
       </div>
     </section>
   );
-}), { ssr: false });
+}

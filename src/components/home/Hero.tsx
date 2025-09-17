@@ -2,167 +2,56 @@
 "use client";
 
 import { Button } from "@/components/ui/button";
-import Link from "next/link";
-import { ArrowRight, Calendar, Phone } from "lucide-react";
-import ClientOnlyWithFallback from "@/components/ClientOnlyWithFallback";
 import Image from "next/image";
-import { useState, useEffect, useCallback } from "react";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 
-export default function Hero() {
-  const [isClient, setIsClient] = useState(false);
-  
-  useEffect(() => {
-    setIsClient(true);
-  }, []);
-  
-  const handleScheduleClick = useCallback(() => {
-    if (typeof window !== "undefined") {
-      window.open("https://ahealthieryoucounselingcenter.clientsecure.me", "_blank", "noopener,noreferrer");
-    }
-  }, []);
+interface HeroProps {
+  title: string;
+  subtitle: string;
+  ctaText: string;
+  ctaLink: string;
+  imageUrl: string;
+  imageAlt: string;
+}
 
+export default function Hero({ title, subtitle, ctaText, ctaLink, imageUrl, imageAlt }: HeroProps) {
   return (
-    <section 
-      className="relative overflow-hidden bg-gradient-to-b from-sage-50 to-white"
-      aria-labelledby="hero-heading"
-      role="banner"
-    >
-      <div className="absolute inset-0 z-0 opacity-10" aria-hidden="true">
-        <div className="absolute inset-0 bg-[radial-gradient(#6d8a6d_1px,transparent_1px)] [background-size:20px_20px]"></div>
-      </div>
-
-      <div className="container mx-auto px-4 md:px-6 lg:px-8 max-w-[1400px] relative z-10">
-        <div className="py-16 md:py-20 lg:py-24">
-          <div className="grid md:grid-cols-2 gap-12 items-center">
-            <div className="text-center md:text-left">
-              <h1 
-                id="hero-heading" 
-                className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-gray-900 mb-6 leading-tight"
-              >
-                Take Your First Step Toward <span className="text-sage-600 relative">
-                  Healing and Growth
-                  <span className="absolute bottom-0 left-0 w-full h-1 bg-sage-200 opacity-70" aria-hidden="true"></span>
-                </span>
-              </h1>
-              
-              <p className="text-xl md:text-2xl text-sage-700 font-semibold mb-8 text-center">
-                "helping you to thrive, not just survive"
-              </p>
-              
-              <p className="text-lg text-gray-700 mb-10 max-w-xl mx-auto md:mx-0 leading-relaxed">
-                Finding relief from anxiety, depression, or relationship challenges starts here. Compassionate, evidence-based therapy tailored to your unique needs in Grand Blanc, Michigan.
-              </p>
-              
-              <div className="flex flex-col sm:flex-row gap-4 justify-center md:justify-start mb-8">
-                <ClientOnlyWithFallback
-                  fallback={
-                    <Button 
-                      size="lg" 
-                      className="bg-sage-600 hover:bg-sage-700 text-white h-14 px-8 text-lg font-medium shadow-lg focus:outline-none focus:ring-2 focus:ring-sage-500 focus:ring-offset-2"
-                      aria-label="Schedule an appointment - opens in new window"
-                    >
-                      Schedule Consultation
-                    </Button>
-                  }
-                >
-                  <Button 
-                    size="lg" 
-                    className="bg-sage-600 hover:bg-sage-700 focus:bg-sage-700 text-white h-14 px-8 text-lg font-medium shadow-lg transition-all duration-300 hover:shadow-xl transform hover:-translate-y-1 focus:outline-none focus:ring-2 focus:ring-sage-500 focus:ring-offset-2"
-                    onClick={handleScheduleClick}
-                    aria-label="Schedule an appointment - opens SimplePractice portal in new window"
-                  >
-                    <Calendar className="mr-3 h-6 w-6" aria-hidden="true" />
-                    <span>Schedule Consultation</span>
-                  </Button>
-                </ClientOnlyWithFallback>
-                
-                <Button 
-                  variant="outline" 
-                  size="lg" 
-                  className="border-sage-400 text-sage-700 hover:bg-sage-50 focus:bg-sage-50 h-14 px-8 text-lg font-medium group focus:outline-none focus:ring-2 focus:ring-sage-500 focus:ring-offset-2"
-                  asChild
-                >
-                  <Link href="/services" aria-label="Learn more about therapy services offered">
-                    <span>See How I Can Help</span>
-                    <ArrowRight className="ml-3 h-5 w-5 transition-transform group-hover:translate-x-1" aria-hidden="true" />
-                  </Link>
-                </Button>
-              </div>
-              
-              <div className="flex flex-col sm:flex-row items-center gap-4 justify-center md:justify-start">
-                <a 
-                  href="tel:+18662272708"
-                  className="flex items-center px-6 py-3 rounded-full bg-white shadow-sm border border-sage-200 text-sage-700 hover:bg-sage-50 focus:bg-sage-50 transition-colors focus:outline-none focus:ring-2 focus:ring-sage-500 focus:ring-offset-2"
-                  aria-label="Call Kevin B. Stachowiak at 866-227-2708"
-                >
-                  <Phone className="h-5 w-5 mr-3" aria-hidden="true" />
-                  <span className="font-medium text-lg">(866) 227-2708</span>
-                </a>
-                
-                <div className="flex items-center px-6 py-3 rounded-full bg-white shadow-sm border border-sage-200" role="note" aria-label="LGBTQ+ affirming care available">
-                  <span className="text-base text-gray-600">
-                    <span className="font-medium text-sage-700">LGBTQ+</span> Affirming Care
-                  </span>
-                </div>
-              </div>
-            </div>
-            
-            <div className="relative h-[450px] md:h-[500px] lg:h-[550px] rounded-xl overflow-hidden shadow-2xl">
-              <ClientOnlyWithFallback
-                fallback={
-                  <div className="w-full h-full bg-sage-100 flex items-center justify-center" role="img" aria-label="Professional therapy office placeholder">
-                    <div className="text-center">
-                      <div className="w-24 h-24 rounded-full bg-sage-200 mx-auto mb-4 flex items-center justify-center" aria-hidden="true">
-                        <div className="w-16 h-16 rounded-full bg-sage-300"></div>
-                      </div>
-                      <p className="text-sage-700 font-medium">Professional Therapy Office</p>
-                      <p className="text-sage-600 text-sm">Grand Blanc, Michigan</p>
-                    </div>
-                  </div>
-                }
-              >
-                {isClient && (
-                  <div className="w-full h-full relative">
-                    <Image
-                      src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80"
-                      alt="Professional therapy office environment with comfortable seating and calming atmosphere in Grand Blanc, Michigan"
-                      fill
-                      sizes="(max-width: 768px) 100vw, 50vw"
-                      className="object-cover"
-                      priority
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-sage-900/40 via-transparent to-transparent" aria-hidden="true"></div>
-                    <div className="absolute bottom-8 left-8 right-8">
-                      <div className="bg-white/95 backdrop-blur-sm p-6 rounded-lg shadow-lg">
-                        <h3 className="text-xl font-bold text-gray-900 mb-2">Comfortable, Confidential Environment</h3>
-                        <p className="text-gray-700 mb-3">
-                          A welcoming therapeutic space designed to support your healing and personal growth journey.
-                        </p>
-                        <div className="flex items-center text-sm text-gray-600">
-                          <span className="font-medium">Located in Grand Blanc, MI</span>
-                          <span className="mx-2" aria-hidden="true">•</span>
-                          <span>In-Person & Telehealth Available</span>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                )}
-              </ClientOnlyWithFallback>
-              
-              <div className="absolute top-0 right-0 w-24 h-24" aria-hidden="true">
-                <div className="absolute top-0 right-0 w-full h-full bg-sage-500 opacity-70"
-                     style={{ clipPath: "polygon(100% 0, 0 0, 100% 100%)" }}></div>
-                <div className="absolute top-0 right-0 w-full h-full bg-sage-600 opacity-70"
-                     style={{ clipPath: "polygon(100% 0, 30% 0, 100% 70%)" }}></div>
-              </div>
-            </div>
+    <section className="relative bg-white overflow-hidden">
+      <div className="container mx-auto px-4 md:px-6 lg:px-8 max-w-[1400px]">
+        <div className="md:w-1/2 relative z-10 flex flex-col justify-center">
+          <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 mb-4 leading-tight">
+            {title}
+          </h1>
+          <p className="text-lg md:text-xl text-gray-600 mb-8 max-w-xl">
+            {subtitle}
+          </p>
+          <div className="flex flex-col sm:flex-row gap-4">
+            <Button asChild size="lg" className="bg-emerald-600 hover:bg-emerald-700 text-white shadow-lg text-lg px-8 py-6">
+              <Link href={ctaLink}>
+                {ctaText}
+                <ArrowRight className="ml-2 h-5 w-5" />
+              </Link>
+            </Button>
+            <Button asChild size="lg" variant="outline" className="text-lg px-8 py-6">
+              <Link href="/about">Learn More</Link>
+            </Button>
+          </div>
+        </div>
+        <div className="md:w-1/2 mt-12 md:mt-0 flex justify-center items-center">
+          <div className="relative w-full max-w-md">
+            <div className="absolute inset-0 bg-gradient-to-tr from-emerald-100 to-teal-100 rounded-full -translate-x-4 -translate-y-4"></div>
+            <Image
+              src={imageUrl}
+              alt={imageAlt}
+              width={500}
+              height={500}
+              className="rounded-full object-cover shadow-2xl relative z-10"
+              priority
+            />
           </div>
         </div>
       </div>
-
-      <div className="absolute bottom-0 left-0 w-full h-16 bg-white" style={{ clipPath: "polygon(0 100%, 100% 100%, 100% 0)" }} aria-hidden="true"></div>
-      <div className="absolute -bottom-12 right-0 w-48 h-48 bg-sage-100 rounded-full opacity-20 blur-3xl" aria-hidden="true"></div>
-      <div className="absolute -top-12 left-0 w-64 h-64 bg-sage-200 rounded-full opacity-10 blur-3xl" aria-hidden="true"></div>
     </section>
   );
 }
