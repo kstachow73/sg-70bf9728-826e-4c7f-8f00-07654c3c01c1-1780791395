@@ -1,7 +1,9 @@
 "use client";
 import React, { useState } from "react";
 import Image from "next/image";
-import { PlayCircle } from "lucide-react";
+import { Play } from "lucide-react";
+import { Card } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
 
 interface VideoIntroductionProps {
   videoId: string;
@@ -62,17 +64,17 @@ export default function VideoIntroduction({ videoId, title }: VideoIntroductionP
           <div>
             <Card className="overflow-hidden border-sage-200 shadow-lg">
               <div className="aspect-w-16 aspect-h-9 bg-gray-100 relative">
-                {videoPlaying ? (
+                {showVideo ? (
                   <iframe 
                     className="absolute inset-0 w-full h-full"
-                    src="https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1" 
+                    src={`https://www.youtube.com/embed/${videoId}?autoplay=1`}
                     title="Therapist Introduction"
                     frameBorder="0"
                     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                     allowFullScreen
                   ></iframe>
                 ) : (
-                  <div className="absolute inset-0 flex items-center justify-center bg-sage-100/50 cursor-pointer" onClick={() => setVideoPlaying(true)}>
+                  <div className="absolute inset-0 flex items-center justify-center bg-sage-100/50 cursor-pointer" onClick={handlePlay}>
                     <div className="text-center p-8">
                       <div className="w-20 h-20 bg-sage-600 rounded-full flex items-center justify-center mx-auto mb-4 shadow-lg hover:bg-sage-700 transition-colors">
                         <Play className="h-10 w-10 text-white ml-1" />

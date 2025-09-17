@@ -1,9 +1,27 @@
 
-import { Button } from "@/components/ui/button";
-import Link from "next/link";
+import React from 'react';
+import { Card, CardContent } from "@/components/ui/card";
 import { Star } from "lucide-react";
 
-export default function TestimonialSection() {
+// Updated testimonial interface to match expected data structure
+interface Testimonial {
+  id: string;
+  name: string;
+  rating: number;
+  content: string;
+}
+
+interface TestimonialSectionProps {
+  testimonials: Testimonial[];
+}
+
+export default function TestimonialSection({ testimonials }: TestimonialSectionProps) {
+  const renderStars = (rating: number) => {
+    return [...Array(rating)].map((_, i) => (
+      <Star key={i} className="h-5 w-5 text-yellow-400 fill-yellow-400" />
+    ));
+  };
+
   return (
     <section className="py-16 bg-sage-50">
       <div className="container mx-auto px-4 md:px-6 lg:px-8 max-w-[1400px]">

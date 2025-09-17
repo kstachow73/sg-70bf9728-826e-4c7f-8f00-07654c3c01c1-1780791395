@@ -1,5 +1,5 @@
-@import url("/fonts/inter/inter.css");
-@import url("./animations.css");
+@import "./animations.css";
+@import "/fonts/inter/inter.css";
 
 @tailwind base;
 @tailwind components;
