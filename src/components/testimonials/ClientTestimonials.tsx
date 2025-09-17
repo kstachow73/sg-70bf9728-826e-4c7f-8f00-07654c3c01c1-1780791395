@@ -119,12 +119,12 @@ function ClientTestimonialsContent({
                   ) : (
                     <div className="w-10 h-10 rounded-full bg-sage-200 flex items-center justify-center mr-3">
                       <span className="text-sage-700 font-medium">
-                        {testimonial.name.charAt(0)}
+                        {testimonial.name ? testimonial.name.charAt(0) : ""}
                       </span>
                     </div>
                   )}
                   <div>
-                    <p className="font-medium text-gray-900">{testimonial.name}</p>
+                    <p className="font-medium text-gray-900">{testimonial.name || "Anonymous"}</p>
                     {testimonial.role && (
                       <p className="text-sm text-gray-500">{testimonial.role}</p>
                     )}
