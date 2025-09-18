@@ -1,69 +1,115 @@
+import React, { useState, useEffect } from 'react';
+import { X, Phone, Calendar } from 'lucide-react';
+import { Button } from '@/components/ui/button';
 
-import { useState } from "react";
-import Link from "next/link";
-import Image from "next/image";
-import dynamic from "next/dynamic";
+interface AnnouncementBannerProps {
+  message?: string;
+  actionText?: string;
+  onAction?: () => void;
+  dismissible?: boolean;
+  backgroundColor?: string;
+  textColor?: string;
+}
 
-const AnnouncementBannerComponent = () => {
+export default function AnnouncementBanner({
+  message = "New clients welcome! Schedule your consultation today.",
+  actionText = "Schedule Now",
+  onAction,
+  dismissible = true,
+  backgroundColor = "bg-sage-600",
+  textColor = "text-white"
+}: AnnouncementBannerProps) {
   const [isVisible, setIsVisible] = useState(true);
+  const [isMounted, setIsMounted] = useState(false);
 
-  if (!isVisible) return null;
+  useEffect(() => {
+    setIsMounted(true);
+    
+    // Check if user has dismissed this banner before
+    if (typeof window !== 'undefined') {
+      const dismissed = localStorage.getItem('announcement-banner-dismissed');
+      if (dismissed === 'true') {
+        setIsVisible(false);
+      }
+    }
+  }, []);
+
+  const handleDismiss = () => {
+    setIsVisible(false);
+    if (dismissible && typeof window !== 'undefined') {
+      localStorage.setItem('announcement-banner-dismissed', 'true');
+    }
+  };
+
+  const handleAction = () => {
+    if (onAction) {
+      onAction();
+    } else {
+      // Default action: open scheduling link
+      if (typeof window !== 'undefined') {
+        window.open('https://ahealthieryoucounselingcenter.clientsecure.me', '_blank', 'noopener,noreferrer');
+      }
+    }
+  };
+
+  // Don't render on server or if not visible
+  if (!isMounted || !isVisible) {
+    return null;
+  }
 
   return (
-    <div className="fixed top-0 left-0 right-0 z-50 bg-gradient-to-r from-sage-50 via-sage-100 to-sage-50 py-3 border-b border-sage-200">
-      <div className="container mx-auto px-4 md:px-6 lg:px-8">
-        <div className="flex flex-col md:flex-row items-center justify-between gap-4">
-          <div className="flex items-center space-x-4">
-            <div className="flex-shrink-0">
-              <Image 
-                src="/ahycc-transparent-logo-mar6gb1g.png"
-                alt="A Healthier You Counseling Center Logo"
-                width={72}
-                height={72}
-                className="object-contain"
-                priority
-              />
-            </div>
-            <div className="text-center md:text-left">
-              <h1 className="text-xl md:text-2xl lg:text-3xl font-extrabold text-sage-900 leading-tight tracking-wide drop-shadow-sm">
-                A Healthier You Counseling Center
-              </h1>
-              <p className="text-base md:text-lg text-sage-700 font-medium italic leading-relaxed text-center">
-                "helping you to thrive, not just survive"
-              </p>
-            </div>
+    <div 
+      className={`announcement-banner fixed top-0 left-0 right-0 z-50 ${backgroundColor} ${textColor} py-3 px-4`}
+      style={{ height: '120px' }}
+      role="banner"
+      aria-label="Announcement banner"
+    >
+      <div className="max-w-7xl mx-auto flex items-center justify-between h-full">
+        <div className="flex items-center space-x-4 flex-1">
+          {/* Logo/Icon */}
+          <div className="hidden sm:block">
+            <Calendar className="h-8 w-8 opacity-90" />
           </div>
           
-          <div className="flex items-center space-x-3 flex-shrink-0">
-            <div className="w-12 h-12 rounded-full overflow-hidden border-2 border-sage-200 flex-shrink-0">
-              <Image 
-                src="/portrait-bottom-right-maspdqw7.png"
-                alt="Kevin B. Stachowiak, MSW, LMSW"
-                width={48}
-                height={48}
-                className="object-cover w-full h-full"
-              />
-            </div>
-            <div className="text-center md:text-left">
-              <p className="text-sm md:text-base font-bold text-gray-900 whitespace-nowrap">
-                Kevin B. Stachowiak, LMSW
-              </p>
-              <p className="text-xs md:text-sm text-gray-600" style={{ whiteSpace: 'nowrap' }}>
-                <span className="font-medium">Grand Blanc, MI</span>
-                <span className="mx-1">•</span>
-                <a 
-                  href="tel:+18662272708" 
-                  className="font-bold text-sage-600 hover:text-sage-700 transition-colors"
-                >
-                  (866) 227-2708
-                </a>
-              </p>
-            </div>
+          {/* Message */}
+          <div className="flex-1 text-center sm:text-left">
+            <p className="font-medium text-lg mb-2">{message}</p>
+            <p className="text-sm opacity-90">
+              Call <span className="font-semibold">(866) 227-2708</span> or click below to book online
+            </p>
           </div>
+        </div>
+
+        {/* Action Buttons */}
+        <div className="flex items-center space-x-3">
+          <a 
+            href="tel:8662272708"
+            className="hidden md:flex items-center space-x-2 px-4 py-2 bg-white bg-opacity-20 hover:bg-opacity-30 rounded-md transition-colors font-medium"
+          >
+            <Phone className="h-4 w-4" />
+            <span>Call Now</span>
+          </a>
+          
+          <Button
+            onClick={handleAction}
+            variant="secondary"
+            size="sm"
+            className="bg-white text-sage-800 hover:bg-gray-100 font-semibold px-6"
+          >
+            {actionText}
+          </Button>
+
+          {dismissible && (
+            <button
+              onClick={handleDismiss}
+              className="p-2 hover:bg-white hover:bg-opacity-20 rounded-md transition-colors ml-2"
+              aria-label="Dismiss announcement"
+            >
+              <X className="h-5 w-5" />
+            </button>
+          )}
         </div>
       </div>
     </div>
   );
-};
-
-export default dynamic(() => Promise.resolve(AnnouncementBannerComponent), { ssr: false });
+}
