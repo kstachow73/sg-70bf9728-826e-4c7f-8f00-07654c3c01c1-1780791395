@@ -2,11 +2,13 @@ const fs = require('fs');
 const path = require('path');
 const AdmZip = require('adm-zip');
 
-const zipPath = '/home/project/public/sg-5255a4b4-406b-41bc-bd05-ccf103217ba7-1747416406-main_2_.zip';
+const zipPath = path.join(process.cwd(), 'public', 'sg-5255a4b4-406b-41bc-bd05-ccf103217ba7-1747416406-main_2_.zip');
 const extractPath = '/tmp/original_website';
 
 try {
   console.log('Starting zip extraction...');
+  console.log('Zip file path:', zipPath);
+  console.log('Checking if zip file exists:', fs.existsSync(zipPath));
   
   // Create extraction directory
   if (!fs.existsSync(extractPath)) {
