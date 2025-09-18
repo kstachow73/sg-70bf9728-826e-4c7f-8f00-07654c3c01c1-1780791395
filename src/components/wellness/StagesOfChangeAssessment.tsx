@@ -51,7 +51,7 @@ const followUpQuestions = {
   }
 };
 
-export default function StagesOfChangeAssessment() {
+export function StagesOfChangeAssessment() {
   const [behaviorChange, setBehaviorChange] = useState("");
   const [currentQuestion, setCurrentQuestion] = useState(0);
   const [answers, setAnswers] = useState<Record<number, string>>({});

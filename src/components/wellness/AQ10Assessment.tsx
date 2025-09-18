@@ -60,7 +60,7 @@ const getQuestionScore = (questionId: number, responseValue: number): number => 
   }
 };
 
-export default function AQ10Assessment() {
+export function AQ10Assessment() {
   const [currentQuestion, setCurrentQuestion] = useState(0);
   const [answers, setAnswers] = useState<Record<number, number>>({});
   const [isComplete, setIsComplete] = useState(false);

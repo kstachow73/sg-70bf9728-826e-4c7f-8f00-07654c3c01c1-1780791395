@@ -55,7 +55,7 @@ const scoreOptions = [
   { value: "7", label: "Very strongly agree", points: 7 }
 ];
 
-export default function MSPSSAssessment() {
+export function MSPSSAssessment() {
   const [currentQuestion, setCurrentQuestion] = useState(0);
   const [answers, setAnswers] = useState<Record<number, number>>({});
   const [isComplete, setIsComplete] = useState(false);

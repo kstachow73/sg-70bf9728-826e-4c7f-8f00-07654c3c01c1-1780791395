@@ -47,7 +47,7 @@ const scoreOptions = [
   { value: "4", label: "Very often", points: 4 }
 ];
 
-export default function PSS10Assessment() {
+export function PSS10Assessment() {
   const [currentQuestion, setCurrentQuestion] = useState(0);
   const [answers, setAnswers] = useState<Record<number, number>>({});
   const [isComplete, setIsComplete] = useState(false);

@@ -43,7 +43,7 @@ const scoreOptions = [
   { value: "3", label: "High chance of dozing", points: 3 }
 ];
 
-export default function EpworthSleepinessScale() {
+export function EpworthSleepinessScale() {
   const [currentQuestion, setCurrentQuestion] = useState(0);
   const [answers, setAnswers] = useState<Record<number, number>>({});
   const [isComplete, setIsComplete] = useState(false);

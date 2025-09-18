@@ -111,7 +111,7 @@ const psqiQuestions: PSQIQuestion[] = [
   }
 ];
 
-export default function PSQIAssessment() {
+export function PSQIAssessment() {
   const [currentQuestion, setCurrentQuestion] = useState(0);
   const [answers, setAnswers] = useState<Record<number, any>>({});
   const [isComplete, setIsComplete] = useState(false);

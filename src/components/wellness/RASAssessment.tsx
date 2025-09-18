@@ -42,7 +42,7 @@ const scoreOptions = [
   { value: "5", label: "Completely/Always", points: 5 }
 ];
 
-export default function RASAssessment() {
+export function RASAssessment() {
   const [currentQuestion, setCurrentQuestion] = useState(0);
   const [answers, setAnswers] = useState<Record<number, number>>({});
   const [isComplete, setIsComplete] = useState(false);

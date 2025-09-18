@@ -34,7 +34,7 @@ interface GoalStats {
   avgProgress: number;
 }
 
-export default function SMARTGoalsFramework() {
+export function SMARTGoalsFramework() {
   const [goals, setGoals] = useState<SMARTGoal[]>([]);
   const [isCreatingGoal, setIsCreatingGoal] = useState(false);
   const [editingGoal, setEditingGoal] = useState<string | null>(null);

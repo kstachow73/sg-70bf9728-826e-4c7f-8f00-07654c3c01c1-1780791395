@@ -29,7 +29,7 @@ interface HabitStats {
   weeklyProgress: number;
 }
 
-export default function HabitLoopTracker() {
+export function HabitLoopTracker() {
   const [habits, setHabits] = useState<HabitEntry[]>([]);
   const [isAddingHabit, setIsAddingHabit] = useState(false);
   const [editingHabit, setEditingHabit] = useState<string | null>(null);

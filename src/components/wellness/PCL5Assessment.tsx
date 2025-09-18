@@ -57,7 +57,7 @@ const scoreOptions = [
   { value: "4", label: "Extremely", points: 4 }
 ];
 
-export default function PCL5Assessment() {
+export function PCL5Assessment() {
   const [currentQuestion, setCurrentQuestion] = useState(0);
   const [answers, setAnswers] = useState<Record<number, number>>({});
   const [isComplete, setIsComplete] = useState(false);

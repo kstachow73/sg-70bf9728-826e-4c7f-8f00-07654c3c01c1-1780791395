@@ -41,7 +41,7 @@ const scoreOptions = [
   { value: "3", label: "Nearly every day", points: 3 }
 ];
 
-export default function GAD7Assessment() {
+export function GAD7Assessment() {
   const [currentQuestion, setCurrentQuestion] = useState(0);
   const [answers, setAnswers] = useState<Record<number, number>>({});
   const [isComplete, setIsComplete] = useState(false);

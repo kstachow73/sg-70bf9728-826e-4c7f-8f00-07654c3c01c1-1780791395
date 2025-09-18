@@ -50,7 +50,7 @@ const orsDomains = [
   }
 ];
 
-export default function ORSAssessment() {
+export function ORSAssessment() {
   const [currentDomain, setCurrentDomain] = useState(0);
   const [scores, setScores] = useState<Record<number, number>>({});
   const [isComplete, setIsComplete] = useState(false);

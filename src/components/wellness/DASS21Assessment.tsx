@@ -60,7 +60,7 @@ const scoreOptions = [
   { value: "3", label: "Applied to me very much, or most of the time", points: 3 }
 ];
 
-export default function DASS21Assessment() {
+export function DASS21Assessment() {
   const [currentQuestion, setCurrentQuestion] = useState(0);
   const [answers, setAnswers] = useState<Record<number, number>>({});
   const [isComplete, setIsComplete] = useState(false);
