@@ -16,7 +16,7 @@ interface HeroProps {
 
 export default function Hero({ title, subtitle, ctaText, ctaLink, imageUrl, imageAlt }: HeroProps) {
   return (
-    <section className="relative bg-white overflow-hidden py-20 md:py-24 lg:py-32" style={{ marginTop: '120px' }}>
+    <section className="relative bg-white overflow-hidden pt-24 pb-20 md:py-24 lg:py-32">
       <div className="container mx-auto px-4 md:px-6 lg:px-8 max-w-[1400px]">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-16 items-center">
           <div className="relative z-10 flex flex-col justify-center">
