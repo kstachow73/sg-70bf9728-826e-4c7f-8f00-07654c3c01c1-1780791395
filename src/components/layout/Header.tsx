@@ -71,7 +71,7 @@ export default function Header() {
     { href: '/terms-of-service', label: 'Terms of Service' },
     { href: '/client-intake', label: 'Client Intake Form' },
     { href: '/insurance-verification', label: 'Insurance Verification' },
-    { href: '/mood-assessment', label: 'Mental Health Assessment' },
+    { href: '/mental-health-assessments', label: 'Mental Health Assessments' },
     { href: '/progress-tracker', label: 'Progress Tracker' }
   ];
 
