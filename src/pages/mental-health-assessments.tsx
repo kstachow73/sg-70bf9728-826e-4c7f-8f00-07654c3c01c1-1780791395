@@ -1,8 +1,9 @@
 
+
 import Layout from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { AlertCircle, Brain, Heart, Activity, Users, Apple, Shield, Lightbulb } from "lucide-react";
+import { AlertCircle, Brain, Heart, Activity, Users, Apple, Shield, Lightbulb, Zap, Moon, Clock, TrendingUp, Wine, Target } from "lucide-react";
 import Link from "next/link";
 import AppointmentWidget from "@/components/scheduling/AppointmentWidget";
 import { useState } from "react";
@@ -149,7 +150,7 @@ export default function MentalHealthAssessmentsPage() {
     },
     {
       title: "Sleep & Energy",
-      icon: Activity,
+      icon: Moon,
       color: "indigo",
       assessments: [
         {
@@ -234,7 +235,7 @@ export default function MentalHealthAssessmentsPage() {
     },
     {
       title: "Substance Use",
-      icon: Shield,
+      icon: Wine,
       color: "amber",
       assessments: [
         {
@@ -272,7 +273,7 @@ export default function MentalHealthAssessmentsPage() {
     },
     {
       title: "Recovery & Goal Setting",
-      icon: Activity,
+      icon: Target,
       color: "teal",
       assessments: [
         {
@@ -394,7 +395,7 @@ export default function MentalHealthAssessmentsPage() {
               Validated Mental Health Assessments
             </h1>
             <p className="text-xl text-gray-600 max-w-4xl mx-auto mb-4">
-              A comprehensive collection of {totalAssessments} clinically-validated assessment tools to help you understand your mental health. 
+              A comprehensive collection of <strong>{totalAssessments} clinically-validated assessment tools</strong> to help you understand your mental health. 
               All assessments are built directly into our platform and provide immediate, detailed results.
             </p>
             <div className="flex justify-center items-center space-x-6 text-sm text-gray-500">
@@ -532,3 +533,4 @@ export default function MentalHealthAssessmentsPage() {
     </Layout>
   );
 }
+
