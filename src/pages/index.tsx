@@ -163,10 +163,11 @@ export default function HomePage() {
         imageAlt={`A photo of ${therapistInfo.name}`}
       />
       
-      <VideoIntroduction
-        videoId="your_youtube_video_id"
+      {/* Temporarily remove VideoIntroduction until real video ID is provided */}
+      {/* <VideoIntroduction
+        videoId="dQw4w9WgXcQ"
         title="A Personal Message From Kevin"
-      />
+      /> */}
 
       <Services services={services} />
 
