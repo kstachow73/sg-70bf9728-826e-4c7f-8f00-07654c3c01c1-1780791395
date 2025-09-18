@@ -112,7 +112,7 @@ export default function Header() {
                   A Healthier You Counseling Center
                 </h1>
                 <p className="text-sm md:text-base text-sage-600 leading-tight">
-                  Your Journey to Wellness Starts Here
+                  ...helping you thrive, not just survive...
                 </p>
               </div>
             </div>
