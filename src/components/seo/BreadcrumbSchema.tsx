@@ -1,9 +1,9 @@
-
-import React from "react";
+import React from 'react';
+import Head from 'next/head';
 
 interface BreadcrumbItem {
   name: string;
-  path: string;
+  url: string;
 }
 
 interface BreadcrumbSchemaProps {
@@ -11,22 +11,25 @@ interface BreadcrumbSchemaProps {
 }
 
 export default function BreadcrumbSchema({ items }: BreadcrumbSchemaProps) {
-  // Create the schema markup for breadcrumbs
-  const breadcrumbSchema = {
+  const schemaData = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: items.map((item, index) => ({
       "@type": "ListItem",
       position: index + 1,
       name: item.name,
-      item: `https://ahycc.com${item.path}`
+      item: item.url
     }))
   };
 
   return (
-    <script
-      type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
-    />
+    <Head>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(schemaData, null, 2)
+        }}
+      />
+    </Head>
   );
 }
