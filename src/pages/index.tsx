@@ -10,12 +10,17 @@ import EnhancedAccessibility from "@/components/accessibility/EnhancedAccessibil
 import EnhancedSEO from "@/components/seo/EnhancedSEO";
 import FontOptimizer from "@/components/optimization/FontOptimizer";
 import CriticalCSSInliner from "@/components/optimization/CriticalCSSInliner";
-import PerformanceMonitor from "@/components/optimization/PerformanceMonitor";
 import ConversionTracking from "@/components/analytics/ConversionTracking";
+
+// Layout components - restore announcement banner for proper header positioning
+import AnnouncementBanner from "@/components/layout/AnnouncementBanner";
 
 // Advanced interaction and analytics components
 import { InteractiveButton, InteractiveCard, MicroInteraction } from "@/components/animations/MicroInteractions";
 import { Card, CardContent } from "@/components/ui/card";
+
+// Performance monitoring - restore from original
+const PerformanceMonitor = dynamic(() => import("@/components/performance/PerformanceMonitor"));
 
 // Critical above-the-fold components - load immediately
 import Hero from "@/components/home/Hero";
@@ -257,6 +262,9 @@ export default function HomePage() {
         <meta name="twitter:description" content="Professional mental health counseling specializing in transgender care, depression, and anxiety treatment." />
         <meta name="twitter:image" content="https://ahealthieryoucounselingcenter.com/kevin-badge-pic-masmn2ft.jpg" />
       </Head>
+
+      {/* Announcement Banner - restores the 120px space for header positioning */}
+      <AnnouncementBanner />
 
       <Layout>
         {/* Security and Performance Components */}
