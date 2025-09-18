@@ -111,9 +111,9 @@ export default function Header() {
             </Link>
           </div>
 
-          {/* Desktop Navigation - Fixed to show on smaller screens */}
+          {/* Desktop Navigation - Fixed to show on medium screens instead of large only */}
           <nav 
-            className="hidden lg:flex items-center space-x-6 flex-1 justify-center" 
+            className="hidden md:flex items-center space-x-6 flex-1 justify-center" 
             role="navigation" 
             aria-label="Main navigation"
           >
