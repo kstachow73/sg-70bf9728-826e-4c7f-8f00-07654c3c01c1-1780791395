@@ -64,8 +64,8 @@ export default function AppointmentPage() {
 
   // Breadcrumb data
   const breadcrumbItems = [
-    { name: "Home", path: "/" },
-    { name: "Schedule Appointment", path: "/appointment" }
+    { name: "Home", url: "/" },
+    { name: "Schedule Appointment", url: "/appointment" }
   ];
 
   return (

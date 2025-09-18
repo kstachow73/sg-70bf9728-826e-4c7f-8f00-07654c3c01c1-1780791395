@@ -10,9 +10,9 @@ import BreadcrumbSchema from "@/components/seo/BreadcrumbSchema";
 
 export default function DepressionRecoveryPage() {
   const breadcrumbItems = [
-    { name: "Home", path: "/" },
-    { name: "Resources", path: "/resources" },
-    { name: "Depression Recovery", path: "/resources/depression-recovery" }
+    { name: "Home", url: "/" },
+    { name: "Resources", url: "/resources" },
+    { name: "Depression Recovery", url: "/resources/depression-recovery" }
   ];
 
   return (

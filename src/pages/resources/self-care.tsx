@@ -10,9 +10,9 @@ import BreadcrumbSchema from "@/components/seo/BreadcrumbSchema";
 
 export default function SelfCarePage() {
   const breadcrumbItems = [
-    { name: "Home", path: "/" },
-    { name: "Resources", path: "/resources" },
-    { name: "Self-Care Strategies", path: "/resources/self-care" }
+    { name: "Home", url: "/" },
+    { name: "Resources", url: "/resources" },
+    { name: "Self-Care Strategies", url: "/resources/self-care" }
   ];
 
   return (

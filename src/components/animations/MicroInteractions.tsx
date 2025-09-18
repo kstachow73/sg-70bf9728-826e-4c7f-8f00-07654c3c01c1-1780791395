@@ -140,7 +140,6 @@ export const MicroInteraction: React.FC<MicroInteractionProps> = ({
   const motionProps: MotionProps = {
     ...variants,
     ...hoverVariants,
-    className: cn(className),
     style: { transformOrigin: 'center' }
   };
 
@@ -153,7 +152,7 @@ export const MicroInteraction: React.FC<MicroInteractionProps> = ({
   }
 
   return (
-    <motion.div {...motionProps}>
+    <motion.div {...motionProps} className={cn(className)}>
       {children}
     </motion.div>
   );

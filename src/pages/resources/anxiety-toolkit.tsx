@@ -10,9 +10,9 @@ import BreadcrumbSchema from "@/components/seo/BreadcrumbSchema";
 
 export default function AnxietyToolkitPage() {
   const breadcrumbItems = [
-    { name: "Home", path: "/" },
-    { name: "Resources", path: "/resources" },
-    { name: "Anxiety Toolkit", path: "/resources/anxiety-toolkit" }
+    { name: "Home", url: "/" },
+    { name: "Resources", url: "/resources" },
+    { name: "Anxiety Toolkit", url: "/resources/anxiety-toolkit" }
   ];
 
   return (

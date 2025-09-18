@@ -1,34 +1,33 @@
-
 import Layout from "@/components/layout/Layout";
-import ClientPortal from "@/components/portal/ClientPortal";
+import PatientPortal from "@/components/portal/PatientPortal";
 import Head from "next/head";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Shield, Lock } from "lucide-react";
 import BreadcrumbSchema from "@/components/seo/BreadcrumbSchema";
 
-export default function ClientPortalPage() {
+export default function PatientPortalPage() {
   // Breadcrumb data
   const breadcrumbItems = [
-    { name: "Home", path: "/" },
-    { name: "Client Portal", path: "/client-portal" }
+    { name: "Home", url: "/" },
+    { name: "Patient Portal", url: "/patient-portal" }
   ];
 
   return (
     <Layout>
       <Head>
-        <title>Client Portal | A Healthier You Counseling Center</title>
-        <meta name="description" content="Access your therapy documents, appointments, and secure messages through my HIPAA-compliant client portal." />
-        <meta property="og:title" content="Client Portal | A Healthier You Counseling Center" />
-        <meta property="og:description" content="Access your therapy documents, appointments, and secure messages through my HIPAA-compliant client portal." />
+        <title>Patient Portal | A Healthier You Counseling Center</title>
+        <meta name="description" content="Access your therapy documents, appointments, and secure messages through our HIPAA-compliant patient portal." />
+        <meta property="og:title" content="Patient Portal | A Healthier You Counseling Center" />
+        <meta property="og:description" content="Access your therapy documents, appointments, and secure messages through our HIPAA-compliant patient portal." />
         <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://ahycc.com/client-portal" />
+        <meta property="og:url" content="https://ahealthieryoucounselingcenter.com/patient-portal" />
       </Head>
       
       <BreadcrumbSchema items={breadcrumbItems} />
       
       <div className="container mx-auto px-4 py-12">
         <div className="max-w-4xl mx-auto mb-12 text-center">
-          <h1 className="text-3xl md:text-4xl font-bold mb-4">Client Portal</h1>
+          <h1 className="text-3xl md:text-4xl font-bold mb-4">Patient Portal</h1>
           <p className="text-lg text-gray-600">
             Securely access your therapy documents, manage appointments, and communicate with me directly.
           </p>
@@ -39,14 +38,14 @@ export default function ClientPortalPage() {
             <Shield className="h-5 w-5 text-sage-500" />
             <AlertTitle>HIPAA Compliant & Secure</AlertTitle>
             <AlertDescription>
-              My client portal uses advanced encryption and security measures to protect your personal health information.
+              Our patient portal uses advanced encryption and security measures to protect your personal health information.
             </AlertDescription>
           </Alert>
         </div>
         
         <div className="max-w-4xl mx-auto grid md:grid-cols-3 gap-8">
           <div className="md:col-span-2">
-            <ClientPortal />
+            <PatientPortal />
           </div>
           
           <div className="space-y-6">
@@ -87,16 +86,8 @@ export default function ClientPortalPage() {
                 <p className="font-medium">Phone:</p>
                 <p className="mb-2">(866) 227-2708</p>
                 <p className="font-medium">Email:</p>
-                <p>help@ahycc.com</p>
+                <p>help@ahealthieryoucc.com</p>
               </div>
-            </div>
-            
-            <div className="bg-sage-50 rounded-lg p-6">
-              <h3 className="text-lg font-medium mb-3">First Time Users</h3>
-              <p className="text-sm">
-                New clients will receive portal login information after your first appointment. 
-                If you haven't received your login details, please contact me directly.
-              </p>
             </div>
           </div>
         </div>
