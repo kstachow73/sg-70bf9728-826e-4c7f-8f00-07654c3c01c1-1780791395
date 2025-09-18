@@ -87,36 +87,97 @@ export default function Header() {
     <header 
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         isScrolled ? 'bg-white/95 backdrop-blur-sm shadow-md' : 'bg-white'
-      } border-b border-sage-100`} 
+      }`} 
       role="banner"
       onKeyDown={handleKeyDown}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-20">
-          
-          {/* Logo/Brand - Always visible */}
-          <div className="flex-shrink-0 flex items-center">
-            <Link href="/" className="flex items-center space-x-3">
-              <Image
-                src="/ahycc-transparent-logo-mar6gb1g.png"
-                alt="A Healthier You Counseling Center Logo"
-                width={50}
-                height={50}
-                className="h-12 w-auto"
-              />
+      {/* TOP HEADER BAR - Logo, Clinic Name/Motto, Your Photo & Phone */}
+      <div className="border-b border-sage-100">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex items-center justify-between h-16 md:h-20">
+            
+            {/* LEFT: Logo + Clinic Name & Motto */}
+            <div className="flex items-center space-x-4">
+              <Link href="/" className="flex items-center">
+                <Image
+                  src="/ahycc-transparent-logo-mar6gb1g.png"
+                  alt="A Healthier You Counseling Center Logo"
+                  width={60}
+                  height={60}
+                  className="h-12 w-auto md:h-14"
+                />
+              </Link>
               <div className="hidden sm:block">
-                <div className="text-xl font-bold text-sage-800">A Healthier You</div>
-                <div className="text-sm text-sage-600">Counseling Center</div>
+                <h1 className="text-xl md:text-2xl font-bold text-sage-800 leading-tight">
+                  A Healthier You Counseling Center
+                </h1>
+                <p className="text-sm md:text-base text-sage-600 leading-tight">
+                  Your Journey to Wellness Starts Here
+                </p>
               </div>
-            </Link>
-          </div>
+            </div>
 
-          {/* Desktop Navigation - Fixed to show on medium screens instead of large only */}
-          <nav 
-            className="hidden md:flex items-center space-x-6 flex-1 justify-center" 
-            role="navigation" 
-            aria-label="Main navigation"
-          >
+            {/* RIGHT: Your Photo & Phone */}
+            <div className="flex items-center space-x-4">
+              <div className="hidden md:flex items-center space-x-4">
+                <div className="text-right">
+                  <p className="text-sm font-medium text-sage-800">Kevin B. Stachowiak, LMSW</p>
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    onClick={handlePhoneClick}
+                    className="text-sage-600 hover:text-sage-700 p-0 h-auto font-normal"
+                  >
+                    <Phone className="h-4 w-4 mr-1" />
+                    (866) 227-2708
+                  </Button>
+                </div>
+                <div className="w-12 h-12 md:w-14 md:h-14 rounded-full overflow-hidden border-2 border-sage-200">
+                  <Image
+                    src="/kevin-badge-pic-masmn2ft.jpg"
+                    alt="Kevin B. Stachowiak, LMSW"
+                    width={56}
+                    height={56}
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+              </div>
+              
+              {/* Mobile: Just phone and hamburger */}
+              <div className="md:hidden flex items-center space-x-2">
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  onClick={handlePhoneClick}
+                  className="text-sage-600 hover:text-sage-700 p-2"
+                >
+                  <Phone className="h-5 w-5" />
+                </Button>
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  onClick={toggleMenu}
+                  className="h-10 w-10 p-0"
+                  aria-expanded={isMenuOpen}
+                  aria-controls="mobile-menu"
+                  aria-label={isMenuOpen ? "Close menu" : "Open menu"}
+                >
+                  {isMenuOpen ? (
+                    <X className="h-6 w-6" />
+                  ) : (
+                    <Menu className="h-6 w-6" />
+                  )}
+                </Button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* SEPARATE NAVIGATION MENU BAR */}
+      <div className="hidden md:block bg-sage-50 border-b border-sage-200">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <nav className="flex items-center justify-center space-x-8 py-3" role="navigation" aria-label="Main navigation">
             {mainNavigationItems.map((item) => (
               <Link
                 key={item.href}
@@ -138,7 +199,7 @@ export default function Header() {
                 aria-label="More navigation options"
               >
                 More
-                <ChevronDown className={`ml-1 h-4 w-4 transition-transform ${isMoreMenuOpen ? 'rotate-180' : ''}`} aria-hidden="true" />
+                <ChevronDown className={`ml-1 h-4 w-4 transition-transform ${isMoreMenuOpen ? 'rotate-180' : ''}`} />
               </button>
               {isMoreMenuOpen && (
                 <div 
@@ -162,126 +223,80 @@ export default function Header() {
                 </div>
               )}
             </div>
-          </nav>
-
-          {/* Desktop CTA Buttons */}
-          <div className="hidden lg:flex items-center space-x-4 flex-shrink-0">
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={handlePhoneClick}
-              className="border-sage-300 text-sage-700 hover:bg-sage-50 focus:bg-sage-50 h-11 px-4 focus:outline-none focus:ring-2 focus:ring-sage-500 focus:ring-offset-2"
-              aria-label="Call us at 866-227-2708"
-            >
-              <Phone className="h-4 w-4 mr-2" aria-hidden="true" />
-              (866) 227-2708
-            </Button>
+            
+            {/* Schedule Button in Nav Bar */}
             <Button
               size="sm"
-              className="bg-sage-600 hover:bg-sage-700 focus:bg-sage-700 text-white h-11 px-6 focus:outline-none focus:ring-2 focus:ring-sage-500 focus:ring-offset-2"
+              className="bg-sage-600 hover:bg-sage-700 focus:bg-sage-700 text-white h-10 px-6 focus:outline-none focus:ring-2 focus:ring-sage-500 focus:ring-offset-2 ml-4"
               onClick={handleScheduleClick}
               aria-label="Schedule an appointment"
             >
-              <Calendar className="h-4 w-4 mr-2" aria-hidden="true" />
+              <Calendar className="h-4 w-4 mr-2" />
               Schedule
             </Button>
-          </div>
-
-          {/* Mobile menu button */}
-          <div className="lg:hidden flex items-center">
-            <Button
-              variant="ghost"
-              size="sm"
-              onClick={toggleMenu}
-              className="h-12 w-12 p-0 focus:outline-none focus:ring-2 focus:ring-sage-500 focus:ring-offset-2"
-              aria-expanded={isMenuOpen}
-              aria-controls="mobile-menu"
-              aria-label={isMenuOpen ? "Close menu" : "Open menu"}
-            >
-              {isMenuOpen ? (
-                <X className="h-6 w-6" aria-hidden="true" />
-              ) : (
-                <Menu className="h-6 w-6" aria-hidden="true" />
-              )}
-            </Button>
-          </div>
+          </nav>
         </div>
+      </div>
 
-        {/* Mobile Navigation */}
-        {isMenuOpen && (
-          <div 
-            className="lg:hidden" 
-            id="mobile-menu"
-            role="navigation"
-            aria-label="Mobile navigation"
-          >
-            <div className="px-2 pt-2 pb-6 space-y-1 bg-white border-t border-sage-100 shadow-lg max-h-[80vh] overflow-y-auto">
-              {/* Main Navigation */}
+      {/* Mobile Navigation Menu */}
+      {isMenuOpen && (
+        <div 
+          className="md:hidden bg-white border-b border-sage-200 shadow-lg" 
+          id="mobile-menu"
+          role="navigation"
+          aria-label="Mobile navigation"
+        >
+          <div className="px-4 py-6 space-y-1 max-h-[80vh] overflow-y-auto">
+            {/* Main Navigation */}
+            <div className="space-y-1">
+              {mainNavigationItems.map((item) => (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className="block px-4 py-3 text-sage-700 hover:text-sage-900 focus:text-sage-900 font-medium text-lg border-b border-sage-50"
+                  onClick={closeMenu}
+                >
+                  {item.label}
+                </Link>
+              ))}
+            </div>
+            
+            {/* Additional Pages */}
+            <div className="border-t border-sage-200 pt-4 mt-4">
+              <p className="px-4 py-2 text-sm font-semibold text-sage-900 uppercase tracking-wide">
+                More Pages
+              </p>
               <div className="space-y-1">
-                {mainNavigationItems.map((item) => (
+                {moreMenuItems.map((item) => (
                   <Link
                     key={item.href}
                     href={item.href}
-                    className="block px-4 py-3 text-sage-700 hover:text-sage-900 focus:text-sage-900 font-medium text-lg border-b border-sage-50 focus:outline-none focus:ring-2 focus:ring-sage-500 focus:ring-offset-2 rounded-sm"
+                    className="block px-4 py-2 text-sage-700 hover:text-sage-900 focus:text-sage-900 text-base"
                     onClick={closeMenu}
-                    aria-label={`Navigate to ${item.label}`}
                   >
                     {item.label}
                   </Link>
                 ))}
               </div>
-              
-              {/* Additional Pages */}
-              <div className="border-t border-sage-200 pt-4 mt-4">
-                <p className="px-4 py-2 text-sm font-semibold text-sage-900 uppercase tracking-wide">
-                  More Pages
-                </p>
-                <div className="space-y-1">
-                  {moreMenuItems.map((item) => (
-                    <Link
-                      key={item.href}
-                      href={item.href}
-                      className="block px-4 py-2 text-sage-700 hover:text-sage-900 focus:text-sage-900 text-base focus:outline-none focus:ring-2 focus:ring-sage-500 focus:ring-offset-2 rounded-sm"
-                      onClick={closeMenu}
-                    >
-                      {item.label}
-                    </Link>
-                  ))}
-                </div>
-              </div>
-              
-              {/* Mobile CTA Buttons */}
-              <div className="border-t border-sage-200 pt-6 mt-6 space-y-4">
-                <Button
-                  variant="outline"
-                  size="lg"
-                  className="w-full border-sage-300 text-sage-700 hover:bg-sage-50 focus:bg-sage-50 h-14 text-lg focus:outline-none focus:ring-2 focus:ring-sage-500 focus:ring-offset-2"
-                  onClick={() => {
-                    handlePhoneClick();
-                    closeMenu();
-                  }}
-                  aria-label="Call us at 866-227-2708"
-                >
-                  <Phone className="h-5 w-5 mr-3" aria-hidden="true" />
-                  Call (866) 227-2708
-                </Button>
-                <Button
-                  size="lg"
-                  className="w-full bg-sage-600 hover:bg-sage-700 focus:bg-sage-700 text-white h-14 text-lg focus:outline-none focus:ring-2 focus:ring-sage-500 focus:ring-offset-2"
-                  onClick={() => {
-                    handleScheduleClick();
-                    closeMenu();
-                  }}
-                  aria-label="Schedule an appointment"
-                >
-                  <Calendar className="h-5 w-5 mr-3" aria-hidden="true" />
-                  Schedule Appointment
-                </Button>
-              </div>
+            </div>
+            
+            {/* Mobile CTA Button */}
+            <div className="border-t border-sage-200 pt-6 mt-6">
+              <Button
+                size="lg"
+                className="w-full bg-sage-600 hover:bg-sage-700 focus:bg-sage-700 text-white h-14 text-lg"
+                onClick={() => {
+                  handleScheduleClick();
+                  closeMenu();
+                }}
+              >
+                <Calendar className="h-5 w-5 mr-3" />
+                Schedule Appointment
+              </Button>
             </div>
           </div>
-        )}
-      </div>
+        </div>
+      )}
 
       {/* Click outside to close more menu */}
       {isMoreMenuOpen && (
