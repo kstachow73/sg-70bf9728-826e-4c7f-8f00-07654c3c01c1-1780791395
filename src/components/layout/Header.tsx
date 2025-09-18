@@ -56,13 +56,13 @@ export default function Header() {
     { href: '/resources', label: 'Resources' },
     { href: '/blog', label: 'Blog' },
     { href: '/faq', label: 'FAQ' },
-    { href: '/new-clients', label: 'New Clients' },
-    { href: '/client-portal', label: 'Client Portal' },
-    { href: '/wellness-dashboard', label: 'Wellness Dashboard' },
-    { href: '/#contact', label: 'Contact' }
+    { href: '/new-clients', label: 'New Clients' }
   ];
 
   const moreMenuItems = [
+    { href: '/mental-health-assessments', label: 'Mental Health Assessments' },
+    { href: '/client-portal', label: 'Client Portal' },
+    { href: '/wellness-dashboard', label: 'Wellness Dashboard' },
     { href: '/therapy-approaches', label: 'Therapy Approaches' },
     { href: '/reviews', label: 'Reviews' },
     { href: '/insurance-fees', label: 'Insurance & Fees' },
@@ -71,8 +71,8 @@ export default function Header() {
     { href: '/terms-of-service', label: 'Terms of Service' },
     { href: '/client-intake', label: 'Client Intake Form' },
     { href: '/insurance-verification', label: 'Insurance Verification' },
-    { href: '/mental-health-assessments', label: 'Mental Health Assessments' },
-    { href: '/progress-tracker', label: 'Progress Tracker' }
+    { href: '/progress-tracker', label: 'Progress Tracker' },
+    { href: '/#contact', label: 'Contact' }
   ];
 
   return (
@@ -85,9 +85,10 @@ export default function Header() {
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
-          {/* Desktop Navigation */}
+          
+          {/* Desktop Navigation - Fixed visibility issue */}
           <nav 
-            className="hidden lg:flex items-center space-x-6" 
+            className="hidden md:flex items-center space-x-4 flex-1" 
             role="navigation" 
             aria-label="Main navigation"
           >
@@ -135,7 +136,7 @@ export default function Header() {
           </nav>
 
           {/* Desktop CTA Buttons */}
-          <div className="hidden lg:flex items-center space-x-3">
+          <div className="hidden md:flex items-center space-x-3">
             <Button
               variant="outline"
               size="sm"
@@ -158,8 +159,8 @@ export default function Header() {
           </div>
 
           {/* Mobile menu button */}
-          <div className="lg:hidden flex items-center justify-between w-full">
-            <div className="text-lg font-semibold text-sage-700">Menu</div>
+          <div className="md:hidden flex items-center justify-between w-full">
+            <div className="text-lg font-semibold text-sage-700">A Healthier You</div>
             <Button
               variant="ghost"
               size="sm"
@@ -181,7 +182,7 @@ export default function Header() {
         {/* Mobile Navigation */}
         {isMenuOpen && (
           <div 
-            className="lg:hidden" 
+            className="md:hidden" 
             id="mobile-menu"
             role="navigation"
             aria-label="Mobile navigation"
