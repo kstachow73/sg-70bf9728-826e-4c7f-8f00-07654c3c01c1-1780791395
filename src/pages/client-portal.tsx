@@ -11,8 +11,8 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 export default function ClientPortalPage() {
   // Breadcrumb data
   const breadcrumbItems = [
-    { name: "Home", url: "/" },
-    { name: "Client Portal", url: "/client-portal" }
+    { name: "Home", path: "/" },
+    { name: "Client Portal", path: "/client-portal" }
   ];
 
   return (

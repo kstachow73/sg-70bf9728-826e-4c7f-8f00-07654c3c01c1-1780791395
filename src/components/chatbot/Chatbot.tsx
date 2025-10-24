@@ -1,3 +1,4 @@
+
 import React, { useState, useEffect } from "react";
 import Chatbot from "react-chatbot-kit";
 import "react-chatbot-kit/build/main.css";
@@ -33,7 +34,7 @@ export default function ChatbotComponent() {
     <div className="fixed bottom-4 right-4 z-50">
       {showBot && (
         <div className={`mb-4 bg-white rounded-lg shadow-xl border border-gray-200 overflow-hidden transition-all duration-300 ${minimized ? 'h-16' : ''}`}>
-          <div className="bg-emerald-600 p-4 flex justify-between items-center">
+          <div className="bg-sage-600 p-4 flex justify-between items-center">
             <div className="flex items-center">
               <div className="w-8 h-8 rounded-full overflow-hidden bg-white mr-3 flex-shrink-0">
                 <Image 
@@ -53,7 +54,7 @@ export default function ChatbotComponent() {
               <Button
                 variant="ghost"
                 size="icon"
-                className="text-white hover:bg-emerald-700 h-8 w-8"
+                className="text-white hover:bg-sage-700 h-8 w-8"
                 onClick={minimizeBot}
                 aria-label={minimized ? "Expand chat" : "Minimize chat"}
               >
@@ -62,7 +63,7 @@ export default function ChatbotComponent() {
               <Button
                 variant="ghost"
                 size="icon"
-                className="text-white hover:bg-emerald-700 h-8 w-8 ml-1"
+                className="text-white hover:bg-sage-700 h-8 w-8 ml-1"
                 onClick={toggleBot}
                 aria-label="Close chat"
               >
@@ -90,7 +91,7 @@ export default function ChatbotComponent() {
                     href="https://ahealthieryoucounselingcenter.clientsecure.me"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-xs text-emerald-600 hover:underline"
+                    className="text-xs text-sage-600 hover:underline"
                   >
                     Schedule Now
                   </Link>
@@ -103,14 +104,14 @@ export default function ChatbotComponent() {
       
       {!showBot && (
         <div className="flex flex-col items-end">
-          <div className="mb-2 max-w-[220px] bg-white p-3 rounded-lg shadow-md border border-emerald-200 animate-bounce">
+          <div className="mb-2 max-w-[220px] bg-white p-3 rounded-lg shadow-md border border-sage-200 animate-bounce">
             <p className="text-sm font-medium text-gray-800">
               Have questions? I'm here to help!
             </p>
           </div>
           <Button
             onClick={toggleBot}
-            className="bg-emerald-600 hover:bg-emerald-700 text-white shadow-lg rounded-full h-14 w-14 flex items-center justify-center"
+            className="bg-sage-600 hover:bg-sage-700 text-white shadow-lg rounded-full h-14 w-14 flex items-center justify-center"
             size="icon"
             aria-label="Open chat assistant"
           >

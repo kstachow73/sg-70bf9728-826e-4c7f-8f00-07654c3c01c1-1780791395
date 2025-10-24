@@ -94,10 +94,6 @@ class VanillaLazyLoader {
     });
   }
 
-  public update(): void {
-    this.observeElements();
-  }
-
   public refresh(): void {
     this.observeElements();
   }

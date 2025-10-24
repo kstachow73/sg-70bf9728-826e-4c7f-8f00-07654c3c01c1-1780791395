@@ -110,7 +110,7 @@ function ClientTestimonialsContent({
                     <div className="w-10 h-10 rounded-full overflow-hidden mr-3">
                       <Image
                         src={testimonial.imageUrl}
-                        alt={testimonial.name || "Testimonial author"}
+                        alt={testimonial.name}
                         width={40}
                         height={40}
                         className="object-cover"
@@ -119,12 +119,12 @@ function ClientTestimonialsContent({
                   ) : (
                     <div className="w-10 h-10 rounded-full bg-sage-200 flex items-center justify-center mr-3">
                       <span className="text-sage-700 font-medium">
-                        {testimonial && testimonial.name ? testimonial.name.charAt(0) : "A"}
+                        {testimonial.name.charAt(0)}
                       </span>
                     </div>
                   )}
                   <div>
-                    <p className="font-medium text-gray-900">{testimonial && testimonial.name ? testimonial.name : "Anonymous"}</p>
+                    <p className="font-medium text-gray-900">{testimonial.name}</p>
                     {testimonial.role && (
                       <p className="text-sm text-gray-500">{testimonial.role}</p>
                     )}

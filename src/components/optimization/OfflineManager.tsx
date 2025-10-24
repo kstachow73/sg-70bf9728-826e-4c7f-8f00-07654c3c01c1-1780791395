@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Wifi, WifiOff, RefreshCw, CheckCircle, AlertCircle } from 'lucide-react';
 
@@ -10,27 +10,6 @@ export default function OfflineManager({ onRetry }: OfflineManagerProps) {
   const [isOnline, setIsOnline] = useState(true);
   const [showNotification, setShowNotification] = useState(false);
   const [pendingSync, setPendingSync] = useState(false);
-
-  const syncOfflineData = useCallback(async () => {
-    try {
-      // Sync analytics data
-      if (typeof window !== 'undefined') {
-        const { customAnalytics } = await import('@/services/customAnalytics');
-        await customAnalytics.syncOfflineData();
-      }
-
-      // Sync form submissions
-      await syncFormSubmissions();
-      
-      // Sync other offline data
-      await syncOtherData();
-      
-      setPendingSync(false);
-    } catch (error) {
-      console.error('Failed to sync offline data:', error);
-      setPendingSync(false);
-    }
-  }, []);
 
   useEffect(() => {
     // Check initial online status
@@ -63,7 +42,28 @@ export default function OfflineManager({ onRetry }: OfflineManagerProps) {
       window.removeEventListener('online', handleOnline);
       window.removeEventListener('offline', handleOffline);
     };
-  }, [syncOfflineData]);
+  }, []);
+
+  const syncOfflineData = async () => {
+    try {
+      // Sync analytics data
+      if (typeof window !== 'undefined') {
+        const { customAnalytics } = await import('@/services/customAnalytics');
+        await customAnalytics.syncOfflineData();
+      }
+
+      // Sync form submissions
+      await syncFormSubmissions();
+      
+      // Sync other offline data
+      await syncOtherData();
+      
+      setPendingSync(false);
+    } catch (error) {
+      console.error('Failed to sync offline data:', error);
+      setPendingSync(false);
+    }
+  };
 
   const syncFormSubmissions = async () => {
     const pendingForms = JSON.parse(localStorage.getItem('pending_form_submissions') || '[]');

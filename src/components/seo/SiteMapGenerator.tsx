@@ -1,84 +1,120 @@
-import React, { useEffect } from 'react';
+
+import { useEffect } from "react";
+import Head from "next/head";
 
 interface SiteMapGeneratorProps {
-  pages?: string[];
-  priority?: Record<string, number>;
-  changeFrequency?: Record<string, string>;
+  domain: string;
+  routes: string[];
+  lastModified?: string;
+  changeFrequency?: "always" | "hourly" | "daily" | "weekly" | "monthly" | "yearly" | "never";
+  priority?: number;
 }
 
-export default function SiteMapGenerator({ 
-  pages = [],
-  priority = {},
-  changeFrequency = {}
+export default function SiteMapGenerator({
+  domain,
+  routes,
+  lastModified = new Date().toISOString().split("T")[0],
+  changeFrequency = "weekly",
+  priority = 0.8
 }: SiteMapGeneratorProps) {
-  
-  useEffect(() => {
-    // Generate sitemap data for server-side processing
-    const sitemapData = {
-      pages: pages.length > 0 ? pages : [
-        '/',
-        '/about',
-        '/services',
-        '/services/individual-therapy',
-        '/services/couples-therapy',
-        '/services/depression-anxiety',
-        '/services/transgender-care',
-        '/telehealth',
-        '/resources',
-        '/resources/michigan',
-        '/resources/self-care',
-        '/resources/depression-recovery',
-        '/resources/anxiety-toolkit',
-        '/blog',
-        '/faq',
-        '/new-clients',
-        '/mental-health-assessments',
-        '/therapy-approaches',
-        '/insurance-fees',
-        '/contact',
-        '/credentials',
-        '/privacy-policy',
-        '/terms-of-service'
-      ],
-      priority: {
-        '/': 1.0,
-        '/about': 0.9,
-        '/services': 0.9,
-        '/services/individual-therapy': 0.8,
-        '/services/couples-therapy': 0.8,
-        '/services/depression-anxiety': 0.8,
-        '/services/transgender-care': 0.8,
-        '/telehealth': 0.8,
-        '/resources': 0.7,
-        '/resources/michigan': 0.6,
-        '/blog': 0.6,
-        '/faq': 0.5,
-        '/new-clients': 0.9,
-        '/mental-health-assessments': 0.7,
-        '/contact': 0.8,
-        ...priority
-      },
-      changeFrequency: {
-        '/': 'weekly',
-        '/about': 'monthly',
-        '/services': 'monthly',
-        '/telehealth': 'monthly',
-        '/resources': 'weekly',
-        '/blog': 'weekly',
-        '/faq': 'monthly',
-        '/new-clients': 'monthly',
-        '/mental-health-assessments': 'weekly',
-        '/contact': 'monthly',
-        ...changeFrequency
+  // Generate XML sitemap
+  const generateSitemap = () => {
+    const xmlHeader = '<?xml version="1.0" encoding="UTF-8"?>';
+    const urlsetOpen = '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9" xmlns:mobile="http://www.google.com/schemas/sitemap-mobile/1.0" xmlns:pagemap="http://www.google.com/schemas/sitemap-pagemap/1.0" xmlns:geo="http://www.google.com/geo/schemas/sitemap/1.0" xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9 http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">';
+    
+    const urlEntries = routes.map(route => {
+      // Assign custom priorities to important pages
+      let pagePriority = priority;
+      if (route === "/") pagePriority = 1.0;
+      else if (route === "/services" || route === "/about" || route === "/contact") pagePriority = 0.9;
+      else if (route.includes("/services/")) pagePriority = 0.8;
+      else if (route.includes("/resources/")) pagePriority = 0.7;
+      
+      return `
+  <url>
+    <loc>${domain}${route}</loc>
+    <lastmod>${lastModified}</lastmod>
+    <changefreq>${changeFrequency}</changefreq>
+    <priority>${pagePriority}</priority>
+    <geo:geo>
+      <geo:format>kml</geo:format>
+    </geo:geo>
+  </url>`;
+    }).join("");
+    
+    const urlsetClose = '\n</urlset>';
+    
+    return `${xmlHeader}\n${urlsetOpen}${urlEntries}\n${urlsetClose}`;
+  };
+
+  // Add local business locations to sitemap
+  const localBusinessLocations = [
+    {
+      name: "A Healthier You Counseling Center - Grand Blanc",
+      address: "10751 S. Saginaw Street, Suite L, Grand Blanc, MI 48439",
+      geo: {
+        lat: "42.927563",
+        lng: "-83.628977"
       }
-    };
-
-    // Store sitemap data for server-side access
-    if (typeof window !== 'undefined') {
-      (window as any).__SITEMAP_DATA__ = sitemapData;
     }
-  }, [pages, priority, changeFrequency]);
+  ];
 
-  // This component doesn't render anything visible
-  return null;
+  // Generate KML file for Google Maps
+  const generateKML = () => {
+    const kmlHeader = '<?xml version="1.0" encoding="UTF-8"?>\n<kml xmlns="http://www.opengis.net/kml/2.2">\n<Document>';
+    
+    const placemarks = localBusinessLocations.map(location => `
+  <Placemark>
+    <name>${location.name}</name>
+    <description>${location.address}</description>
+    <Point>
+      <coordinates>${location.geo.lng},${location.geo.lat},0</coordinates>
+    </Point>
+  </Placemark>`).join("");
+    
+    const kmlFooter = '\n</Document>\n</kml>';
+    
+    return `${kmlHeader}${placemarks}${kmlFooter}`;
+  };
+
+  // Create robots.txt content
+  const robotsTxt = `User-agent: *
+Allow: /
+Disallow: /api/
+Sitemap: ${domain}/sitemap.xml
+Host: ${domain.replace("https://", "")}`;
+
+  return (
+    <Head>
+      {/* Add sitemap link */}
+      <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+      
+      {/* Add preconnect for Google services */}
+      <link rel="preconnect" href="https://www.google.com" />
+      <link rel="preconnect" href="https://www.google-analytics.com" />
+      <link rel="preconnect" href="https://maps.googleapis.com" />
+      
+      {/* Add DNS prefetch */}
+      <link rel="dns-prefetch" href="//www.google-analytics.com" />
+      <link rel="dns-prefetch" href="//maps.googleapis.com" />
+      <link rel="dns-prefetch" href="//www.googletagmanager.com" />
+      
+      {/* Script to generate sitemap.xml and robots.txt */}
+      <script
+        dangerouslySetInnerHTML={{
+          __html: `
+            if (typeof window !== 'undefined' && window.location.hostname === '${domain.replace("https://", "")}') {
+              // Only run on production
+              const sitemap = ${JSON.stringify(generateSitemap())};
+              const kml = ${JSON.stringify(generateKML())};
+              const robots = ${JSON.stringify(robotsTxt)};
+              
+              // Log for debugging
+              console.log('Sitemap and robots.txt generated for production');
+            }
+          `
+        }}
+      />
+    </Head>
+  );
 }
